@@ -31,17 +31,17 @@ jobs:
       - name: Configure ReMax SDK token
         env:
           REMAX_SDK_TOKEN: ${{ secrets.REMAX_SDK_TOKEN }}
-          DRAMA_PLUS_SECRETS: ${{ secrets.DRAMA_PLUS_SECRETS }}
+          DRAMA_PULSE_SECRETS: ${{ secrets.DRAMA_PULSE_SECRETS }}
         run: |
           set -euo pipefail
 
           TOKEN="${REMAX_SDK_TOKEN:-}"
-          if [ -z "$TOKEN" ] && [ -n "${DRAMA_PLUS_SECRETS:-}" ]; then
-            TOKEN="$(jq -r '.remax_sdk_token // empty' <<< "$DRAMA_PLUS_SECRETS")"
+          if [ -z "$TOKEN" ] && [ -n "${DRAMA_PULSE_SECRETS:-}" ]; then
+            TOKEN="$(jq -r '.remax_sdk_token // empty' <<< "DRAMA_PULSE_SECRETS")"
           fi
 
           if [ -z "$TOKEN" ]; then
-            echo "Missing REMAX_SDK_TOKEN secret or DRAMA_PLUS_SECRETS.remax_sdk_token." >&2
+            echo "Missing REMAX_SDK_TOKEN secret or DRAMA_PULSE_SECRETS.remax_sdk_token." >&2
             exit 1
           fi
 

@@ -82,7 +82,7 @@ APK 位于 `app/build/outputs/apk/prod/release/`。
 在 GitHub 仓库打开 **Actions → Android CI → Run workflow**，选择要构建的分支并运行。工作流仅支持手动触发，执行 `prod-aab` 任务。同一时间只运行一个正式包构建，正在运行的任务会继续执行。
 
 1. 检出所选分支，在 Ubuntu runner 上配置 Temurin JDK 17 和 Gradle 缓存。Gradle 构建进程使用项目指定的 JDK 25。
-2. 从仓库读取构建所需的应用配置和正式渠道 Firebase 配置。ReMax SDK 令牌优先使用 `REMAX_SDK_TOKEN` Secret，也可以从 `REEL_PERKS_SECRETS` JSON 的 `remax_sdk_token` 字段读取。两个来源都为空时，任务失败。
+2. 从仓库读取构建所需的应用配置和正式渠道 Firebase 配置。ReMax SDK 令牌优先使用 `REMAX_SDK_TOKEN` Secret，也可以从 `DRAMA_PULSE_SECRETS` JSON 的 `remax_sdk_token` 字段读取。两个来源都为空时，任务失败。
 3. 按下方顺序准备正式签名。`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS` 和 `ANDROID_KEY_PASSWORD` 三个 Secret 分别优先于 `config/app.properties` 中的 `prod.signingStorePassword`、`prod.signingKeyAlias` 和 `prod.signingKeyPassword`。已有签名库需要提供匹配的别名，新建签名库时如未指定别名则随机生成，私钥密码默认与签名库密码相同。
 4. 执行 `./gradlew :app:bundleProdRelease :app:assembleProdRelease`，同时构建正式 AAB 和 APK。Gradle 会先校验签名库、私钥和证书，任何一项校验失败都会中止构建。CI 最多使用两个 Gradle worker，每 30 秒记录一次内存用量，并在任务结束前检查系统是否留下内存不足的记录。
 5. 构建成功后，在该次运行的 **Summary → Artifacts** 下载产物。正式 AAB 由此下载后手动发布。
