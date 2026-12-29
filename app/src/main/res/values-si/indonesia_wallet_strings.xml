@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">ගෙවීම් ගිණුම සම්බන්ධ කරන්න</string>
+    <string name="wallet_account_holder_name">ගිණුම් හිමියාගේ නම</string>
+    <string name="wallet_number_invalid">අංකය 08 න් ආරම්භ විය යුතු අතර ඉලක්කම් 9–14 ක් තිබිය යුතුය.</string>
+    <string name="wallet_name_invalid">වලංගු ගිණුම් හිමියෙකුගේ නමක් ඇතුළත් කරන්න.</string>
+    <string name="wallet_name_note">ඔබේ ඩිජිටල් පසුම්බියේ ලියාපදිංචි සම්පූර්ණ නම ඇතුළත් කරන්න. අකුරු, හිස්තැන්, තිත්, කෙටි ඉරි හෝ අපෝස්ත්‍රොෆි ඇතුළුව අක්ෂර 3–100 ක් භාවිත කරන්න.</string>
+</resources>

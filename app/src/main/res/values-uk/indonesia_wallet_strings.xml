@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Пов’язати платіжний рахунок</string>
+    <string name="wallet_account_holder_name">Ім’я власника рахунку</string>
+    <string name="wallet_number_invalid">Номер має починатися з 08 і містити від 9 до 14 цифр.</string>
+    <string name="wallet_name_invalid">Введіть дійсне ім’я власника рахунку.</string>
+    <string name="wallet_name_note">Введіть повне ім’я, зареєстроване у вашому гаманці. Використовуйте від 3 до 100 символів: літери, пробіли, крапки, дефіси або апострофи.</string>
+</resources>

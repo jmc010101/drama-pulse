@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Background playback</string>
+    <string name="resident_progress_channel">Withdrawal progress</string>
+</resources>

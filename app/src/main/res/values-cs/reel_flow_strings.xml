@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Nahlásit</string>
+    <string name="withdraw_success_title">Výběr byl úspěšný</string>
+    <string name="withdraw_success_received">Přijato</string>
+    <string name="withdraw_success_continue_watching">Pokračovat ve sledování</string>
+    <string name="withdraw_success_next">Částka příštího výběru: %1$s. Pro výběr zhlédněte ještě %2$d epizod.</string>
+    <string name="withdraw_success_next_ready">Částka příštího výběru: %1$s. Podmínka sledování je splněna.</string>
+</resources>

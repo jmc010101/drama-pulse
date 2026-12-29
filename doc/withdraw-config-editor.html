@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提现配置工作台 · DramaPluse</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M8 10h16v14H8zM12 6h8v4M12 15h8M12 19h5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:#24324c;background:#f3f6fb;font-size:16px;--blue:#3b5cf4;--border:#e1e7f0;--muted:#77839a;--ink:#142239}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--border);border-radius:8px;background:#fff;color:#364662;padding:9px 13px;font-size:13px;font-weight:600;transition:background .16s,border-color .16s}button:hover{background:#f0f4ff;border-color:#b6c5fb}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 10px #3b5cf419}button.danger{color:#b14b4b}button.small{padding:6px 10px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #bac9ff;outline-offset:2px}
+header{padding:20px 28px;background:#fff;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:20px;align-items:center}.brand{display:flex;align-items:center;gap:14px}.brand-icon{width:42px;height:42px;border-radius:12px;background:var(--blue);color:#fff;font:700 23px ui-monospace,monospace;display:grid;place-items:center;box-shadow:0 5px 15px #3b5cf426}.eyebrow{color:#8a97b1;font-size:10px;font-weight:700;letter-spacing:1.8px}h1{font-size:22px;margin:2px 0 0;letter-spacing:-.6px}header p{margin:5px 0 0;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.version-pill{display:inline-flex;align-items:center;gap:6px;color:#4460b2;background:#edf2ff;border:1px solid #dee7ff;border-radius:6px;padding:4px 8px;font-size:12px}.topnote{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--muted);padding:12px 28px}.topnote strong{font-weight:600}.tierbar{margin:0 28px;background:#fff;border:1px solid var(--border);border-radius:12px;display:flex;align-items:stretch;overflow:hidden;box-shadow:0 2px 4px #172b4d02}.aside-title{padding:14px 18px;min-width:128px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-right:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted)}#tier-list{display:flex;overflow:auto;flex:1;scrollbar-width:thin}.tier{flex:1;min-width:132px;border:0;border-bottom:3px solid transparent;border-radius:0;padding:14px 16px;text-align:left;background:transparent;white-space:nowrap}.tier:hover{background:#f7f9ff}.tier[aria-current=true]{background:#f0f4ff;border-bottom-color:var(--blue)}.tier-top{display:flex;gap:10px;justify-content:space-between;align-items:center}.tier strong{font-size:13px;color:#334566}.tier .sub{font-size:11px;color:var(--muted);margin-top:7px;font-weight:400}.badge{font-size:10px;font-weight:600;border-radius:4px;padding:2px 5px;background:#eef1f6;color:#718098}.badge.api{background:#e0f5ee;color:#248b65}.badge.local{background:#f1f3f7;color:#8190a4}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:54px;padding:20px 28px 12px;max-width:1920px;margin:auto;height:calc(100dvh - 275px);min-height:560px}.output,.editor-surface{min-width:0;min-height:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 7px 20px #1c365906;display:flex;flex-direction:column}.output{border-color:#1e3049;background:#101e32;color:#c3d0e6}.output-head,.editor-head{height:80px;flex-shrink:0;padding:16px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff10}.output-head h2,.editor-head h2{font-size:16px;margin:0;font-weight:650}.output-head h2{color:#e5edff}.output-head p,.editor-head p{font-size:12px;margin:5px 0 0;color:#7187a7}.output-head button{background:#1c304b;color:#a6bcdf;border:1px solid #2c425f;padding:7px 10px;font-size:12px}.output-head button.primary{background:#3e63f3;color:#fff;border-color:#4e70ee}.editor-head{border-bottom:1px solid var(--border);background:#fff}.editor-head p{color:#8a97ac}.panel-kicker{font:10px ui-monospace,monospace;letter-spacing:1px;color:#6482af;margin-right:7px}.link-bar{min-height:37px;display:flex;align-items:center;gap:8px;padding:9px 18px;background:#14263e;border-bottom:1px solid #ffffff08;color:#8aafe5;font:11px ui-monospace,monospace;white-space:nowrap;overflow:hidden}.link-bar span:last-child{overflow:hidden;text-overflow:ellipsis}.link-icon{color:#6c91ff;font-size:14px}.code-wrap{flex:1;min-height:0;position:relative;overflow:auto;scrollbar-width:thin;scrollbar-color:#314866 #101e32;background:radial-gradient(ellipse at top right,#15294288,transparent 65%),#101e32}.json-code{min-width:100%;width:100%;padding:15px 0 30px;font:12px/25px ui-monospace,SFMono-Regular,Consolas,monospace}.code-line{height:25px;display:flex;align-items:center;width:100%;min-width:100%;border:0;border-left:2px solid transparent;border-radius:0;background:transparent;padding:0 20px 0 0;color:#8d9db6;font:inherit;text-align:left;white-space:pre;font-weight:400;transition:background .12s}.code-line:hover{background:#1c35518a;border-color:transparent}.line-number{position:sticky;left:0;z-index:1;background:#101e32;display:inline-block;flex-shrink:0;width:49px;padding-right:13px;text-align:right;color:#435875;font-size:10px;user-select:none}.code-line.is-linked{background:#284b773d;border-left-color:#426ba8}.code-line.is-anchor{background:#305a944d;border-left-color:#7a9fff}.code-line.is-anchor .line-number{color:#99b9ff;background:#1a3352}.code-line.is-linked .line-number{background:#192e49}.line-content{flex-shrink:0;white-space:pre}.json-key{color:#9bbdf5}.json-string{color:#b2c2da}.json-number{color:#76dbca}.json-literal{color:#c4a1ef}.code-line:focus-visible{outline:1px solid #5278bb;outline-offset:-1px}.code-bottom{padding:10px 16px;border-top:1px solid #ffffff0e;display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#637fa7}.validation{padding:10px 16px;font-size:12px;line-height:1.65;max-height:94px;overflow:auto;border-top:1px solid #ffffff0e}.validation ul{margin:5px 0;padding-left:17px}.good{color:#64caa4}.validation .bad{color:#ffaaa6}.validation .warning{color:#efbf7f}.save-state{padding:10px 16px;color:#829cbf;font-size:11px;line-height:1.6;border-top:1px solid #ffffff0e}.editor-surface .link-bar{background:#f9fbff;border-bottom:1px solid var(--border);color:#7c8fb0}.editor-scroll{overflow:auto;min-height:0;flex:1;background:#f7f9fc;padding:16px;scrollbar-width:thin;scrollbar-color:#cbd5e5 #f7f9fc}.card{padding:19px;background:#fff;border:1px solid #e4eaf3;border-radius:10px;margin-bottom:14px;transition:border-color .18s,box-shadow .18s}.card.linked-card{border-color:#9eb6ff;box-shadow:0 0 0 3px #3b5cf409}.card-title{display:flex;align-items:center;gap:10px;margin-bottom:17px}.card-title h3{font-size:14px;font-weight:650;margin:0}.num{font:11px ui-monospace,monospace;color:#728bb9;background:#f0f4fa;border-radius:5px;padding:4px 6px}.linked-card .num{background:#e9eeff;color:var(--blue)}.hint{font-size:12px;color:#8a97ad;line-height:1.8;margin:10px 0}.notice{font-size:12px;line-height:1.8;border:1px solid #e5ecfc;background:#f4f7ff;color:#6076a3;padding:10px 12px;border-radius:7px;margin:13px 0}.notice.warn{background:#fff9ef;border-color:#f7ead3;color:#a4824e}.notice.error{background:#fff0ef;color:#a32c24;border-color:#f9d6d2}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:block;font-size:13px;line-height:1.5}.field>span{display:block;margin-bottom:7px}.field small{display:block;font-size:11px;color:#8a97ad;margin-top:6px;line-height:1.65}input,select,textarea{width:100%;min-width:0;border:1px solid #dfe6f0;border-radius:6px;padding:10px 11px;background:#fff;color:#374863;font-size:13px;transition:border-color .15s,box-shadow .15s}input:hover,select:hover{border-color:#bdcceb}input.linked-control,select.linked-control{border-color:#7d9cff;box-shadow:0 0 0 3px #496af411;background:#f8faff}input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue)}.check{display:flex;align-items:center;gap:8px;font-size:13px;margin:13px 0}.tabs{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 15px}.tabs button{font-size:11px;padding:6px 9px;background:#f7f9fc;border-color:transparent;color:#8493ab}.tabs button[aria-selected=true]{background:#eaf0ff;color:#4365d8}.table-tools{display:flex;justify-content:space-between;align-items:center;margin:14px 0 5px}.table-tools strong{font-size:12px;font-weight:600}.row-head,.step-row{display:grid;grid-template-columns:1fr 1fr 42px;gap:9px;align-items:center}.row-head{font-size:11px;color:#8a97ac;padding:9px 0}.step-row{margin-bottom:8px}.step-row button{font-size:11px;padding:8px 3px;border-color:transparent;color:#b2bccd}.step-row button:hover{color:#b14b4b;background:#fff0f0}.step-row input{padding:8px 10px}.sim-result{border-left:2px solid #7395ee;border-radius:0 6px 6px 0;background:#f0f5ff;padding:12px;margin-top:16px;font-size:12px;color:#55729f;line-height:1.7}.sim-result strong{display:block;margin-bottom:3px;color:#39567f}details{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}summary{font-size:12px;cursor:pointer;font-weight:600;color:#7183a1}.empty{padding:35px;text-align:center;color:var(--muted)}dialog{border:1px solid var(--border);border-radius:15px;padding:26px;width:min(800px,95vw);max-height:90vh;color:inherit;box-shadow:0 25px 90px #1524423d}dialog::backdrop{background:#12234088;backdrop-filter:blur(3px)}dialog h2{font-size:20px;margin:0 0 12px}dialog textarea{height:340px;font:13px/1.7 ui-monospace,monospace;margin:10px 0}dialog .actions{justify-content:flex-end}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14243d;color:white;padding:13px 22px;border-radius:10px;box-shadow:0 10px 30px #14233a33;z-index:20;max-width:90vw;font-size:13px;line-height:1.6}footer{padding:2px 28px 12px;font-size:11px;color:#97a3b7;display:flex;justify-content:space-between;gap:10px}code{font:12px ui-monospace,monospace}.connector{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}.connector path{fill:none;stroke:#7898f6;stroke-width:1.5;stroke-dasharray:4 5}.connector circle{fill:#fff;stroke:#7294f2;stroke-width:2}.connector.hidden{display:none}[hidden]{display:none!important}
+@media(min-width:1500px){.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);gap:74px}.editor-scroll{padding:22px}.card{padding:23px}.fields{gap:18px}.json-code{font-size:13px}}
+@media(max-width:1050px){header{padding:16px 20px}.topnote{padding:11px 20px}.tierbar{margin:0 20px}.workspace{padding:16px 20px 12px;gap:34px}.output-head,.editor-head{padding:14px 13px}.output-head .actions{gap:5px}.output-head button{padding:6px 8px}.fields.three{grid-template-columns:1fr}.editor-scroll{padding:12px}.card{padding:15px}.topnote{align-items:flex-start}.topnote>span:last-child{max-width:180px}.output-head p{display:none}}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column;gap:15px}.brand-icon{width:36px;height:36px}h1{font-size:20px}.topnote{flex-wrap:wrap}.topnote>span:last-child{max-width:none}.tierbar{margin:0 14px}.aside-title{min-width:91px;padding:10px}.tier{min-width:125px}.workspace{display:flex;flex-direction:column;height:auto;padding:14px;gap:20px}.output{height:520px;flex:none}.editor-surface{height:700px;flex:none}.output-head p{display:block}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}.connector{display:none}footer{padding:0 14px 15px;flex-direction:column}.fields{gap:12px}.field small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">{ }</div><div><div class="eyebrow">CASHDRAMA / CONFIGURATION</div><h1>提现配置工作台</h1><p>JSON 与业务规则，一一对应。</p></div></div><div class="actions"><button id="import-open">导入 JSON</button><button id="reset">恢复参考配置</button><button class="primary" id="copy-top" title="复制完整 JSON 并保存到本机浏览器">复制 JSON</button></div></header>
+<div class="topnote"><span>配置键：<strong>withdraw_config</strong> &nbsp; <span class="version-pill">参考版本 <strong id="reference-version">1.0.6（106）</strong></span></span><span id="source-label">内置参考快照 · 2026-09-20</span></div>
+<aside class="tierbar"><div class="aside-title">选择提现档位<button class="small" id="add-tier">＋ 新增</button></div><nav id="tier-list" aria-label="提现档位"></nav></aside>
+<main class="workspace">
+<section class="output" aria-label="生成的 JSON"><div class="output-head"><div><h2><span class="panel-kicker">01 /</span> JSON 配置</h2><p>点击字段，定位右侧业务规则</p></div><div class="actions"><button id="raw-edit">编辑源码</button><button id="download" title="下载完整 JSON">下载</button><button class="primary" id="copy">复制 JSON</button></div></div><div class="link-bar"><span class="link-icon" aria-hidden="true">⌘</span><span id="json-path">tiers[0].payout</span></div><div class="code-wrap" id="code-scroll"><div class="json-code" id="json-code" aria-label="JSON 字段列表"></div></div><textarea id="json-output" hidden readonly spellcheck="false" aria-label="生成的 JSON"></textarea><div class="code-bottom"><span id="line-count">JSON</span><span>UTF-8 &nbsp; · &nbsp; 完整配置</span></div><div class="validation" id="validation" aria-live="polite"></div><div class="save-state" id="save-status" role="status">复制 JSON 后保存到本机浏览器，下次打开自动恢复。</div></section>
+<section class="editor-surface" aria-label="编辑配置"><div class="editor-head"><div><h2><span class="panel-kicker">02 /</span><span id="editor-title"></span></h2><p>修改表单，左侧 JSON 即时更新</p></div><button class="danger small" id="delete-tier">删除档位</button></div><div class="link-bar"><span class="link-icon" aria-hidden="true">↔</span><span id="link-note">双向联动 · 点击配置项查看对应 JSON</span></div><div class="editor-scroll" id="editor"></div></section>
+</main>
+<svg id="connector" class="connector hidden" aria-hidden="true"><path id="connector-path"/><circle id="connector-start" r="4"/><circle id="connector-end" r="4"/></svg>
+<footer><span>点击字段高亮定位 · 虚线连接对应配置 · API 开关由 payout 对象决定</span><span>复制后保存在本机浏览器，重新打开自动恢复 · 本页不会发布到线上</span></footer>
+<dialog id="import-dialog"><h2>导入或编辑完整 JSON</h2><p class="hint">粘贴线上配置，或选择 JSON 文件。导入将替换当前编辑内容；结构错误时不会覆盖。</p><label class="field"><span>选择 JSON 文件</span><input id="file-input" type="file" accept=".json,application/json"></label><textarea id="import-json" spellcheck="false" aria-label="待导入的 JSON" placeholder='{"tiers": [...]}'></textarea><div id="import-error" class="notice error" hidden></div><div class="actions"><button id="import-cancel">取消</button><button id="import-apply" class="primary">应用到表单</button></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script id="reference-config" type="application/json">{
+  "tiers": [
+    {
+      "id": "tier_01",
+      "baseAmountOverrideByRegion": { "us": 1 },
+      "amount": { "us": 0.1, "br": 0.5, "id": 1000 },
+      "thresholdByRegion": {
+        "us": {
+          "watch": 18,
+          "watchByPayoutNumber": [
+            { "payoutNumber": 2, "watch": 20 },
+            { "payoutNumber": 3, "watch": 22 },
+            { "payoutNumber": 4, "watch": 24 }
+          ]
+        },
+        "id": {
+          "watch": 18,
+          "watchByPayoutNumber": [
+            { "payoutNumber": 2, "watch": 20 },
+            { "payoutNumber": 3, "watch": 22 },
+            { "payoutNumber": 4, "watch": 24 }
+          ]
+        }
+      },
+      "threshold": {
+        "watch": 8,
+        "watchByPayoutNumber": [
+          { "payoutNumber": 2, "watch": 10 },
+          { "payoutNumber": 3, "watch": 12 },
+          { "payoutNumber": 4, "watch": 14 }
+        ]
+      },
+      "payout": {
+        "dailyApiLimitsByAge": [
+          { "day": 1, "maxCount": 5 },
+          { "day": 2, "maxCount": 5 }
+        ]
+      }
+    },
+    {
+      "id": "tier_02",
+      "baseAmountOverrideByRegion": { "us": 3 },
+      "amount": { "us": 0.3, "br": 1.5, "id": 3000 },
+      "thresholdByRegion": {
+        "us": {
+          "watch": 38,
+          "watchByPayoutNumber": [
+            { "payoutNumber": 2, "watch": 40 },
+            { "payoutNumber": 3, "watch": 42 },
+            { "payoutNumber": 4, "watch": 44 }
+          ]
+        },
+        "id": {
+          "watch": 38,
+          "watchByPayoutNumber": [
+            { "payoutNumber": 2, "watch": 40 },
+            { "payoutNumber": 3, "watch": 42 },
+            { "payoutNumber": 4, "watch": 44 }
+          ]
+        }
+      },
+      "threshold": {
+        "watch": 18,
+        "watchByPayoutNumber": [
+          { "payoutNumber": 2, "watch": 20 },
+          { "payoutNumber": 3, "watch": 22 },
+          { "payoutNumber": 4, "watch": 24 }
+        ]
+      },
+      "lottery": { "gated": true, "hidesTiers": ["tier_03"] },
+      "payout": {
+        "dailyApiLimitsByAge": [
+          { "day": 1, "maxCount": 5 },
+          { "day": 2, "maxCount": 5 }
+        ]
+      }
+    },
+    { "id": "tier_03", "amount": { "us": 100, "br": 516 },   "threshold": { "watch": 0, "unlockCheckIn": 2 } },
+    {
+      "id": "tier_04",
+      "amount": { "us": 300, "br": 1548 },
+      "threshold": {
+        "watch": 0,
+        "watchActivationPolicy": {
+          "steps": [
+            { "day": 1, "watch": 20 },
+            { "day": 2, "watch": 10 },
+            { "day": 3, "watch": 5 },
+            { "day": 4, "watch": 4 },
+            { "day": 5, "watch": 3 },
+            { "day": 6, "watch": 2 },
+            { "day": 7, "watch": 1 }
+          ],
+          "postWatchGate": {
+            "type": "next_day_check_in_loop",
+            "resetWatchProgressOnCheckIn": true
+          }
+        }
+      }
+    },
+    { "id": "tier_05", "amount": { "us": 400, "br": 2064 },  "threshold": { "watch": 0, "revealCheckIn": 7 } },
+    { "id": "tier_06", "amount": { "us": 500, "br": 2580 },  "threshold": { "watch": 0 } },
+    { "id": "tier_07", "amount": { "us": 800, "br": 4128 },  "threshold": { "watch": 0 } },
+    { "id": "tier_08", "amount": { "us": 1000, "br": 5160 }, "threshold": { "watch": 0 } }
+  ]
+}
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), clone=v=>JSON.parse(JSON.stringify(v)), obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v), has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function removeComments(value){if(obj(value))for(const key of ['_comment','_watchByPayoutNumber_comment','_watchActivationPolicy_comment'])delete value[key];return value}
+const reference=removeComments(JSON.parse($('#reference-config').textContent));
+const REFERENCE_VERSION='1.0.6';
+const DRAFT_KEY='cashdrama.withdraw-config-editor.draft.v1';
+let savedJson=null,savedAt=null,storageNotice='';
+function updateSaveStatus(){
+  const current=JSON.stringify(config,null,2);
+  $('#save-status').textContent=storageNotice || (savedJson===null
+    ? '尚未持久化 · 复制 JSON 后保存到本机浏览器，下次打开自动恢复。'
+    : (current===savedJson?'已持久化':'有修改尚未持久化，请再次复制 JSON')+' · 上次保存：'+new Date(savedAt).toLocaleString('zh-CN'));
+}
+function restoreDraft(){
+  try {
+    const raw=localStorage.getItem(DRAFT_KEY);
+    if(!raw)return;
+    const draft=JSON.parse(raw);
+    if(!obj(draft)||draft.schemaVersion!==1||draft.referenceVersion!==REFERENCE_VERSION||typeof draft.savedAt!=='string'||!Number.isFinite(Date.parse(draft.savedAt))||validate(draft.config).errors.length)throw new Error('Invalid draft');
+    config=draft.config;
+    savedJson=JSON.stringify(config,null,2);
+    removeComments(config);
+    dirty=JSON.stringify(config,null,2)!==savedJson;
+    savedAt=draft.savedAt;
+    $('#source-label').textContent='当前来源：本机保存的草稿';
+  } catch {
+    storageNotice='本机草稿无法读取或与参考版本不兼容，已加载参考配置；可导入备份继续编辑。';
+  }
+}
+function persistCopiedJson(value){
+  const time=new Date().toISOString();
+  try {
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({schemaVersion:1,referenceVersion:REFERENCE_VERSION,savedAt:time,config:JSON.parse(value)}));
+    savedJson=value;savedAt=time;storageNotice='';
+    dirty=JSON.stringify(config,null,2)!==value;
+    updateSaveStatus();
+    toast(dirty?'JSON 已复制并持久化；复制期间的新修改尚未保存，请再次复制。':'JSON 已复制，并已持久化到本机浏览器；下次打开会自动恢复。');
+  } catch {
+    storageNotice='JSON 已复制，但本机保存失败，请下载 JSON 备份。';
+    updateSaveStatus();toast(storageNotice);
+  }
+}
+let config=clone(reference),selected=0,region='default',dirty=false;
+let activePath=['tiers',0,'payout'],jsonEntries=[],activeForm=null,linkFrame=null;
+const sim={market:'br',revenue:0.15,age:1,count:0};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const attr=p=>encodeURIComponent(JSON.stringify(p));
+function read(root,path){return path.reduce((a,k)=>a?.[k],root)}
+function write(root,path,value){let target=root;path.slice(0,-1).forEach(k=>{if(!obj(target[k])&&!Array.isArray(target[k]))target[k]={};target=target[k]});if(value===undefined)delete target[path.at(-1)];else target[path.at(-1)]=value}
+function toast(message){$('#toast').textContent=message;$('#toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').hidden=true,6000)}
+function field(label,path,value,{optional=false,min=0,step=1,note='',text=false}={}){return `<label class="field"><span>${esc(label)}</span><input data-path="${attr(path)}" data-optional="${optional}" type="${text?'text':'number'}" ${text?'':`min="${min}" step="${step}"`} value="${esc(value??'')}" ${optional?'placeholder="未配置"':''}>${note?`<small>${esc(note)}</small>`:''}</label>`}
+function check(label,path,value){return `<label class="check"><input type="checkbox" data-path="${attr(path)}" ${value?'checked':''}>${esc(label)}</label>`}
+function rows(label,path,list,a,b,minA=1,minB=0){return `<div class="table-tools"><strong>${esc(label)}</strong><button class="small" data-add="${attr(path)}" data-a="${a}" data-b="${b}" data-min-a="${minA}" data-min-b="${minB}">＋ 添加规则</button></div><div class="row-head"><span>${a==='payoutNumber'?'第几次真实提现':'第几天起'}</span><span>${b==='maxCount'?'单日最多 API 次数':'需要观看集数'}</span><span></span></div>${list.map((r,i)=>`<div class="step-row"><input aria-label="${esc(label)}第${i+1}行${a}" type="number" min="${minA}" step="1" value="${esc(r[a])}" data-path="${attr([...path,i,a])}"><input aria-label="${esc(label)}第${i+1}行${b}" type="number" min="${minB}" step="1" value="${esc(r[b])}" data-path="${attr([...path,i,b])}"><button class="danger" aria-label="删除${esc(label)}第${i+1}行" data-remove="${attr(path)}" data-index="${i}">删除</button></div>`).join('')}${!list.length?'<p class="hint">未设置阶梯。</p>':''}`}
+function card(n,title,html){return `<section class="card" data-section="${({'01':'payout','02':'basic','03':'threshold','04':'lottery','05':'simulation'})[n]}"><div class="card-title"><span class="num">${n}</span><h3>${title}</h3></div>${html}</section>`}
+function payoutMode(t){return !obj(t.payout)?'local':t.payout.dailyApiLimitsByAge?.length?'limited':'unlimited'}
+function renderNav(){ $('#tier-list').innerHTML=config.tiers.map((t,i)=>`<button class="tier" data-tier="${i}" aria-current="${i===selected}"><div class="tier-top"><strong>${esc(t.id||'未命名')}</strong><span class="badge ${obj(t.payout)?'api':'local'}">${obj(t.payout)?'API':'本地'}</span></div><div class="sub">基准 $${esc(t.amount?.us??'—')} ${t.baseAmountOverrideByRegion?.us!==undefined?` / 美国 $${esc(t.baseAmountOverrideByRegion.us)}`:''}</div></button>`).join('')}
+function render(){if(activePath[1]!==selected)activePath=['tiers',selected,config.tiers[selected]?.payout?'payout':'amount'];renderNav();const t=config.tiers[selected];$('#editor-title').textContent=t?`${t.id||'未命名'} · 配置规则`:'暂无档位';$('#delete-tier').disabled=!t;if(!t){$('#editor').innerHTML='<div class="card empty">添加一个档位开始配置。</div>';refresh();return}
+const mode=payoutMode(t),apiKnown=['tier_01','tier_02'].includes(t.id);
+const payout=`<label class="field"><span>提现方式</span><select id="payout-mode" data-link="${attr(['payout'])}"><option value="local" ${mode==='local'?'selected':''}>仅本地提现 · 不调用 API</option><option value="unlimited" ${mode==='unlimited'?'selected':''} ${!apiKnown?'disabled':''}>API 出款 · 不限制每日次数</option><option value="limited" ${mode==='limited'?'selected':''} ${!apiKnown?'disabled':''}>API 出款 · 按用户日龄限制次数</option></select></label><div class="notice ${mode==='local'?'warn':''}">${mode==='local'?'当前不会调用出款 API，即使广告收益足够。生成 JSON 时不包含 payout 对象。':mode==='unlimited'?'保留 payout 对象，不配置每日限次。地区支持且广告收益覆盖该档基准金额时可走 API。':'地区支持、广告收益足够且当天同档位次数未达上限，才走 API；达到上限后转为本地记录。'}</div>${!apiKnown?'<p class="hint">当前客户端仅支持 tier_01、tier_02 映射真实出款，其余档位只支持本地记录。</p>':''}${mode==='limited'?rows('按安装日龄限次',['payout','dailyApiLimitsByAge'],t.payout.dailyApiLimitsByAge,'day','maxCount')+'<p class="hint">必须包含第 1 天。缺少中间日、或超过最后一天，沿用最近一天的规则。maxCount = 5 包含第 5 次；0 表示该日起暂停 API 出款。按用户本地自然日、各档位分别计数，API 成功受理即占次数。</p>':''}`;
+let tp=region==='default'?['threshold']:['thresholdByRegion',region],th=read(t,tp) ?? (region==='default'?{}:undefined);
+const regionNames={default:'通用门槛',us:'美国',id:'印尼',br:'巴西覆盖'};
+Object.keys(t.thresholdByRegion||{}).forEach(key=>{if(!has(regionNames,key))regionNames[key]=key.toUpperCase()+' 覆盖'});
+const tabs=`<div class="tabs" role="tablist" aria-label="观看门槛地区">${Object.entries(regionNames).map(([k,v])=>`<button role="tab" data-region="${k}" aria-selected="${region===k}">${v}</button>`).join('')}</div>`;
+let threshold=tabs;
+if(region!=='default')threshold+=`<label class="check"><input data-link="${attr(tp)}" id="region-enabled" type="checkbox" ${th?'checked':''}>为${regionNames[region]}单独配置完整门槛</label><p class="hint">未单独配置时，客户端优先补回包内该地区门槛（若存在），否则使用通用门槛。开启后使用独立对象，不逐字段继承通用值。</p>`;
+if(th){threshold+=`<div class="fields three">${field('基础观看集数',[...tp,'watch'],th.watch??0)}${field('连续签到解锁天数',[...tp,'unlockCheckIn'],th.unlockCheckIn,{optional:true,note:'未达标：显示但不可提现；0 无限制'})}${field('连续签到展示天数',[...tp,'revealCheckIn'],th.revealCheckIn,{optional:true,note:'未达标：隐藏档位；0 始终展示'})}</div><p class="hint">观看使用本轮有效集数；连续签到按历史最高连续天数判断。基础观看集数 0 表示无观看要求。</p>${rows('真实提现次数阶梯',[...tp,'watchByPayoutNumber'],th.watchByPayoutNumber||[],'payoutNumber','watch',2,1)}<p class="hint">第 1 次使用基础集数。此处从第 2 次起设置；超过最后一级沿用最后一级。按 API 成功受理累计次数，本地提现不增加次数。</p><details><summary>高级：外部事件激活后的观看策略</summary><label class="check"><input data-link="${attr([...tp,'watchActivationPolicy'])}" id="activation-enabled" type="checkbox" ${th.watchActivationPolicy?'checked':''}>启用激活后天数策略</label><p class="hint">配置本身不会自动激活。当前 tier_04 进入卸载补足特权页时激活，天数从激活日计算，与安装日龄不同。真实提现次数阶梯会覆盖这里的观看集数。</p>`;
+if(th.watchActivationPolicy){const pol=th.watchActivationPolicy;threshold+=rows('激活天数阶梯',[...tp,'watchActivationPolicy','steps'],pol.steps||[],'day','watch',1,1)+`<p class="hint">必须包含第 1 天；缺少中间日或超过最后一日，沿用最近一天。</p><label class="field"><span>观看完成后的行为</span><select data-path="${attr([...tp,'watchActivationPolicy','postWatchGate','type'])}"><option value="next_day_check_in_loop" ${!pol.postWatchGate||pol.postWatchGate.type==='next_day_check_in_loop'?'selected':''}>等待之后某日签到，进入下一轮</option><option value="none" ${pol.postWatchGate&&pol.postWatchGate.type!=='next_day_check_in_loop'?'selected':''}>无额外签到循环</option></select></label>${check('签到后清零观看进度',[...tp,'watchActivationPolicy','postWatchGate','resetWatchProgressOnCheckIn'],pol.postWatchGate?.resetWatchProgressOnCheckIn??true)}<p class="hint">签到循环生效时，观看达标不会执行提现或落记录，而是进入等待签到。省略 postWatchGate 时默认启用循环。</p>`}threshold+='</details>'}
+const basic=`<div class="fields">${field('档位 ID',['id'],t.id,{text:true,note:'稳定标识；修改会影响 API 映射和历史计数'})}${field('展示名额',['limit'],t.limit,{optional:true,note:'0 / 未配置 = 不限展示名额；不等于 API 次数限制'})}${field('默认基准金额 · USD',['amount','us'],t.amount.us,{min:0.000001,step:'any',note:'用于余额校验、广告收益校验和扣减'})}${field('巴西固定展示金额 · BRL',['amount','br'],t.amount.br,{optional:true,step:'any'})}${field('印尼固定展示金额 · IDR',['amount','id'],t.amount.id,{optional:true,step:'any'})}${field('美国基准覆盖 · USD',['baseAmountOverrideByRegion','us'],t.baseAmountOverrideByRegion?.us,{optional:true,min:0.000001,step:'any',note:'填 1 则收益 0.1 不够；留空会补回包内地区覆盖（特殊档为 1 / 3）'})}</div><p class="hint">固定展示金额不改变默认 USD 结算基准。未填写地区展示价时按客户端回退规则显示；本页不配置支付服务实际出款金额。</p>`;
+const lottery=`${check('需要抽奖激活后才展示',['lottery','gated'],t.lottery?.gated)}<label class="field"><span>本档展示后隐藏的档位 ID</span><input data-link="${attr(['lottery','hidesTiers'])}" id="hides-tiers" value="${esc((t.lottery?.hidesTiers||[]).join(', '))}" placeholder="例如 tier_03"><small>多个 ID 用逗号分隔；隐藏关系在本档实际展示时生效。</small></label>`;
+const simulation=`<p class="hint">只演示当前档位的出款分流。假设档位可见、账户和提现门槛均已满足，且没有激活签到循环；未配置的地区基准按内置参考快照补齐，不代表实际提现已获准。</p><div class="fields"><label class="field"><span>地区</span><select data-sim="market"><option value="br" ${sim.market==='br'?'selected':''}>巴西</option><option value="id" ${sim.market==='id'?'selected':''}>印尼</option><option value="us" ${sim.market==='us'?'selected':''}>美国</option><option value="other" ${sim.market==='other'?'selected':''}>其他地区</option></select></label>${[['revenue','广告收益 · USD','any',0],['age','用户安装第几天',1,1],['count','今日该档 API 已受理次数',1,0]].map(([key,label,step,min])=>`<label class="field"><span>${label}</span><input data-sim="${key}" type="number" min="${min}" step="${step}" value="${sim[key]}"></label>`).join('')}</div><div class="sim-result" id="sim-result" aria-live="polite"></div>`;
+$('#editor').innerHTML=card('01','提现方式 · 先确认是否真实出款',payout)+card('02','金额与档位',basic)+card('03','观看与签到门槛',threshold)+card('04','抽奖与档位互斥',lottery)+card('05','分流试算',simulation);refresh();}
+function validate(c){const errors=[],warnings=[];const err=s=>errors.push(s),warn=s=>warnings.push(s);
+if(!obj(c)||!Array.isArray(c.tiers))return {errors:['根对象必须包含 tiers 数组。'],warnings};
+if(!c.tiers.length)err('至少保留一个档位，否则客户端会回退旧配置。');
+const ids=c.tiers.filter(obj).map(t=>t.id);
+const numeric=(v,name,min=0,int=false)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<min||(int&&!Number.isInteger(v)))err(`${name}必须是${int?'整数':'数字'}，且 ≥ ${min}。`)};
+function steps(list,name,a,b,minA,minB,day1=false){if(!Array.isArray(list)){err(name+'必须是数组。');return}const keys=[];for(const r of list){if(!obj(r)){err(name+'每行必须是对象。');continue}numeric(r[a],`${name}.${a}`,minA,true);numeric(r[b],`${name}.${b}`,minB,true);keys.push(r[a])}if(new Set(keys).size!==keys.length)err(name+'存在重复的天数或次数。');if(day1&&list.length&&!keys.includes(1))err(name+'必须包含第 1 天；否则客户端会忽略整个策略。')}
+function threshold(th,name){if(!obj(th)){err(name+'必须是对象。');return}for(const k of ['watch','unlockCheckIn','revealCheckIn'])if(has(th,k))numeric(th[k],`${name}.${k}`,0,true);if(has(th,'watchByPayoutNumber'))steps(th.watchByPayoutNumber,name+'.观看次数阶梯','payoutNumber','watch',2,1);if(has(th,'watchActivationPolicy')){const p=th.watchActivationPolicy;if(!obj(p)){err(name+'.激活策略必须是对象。');return}steps(p.steps,name+'.激活阶梯','day','watch',1,1,true);if(Array.isArray(p.steps)&&!p.steps.length)err(name+'.激活阶梯不能为空。');if(p.postWatchGate!==undefined){if(!obj(p.postWatchGate))err(name+'.postWatchGate 必须是对象。');else{if(!['none','next_day_check_in_loop'].includes(p.postWatchGate.type))err(name+'.postWatchGate.type 无效。');if(has(p.postWatchGate,'resetWatchProgressOnCheckIn')&&typeof p.postWatchGate.resetWatchProgressOnCheckIn!=='boolean')err(name+'.重置观看进度必须是布尔值。')}}}}
+c.tiers.forEach((t,i)=>{const name=`档位 ${i+1} (${t?.id||'未命名'})`;if(!obj(t)){err(name+'必须是对象。');return}if(typeof t.id!=='string'||!t.id.trim())err(name+'需要填写 ID。');else if(ids.filter(id=>id===t.id).length>1)err(name+' ID 重复。');if(!obj(t.amount))err(name+'.amount 必须是对象。');else{numeric(t.amount.us,name+'.默认基准金额',0.000001);for(const [k,v]of Object.entries(t.amount))if(k!=='us')numeric(v,name+`.amount.${k}`)}if(has(t,'limit'))numeric(t.limit,name+'.展示名额',0,true);if(t.baseAmountOverrideByRegion!==undefined){if(!obj(t.baseAmountOverrideByRegion))err(name+'.地区基准覆盖必须是对象。');else for(const [k,v]of Object.entries(t.baseAmountOverrideByRegion))numeric(v,name+`.基准覆盖.${k}`,0.000001)}if(t.threshold!==undefined)threshold(t.threshold,name+'.通用门槛');if(t.thresholdByRegion!==undefined){if(!obj(t.thresholdByRegion))err(name+'.地区门槛必须是对象。');else for(const [k,v]of Object.entries(t.thresholdByRegion))threshold(v,name+`.${k}门槛`)}if(has(t,'payout')){if(!obj(t.payout))err(name+'.payout 必须为对象；仅本地请删除字段。');else{if(!['tier_01','tier_02'].includes(t.id))err(name+'不支持 API 映射；当前客户端仅支持 tier_01 / tier_02。');if(has(t.payout,'dailyApiLimitsByAge'))steps(t.payout.dailyApiLimitsByAge,name+'.API 日龄限次','day','maxCount',1,0,true);if(!t.payout.dailyApiLimitsByAge?.length)warn(name+'允许 API，不设客户端每日次数上限。');for(const k of ['us','br','id'])if(has(t.payout,k))warn(name+`含旧 payout.${k} 字段，新客户端忽略其中的支付参数。`)}}else if(['tier_01','tier_02'].includes(t.id))warn(name+'缺少 payout，收益足够也只走本地提现。');if(t.lottery!==undefined){if(!obj(t.lottery))err(name+'.lottery 必须是对象。');else{if(has(t.lottery,'gated')&&typeof t.lottery.gated!=='boolean')err(name+'.抽奖开关必须是布尔值。');if(has(t.lottery,'hidesTiers')){if(!Array.isArray(t.lottery.hidesTiers)||t.lottery.hidesTiers.some(x=>typeof x!=='string'))err(name+'.隐藏档位必须是字符串数组。');else for(const id of t.lottery.hidesTiers){if(id===t.id)err(name+'不能隐藏自己。');else if(!ids.includes(id))err(name+`引用了不存在的隐藏档位 ${id}。`)}}}}});return {errors:[...new Set(errors)],warnings};}
+function simulate(t,s){if(!['br','id','us','other'].includes(s.market)||!Number.isFinite(s.revenue)||s.revenue<0||!Number.isInteger(s.age)||s.age<1||!Number.isInteger(s.count)||s.count<0)return ['参数无效','收益须为非负数；日龄与已受理次数须为有效整数。'];if(!obj(t.payout))return ['本地提现','缺少 payout 对象，广告收益不会改变分流结果。'];if(s.market==='other')return ['不展示该特殊档','当前客户端只在巴西、印尼、美国支持特殊真实出款档。'];const bundled=reference.tiers.find(r=>r.id===t.id);const amount=t.baseAmountOverrideByRegion?.[s.market]??bundled?.baseAmountOverrideByRegion?.[s.market]??t.amount.us;if(s.revenue<amount)return ['本地提现',`广告收益 $${s.revenue} < 本地区基准金额 $${amount}。`];const rules=[...(t.payout.dailyApiLimitsByAge||[])].sort((a,b)=>a.day-b.day);const limit=rules.filter(r=>r.day<=s.age).at(-1)?.maxCount;if(limit!==undefined&&s.count>=limit)return ['本地提现',`当天已受理 ${s.count} 次，已达到第 ${s.age} 天生效的 ${limit} 次上限。`];return ['走 API 出款',`收益 $${s.revenue} ≥ 基准 $${amount}；${limit===undefined?'未配置每日次数上限':`今日已用 ${s.count} / ${limit} 次`}。`];}
+function refresh(){updateSaveStatus();const result=validate(config);$('#json-output').value=JSON.stringify(config,null,2);updateJsonView();$('#validation').innerHTML=`<strong class="${result.errors.length?'bad':'good'}">${result.errors.length?`${result.errors.length} 项错误 · 修正后可导出`:'结构校验通过'}</strong>${result.errors.length?`<ul class="bad">${result.errors.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${result.warnings.length?`<ul class="warning">${result.warnings.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}`;['#copy','#download','#copy-top'].forEach(s=>$(s).disabled=!!result.errors.length);if($('#sim-result')){const [title,body]=result.errors.length?['请先修正配置错误','校验通过后可查看分流结果。']:simulate(config.tiers[selected],sim);$('#sim-result').innerHTML=`<strong>${esc(title)}</strong>${esc(body)}`}}
+function changed(){dirty=true;render()}
+function onEditorChange(e){const el=e.target,t=config.tiers[selected],tp=region==='default'?['threshold']:['thresholdByRegion',region];if(el.dataset.sim){sim[el.dataset.sim]=el.dataset.sim==='market'?el.value:el.value===''?NaN:Number(el.value);refresh();return}if(el.dataset.path){const path=JSON.parse(decodeURIComponent(el.dataset.path));let value=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?(el.dataset.optional==='true'?undefined:null):Number(el.value)):el.value;if(path.includes('postWatchGate')){const parent=path.slice(0,-1);if(!read(t,parent))write(t,parent,{type:'next_day_check_in_loop',resetWatchProgressOnCheckIn:true})}write(t,path,value);dirty=true;renderNav();$('#editor-title').textContent=`${t.id||'未命名'} · 配置规则`;refresh();if(path[0]==='id')render();return}if(el.id==='payout-mode'){if(el.value==='local')delete t.payout;else{t.payout=obj(t.payout)?t.payout:{};if(el.value==='unlimited')delete t.payout.dailyApiLimitsByAge;else t.payout.dailyApiLimitsByAge=[{day:1,maxCount:5},{day:2,maxCount:5}]}}if(el.id==='region-enabled')write(t,tp,el.checked?clone(t.threshold||{watch:0}):undefined);if(el.id==='activation-enabled')write(t,[...tp,'watchActivationPolicy'],el.checked?{steps:[{day:1,watch:20}],postWatchGate:{type:'next_day_check_in_loop',resetWatchProgressOnCheckIn:true}}:undefined);if(el.id==='hides-tiers')write(t,['lottery','hidesTiers'],el.value.split(/[,，]/).map(x=>x.trim()).filter(Boolean));changed()}
+$('#editor').addEventListener('change',onEditorChange);
+$('#editor').addEventListener('input',e=>{if(e.target.type==='number')onEditorChange(e)});
+$('#editor').addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;const t=config.tiers[selected];if(el.dataset.region){region=el.dataset.region;render();return}if(el.dataset.add){const path=JSON.parse(decodeURIComponent(el.dataset.add));let list=read(t,path);if(!list){list=[];write(t,path,list)}const a=el.dataset.a,b=el.dataset.b;const next=Math.max(Number(el.dataset.minA)-1,...list.map(r=>Number(r[a])||0))+1;list.push({[a]:next,[b]:list.at(-1)?.[b]??Math.max(5,Number(el.dataset.minB))});changed()}if(el.dataset.remove){read(t,JSON.parse(decodeURIComponent(el.dataset.remove))).splice(Number(el.dataset.index),1);changed()}});
+$('#tier-list').addEventListener('click',e=>{const el=e.target.closest('[data-tier]');if(el){selected=Number(el.dataset.tier);region='default';render()}});
+$('#add-tier').onclick=()=>{let n=1;while(config.tiers.some(t=>t.id===`tier_${String(n).padStart(2,'0')}`))n++;config.tiers.push({id:`tier_${String(n).padStart(2,'0')}`,amount:{us:100,br:516},threshold:{watch:0}});selected=config.tiers.length-1;region='default';changed()};
+$('#delete-tier').onclick=()=>{if(!confirm(`删除 ${config.tiers[selected].id}？生成的配置将不再包含该档位。`))return;config.tiers.splice(selected,1);selected=Math.max(0,selected-1);changed()};
+$('#reset').onclick=()=>{if(dirty&&!confirm('恢复 1.0.6 参考配置？当前修改将被替换，复制 JSON 后才会更新已保存的草稿。'))return;config=clone(reference);selected=0;region='default';dirty=true;$('#source-label').textContent='内置参考快照 · 2026-09-20';render();toast('已恢复 1.0.6 参考配置；复制 JSON 后更新本机草稿')};
+function openImport(raw){$('#import-json').value=raw?JSON.stringify(config,null,2):'';$('#import-error').hidden=true;$('#file-input').value='';$('#import-dialog').showModal()}
+$('#import-open').onclick=()=>openImport(false);$('#raw-edit').onclick=()=>openImport(true);$('#import-cancel').onclick=()=>$('#import-dialog').close();
+$('#file-input').onchange=async e=>{const file=e.target.files[0];if(file){try{$('#import-json').value=await file.text();$('#import-error').hidden=true}catch{$('#import-error').textContent='文件读取失败，请重新选择。';$('#import-error').hidden=false}}};
+$('#import-apply').onclick=()=>{try{const next=removeComments(JSON.parse($('#import-json').value));const check=validate(next);if(check.errors.length)throw new Error(check.errors.join('\n'));config=next;selected=0;region='default';dirty=true;$('#source-label').textContent='当前来源：导入的 JSON';$('#import-dialog').close();render();toast('已导入，已移除三个说明字段，其他额外字段保持原样')}catch(e){$('#import-error').textContent=e.message;$('#import-error').hidden=false}};
+async function copyJson(){
+  if(validate(config).errors.length)return;
+  const value=JSON.stringify(config,null,2);
+  let copied=false;
+  try {await navigator.clipboard.writeText(value);copied=true}
+  catch {
+    const output=$('#json-output');output.hidden=false;output.style.position='fixed';output.style.left='-9999px';
+    output.focus();output.select();
+    try {copied=document.execCommand('copy')} catch {}
+    output.hidden=true;
+  }
+  if(copied)persistCopiedJson(value);
+  else toast('未能自动复制或保存，请打开编辑源码手动复制，或下载 JSON 备份。');
+}
+$('#copy').onclick=copyJson;$('#copy-top').onclick=copyJson;
+function download(){if(validate(config).errors.length)return;const url=URL.createObjectURL(new Blob([JSON.stringify(config,null,2)+'\n'],{type:'application/json;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='withdraw_config.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);dirty=false;toast('已生成 withdraw_config.json')}
+$('#download').onclick=download;
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+// Index JSON by structural path and source offsets, so repeated keys in different
+// tiers/regions link to the correct form control. The source is formatted JSON.
+function indexJsonText(text){
+  let pos=0;const entries=[];
+  const space=()=>{while(/\s/.test(text[pos]||'')&&pos<text.length)pos++};
+  function string(){const start=pos++;while(pos<text.length){const c=text[pos++];if(c==='\\'){pos++;continue}if(c==='"')break}return JSON.parse(text.slice(start,pos))}
+  function value(path,keyStart){
+    space();const start=keyStart??pos,valueStart=pos;
+    if(text[pos]==='{'){
+      pos++;space();while(text[pos]!=='}'){space();const kStart=pos,key=string();space();if(text[pos++]!==':')throw new Error('Expected colon');value([...path,key],kStart);space();if(text[pos]!==',')break;pos++}if(text[pos++]!=='}')throw new Error('Expected object end');
+    }else if(text[pos]==='['){
+      pos++;space();let i=0;while(text[pos]!==']'){value([...path,i++]);space();if(text[pos]!==',')break;pos++}if(text[pos++]!==']')throw new Error('Expected array end');
+    }else if(text[pos]==='"')string();
+    else{const token=text.slice(pos).match(/^(?:-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null)/);if(!token)throw new Error('Expected value');pos+=token[0].length}
+    entries.push({path,start,valueStart,end:pos});space();
+  }
+  value([]);return entries;
+}
+function entryAtOffset(entries,offset){return entries.filter(e=>e.start<=offset&&offset<e.end).sort((a,b)=>b.path.length-a.path.length)[0]}
+function pathText(path){return path.map((p,i)=>typeof p==='number'?`[${p}]`:(i?'.':'')+p).join('')||'完整配置'}
+function colorJson(line){return line.replace(/("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|\b(true|false|null)\b/g,(token,str,key,num,literal)=>str?`<span class="${key?'json-key':'json-string'}">${esc(str)}</span>${key||''}`:`<span class="${num?'json-number':'json-literal'}">${esc(token)}</span>`)}
+function linkedSection(path){const key=path[0];return ['id','amount','baseAmountOverrideByRegion','limit'].includes(key)?'basic':key==='thresholdByRegion'||key==='threshold'?'threshold':key==='payout'?'payout':key==='lottery'?'lottery':null}
+function formForPath(path){
+  const relative=path.slice(2),encoded=attr(relative);
+  let el=document.querySelector(`[data-path="${encoded}"], [data-link="${encoded}"]`);
+  if(!el){const section=linkedSection(relative);if(section)el=document.querySelector(`[data-section="${section}"]`)}
+  return el;
+}
+function updateJsonView(){
+  if(typeof document.querySelectorAll!=='function')return;
+  const text=$('#json-output').value,scroll=$('#code-scroll'),top=scroll.scrollTop,left=scroll.scrollLeft;
+  jsonEntries=indexJsonText(text);
+  let offset=0;
+  $('#json-code').innerHTML=text.split('\n').map((line,i)=>{
+    const first=offset+Math.max(0,line.search(/\S/)),entry=entryAtOffset(jsonEntries,first),path=entry?.path||[];offset+=line.length+1;
+    return `<button class="code-line" data-line="${i}" data-json-path="${attr(path)}" aria-label="第 ${i+1} 行 ${esc(pathText(path))}"><span class="line-number" aria-hidden="true">${i+1}</span><span class="line-content">${colorJson(line)}</span></button>`;
+  }).join('');
+  $('#line-count').textContent=`${text.split('\n').length} 行 · ${config.tiers.length} 个档位`;
+  scroll.scrollTop=top;scroll.scrollLeft=left;
+  showLink(activePath,false);
+}
+function showLink(path,scrollJson=false){
+  if(typeof document.querySelectorAll!=='function')return;
+  activePath=path;activeForm=formForPath(path);
+  document.querySelectorAll('.linked-control,.linked-card').forEach(el=>el.classList.remove('linked-control','linked-card'));
+  if(activeForm){activeForm.classList.add(activeForm.matches('input,select')?'linked-control':'linked-card');activeForm.closest('.card')?.classList.add('linked-card')}
+  let entry=jsonEntries.find(e=>JSON.stringify(e.path)===JSON.stringify(path)),fallback=path.slice();
+  while(!entry&&fallback.length){fallback.pop();entry=jsonEntries.find(e=>JSON.stringify(e.path)===JSON.stringify(fallback))}
+  const missing=entry&&entry.path.length<path.length;
+  $('#json-path').textContent=pathText(path);
+  $('#link-note').textContent=missing?'此字段尚未配置 · 左侧定位到所属对象':activeForm?'已关联 · '+pathText(path.slice(2)):'此字段可通过「编辑源码」修改';
+  const text=$('#json-output').value,start=entry?text.slice(0,entry.start).split('\n').length-1:0,end=entry?text.slice(0,entry.end).split('\n').length-1:0;
+  document.querySelectorAll('.code-line').forEach(row=>{const n=Number(row.dataset.line);row.classList.toggle('is-linked',n>=start&&n<=end);row.classList.toggle('is-anchor',n===start)});
+  if(scrollJson){const row=document.querySelector('.code-line.is-anchor');if(row){$('#code-scroll').scrollTop=Math.max(0,row.offsetTop-65);$('#code-scroll').scrollLeft=0}}
+  queueConnector();
+}
+function queueConnector(){
+  if(typeof requestAnimationFrame!=='function')return;
+  if(linkFrame!==null)cancelAnimationFrame(linkFrame);
+  linkFrame=requestAnimationFrame(()=>{linkFrame=null;drawConnector()});
+}
+function drawConnector(){
+  const svg=$('#connector'),row=document.querySelector('.code-line.is-anchor');
+  if(!row||!activeForm||!activeForm.isConnected||window.innerWidth<=720){svg.classList.add('hidden');return}
+  const left=$('#code-scroll').getBoundingClientRect(),right=$('#editor').getBoundingClientRect(),r=row.getBoundingClientRect(),f=activeForm.getBoundingClientRect();
+  const y1=r.top+r.height/2,y2=f.top+Math.min(f.height/2,35);
+  if(y1<left.top||y1>left.bottom||y2<right.top||y2>right.bottom){svg.classList.add('hidden');return}
+  const x1=left.right-2,x2=right.left+5,mid=(x1+x2)/2;
+  $('#connector-path').setAttribute('d',`M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`);
+  $('#connector-start').setAttribute('cx',x1);$('#connector-start').setAttribute('cy',y1);
+  $('#connector-end').setAttribute('cx',x2);$('#connector-end').setAttribute('cy',y2);
+  svg.classList.remove('hidden');
+}
+function linkFromForm(el){
+  el=el.closest?.('label')?.querySelector('input,select')||el;
+  const encoded=el.dataset?.path||el.dataset?.link;
+  if(encoded){showLink(['tiers',selected,...JSON.parse(decodeURIComponent(encoded))],true);return}
+  const section=el.closest?.('[data-section]')?.dataset.section;
+  const path=section==='basic'?['amount']:section==='threshold'?(region==='default'?['threshold']:['thresholdByRegion',region]):[section];
+  if(section&&section!=='simulation')showLink(['tiers',selected,...path],true);
+}
+function selectJsonPath(path){
+  if(path[0]!=='tiers'||typeof path[1]!=='number'){showLink(path,false);return}
+  const next=path[1];if(!config.tiers[next])return;
+  const nextRegion=path[2]==='thresholdByRegion'&&typeof path[3]==='string'?path[3]:'default';
+  activePath=path;
+  if(selected!==next||region!==nextRegion){selected=next;region=nextRegion;render()}
+  activeForm=formForPath(path);
+  if(activeForm){const details=activeForm.closest('details');if(details)details.open=true;const panel=$('#editor');panel.scrollTop+=activeForm.getBoundingClientRect().top-panel.getBoundingClientRect().top-65}
+  showLink(path,false);
+}
+function setupLinking(){
+  if(typeof document.querySelectorAll!=='function')return;
+  $('#editor').addEventListener('focusin',e=>linkFromForm(e.target));
+  $('#editor').addEventListener('click',e=>linkFromForm(e.target));
+  $('#editor').addEventListener('scroll',queueConnector);
+  $('#code-scroll').addEventListener('scroll',queueConnector);
+  $('#json-code').addEventListener('click',e=>{const row=e.target.closest('[data-json-path]');if(row)selectJsonPath(JSON.parse(decodeURIComponent(row.dataset.jsonPath)))});
+  $('#tier-list').addEventListener('click',()=>{showLink(activePath,true);$('#editor').scrollTop=0});
+  window.addEventListener('resize',queueConnector);window.addEventListener('scroll',queueConnector);
+  showLink(activePath,true);
+}
+
+restoreDraft();
+render();
+setupLinking();
+</script>
+</body>
+</html>

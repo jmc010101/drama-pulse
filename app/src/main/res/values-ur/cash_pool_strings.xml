@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">انعامی فنڈ</string>
+    <string name="cash_pool_participants">%1$s شرکا</string>
+    <string name="cash_pool_countdown">الٹی گنتی: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s دن %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">اس مدت کے انعامات</string>
+    <string name="cash_pool_unlock">نقد انعامی فنڈ کھولیں</string>
+    <string name="cash_pool_more_episodes">اہلیت کے لیے باقی اقساط: %1$s</string>
+    <string name="cash_pool_ready_to_join">شامل ہونے کے لیے تیار</string>
+    <string name="cash_pool_join_now">نقد انعامی پول ابھی کھولیں!</string>
+    <string name="cash_pool_join_success_title">نقد انعامی پول کھل گیا!</string>
+    <string name="cash_pool_join_membership">آپ %1$s کے نقد انعامی پول میں شامل ہو گئے ہیں!</string>
+    <string name="cash_pool_join_description">اپنے انعام کا ضارب بڑھانے اور انعام کا بڑا حصہ پانے کے لیے ایونٹ کے کام مکمل کریں۔</string>
+    <string name="cash_pool_join_expected_prize">موجودہ متوقع ادائیگی</string>
+    <string name="cash_pool_join_view_tasks">میرے کام دیکھیں</string>
+    <string name="cash_pool_episodes">%1$s/%2$s اقساط</string>
+    <string name="cash_pool_multiplier">ضارب</string>
+    <string name="cash_pool_estimate">متوقع انعام</string>
+    <string name="cash_pool_tasks">ایونٹ کے کام</string>
+    <string name="cash_pool_ended">یہ ایونٹ ختم ہو گیا ہے۔</string>
+    <string name="cash_pool_locked">اہلیت ابھی حاصل نہیں ہوئی</string>
+    <string name="cash_pool_tasks_locked_until_join">ایونٹ کے کام کھولنے کے لیے شامل ہوں</string>
+    <string name="cash_pool_claim_cash">نقد انعام لیں</string>
+    <string name="cash_pool_task_watch_minutes">%1$s منٹ دیکھیں</string>
+    <string name="cash_pool_task_watch_seconds">%1$s سیکنڈ دیکھیں</string>
+    <string name="cash_pool_task_watch_episodes">%1$s اقساط دیکھیں</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="one">%1$s ڈرامہ مکمل کریں</item>
+        <item quantity="other">%1$s ڈرامے مکمل کریں</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">آج چیک ان کریں</string>
+    <string name="cash_pool_task_ring">دیکھنے کا انعام %1$s بار لیں</string>
+    <string name="cash_pool_task_box">%1$s صندوق کھولیں</string>
+    <string name="cash_pool_finished">مکمل</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

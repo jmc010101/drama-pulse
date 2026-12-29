@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">綁定收款帳戶</string>
+    <string name="wallet_account_holder_name">帳戶持有人姓名</string>
+    <string name="wallet_number_invalid">號碼須以 08 開頭，且包含 9–14 位數字。</string>
+    <string name="wallet_name_invalid">請輸入有效的帳戶持有人姓名。</string>
+    <string name="wallet_name_note">請輸入在錢包中登記的全名，共 3–100 個字元，可使用字母、空格、句點、連字號或撇號。</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">I-link ang Payment Account</string>
+    <string name="wallet_account_holder_name">Pangalan ng May-ari ng Account</string>
+    <string name="wallet_number_invalid">Dapat magsimula ang numero sa 08 at may 9–14 na digit.</string>
+    <string name="wallet_name_invalid">Maglagay ng wastong pangalan ng may-ari ng account.</string>
+    <string name="wallet_name_note">Ilagay ang buong pangalang nakarehistro sa iyong wallet. Gumamit ng 3–100 character: mga titik, espasyo, tuldok, gitling, o kudlit.</string>
+</resources>

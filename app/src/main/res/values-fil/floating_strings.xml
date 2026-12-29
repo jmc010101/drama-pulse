@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">I-on ang Mga Floating Reminder</string>
+    <string name="floating_permission_message">Payagan ang %1$s na magpakita ng mga floating reminder sa ibabaw ng ibang app para maituloy ang panonood. Maaari mong isara ang mga ito anumang oras.</string>
+    <string name="floating_permission_not_now">Huwag Muna</string>
+    <string name="floating_permission_settings">Buksan ang Settings</string>
+    <string name="floating_settings_unavailable">Hindi mabuksan ang settings. Subukan muli.</string>
+    <string name="floating_reminder_title">Ipagpatuloy ang iyong kuwento</string>
+</resources>

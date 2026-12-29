@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">הפעלת תזכורות צפות</string>
+    <string name="floating_permission_message">אפשרו ל-%1$s להציג תזכורות צפות מעל אפליקציות אחרות כדי להמשיך לצפות מהמקום שבו עצרתם. אפשר לסגור אותן בכל עת.</string>
+    <string name="floating_permission_not_now">לא עכשיו</string>
+    <string name="floating_permission_settings">פתיחת ההגדרות</string>
+    <string name="floating_settings_unavailable">לא ניתן לפתוח את ההגדרות. נסו שוב.</string>
+    <string name="floating_reminder_title">המשך את הסיפור שלך</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Liên kết tài khoản thanh toán</string>
+    <string name="wallet_account_holder_name">Tên chủ tài khoản</string>
+    <string name="wallet_number_invalid">Số phải bắt đầu bằng 08 và có từ 9 đến 14 chữ số.</string>
+    <string name="wallet_name_invalid">Nhập tên chủ tài khoản hợp lệ.</string>
+    <string name="wallet_name_note">Nhập họ và tên đã đăng ký trong ví của bạn. Dùng từ 3 đến 100 ký tự: chữ cái, dấu cách, dấu chấm, dấu gạch nối hoặc dấu nháy đơn.</string>
+</resources>

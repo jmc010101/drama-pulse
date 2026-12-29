@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+<string name="push_channel_default_name">"Belohnungserinnerungen"</string>
+  <string name="push_channel_default_description">"DramaPluse-Belohnungs- und Aktivitätserinnerungen"</string>
+  <string name="push_channel_heads_up_name">"Belohnungsbenachrichtigungen"</string>
+  <string name="push_channel_heads_up_description">"DramaPluse-Prämienbenachrichtigungen, die auf dem Bildschirm eingeblendet werden können"</string>
+</resources>

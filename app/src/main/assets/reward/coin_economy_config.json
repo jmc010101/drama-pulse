@@ -1,0 +1,143 @@
+{
+  "_comment": "金币与活动默认配置。金额为整数金币、兑换和互动广告 eCPM 为美元每千次，奖项和奖池金额为市场本币。分成是 0 到 1 的比例。活动开关和市场规则同时有效才开放。",
+  "_field_comments": {
+    "coin_reward_doubling_enabled": "是否开放到账弹窗和历史记录里的双倍领取。激励完成后按原入账金币追加一次。",
+    "exchange_bonus_spin_enabled": "是否开启兑换转盘，市场还须有有效奖项。每日发资格上限为 3 次。",
+    "cash_prize_pool_event_enabled": "是否开启现金池，市场还须有有效的本币奖池金额。",
+    "interactive_ad_entry_enabled": "是否开启 OkSpin，市场还须有有效 eCPM 和 HTTPS 链接。",
+    "coin_base_reward_config": "基础金币。每个金额为正整数，缺失或非法值按远端缓存、包内配置依次回退。",
+    "coin_base_reward_config.box": "宝箱插屏实际展示并成功领取一次发放的金币。",
+    "coin_base_reward_config.watch_ring": "圆环有效时长达标并完成一次领取发放的金币。",
+    "coin_base_reward_config.welcome": "新人首次主动领取的金币。",
+    "coin_base_reward_config.push_permission": "Tasks 通知授权任务一次性发放的金币。",
+    "coin_base_reward_config.floating_permission": "Tasks 悬浮窗授权任务一次性发放的金币。",
+    "coin_base_reward_config.rewarded_ad": "V6 独立激励广告的单次基础币额，保留字段格式，现有 Task List 无此入口。",
+    "coin_base_reward_config.total_drama": "累计观看各档金币。按 daily_tasks_config.json 中 total_drama.tiers 的顺序配置。",
+    "coin_base_reward_config.unlock_drama": "累计解锁各档金币。按 unlock_drama.tiers 的顺序配置。",
+    "coin_base_reward_config.box_reward": "累计开箱各档金币。按 box_reward.tiers 的顺序配置，与一次宝箱金币分别发放。",
+    "coin_base_reward_config.watch_ads_earn_cash": "按自然日依次领取的看广告基础金币。数组长度为每日次数，空数组关闭入口。",
+    "coin_base_reward_config.check_in": "每日签到金币，按 D1 至 D7 排列。D2、D7 抽奖权益来自旧提现规则。",
+    "coin_exchange_min_coins": "配置起兑量，单位为金币。实际扣减取当前余额最大的 100 金币整数倍，低于可用门槛时提示差额。",
+    "coin_exchange_user_share_ratio": "用户分成比例，大于 0 且不超过 1，1.0 表示 100%。",
+    "coin_exchange_ecpm_by_market": "按市场提供美元每千次广告价值，市场缺项使用 1。现金 USD = 兑换金币数 × eCPM × 分成 ÷ 1000000。",
+    "exchange_bonus_spin_prizes_by_market": "每个市场对应一组按展示顺序排列的奖项，显式 null 移除市场。",
+    "exchange_bonus_spin_prizes_by_market.*[].amount": "本币现金奖项，必须大于 0。",
+    "exchange_bonus_spin_prizes_by_market.*[].probability": "抽奖权重，范围 0 到 100。同市场按权重总和归一化，0 表示不会抽中。",
+    "cash_prize_pool_config": "现金池规则。活动按本地 2026-12-01 起每 7 天一期，单集有效观看达到 90% 计入。期内按已保存快照结算。",
+    "cash_prize_pool_config.qualifying_episode_count": "达到本期参与资格所需的有效观看集数。",
+    "cash_prize_pool_config.initial_multiplier": "达到资格后用于分摊奖池的初始个人权重。",
+    "cash_prize_pool_config.pool_amount_by_market": "每期市场本币奖池金额。显式 null 移除该市场。",
+    "cash_prize_pool_config.task_rewards": "按任务 ID 配置每组门槛、日限额、权重增量以及基础金币。",
+    "cash_prize_pool_config.task_rewards.cash_pool_watch_time": "资格取得后的有效前台播放时长。",
+    "cash_prize_pool_config.task_rewards.cash_pool_watch_episodes": "资格取得后新增的有效观看集数。",
+    "cash_prize_pool_config.task_rewards.cash_pool_full_drama": "资格取得后完整看完的短剧数。",
+    "cash_prize_pool_config.task_rewards.cash_pool_check_in": "资格取得后的有效签到次数。",
+    "cash_prize_pool_config.task_rewards.cash_pool_ring_claim": "资格取得后圆环奖励成功入账的次数。",
+    "cash_prize_pool_config.task_rewards.cash_pool_box_claim": "资格取得后宝箱奖励成功入账的次数。",
+    "cash_prize_pool_config.task_rewards.*.group_size": "每组所需的计量。观看时长为毫秒，其余为集或次。未满一组的进度可跨日，同期有效。",
+    "cash_prize_pool_config.task_rewards.*.daily_limit": "按实际领取日统计的金币组数上限。null 表示不限。签到按每日一次处理。",
+    "cash_prize_pool_config.task_rewards.*.multiplier_delta": "手动领取一组后增加的个人瓜分权重。",
+    "cash_prize_pool_config.task_rewards.*.base_coins": "每个合资格分组可领的基础金币。双倍只追加金币。",
+    "cash_prize_pool_config.simulated_participant_ranges": "按期内日期取模拟人数区间。日期超过配置长度时沿用最后一组，有资格时展示人数加上本人。",
+    "cash_prize_pool_config.simulated_participant_ranges.min": "从第一天起的每日模拟人数下限数组。",
+    "cash_prize_pool_config.simulated_participant_ranges.max": "从第一天起的每日模拟人数上限数组，与 min 等长且对应值不小于下限。",
+    "interactive_ad_url_us": "美国市场 OkSpin 的 HTTPS 链接模板，空值关闭该市场入口。受支持的标记在创建会话时替换。",
+    "interactive_ad_url_br": "巴西市场 OkSpin 的 HTTPS 链接模板。",
+    "interactive_ad_url_id": "印尼市场 OkSpin 的 HTTPS 链接模板。其他市场沿用 interactive_ad_url_<市场代码> 的命名。",
+    "interactive_ad_reward_coins": "OkSpin 前台有效游玩满 30 秒、返回 App 且日额度未满时发放的金币。",
+    "interactive_ad_daily_reward_limit": "单用户每日最多领取互动广告奖励的次数，必须为正整数，默认 5。",
+    "interactive_ad_ecpm_us": "美国市场 OkSpin 的美元每千次广告价值，单次收益取 eCPM ÷ 1000。",
+    "interactive_ad_ecpm_br": "巴西市场 OkSpin 的美元每千次广告价值。",
+    "interactive_ad_ecpm_id": "印尼市场 OkSpin 的美元每千次广告价值。其他市场沿用 interactive_ad_ecpm_<市场代码> 的命名。"
+  },
+  "coin_reward_doubling_enabled": true,
+  "exchange_bonus_spin_enabled": true,
+  "cash_prize_pool_event_enabled": true,
+  "interactive_ad_entry_enabled": true,
+  "coin_base_reward_config": {
+    "_comment": "累计任务奖励数组与 daily_tasks_config.json 的 tiers 按索引对应。check_in 按 D1 至 D7 存放金币。",
+    "box": 1000,
+    "watch_ring": 1000,
+    "welcome": 1000,
+    "push_permission": 1000,
+    "floating_permission": 1000,
+    "rewarded_ad": 1000,
+    "watch_ads_earn_cash": [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000,
+                           1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000],
+    "total_drama": [5000, 5000, 5000, 10000, 15000],
+    "unlock_drama": [2500, 2500, 2500, 2500, 5000],
+    "box_reward": [1500, 1000, 1500, 1000, 2500],
+    "check_in": [500, 750, 1000, 1500, 1500, 2000, 3000]
+  },
+  "coin_exchange_min_coins": 20000,
+  "coin_exchange_user_share_ratio": 1.0,
+  "coin_exchange_ecpm_by_market": {
+    "us": 45.453,
+    "br": 11.045,
+    "id": 6.583
+  },
+  "exchange_bonus_spin_prizes_by_market": {
+    "us": [
+      {"amount": 0.01, "probability": 24.99995},
+      {"amount": 0.02, "probability": 24.99995},
+      {"amount": 0.03, "probability": 24.99995},
+      {"amount": 0.04, "probability": 24.99995},
+      {"amount": 1.00, "probability": 0.0001},
+      {"amount": 10.00, "probability": 0.0001}
+    ],
+    "br": [
+      {"amount": 0.05, "probability": 24.99995},
+      {"amount": 0.10, "probability": 24.99995},
+      {"amount": 0.15, "probability": 24.99995},
+      {"amount": 0.20, "probability": 24.99995},
+      {"amount": 5.00, "probability": 0.0001},
+      {"amount": 50.00, "probability": 0.0001}
+    ],
+    "id": [
+      {"amount": 10, "probability": 24.99995},
+      {"amount": 20, "probability": 24.99995},
+      {"amount": 30, "probability": 24.99995},
+      {"amount": 40, "probability": 24.99995},
+      {"amount": 1000, "probability": 0.0001},
+      {"amount": 10000, "probability": 0.0001}
+    ]
+  },
+  "cash_prize_pool_config": {
+    "_comment": "前台观看时长 group_size 为毫秒，其余任务为有效事件次数。daily_limit 为 null 表示不限每日金币领取次数。multiplier_delta 为每组手动领取后增加的个人倍率。模拟人数上下限按活动日排列。",
+    "qualifying_episode_count": 3,
+    "initial_multiplier": 1.00,
+    "pool_amount_by_market": {"us": 5000, "br": 25000, "id": 5000000},
+    "task_rewards": {
+      "cash_pool_watch_time": {
+        "group_size": 900000, "daily_limit": 4, "multiplier_delta": 0.10, "base_coins": 2000
+      },
+      "cash_pool_watch_episodes": {
+        "group_size": 10, "daily_limit": 3, "multiplier_delta": 0.10, "base_coins": 2000
+      },
+      "cash_pool_full_drama": {
+        "group_size": 1, "daily_limit": 1, "multiplier_delta": 0.30, "base_coins": 5000
+      },
+      "cash_pool_check_in": {
+        "group_size": 1, "daily_limit": 1, "multiplier_delta": 0.02, "base_coins": 1000
+      },
+      "cash_pool_ring_claim": {
+        "group_size": 10, "daily_limit": null, "multiplier_delta": 0.01, "base_coins": 1000
+      },
+      "cash_pool_box_claim": {
+        "group_size": 5, "daily_limit": null, "multiplier_delta": 0.01, "base_coins": 1000
+      }
+    },
+    "simulated_participant_ranges": {
+      "min": [3, 40, 100, 200, 400, 800, 1500],
+      "max": [20, 80, 150, 300, 600, 1000, 2000]
+    }
+  },
+  "interactive_ad_url_us": "",
+  "interactive_ad_url_br": "",
+  "interactive_ad_url_id": "",
+  "interactive_ad_reward_coins": 1000,
+  "interactive_ad_daily_reward_limit": 5,
+  "interactive_ad_ecpm_us": 5,
+  "interactive_ad_ecpm_br": 5,
+  "interactive_ad_ecpm_id": 5
+}

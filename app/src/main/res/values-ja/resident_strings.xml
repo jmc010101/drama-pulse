@@ -1,0 +1,6 @@
+<resources>
+    <string name="resident_episode">第%1$d/%2$d話</string>
+    <string name="resident_previous">前の話</string>
+    <string name="resident_next">次の話</string>
+    <string name="resident_progress_title">出金までの進捗</string>
+</resources>

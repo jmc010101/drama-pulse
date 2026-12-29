@@ -1,0 +1,711 @@
+{
+  "locale": "id",
+  "generated_at": "2026-09-10T14:15:30Z",
+  "drama_count": 140,
+  "source": {
+    "translated_from": "zh-CN",
+    "source_catalog": "drama_text/zh-CN.json"
+  },
+  "dramas": {
+    "79978ab6-353c-4095-a000-b62c3777b735": {
+      "title": "Astaga, Jamurku Raja Iblis!",
+      "description": "Seorang siswi teladan ditertawakan karena memanggil jamur yang dianggap tak berguna. Ternyata makhluk mungil itu adalah Penguasa Jurang. Sebuah perjanjian memberinya kekuatan ilahi sekaligus membuka jalan pembalasan sang iblis.",
+      "source": "translated_zh-CN"
+    },
+    "3743277f-727b-4d94-a643-e15e114651a9": {
+      "title": "Dewa Mecha dan Para Pejuang Wanita",
+      "description": "Saat monster menyerbu Bumi, seorang pemuda dari kota bawah dikhianati. Kekuatan kelas SSS yang bangkit dalam dirinya memungkinkan ia menjalin ikatan dengan para gadis mecha elite dan menantang kekuasaan para bangsawan.",
+      "source": "translated_zh-CN"
+    },
+    "17ac4d15-bc09-43d9-9519-61cda0822a0a": {
+      "title": "Aku Memancing Pengantin dari Masa Silam",
+      "description": "Banjir kiamat menenggelamkan dunia dan semua orang memperoleh sistem memancing. Ditinggalkan kekasihnya demi pria kaya, ia berlayar sendirian hingga mendapat peti mati kuno. Dari dalamnya terdengar suara yang memanggilnya suami.",
+      "source": "translated_zh-CN"
+    },
+    "9b2598b3-fc86-4b4f-936c-27db0e32db5f": {
+      "title": "Akulah Raja Harimau",
+      "description": "Harimau yang tampak seperti anak kucing ini menjadi bahan ejekan. Namun, setiap binatang yang dilahapnya membuatnya berevolusi. Ia pun berubah dari makhluk yang diremehkan menjadi penguasa legendaris yang ditakuti para dewa.",
+      "source": "translated_zh-CN"
+    },
+    "ff6ab279-3011-4d8a-bb2f-2fee53da6432": {
+      "title": "Dikutuk Mati Muda? Kulawan Takdir!",
+      "description": "Terlahir dengan kutukan kematian dini, ia menolak menyerah. Berbekal ilmu terlarang, ia mengungkap misteri gaib dan menghadapi kelompok berbahaya. Untuk bertahan hidup, ia harus melawan takdirnya sendiri.",
+      "source": "translated_zh-CN"
+    },
+    "5e743a93-5622-4d66-abbb-bb1b3dc05cc2": {
+      "title": "Tunduklah pada Raja Tulang!",
+      "description": "Seorang pemuda berhasil memanggil naga legendaris, tetapi dipaksa menukarnya dengan kerangka lemah milik saudara tirinya. Amarah membangkitkan kekuatan terlarang yang mengubah kerangka itu menjadi raja para mayat hidup.",
+      "source": "translated_zh-CN"
+    },
+    "5360bac3-6e36-4956-a068-5144a44cc030": {
+      "title": "Terlahir sebagai Zombi, Kulahap Segalanya",
+      "description": "Dikhianati dan dilempar ke kawanan zombi, ia terlahir kembali sebagai mayat hidup. Sistem melahap tanpa batas memberinya kekuatan untuk berevolusi dan memburu para pengkhianat, dibantu seorang gadis pemberani.",
+      "source": "translated_zh-CN"
+    },
+    "7e050aad-8b0e-40e6-a3e2-51cf04be2dc1": {
+      "title": "Aturan Pertama: Jangan Bicara Dengannya",
+      "description": "Sejak diminta menjaga kekasih temannya, ingatannya mulai kabur dan orang-orang menghilang. Suara misterius dari balik dinding membuatnya bertanya-tanya: gadis itu perlu dilindungi, atau justru sumber semua teror?",
+      "source": "translated_zh-CN"
+    },
+    "3598217e-30c5-4f7d-bd9f-524f4b2a6fad": {
+      "title": "Ayam? Aku Burung Phoenix!",
+      "description": "Di dunia para penjinak monster, ia terlahir kembali sebagai anak ayam yang ditolak. Namun, garis keturunan phoenix dan sistem evolusi mengubah nasibnya. Bersama seorang penjinak yang tersisih, ia siap membuktikan kekuatannya.",
+      "source": "translated_zh-CN"
+    },
+    "1e40005d-b18b-47ff-bdcc-126f55617e65": {
+      "title": "Mau Menguras Hidupku? Pergi Saja!",
+      "description": "Suaminya membiarkan keluarganya menguras tabungan dan menyakiti putri mereka. Setelah kesabarannya habis, sang istri diam-diam menjual rumah, meninggalkan mereka dengan utang, lalu pergi bersama putrinya untuk memulai hidup baru.",
+      "source": "translated_zh-CN"
+    },
+    "32b52a5b-3e1f-49bc-a2ea-d5b18cea5686": {
+      "title": "Sistem Kiamat: Haremku!",
+      "description": "Kiamat datang bersama sistem yang aneh. Untuk bertahan hidup, ia harus membangun kembali perguruan kultivasi berpasangan dan merekrut para wanita sebagai murid. Di tengah kehancuran, perguruan barunya mulai tumbuh.",
+      "source": "translated_zh-CN"
+    },
+    "c36e5e32-0942-4cb9-a72a-84824d3e909c": {
+      "title": "Dari Pemalas Menjadi Raja Naga",
+      "description": "Seorang pegawai pemalas terlahir kembali sebagai ikan koi di dunia monster. Dengan sistem melahap dan keberuntungan luar biasa, ia berevolusi dari ikan yang diremehkan menjadi raja naga yang perkasa.",
+      "source": "translated_zh-CN"
+    },
+    "052df665-8951-4721-ba57-fb94e0d1905d": {
+      "title": "Dari Pecundang Menjadi Dewa: Kekasih Kontrakku",
+      "description": "Di dunia yang dihancurkan monster, bakat penjinaknya dianggap paling buruk. Hanya kekasihnya yang bersedia mengikat kontrak dengannya. Tak seorang pun tahu bahwa ia telah membangkitkan sistem berkekuatan ilahi.",
+      "source": "translated_zh-CN"
+    },
+    "1d254fff-d494-4226-b9fa-ba5abe3c8bef": {
+      "title": "Berkuasa dengan Semangkuk Bubur",
+      "description": "Terdampar di dunia lain, seorang pria memperoleh persediaan bubur tanpa batas. Di tengah kelaparan, makanan sederhana itu menjadi harta paling berharga. Kini ia punya kesempatan mengubah nasibnya dan orang-orang di sekitarnya.",
+      "source": "translated_zh-CN"
+    },
+    "e91bb1e4-b994-43d1-9700-db1b33115f44": {
+      "title": "Permainan Tukar Suami",
+      "description": "Lyra berpura-pura kehilangan ingatan untuk menguji Marcus, suaminya. Marcus justru menyerahkannya kepada Ethan dan menyebut adiknya itu sebagai suami Lyra. Rahasia perselingkuhan pun terbongkar, sementara hubungan palsu perlahan terasa nyata.",
+      "source": "translated_zh-CN"
+    },
+    "9829d66a-1004-4ca9-a74e-fe08a4ffe7db": {
+      "title": "Pikat Dia hingga Jatuh Cinta",
+      "description": "Di sebuah pesta ulang tahun, Oliver Jones bertemu kembali dengan Simon Watson, cinta masa mudanya. Simon ternyata paman dari Nina, kekasih pura-puranya. Oliver pun terjebak dalam cinta segitiga yang menantang batas keluarga dan harapan orang lain.",
+      "source": "translated_zh-CN"
+    },
+    "4860f29d-17d4-4ef2-8c79-e668aa3a32e4": {
+      "title": "Rahasia di Balik Rok",
+      "description": "Leah, pewaris yang lama hilang, pulang hanya untuk dijadikan alat perjodohan. Saat tunangan dan saudari palsunya mempermalukannya di hari pernikahan, Zara, seorang pengusaha berkuasa, turun tangan dan mengubah segalanya.",
+      "source": "translated_zh-CN"
+    },
+    "b8fea585-59b2-4ed2-944d-225a5ef28378": {
+      "title": "Di Kehidupan Lalu, Aku Seekor Naga",
+      "description": "Seorang pemuda terlahir kembali sebagai telur naga. Seorang gadis yang mengingat kehidupan sebelumnya mengetahui bahwa telur itu menyimpan naga kuno terakhir. Kali ini, ia memilih ikatan dengan sang naga untuk mengubah masa depan mereka.",
+      "source": "translated_zh-CN"
+    },
+    "071c38bc-4531-4dea-ab3c-f9ccbb56bd2a": {
+      "title": "Sayang, Kamu Basah Kuyup",
+      "description": "Alicia yang pemalu menyukai Julian, kapten tim basket sekaligus sahabat kakaknya. Setelah mengubah penampilan dan mengumpulkan keberanian, Alicia mulai mengejarnya. Permainan tarik ulur mereka perlahan menjadi kisah cinta yang sulit diabaikan.",
+      "source": "translated_zh-CN"
+    },
+    "338a8a18-3d63-4445-9a52-bb8f613ea873": {
+      "title": "Hingga Kebenaran Memisahkan Kita",
+      "description": "Seorang CEO dan barista menikah dengan cepat, masing-masing menyimpan tujuan tersembunyi. Mantan kekasih yang cemburu dan rahasia keluarga menguji hubungan mereka. Bisakah cinta bertahan saat kebenaran mulai terungkap?",
+      "source": "translated_zh-CN"
+    },
+    "7d69ef1f-0203-4e63-9bf9-9fb7781359e2": {
+      "title": "Mantan Narapidana, Pengasuh, dan Ayah Miliarder",
+      "description": "Setelah keluar dari penjara, Grace menjadi pengasuh putri Alex Hill, seorang miliarder sekaligus ayah tunggal. Kehadirannya menghangatkan keluarga itu, tetapi rahasia masa lalu mengancam kebahagiaan yang baru ia temukan.",
+      "source": "translated_zh-CN"
+    },
+    "95776808-aa7c-4f52-b9bc-af3654737555": {
+      "title": "Pegawai Kantoran Menjadi Maharani Kejam",
+      "description": "Seorang wanita yang lelah bekerja terbangun sebagai maharani kejam yang ditakdirkan jatuh. Dikelilingi musuh, sekutu meragukan, dan rahasia kerajaan, ia harus menggunakan kecerdasannya untuk bertahan hidup dan membangun kembali kekaisaran.",
+      "source": "translated_zh-CN"
+    },
+    "394d29f3-764e-4070-aef2-971cc039632d": {
+      "title": "Para Mantan yang Kukhianati Kembali!",
+      "description": "Setelah menamatkan gim romantis, ia dipanggil menjadi pemain yang mewakili negaranya. Delapan mantan yang pernah ia sakiti kini menginginkan pembalasan. Pengetahuannya tentang gim menjadi senjata dalam ujian cinta yang mematikan.",
+      "source": "translated_zh-CN"
+    },
+    "79df8381-d272-47dd-abe9-e39a69db6774": {
+      "title": "Mencuri Kebencian, Malah Dicintai",
+      "description": "Terjebak sebagai tokoh jahat di dunia manusia binatang, seorang wanita harus menaklukkan hati enam komandan yang membencinya agar tetap hidup. Ia hanya ingin mengumpulkan poin dan pulang, tetapi mereka justru mulai jatuh cinta.",
+      "source": "translated_zh-CN"
+    },
+    "a01536bc-a070-4aaf-b29b-1bbd9f97ce88": {
+      "title": "Astaga! Garis Keturunanku Tingkat Dewa",
+      "description": "Di dunia yang kekuatannya ditentukan oleh leluhur, semakin kuno garis keturunan, semakin besar potensinya. Kebangkitan kekuatan seorang pemuda mengungkap warisan luar biasa. Setiap tahap berikutnya membuat semua orang kembali tercengang.",
+      "source": "translated_zh-CN"
+    },
+    "ca7cc394-0364-4238-a95d-d5c6d4e2c5bc": {
+      "title": "Satu Ulasan Mengacaukan Dunia!",
+      "description": "Setelah hidup santai selama tiga ratus tahun, seorang kultivator memperoleh sistem ulasan yang bisa meningkatkan pil dan senjata. Namun, sebuah tindakan tanpa sengaja membuka segel kuno dan menyeret dunia ke dalam kekacauan.",
+      "source": "translated_zh-CN"
+    },
+    "3414c558-652d-480f-b6d4-1d0a069702f2": {
+      "title": "Kecepatan Seranganku Sepuluh Kali Lipat!",
+      "description": "Dalam gim daring yang diikuti seluruh dunia, seorang pemain pemula memperoleh kecepatan serangan sepuluh kali lipat. Harta langka dan kemenangan mulai mengalir, sementara para pesaing dan guild kuat mengincar rahasianya.",
+      "source": "translated_zh-CN"
+    },
+    "e4b6dbb0-8cc8-4386-86f1-f8c910106a0a": {
+      "title": "Tim Sepak Bolaku adalah Harem",
+      "description": "Sebelas wanita berkekuatan super bergabung dalam satu tim sepak bola. Dari membaca pikiran hingga membelokkan hukum fisika, kemampuan mereka mengubah setiap pertandingan. Bersama sang pemimpin, mereka membidik Piala Dunia.",
+      "source": "translated_zh-CN"
+    },
+    "42a5e751-9434-48fa-918e-7d75296773f7": {
+      "title": "Ratuku yang Koma Telah Bangun!",
+      "description": "Ia dijodohkan dengan seorang ratu yang koma dan memperoleh kekuatan setiap kali memeluknya. Tanpa ia sadari, sang ratu bisa mendengar pikirannya. Saat musuh menyerang, kebangkitan sang ratu mengubah jalannya pertempuran.",
+      "source": "translated_zh-CN"
+    },
+    "af1ebcf3-593e-4aab-8a9d-a07389126e4c": {
+      "title": "Kelasmu... Kaisar?!",
+      "description": "Di dunia tempat setiap orang membangkitkan kelasnya saat dewasa, seorang pemuda memperoleh kelas yang tak terduga: Kaisar. Kekuatan luar biasa sejak awal membuatnya langsung menjadi pusat perhatian dan tantangan baru.",
+      "source": "translated_zh-CN"
+    },
+    "805a3f90-f1a9-403d-9cb6-5d6fa012eb43": {
+      "title": "Selamat Datang di Kekaisaran Monsterku!",
+      "description": "Setelah diusir, seorang pemuda membuka toko dengan monster kelas S sebagai pegawai. Barang dagangan sederhana berubah menjadi alat untuk menghadapi ancaman mengerikan. Melalui kontrak dan perdagangan, ia membangun kekuasaannya sendiri.",
+      "source": "translated_zh-CN"
+    },
+    "7773add4-c82a-4cb0-bbfc-6324930807e1": {
+      "title": "Siapa Pembunuh Sang Pewaris?",
+      "description": "Seorang pewaris kaya dibunuh di pesta yang dihadiri empat calon pasangan. Terjebak dalam putaran waktu, ia mendapat sepuluh kesempatan untuk menemukan pembunuhnya. Setiap pengulangan membuka rahasia baru dan mempersempit jalan keluar.",
+      "source": "translated_zh-CN"
+    },
+    "f4864c3f-4ffe-4c4f-bd23-e7b215febfc6": {
+      "title": "Saat Para Penjaga Menghilang",
+      "description": "Organisasi rahasia yang melindungi dunia tiba-tiba lenyap. Sebuah siaran memaksa seluruh umat manusia menyaksikan ingatan seorang pria. Dari kenangan itulah terungkap siapa yang selama ini menjaga mereka dan pengorbanan yang disembunyikan.",
+      "source": "translated_zh-CN"
+    },
+    "f3a48076-8c5f-4a5d-8a50-a748113c13ee": {
+      "title": "Menu Hari Ini: Zombi!",
+      "description": "Seorang pemuda tersisih memperoleh sistem dunia bawah dan membuka restoran dengan hidangan tak biasa. Masakannya menyimpan kekuatan luar biasa: satu hidangan dapat menyelamatkan sebuah markas, sementara sebuah apel menjadi barang bernilai fantastis.",
+      "source": "translated_zh-CN"
+    },
+    "b408a53b-8ccf-4e0d-8104-8f88fa45f3c2": {
+      "title": "Tunggu, Istriku Ada Tujuh?!",
+      "description": "Pewaris sebuah perguruan tersembunyi turun ke kota untuk mencari tujuh wanita legendaris. Dengan kemampuan menyembuhkan dan kekuatan tempurnya, ia menghadapi kejahatan, musuh lama, serta hubungan yang jauh lebih rumit dari dugaan.",
+      "source": "translated_zh-CN"
+    },
+    "23a67a8d-0f96-466b-b80b-8c1b9f2ba320": {
+      "title": "Lepaskan Dewa Iblis dalam Diriku!",
+      "description": "Seorang pria berpindah ke tubuh tokoh jahat yang menyegel dewa iblis kuno. Pemeriksaan medis membongkar kekuatan itu dan menyeretnya ke konflik besar. Bersama para pejuang, ia harus menghadapi monster dan ancaman yang dapat menghancurkan dunia.",
+      "source": "translated_zh-CN"
+    },
+    "5f98f655-3227-4bb1-93a8-78df813564b6": {
+      "title": "Mecha Rongsokan Menjadi SSS: Sistem Terkuatku",
+      "description": "Dikhianati dan dianggap lemah, seorang pendatang dari dunia lain menemukan kemampuan untuk meningkatkan para gadis mecha hingga kelas SSS. Ia menyelamatkan seorang gadis kelas E dan mulai membangun kekuatan untuk membalas pengkhianatan.",
+      "source": "translated_zh-CN"
+    },
+    "10f29d0e-ff18-4237-b150-dc699a45d74b": {
+      "title": "Layar Kematian, Armada Pembalasan",
+      "description": "Dikorbankan di lautan, ia kembali bersama armada mayat hidup. Perjalanannya untuk membalas dendam mempertemukannya dengan penyihir dan rahasia kerajaan yang hilang. Kini lautan menjadi saksi kebangkitan kekuatannya.",
+      "source": "translated_zh-CN"
+    },
+    "ff131caa-3829-474f-9592-5d6fefbcd3b9": {
+      "title": "Pendekar Buta yang Mereka Takuti",
+      "description": "Seorang pendekar buta telah mengembara selama lima tahun di dunia yang menyerupai Bumi. Ketika ia terpilih memasuki wilayah misterius yang disiarkan ke seluruh dunia, keahlian pedangnya menjadi harapan bagi mereka yang harus ia lindungi.",
+      "source": "translated_zh-CN"
+    },
+    "b0098031-35d9-4ee2-bcda-6ff678bcdb85": {
+      "title": "Pikat Ratu Iblis atau Mati!",
+      "description": "Terlahir kembali menjelang teror di sekolah, seorang pria terikat pada sistem yang memaksanya mendekati para roh. Para pengusir hantu memiliki tujuan tersembunyi. Untuk menghindari masa depan berdarah, ia harus mengubah hubungan dan takdir mereka.",
+      "source": "translated_zh-CN"
+    },
+    "cbc11b02-8d3e-4a1a-b89f-86b0b3182925": {
+      "title": "Terlahir sebagai Budak, Bangkit sebagai Raja",
+      "description": "Seorang kurir terdampar di dunia berkabut tempat pria langka dan dianggap lemah. Setelah dijual kepada bangsawan, ia memperoleh sistem yang mengubah ikatan menjadi kekuatan. Ia pun menyusun rencana untuk merebut kebebasan dan nasibnya.",
+      "source": "translated_zh-CN"
+    },
+    "37662c87-590f-44ab-9ce1-1391c6136871": {
+      "title": "Properti Filmku Ternyata Senjata Pemusnah!",
+      "description": "Ia mengaku hanya membuat properti film, tetapi hasil karyanya mampu meluncurkan satelit dan menggerakkan mecha tempur. Saat pemerintah menyadari kemampuan sebenarnya, teknologi yang dianggap tiruan itu dapat menentukan masa depan negara.",
+      "source": "translated_zh-CN"
+    },
+    "3a676c43-f7cc-40dd-9f47-3c74adb9a6d5": {
+      "title": "Kencan Ibu Membuatku Jadi Jutawan!",
+      "description": "Seorang ibu menggunakan foto putrinya saat berkenalan secara daring. Sebuah sistem aneh lalu membuat bualannya menjadi kenyataan, asalkan sang putri setuju bertemu. Pertemuan dengan seorang CEO mengawali serangkaian kejutan.",
+      "source": "translated_zh-CN"
+    },
+    "4bb76028-af8d-420e-93a4-fd40d8beffd3": {
+      "title": "Mode Dewa di Hari Kiamat!",
+      "description": "Dikhianati dan ditinggalkan untuk mati, seorang pria memperoleh kekuatan setiap kali mengalahkan musuh. Di tengah kiamat, ia membangun tempat perlindungan bagi para penyintas sambil mengungkap kebenaran di balik kehancuran dunia.",
+      "source": "translated_zh-CN"
+    },
+    "ee520ef9-ee50-4e93-8c9a-8d6771ae7078": {
+      "title": "Sekretarisku Seorang Dewi!",
+      "description": "Sebuah sistem memungkinkan ia merekrut makhluk mimpi buruk sebagai sekretaris. Saat membangun kekuasaan di dua dunia dan melindungi manusia, seorang pegawai berkekuatan dewi justru menolak meninggalkannya.",
+      "source": "translated_zh-CN"
+    },
+    "7a39b4aa-0d6a-4a71-8b44-d5e081dcf34b": {
+      "title": "Hewan Peliharaanku Berubah Menjadi Dewi",
+      "description": "Kelas yang ia miliki selalu menjadi bahan ejekan. Namun, kucingnya berubah menjadi dewi petir dan rubahnya menjadi sosok berekor sembilan. Ketika semua hewan peliharaannya menunjukkan kekuatan sejati, orang-orang yang meninggalkannya mulai menyesal.",
+      "source": "translated_zh-CN"
+    },
+    "67d34d9e-7f92-44c5-8b54-6ee485a980f7": {
+      "title": "Aku Maharani Kekaisaran?!",
+      "description": "Di dunia futuristis yang kejam, seorang wanita membangkitkan sistem tertinggi dan kekuatan psikis langka. Energi dalam dirinya menarik perhatian banyak pihak. Dari posisi tak terduga, ia memulai perjalanan untuk menaklukkan jagat raya.",
+      "source": "translated_zh-CN"
+    },
+    "02d929d7-f23e-4e0c-9ca8-2328b76439a4": {
+      "title": "Legenda Level Satu? Mudah!",
+      "description": "Ia tak terkalahkan, tetapi hanya di desa pemula. Saat melangkah ke ibu kota pada level satu, ia harus mengandalkan perlengkapan ilahi dan keberanian menggertak. Musuh yang sesungguhnya segera menguji reputasi legendarisnya.",
+      "source": "translated_zh-CN"
+    },
+    "cb3c2814-7550-4dce-b3da-aab2e775379c": {
+      "title": "Koki Pembunuh Dewa!",
+      "description": "Seorang koki membuka kedai di kawasan terlarang dunia monster. Masakan yang dibuat melalui sistemnya mampu menyembuhkan dan menjinakkan makhluk buas. Ketika pelanggan berdatangan, monopoli para penguasa mulai terancam.",
+      "source": "translated_zh-CN"
+    },
+    "cb34cd75-fa48-4cb0-a8c1-491cfdad7ae4": {
+      "title": "Hinaanmu adalah Kekuatanku!",
+      "description": "Seorang murid tanpa kekuatan memperoleh poin dari emosi negatif orang lain. Poin itu bisa ditukar dengan benda ilahi, membuatnya sengaja memancing amarah musuh. Namun, caranya mencari kekuatan juga berisiko melukai orang yang ia sayangi.",
+      "source": "translated_zh-CN"
+    },
+    "a16a2453-20e0-4807-9c6c-ef24fb395a11": {
+      "title": "Aku Menikahi Empat Raja Iblis!",
+      "description": "Seorang adik seperguruan yang dibenci menghadapi empat calon suami yang kelak akan menjadi raja iblis. Mereka semula menginginkan kematiannya. Dengan keberanian, hadiah, dan pendekatan tanpa kenal malu, ia berusaha mengubah kebencian menjadi cinta.",
+      "source": "translated_zh-CN"
+    },
+    "815de0d3-e676-411c-972b-1df7ef47a7a4": {
+      "title": "Para Dewi Membuatku Tak Terbendung",
+      "description": "Ketika virus mengubah dunia menjadi sarang monster, seorang pria yang dikhianati menemukan kekuatan melalui ikatan dengan para wanita tangguh. Ia harus menentukan bagaimana menggunakan kemampuan itu untuk menghadapi kekacauan dan menyelamatkan orang lain.",
+      "source": "translated_zh-CN"
+    },
+    "4ddf8055-c8b7-4c19-8a44-59b51eb918c3": {
+      "title": "Jinakkan Monster atau Binasa!",
+      "description": "Seorang wanita terjebak dalam peran tokoh jahat dan sistem yang memberinya tugas berat: menjinakkan monster kelas S. Masakan dan kedekatan menjadi senjatanya. Namun, para makhluk berbahaya itu mulai menunjukkan keterikatan yang tak terduga.",
+      "source": "translated_zh-CN"
+    },
+    "8ac6227b-7560-4c30-8085-eeff37ba55ce": {
+      "title": "Dicampakkan? Kini Aku Menyelamatkan Mereka!",
+      "description": "Terlahir kembali setelah pengkhianatan, ia menyiapkan rumah aman dengan persediaan tak terbatas. Ia bertekad menyelamatkan gadis yang dahulu berkorban untuknya, sambil mengungkap rahasia virus dan evolusi di balik kiamat.",
+      "source": "translated_zh-CN"
+    },
+    "ae60aeb9-0f94-45c8-9fa4-2c598a4d501d": {
+      "title": "Berbagi Bekal, Menyelamatkan Dunia!",
+      "description": "Setelah meteor memicu kiamat, ia memperoleh imbalan seratus kali lipat setiap kali memberikan persediaan kepada para wanita. Dari bantuan kecil, ia membangun permukiman dan menemukan reruntuhan kuno yang menyimpan rahasia dunia.",
+      "source": "translated_zh-CN"
+    },
+    "79a961ea-3239-42ce-bafc-5c1d56d15c69": {
+      "title": "Mereka Membuangku, Aku Mendapat Senjata Dewa!",
+      "description": "Kebangkitan kekuatannya gagal, membuat keluarga dan tunangannya berpaling. Namun, senjata mitologis dan sistem perlengkapan ilahi memberinya kesempatan baru. Kini ia kembali menghadapi mereka yang dahulu meremehkannya.",
+      "source": "translated_zh-CN"
+    },
+    "2d4213e1-2015-45b9-bab5-c6ec89be6408": {
+      "title": "Kiamat: Benteng Mechaku",
+      "description": "Seorang prajurit yang mahir mengelas memodifikasi mesin panen dengan bantuan sistem perlindungan. Mesin pertanian itu berkembang menjadi benteng mecha antipeluru. Di tengah kiamat, hasil rakitannya menjadi kunci untuk bertahan hidup.",
+      "source": "translated_zh-CN"
+    },
+    "d034a330-8fd9-468c-9b4b-be2ae9b2e1ba": {
+      "title": "Kurir Ini Ternyata Dewa Perang!",
+      "description": "Di era para dewa, seorang kurir yang dibunuh hidup kembali dengan kekuatan dewa perang kelas SSS. Ia menjadi pengawal seorang pemimpin perusahaan, sembari mencari saudari yang diculik dan mengungkap musuh di balik semuanya.",
+      "source": "translated_zh-CN"
+    },
+    "616fa305-ab10-47a7-aa53-74deb11fe04a": {
+      "title": "Dikhianati, Terlahir Kembali untuk Membalas!",
+      "description": "Dibunuh mantan kekasihnya, ia kembali ke masa sebelum kiamat dan memilih menjadi roh pendendam. Demi menyelamatkan saudarinya, ia menundukkan makhluk mengerikan dan menghadapi kekuatan besar yang mengincar dunia.",
+      "source": "translated_zh-CN"
+    },
+    "8c5ce1c0-a03e-44f2-9503-54a621e0daf1": {
+      "title": "Kiamat dan Ratu Mimpi Buruk!",
+      "description": "Ratu dari gim yang ia mainkan tiba-tiba muncul untuk membunuhnya. Namun, kekuatan aneh membuat sang ratu justru tunduk. Saat batas gim dan kenyataan runtuh, ia harus menghadapi invasi yang mengancam seluruh dunia.",
+      "source": "translated_zh-CN"
+    },
+    "14ee9a81-a3c0-44e3-b00f-d13b4f4714c1": {
+      "title": "Enam Pembunuh, Satu Hati, Tanpa Jalan Keluar",
+      "description": "Seorang wanita terjebak dalam permainan mematikan bersama enam pembunuh. Mereka dapat merasakan emosinya, membuat rasa takut dan ketertarikan menjadi senjata berbahaya. Untuk lolos, ia harus menghadapi obsesi mereka dan menjaga hatinya sendiri.",
+      "source": "translated_zh-CN"
+    },
+    "5be3882d-c218-4f84-8b88-e1e934801b89": {
+      "title": "(Sulih Suara) Kebangkitan Koki Kiamat",
+      "description": "Terlahir kembali sebagai zombi lemah, ia memperoleh sistem memasak dan membuka restoran. Hidangannya menarik pengikut serta memberinya kekuatan. Dapur kecil itu perlahan mengubah nasib manusia dan zombi.",
+      "source": "translated_zh-CN"
+    },
+    "4d10d326-00cb-441e-aa19-ed200f77fce6": {
+      "title": "Terancam Gagal? Keluargaku Menguasai Neraka!",
+      "description": "Seorang pemain kelas F memasuki gim horor, tetapi para bos justru berlutut di hadapannya. Ayahnya ternyata raja neraka dan ibunya ratu zombi. Keluarga yang tak biasa itu membuat semua aturan permainan berubah.",
+      "source": "translated_zh-CN"
+    },
+    "51cde4ff-54da-4aca-a0f2-1f538c09f6c4": {
+      "title": "Mati Sekali, Kini Berkencan dengan Hantu!",
+      "description": "Seorang mahasiswa meninggal setelah terlalu lama begadang, lalu terbangun di sekolah pelatihan pemburu hantu. Pertemuannya dengan pianis tanpa kaki di ruang musik membuka kehidupan baru yang penuh misteri dan hubungan tak biasa.",
+      "source": "translated_zh-CN"
+    },
+    "4ea301be-e0d7-42bb-b1f6-71e3fdcdf807": {
+      "title": "Putus Darinya, Mendapat Ratu Naga!",
+      "description": "Setelah tiga tahun dimanipulasi, seorang pemuda memutuskan hubungan lama dan memperoleh sistem terkuat. Ikatannya dengan naga bermata perak membawanya pada kekuatan baru serta petunjuk tentang masa lalu orang tuanya.",
+      "source": "translated_zh-CN"
+    },
+    "54a23881-f9f8-4a9b-8a7a-47b293cc5473": {
+      "title": "Bulan Darah, Pahlawan yang Terluka",
+      "description": "Seorang pengembara mendapati dirinya di dunia yang diteror kemunculan bulan darah. Ketika bulan kedua membawa ancaman baru, ia terpaksa menjadi pelindung. Untuk menyelamatkan dunia, ia harus menghadapi ketakutan dan luka masa lalunya.",
+      "source": "translated_zh-CN"
+    },
+    "2e69e3b9-8151-4def-b1d4-3e69c72becde": {
+      "title": "Kiamat dan Harem Mematikanku",
+      "description": "Dibunuh akibat pengkhianatan, ia terlahir kembali dengan sistem pelayan. Ia membangun benteng dan menguasai kekuatan petir untuk membalas dendam. Namun, penguasa sejati di balik kiamat belum menunjukkan dirinya.",
+      "source": "translated_zh-CN"
+    },
+    "3b2a7f18-8e57-4c1f-95a8-11840c3e095d": {
+      "title": "Alkemis di Hari Kiamat",
+      "description": "Setelah dikhianati di dunia zombi, ia terdampar di alam kultivasi terlarang. Ilmu alkimia dan kultivasi berpasangan memberinya kekuatan baru. Saat kembali, ia menggunakan pil-pil ajaib untuk membalas dendam dan membongkar rahasia kedua dunia.",
+      "source": "translated_zh-CN"
+    },
+    "db3d8655-5b26-4f48-be29-91b4e41d7ea8": {
+      "title": "(Sulih Suara) Pilihan Sang Godfather",
+      "description": "Annie menjalin hubungan dengan Jimmy, pewaris keluarga mafia. Namun, pertemuan tak terduga dengan Adrian, ayah Jimmy sekaligus pemimpin kriminal berkuasa, menyeretnya ke hubungan rumit yang mengancam segalanya.",
+      "source": "translated_zh-CN"
+    },
+    "d35850cc-318f-460c-86bd-ee3ef8c03f8b": {
+      "title": "(Sulih Suara) Tongkat Sakti Memilihku!",
+      "description": "Seorang peserta magang pemburu menemukan jiwa Sun Wukong yang terperangkap. Demi meminjam kekuatannya dan membebaskan sang legenda, ia harus menemukan tongkat sakti yang tersembunyi di ruang penyimpanan senjata.",
+      "source": "translated_zh-CN"
+    },
+    "0aee7095-d663-4d1f-8af0-99b4a2836db1": {
+      "title": "(Sulih Suara) Bangkitnya Tongkat Legendaris",
+      "description": "Dihina dan ditinggalkan tunangannya di depan umum, seorang pria membangkitkan tongkat sakti. Ketika menguasai kekuatannya, ia mengetahui bahwa saingannya hanyalah penipu, sementara dirinya adalah pewaris sejati yang ditakdirkan memimpin.",
+      "source": "translated_zh-CN"
+    },
+    "363940c3-7ffd-45ca-8067-cedf5a5fb1b9": {
+      "title": "(Sulih Suara) Penjinak Monster: Kembali ke Awal",
+      "description": "Lin Mo memiliki bakat langka untuk menjinakkan semua unsur, tetapi kemiskinan membuatnya diremehkan. Setelah dikhianati saudara tiri dan kekasihnya, ia membuka sistem yang mengubah seekor ulat menjadi naga biru perkasa.",
+      "source": "translated_zh-CN"
+    },
+    "7751b4e5-21fb-42a2-a897-3026dea473c8": {
+      "title": "(Sulih Suara) Abu Sang Naga",
+      "description": "Seorang legenda dunia kriminal keluar dari penjara dan memilih hidup tenang sebagai sopir truk bersama istrinya. Ketika pengganggu kaya menyerangnya, para saudara lamanya siap berperang lagi. Mereka mengira sang naga telah jinak, tetapi benarkah demikian?",
+      "source": "translated_zh-CN"
+    },
+    "a6800b34-dd34-4d2c-81cd-5e7f0296c1b6": {
+      "title": "Istriku yang Manis Ternyata Orang Penting",
+      "description": "Seorang pewaris wanita yang kabur dari rumah menikah dengan miliarder yang menyamar sebagai tunawisma. Identitas tersembunyi, rencana konyol, dan mantan yang haus kekuasaan membuat pernikahan mereka penuh kekacauan sekaligus kejutan.",
+      "source": "translated_zh-CN"
+    },
+    "b3e4a9f4-eb81-454e-99d5-45cb76bd3bce": {
+      "title": "(Sulih Suara) Sang Pewaris Bertopeng",
+      "description": "Yasmin Lambert merahasiakan identitas kayanya saat akan bertunangan dengan Jasper Lynn. Keluarga Jasper merendahkannya, sementara Laura mengaku sebagai pewaris dan mengambil pujian atas pencapaian Yasmin. Pesta pertunangan menjadi panggung perebutan identitas.",
+      "source": "translated_zh-CN"
+    },
+    "8944c449-6113-4cdd-9975-1a5886cc7cd7": {
+      "title": "Kembali untuk Menemukanmu",
+      "description": "Dibunuh oleh Ricky, mantan suaminya, Shannon terlahir kembali sepuluh tahun ke masa lalu. Ia bersiap membalas pengkhianatan itu dan menata kembali hidupnya bersama Johnny Wander.",
+      "source": "translated_zh-CN"
+    },
+    "03a5e024-04a9-405b-92ed-718c0fcea561": {
+      "title": "Cinta dalam Bayang-Bayang",
+      "description": "Sophie menikahi orang asing demi menyelamatkan keluarganya. Ia baru mengetahui bahwa suaminya adalah Robert Kensington, CEO berkuasa dengan reputasi berbahaya. Saat keluarganya hendak mengkhianati Robert, Sophie terjebak antara cinta, perebutan perusahaan, dan rahasia keluarga.",
+      "source": "translated_zh-CN"
+    },
+    "7e17ab26-c00c-469f-800f-fb3186f348fb": {
+      "title": "Jangan Panggil Aku Nona Lagi",
+      "description": "Seorang pewaris yang terbiasa hidup nyaman mendapati mantan pengawalnya kini memegang kendali. Pergantian kekuasaan itu menyeret mereka ke permainan pengkhianatan dan cinta terlarang, saat batas antara masa lalu dan masa kini mulai runtuh.",
+      "source": "translated_zh-CN"
+    },
+    "af138d4e-4dd0-4166-8ddb-737082c2978e": {
+      "title": "Cara Menceraikan Miliarder",
+      "description": "Seorang pengacara wanita tanpa diduga dipekerjakan oleh suami miliardernya yang telah lama berpisah darinya, untuk mengurus perceraian mereka. Rangkaian kesalahpahaman justru membuat keduanya menemukan kembali perasaan yang belum padam.",
+      "source": "translated_zh-CN"
+    },
+    "68fd45af-3a5a-4896-b33a-3e742c6c4c47": {
+      "title": "Selamat Natal untukmu",
+      "description": "Philip pulang untuk merayakan Natal bersama Caroline dan keluarga istrinya. Mereka terus merendahkannya tanpa mengetahui bahwa ia memimpin kelompok usaha besar. Saat makan malam memuncak, identitas Philip terungkap dan kepercayaan dalam pernikahannya diuji.",
+      "source": "translated_zh-CN"
+    },
+    "6ade8b8e-a098-49ca-a394-e2ab811a33c1": {
+      "title": "Diculik Sang Iblis",
+      "description": "Seorang pedagang senjata menculik pengantin wanita setelah tunangannya gagal dalam ujian cinta yang mematikan. Di tengah ancaman dan keinginannya untuk bebas, sang wanita menghadapi perasaan rumit terhadap pria berbahaya yang menculiknya.",
+      "source": "translated_zh-CN"
+    },
+    "6278dc3b-576e-460c-9e32-063b7144245f": {
+      "title": "Katakan Jangan Mencintaimu",
+      "description": "Bri tumbuh di rumah keluarga Teddy bersama ibunya yang bekerja sebagai pelayan. Persahabatan masa kecil mereka berkembang menjadi cinta. Setelah dewasa, Teddy mulai mengejar Bri, meskipun perbedaan kedudukan menghalangi hubungan mereka.",
+      "source": "translated_zh-CN"
+    },
+    "4b755cef-867e-418e-ab4e-1657eed2d829": {
+      "title": "Sang Duke Salah Memilih Wanita",
+      "description": "Ava terkejut ketika Edmund, pria yang pernah dekat dengannya, menjadi CEO baru dan mengangkatnya sebagai sekretaris. Chloe mengaku sebagai wanita dari masa lalu Edmund, tetapi tipu dayanya justru membuka jalan bagi terungkapnya identitas asli Ava.",
+      "source": "translated_zh-CN"
+    },
+    "ccc8b9fe-e4fe-4872-ab0f-9b52dac29d88": {
+      "title": "Terborgol Bersama Pria Sewaan selama Tujuh Hari",
+      "description": "Setelah dikhianati mantan kekasih, Ellie bertemu Philip Wesley di bar dan mengiranya pria sewaan. Keduanya tanpa sengaja terborgol bersama selama seminggu. Saat kedekatan tumbuh, Ellie belum tahu bahwa Philip adalah seorang miliarder.",
+      "source": "translated_zh-CN"
+    },
+    "765c5c2d-328a-40b6-8a2f-0d5d7785fd6e": {
+      "title": "Karena Kau Tak Pernah Jadi Milikku",
+      "description": "Jade berpura-pura berselingkuh agar tidak membebani Bruce dengan penyakit ibunya. Bruce pergi dengan hati terluka dan membangun bisnisnya sendiri. Lima tahun kemudian, ia kembali sebagai CEO dan mempekerjakan Jade, membuka kembali cinta serta luka lama.",
+      "source": "translated_zh-CN"
+    },
+    "74243ee5-e077-40e4-8ba2-a31782716c98": {
+      "title": "Model Tampan Itu Ternyata CEO Miliarder",
+      "description": "Pada malam perceraiannya, Selina bertemu Morgan yang mengaku sebagai model. Selina juga menyembunyikan identitasnya. Ketika mulai bekerja di ZT Group, ia mendapati suara dan bekas luka sang presiden baru terasa sangat familier.",
+      "source": "translated_zh-CN"
+    },
+    "a1361406-b9a8-4161-92c6-91a38ca9b18d": {
+      "title": "Pernikahan Kilat dengan Miliarder",
+      "description": "Elise, akuntan di Hawthorn Group, selalu berhati-hati dalam bekerja. Namun, sebuah perjalanan bisnis mempertemukannya dengan sang bos, Lucien, dalam keadaan tak terduga. Satu malam mengubah hubungan profesional mereka dan seluruh hidup Elise.",
+      "source": "translated_zh-CN"
+    },
+    "be400171-8415-499d-99c5-894809000b29": {
+      "title": "Tak Sengaja Mengandung Anak Mantanku",
+      "description": "Lucky sengaja membuat Damien mengira dirinya berselingkuh agar tidak membebani pria itu. Lima tahun setelah perpisahan mereka, Lucky tanpa sengaja menjadi ibu pengganti bagi anak Damien. Dendam lama dan perasaan yang belum hilang kembali bertabrakan.",
+      "source": "translated_zh-CN"
+    },
+    "40814dfa-1405-4302-9f36-b7cbc776ef16": {
+      "title": "Jatuh Cinta pada Bos Rahasiaku",
+      "description": "Kim, seorang pembuat konten keuangan, kehilangan reputasi setelah mengkritik Garrison Group. Ia terpaksa membuat kesepakatan dengan Damian dan bergabung dengan perusahaan itu. Kebencian, daya tarik, dan hubungan dengan dua bersaudara membuat pilihannya semakin rumit.",
+      "source": "translated_zh-CN"
+    },
+    "e3f41e12-c94d-4412-a397-6bae0037b7c0": {
+      "title": "Tenggelam dalam Pesonamu",
+      "description": "Ashton Levine, kakak sahabatnya, seharusnya berada di luar jangkauan. Namun, sebuah malam nekat mengubah hubungan mereka. Aturan yang mereka buat untuk menjaga batas justru semakin sulit dipatuhi ketika perasaan mulai terlibat.",
+      "source": "translated_zh-CN"
+    },
+    "8723f1ce-1d37-4702-83f4-546d66033803": {
+      "title": "Terikat pada Alpha yang Kubenci",
+      "description": "Ditolak pasangannya pada ulang tahun kedelapan belas, Daisy Storm meninggalkan kawanan yang membencinya. Enam bulan kemudian, kematian misterius ibunya memaksanya kembali. Ia menyalahkan Alpha Nolan Fenrir, tetapi ikatan tak terduga justru menarik mereka semakin dekat.",
+      "source": "translated_zh-CN"
+    },
+    "9c86374c-e2c1-4ead-a723-e4e227dfdd5b": {
+      "title": "Jatuh Cinta pada Alpha",
+      "description": "Maya Woods yang berusia delapan belas tahun belum menemukan wujud serigalanya. Ia menyukai Alpha Liam, meskipun kakaknya terus menggodanya. Maya ragu memperjuangkan perasaannya dan belum tahu apakah Liam merasakan hal yang sama.",
+      "source": "translated_zh-CN"
+    },
+    "c16336f3-1ffa-4fbb-ab85-f9125820ec7c": {
+      "title": "Dimanjakan Miliarder Penopang Hidupku",
+      "description": "Terbebani masalah keluarga, seorang wanita muda menerima hubungan berbayar dengan seorang CEO. Namun, ia segera mengetahui bahwa dirinya ditempatkan sebagai pengganti mantan kekasih pria itu. Perasaan yang tumbuh membuat kesepakatan mereka semakin rumit.",
+      "source": "translated_zh-CN"
+    },
+    "6c1ef188-3029-40f2-9c21-77a23c7c9689": {
+      "title": "Jatuh ke Pelukan CEO",
+      "description": "Lucas menolak perjodohan dengan berkata bahwa ia hanya akan menikahi wanita yang jatuh dari langit. Michelle benar-benar jatuh dari pohon ke dekatnya, lalu mereka menikah dan berpisah. Empat tahun kemudian, Michelle jatuh cinta pada bosnya tanpa mengenali suaminya sendiri.",
+      "source": "translated_zh-CN"
+    },
+    "2d4c5d57-fb27-4097-9faa-6221945a265f": {
+      "title": "Pria Sewaan Miliarder yang Ditakdirkan untukku",
+      "description": "Claire ingin memiliki anak agar neneknya yang sakit kembali punya harapan. Setelah ditinggalkan suami yang berselingkuh, ia mendekati pria yang dikiranya sewaan. Ia tak tahu pria itu adalah Dominic Bridges, miliarder yang mencintainya, sementara Gina berusaha memisahkan mereka.",
+      "source": "translated_zh-CN"
+    },
+    "bab22760-92c0-48d4-a897-1e30d0bd8226": {
+      "title": "Nyalakan Api Cintaku",
+      "description": "Setelah tiga tahun dalam pernikahan yang dingin, Edith menduga suaminya yang bekerja sebagai pemadam kebakaran telah menghamili wanita lain. Ia meminta cerai, tetapi sang suami meminta mereka berpura-pura bahagia selama satu bulan lagi. Kesalahpahaman besar mulai terungkap.",
+      "source": "translated_zh-CN"
+    },
+    "3e2d9701-1cd7-42cd-85e3-e5e548c4a45f": {
+      "title": "Fajar Sang Singa",
+      "description": "Pewaris kerajaan bisnis akhirnya terbangun setelah tiga tahun koma. Ia mendapati wanita yang setia merawatnya kini terancam dan dipermalukan di hari pernikahan. Kebangkitannya menjadi awal perlawanan untuk melindungi satu-satunya orang yang tidak meninggalkannya.",
+      "source": "translated_zh-CN"
+    },
+    "5c153f4c-2af5-4a5c-8a6a-e89f2ab8e07d": {
+      "title": "Cintai Aku Sesuka Hatimu",
+      "description": "Kehamilan tak terduga membawa Sarah memasuki dunia mewah Elliott. Ia membantu Sarah menghadapi mantan kekasih dan konflik keluarga. Saat mereka memutuskan menikah, perbedaan besar dalam kehidupan mereka menjadi ujian bagi cinta yang baru tumbuh.",
+      "source": "translated_zh-CN"
+    },
+    "f6854d5d-3d36-4aa2-ba83-dbac2473262b": {
+      "title": "Pernikahan Kilat dengan Alpha",
+      "description": "Untuk melarikan diri dari ayah tirinya yang kejam, Lilas bekerja di firma hukum New York dan mendadak menikahi bosnya. Di antara karier dan pencarian pembalasan terhadap manusia serigala yang pernah menyerangnya, ia menghadapi kecurigaan suaminya yang terus meningkat.",
+      "source": "translated_zh-CN"
+    },
+    "c7b5346c-1058-439a-a123-41d3890517dc": {
+      "title": "Pak CEO, Hidup Samantha Tinggal Tiga Bulan",
+      "description": "Samantha mencintai Richard selama lima belas tahun, tetapi dituduh terlibat dalam tragedi keluarganya. Saat pelaku sebenarnya tetap bersembunyi, Samantha menjadi penguji obat untuk ibu Richard. Ia kemudian mengetahui bahwa kanker stadium akhir menyisakan tiga bulan hidupnya.",
+      "source": "translated_zh-CN"
+    },
+    "5f635a40-9530-4d4a-ab85-e7bae38802c6": {
+      "title": "Tuan Thompson, Anda Salah Wanita",
+      "description": "Katie tanpa sengaja masuk ke kamar James setelah mabuk dan melewatkan malam bersamanya. Keesokan harinya, ia mengetahui bahwa James adalah CEO perusahaannya. Usahanya melupakan kejadian itu justru membuat kehidupan mereka semakin sering bersinggungan.",
+      "source": "translated_zh-CN"
+    },
+    "3a014bda-93c2-4d2d-b31c-d48f94de5859": {
+      "title": "Suamiku yang Miskin Ternyata Miliarder",
+      "description": "Tiga tahun setelah sebuah skandal menghancurkan hidupnya, Stella menikah mendadak dengan Ethan dan mulai jatuh cinta. Namun, Ethan menyerupai pria dari masa lalunya. Ketika identitas CEO yang ia sembunyikan terungkap, pernikahan mereka terancam runtuh.",
+      "source": "translated_zh-CN"
+    },
+    "39c5bb2a-ec91-490f-9986-b133ab162f1c": {
+      "title": "Suamiku Berselingkuh dengan Sahabatku, Aku Kembali Membalas",
+      "description": "Audrey dan anaknya dibunuh oleh suami serta sahabat yang mengkhianatinya. Setelah kembali hidup, Audrey mengubah sekutu suaminya menjadi musuh dan meruntuhkan kekuasaannya. Kehadiran Adrian membuka kemungkinan cinta, jika pembalasan belum menghancurkan hatinya.",
+      "source": "translated_zh-CN"
+    },
+    "c8ca7aee-f46b-413d-920e-de79caef4d6f": {
+      "title": "Terluka oleh Cintanya",
+      "description": "Seorang wanita miskin dipaksa menjadi kambing hitam dan terjebak dalam hubungan yang membuatnya hamil. Pria yang ia cintai menganggapnya licik dan serakah. Ketika ia akhirnya pergi, pria itu mencarinya tanpa henti, sementara kebenaran masih tersembunyi.",
+      "source": "translated_zh-CN"
+    },
+    "d5c50392-c9d4-471c-8c80-552bef6ca687": {
+      "title": "Astaga, Aku Sang Pewaris!",
+      "description": "Isabella yang berusia dua puluh tiga tahun mendadak dianggap sebagai putri pemimpin perusahaan farmasi besar. Hanya ia yang tahu bahwa pewaris sebenarnya adalah sahabatnya yang telah meninggal. Demi memenuhi permintaan terakhir sahabatnya, Isabella mengambil tempat itu untuk sementara.",
+      "source": "translated_zh-CN"
+    },
+    "f4895575-1171-40e6-b304-5ebe352261c6": {
+      "title": "Pewaris yang Menyamar",
+      "description": "Selina Murphy menyamar sebagai pegawai magang di perusahaan tunangannya. Grace mencuri identitas Selina dan mengajak rekan-rekan kerja menindasnya. Namun, kali ini ia memilih korban yang salah: sang pewaris sejati siap melawan.",
+      "source": "translated_zh-CN"
+    },
+    "adbbaa03-3d61-44d4-8201-8b40392e10c0": {
+      "title": "Legenda Serigala Putih",
+      "description": "Natalia, putri seorang Alpha, diburu karena ramalan tentang kekuatannya. Ayahnya mengirimnya ke New York demi keselamatan. Dua tahun kemudian, ia diminta pulang dan menikah dengan Alpha Blake Hunter untuk mendapat perlindungan sekaligus menyatukan dua kawanan.",
+      "source": "translated_zh-CN"
+    },
+    "b2590aca-2eaa-4e3c-b684-5d679ef1fb2c": {
+      "title": "Kekasih Sang Mafia",
+      "description": "Ace, pemimpin dunia kriminal London, diselamatkan seorang pemuda bernama Max dari penyergapan musuhnya. Keberanian Max menarik perhatian dan kepercayaannya. Saat Max masuk ke lingkaran terdekat sebagai pengawal pribadi, hubungan mereka mulai berubah.",
+      "source": "translated_zh-CN"
+    },
+    "c0047ab9-0241-4ed2-bb9d-e903c8eae81b": {
+      "title": "Terikat dengan Suami Mafia Berbahaya",
+      "description": "Lauren yang kehilangan ingatan pulang sambil mengandung anak kembar. Berbekal sebuah kalung, ia mencari ayah dan saudara angkatnya, tetapi justru menghadapi penghinaan serta tekanan soal visa kerja. Pertemuan kembali dengan Ryan membawa petunjuk tentang identitasnya.",
+      "source": "translated_zh-CN"
+    },
+    "6d8fec0a-9282-48dd-ae57-a099932602e5": {
+      "title": "Legenda Bulan Darah",
+      "description": "Di tengah permusuhan antara manusia serigala dan pemburu, lahir seorang wanita dengan darah kedua pihak. Kekuatannya disegel sejak kecil sehingga ia harus bertahan dari penindasan. Keberanian dan kebaikannya menarik perhatian para tokoh dari kedua kubu.",
+      "source": "translated_zh-CN"
+    },
+    "c412bfec-b845-441c-a3a2-ccea071c36e8": {
+      "title": "Hatiku Telah Meninggalkan Rumah",
+      "description": "Greta yang ditelantarkan sejak kecil berusaha menagih upah ayah angkatnya. Keluarga Walker malah menghina dan menyakitinya. Mereka tidak menyadari bahwa gadis yang mereka rendahkan adalah Clara, anggota keluarga yang selama ini mereka cari.",
+      "source": "translated_zh-CN"
+    },
+    "4e607fb0-79bd-4062-a352-9871beebb766": {
+      "title": "Kekasihku Pangeran Alpha",
+      "description": "Saat berlibur di Jepang, Bella menumpahkan kopi pada Alistair dan mengiranya pemandu wisata. Ia mendesak pria itu untuk menemaninya berkeliling. Bella belum tahu bahwa pertemuan sederhana itu mempertemukannya dengan seorang pangeran Inggris yang misterius.",
+      "source": "translated_zh-CN"
+    },
+    "9098dbd4-9710-4bb7-acc6-444792da5e3d": {
+      "title": "Janji Nikah Kilat",
+      "description": "Demi mengadopsi Sarah, Allison memasang iklan untuk mencari pasangan dalam pernikahan kontrak. Ia keliru mengira Robert sebagai calon yang telah dijadwalkan. Robert, pemimpin perusahaan yang hidup sederhana, tertarik kepadanya dan memilih menyembunyikan identitasnya.",
+      "source": "translated_zh-CN"
+    },
+    "99bd8d59-cf44-4650-9f0c-81aacc5e2628": {
+      "title": "Pasangan Sejati yang Tak Diinginkan",
+      "description": "Seorang gadis manusia kehilangan pasangan yang ditakdirkan untuknya karena ulah orang lain. Saat berjuang melewati berbagai rintangan untuk merebut kembali cintanya, ia menemukan garis keturunan manusia serigala yang selama ini tersembunyi.",
+      "source": "translated_zh-CN"
+    },
+    "422a0e4d-203f-426b-a4cb-a7c1a14c438b": {
+      "title": "Pembalasan Istri XXL",
+      "description": "Maddy Moss ditinggalkan Luke demi wanita simpanannya, Olivia. Dengan dukungan Felix, sahabat masa kecil yang kini menjadi miliarder, Maddy membangun kembali dirinya. Ia lalu menghadapi Luke, Olivia, dan ibu mertuanya yang pernah merendahkannya.",
+      "source": "translated_zh-CN"
+    },
+    "04a10b86-0752-47bc-b4e4-888afdab6028": {
+      "title": "Biarkan Aku yang Kau Pilih",
+      "description": "Setelah orang tuanya meninggal, Charlotte dibesarkan paman dan bibinya lalu dijodohkan demi kepentingan bisnis. Ia membatalkan pertunangan ketika mengetahui Mike berselingkuh. Dalam kemarahannya, ia justru menikahi Jackson, pria tunawisma yang ditemuinya di jalan.",
+      "source": "translated_zh-CN"
+    },
+    "1e1d0114-0bbd-48d9-ab2a-8fc7ad636fdb": {
+      "title": "Bualanku Membuatku Jadi Nyonya Grayson",
+      "description": "Pada hari wawancara kerja, Alice menyelamatkan CEO Grayson Pharmaceutical dan membual tentang kedekatan mereka. Tak disangka, sang CEO menjadikannya asisten pribadi, lalu menikahinya dalam waktu singkat. Kebohongan kecil itu mengubah seluruh hidup Alice.",
+      "source": "translated_zh-CN"
+    },
+    "5e91141c-7b9b-4ae6-8bd6-79d44fcd1554": {
+      "title": "Berkencan dengan Vampir",
+      "description": "Setelah mengetahui perselingkuhan kekasihnya, seorang wanita mendekati vampir tampan dan misterius untuk membalas dendam. Hubungan itu justru membawanya pada kisah cinta yang menghubungkan kehidupan sekarang dengan masa lalu.",
+      "source": "translated_zh-CN"
+    },
+    "19efdbab-de5c-4b7d-bb16-5e9660c45d7e": {
+      "title": "Kemarin Kembali Lagi",
+      "description": "Chris yang berusia lima puluh tahun menemukan pasangan ideal melalui kencan buta. Namun, pria barunya menyimpan rahasia dan semakin mirip dengan mendiang suaminya. Menjelang Natal, Chris harus mencari tahu siapa sebenarnya lelaki yang ia cintai.",
+      "source": "translated_zh-CN"
+    },
+    "ce61c0e5-f58e-47b8-93a0-7275c0836fd7": {
+      "title": "Pernikahan Kilat dengan Suami Konglomerat",
+      "description": "Ginny menikahi Kesten atas pengaturan neneknya, lalu pria itu menghilang. Setahun kemudian, ia bekerja di M Group dan bertemu presiden perusahaan, Ellis Miller. Wajahnya terasa familier, hingga Ginny menemukan bahwa Ellis dan Kesten adalah orang yang sama.",
+      "source": "translated_zh-CN"
+    },
+    "ff08da80-ffab-492b-8063-fb4b453db231": {
+      "title": "Menemukan Kembali Kekasih yang Hilang Ingatan",
+      "description": "Setelah menyaksikan tragedi yang menimpa Emma, Erika menemukan petunjuk tentang seorang anak bernama Adam. Pencariannya mempertemukannya dengan Owen yang mengaku sebagai ayah anak itu. Rahasia keluarga dan hubungan masa lalu perlahan mulai terungkap.",
+      "source": "translated_zh-CN"
+    },
+    "04ff8fdd-fcdf-4123-adb4-497c886dc835": {
+      "title": "Kembalinya Pewaris Rahasia",
+      "description": "Laura, pewaris Lewis Group, menyembunyikan identitasnya untuk menikahi Ben Harrison dan diam-diam membantu bisnisnya. Saat bekerja sebagai petugas kebersihan di Sheppard Group, kemampuannya kembali berperan dalam menyelesaikan krisis perusahaan dan mengubah nasibnya.",
+      "source": "translated_zh-CN"
+    },
+    "e8c6b5d6-aac5-4402-a357-2de132a9ce1c": {
+      "title": "Terpikat Ayah Sahabatku",
+      "description": "Setelah tahun yang berat di Yale dan perpisahan dengan kekasihnya, Becca membutuhkan liburan. Namun, musim panas mempertemukannya dengan James, ayah sahabatnya. Hubungan rahasia mereka mengancam persahabatan Becca dan kehidupan yang ia kenal.",
+      "source": "translated_zh-CN"
+    },
+    "7d32835b-b7d4-4d77-9803-4d649a24b762": {
+      "title": "Kesalahan Terindah",
+      "description": "Nia melewatkan malam bersama James, seorang pengusaha mode. Namun, James keliru mengira sahabat Nia, Celine, sebagai wanita yang menemaninya. Ketika keduanya menjadi asisten James, persahabatan, kecemburuan, dan cinta saling bertabrakan.",
+      "source": "translated_zh-CN"
+    },
+    "62f91776-865f-4e0c-8170-398dbe129a7d": {
+      "title": "Kehidupan Ganda Pria Pendampingku",
+      "description": "Jade melarikan diri ke Los Angeles setelah suaminya berselingkuh dan kariernya terpuruk. Ia mengira Domenic, seorang bos mafia, sebagai pria pendamping. Saat mewarisi organisasi kriminal dari kakeknya, Jade meminta bantuannya dan terjebak antara cinta serta musuh yang mengejar.",
+      "source": "translated_zh-CN"
+    },
+    "8fb96397-e53d-425e-b4de-256cf77e9ca5": {
+      "title": "Pegawai yang Diremehkan Itu Pewaris Sejati",
+      "description": "Seorang pewaris keluarga Foden menjadi pegawai magang untuk menghindari perjodohan. Ia justru dirundung oleh wanita yang mencuri identitasnya dan mengaku sebagai tunangan CEO. Tanpa menyadari rencana ayahnya, ia mulai jatuh cinta pada sang CEO, David McGuire.",
+      "source": "translated_zh-CN"
+    },
+    "d56f0b47-559b-4e21-a6e6-d12df1b6f621": {
+      "title": "Kesayangan Raja Manusia Serigala",
+      "description": "Kristen, pelayan yatim piatu, terjebak dalam hubungan penuh cinta dan pengkhianatan. Takdir mempertemukannya dengan Justin, pemimpin misterius, dan Allen, raja manusia serigala yang baru. Ia harus memilih kepercayaan di tengah persekutuan yang terus berubah.",
+      "source": "translated_zh-CN"
+    },
+    "523b7a51-8a7e-4c43-8574-c5cfd6481d4e": {
+      "title": "Kekasih Kontrak Sang CEO",
+      "description": "Tujuh tahun setelah pertemuan yang mengubah hidupnya dengan Henry Anderson, Emily berjuang menyelamatkan putranya, Jack, yang sakit. Saat kembali ke hotel tempat semuanya bermula, takdir mempertemukan mereka lagi melalui kontrak hubungan yang tak terduga.",
+      "source": "translated_zh-CN"
+    },
+    "c6513de2-8f1d-47d1-ba43-eba6d80f4da3": {
+      "title": "Sang Pewaris dan Pengawalnya",
+      "description": "Kematian ayahnya dan kebutaan mendadak mengguncang hidup Emma. Pamannya, Ethan, memanfaatkan keadaan untuk merebut kerajaan bisnis keluarga. Ketika bahaya mendekat, Emma harus mengandalkan pengawal misterius untuk bertahan dan menemukan kebenaran.",
+      "source": "translated_zh-CN"
+    },
+    "cf6e87c9-1bac-4dcd-a169-0c2d7a1804be": {
+      "title": "Pemenang Oscar Itu Mantanku",
+      "description": "Wartawan keuangan Lois Kane bercerai setelah Jim berselingkuh dengan sahabatnya, Stella. Saat terpaksa bekerja di bawah Stella, Lois bertemu kembali dengan Clark Cavill, cinta masa sekolah yang kini menjadi aktor terkenal. Cinta lama menghadapi skandal dan upaya sabotase.",
+      "source": "translated_zh-CN"
+    },
+    "46675bb4-cd0f-4114-bc4e-400418e2e81f": {
+      "title": "Di Bawah Sinar Matahari",
+      "description": "Kecelakaan tragis merenggut orang tua Alice Blake dan melukai adiknya. Demi mencari jawaban, Alice setuju menjadi kekasih rahasia Sebastian Winker sebagai imbalan bantuan. Namun, penyelidikan itu mengungkap rahasia keluarga yang jauh lebih kelam.",
+      "source": "translated_zh-CN"
+    },
+    "67e67acb-89b1-4a89-859a-c970cb999350": {
+      "title": "Jebakan Cinta si Kembar dan Ayah Miliarder",
+      "description": "Christina mengira telah kehilangan bayi kembarnya setelah pertemuan singkat dengan orang asing. Lima tahun kemudian, ia bertemu Evan, pria misterius dengan dua anak kembar. Keputusan mendadak untuk menikah membuka jalan bagi terungkapnya masa lalu mereka.",
+      "source": "translated_zh-CN"
+    },
+    "a874b9cb-599c-4e61-964d-ceec501635e0": {
+      "title": "Selamat Tinggal, Tuan Sampson",
+      "description": "Ketika dunianya semakin sunyi dan pernikahannya runtuh, Lillian Carter berpacu dengan waktu untuk mengungkap rahasia mematikan. Ia harus menghadapi masa lalu dan orang-orang yang mengkhianatinya demi merebut kembali hidupnya.",
+      "source": "translated_zh-CN"
+    },
+    "532411b1-6136-4f70-8834-5f386701a6ef": {
+      "title": "Bangun-Bangun Sudah Menikah dengan Pujaanku!",
+      "description": "Jasmine terbangun sebagai istri Patrick, pria yang telah lama ia sukai, tetapi ingatan beberapa tahun terakhir hilang. Ia harus memutuskan apakah akan membangun kembali cinta mereka atau terlebih dahulu menemukan siapa dirinya sekarang.",
+      "source": "translated_zh-CN"
+    },
+    "59085521-9987-4dc9-ba5d-ebb0205fdca4": {
+      "title": "Tidakkah Kau Ingin Bersamaku?",
+      "description": "Clara setuju menggantikan sahabatnya untuk menikahi sang tunangan. Ia terkejut saat mengetahui mempelai pria itu adalah Miles, sosok yang tak pernah bisa ia lupakan. Upayanya menjaga jarak justru membuat hubungan pura-pura mereka semakin dekat.",
+      "source": "translated_zh-CN"
+    },
+    "6069da86-ae58-4eaf-a766-fa253f117006": {
+      "title": "Rahasia Nakal Sang CEO",
+      "description": "Demi merebut kembali hotel ibunya, Sarah terlibat dalam sebuah malam rahasia dengan CEO Henry. Saat saudari tirinya mencuri identitasnya, Sarah kembali masuk ke kehidupan Henry. Kehamilan yang baru ia ketahui membuat rahasia mereka semakin sulit disembunyikan.",
+      "source": "translated_zh-CN"
+    },
+    "6444ed92-935a-40ae-9bcc-f84e790e7aaf": {
+      "title": "Penawar bagi Sang Vampir",
+      "description": "Darah penyembuh Elena menyelamatkan Count Victor, lalu ia membawanya pulang. Namun, di balik penampilannya yang polos, Elena adalah pemburu terampil dengan tujuan membalas dendam. Hubungan mereka menyembunyikan bagian dari rencana yang jauh lebih besar.",
+      "source": "translated_zh-CN"
+    },
+    "e67ec7aa-8c31-4bc8-a0c3-abf9d14635a9": {
+      "title": "Mengapa Wanita Kaya Membunuh",
+      "description": "Di pemakaman ayahnya, Kendall Bryant mengetahui bahwa suaminya, Tristan, merencanakan pencurian warisannya. Ia melarikan diri setelah diberi obat dan terlibat dengan Elliot Holland, pegawai magang baru yang juga menyimpan rahasia berbahaya.",
+      "source": "translated_zh-CN"
+    },
+    "0dfa0e16-42b1-49e5-bde3-8261ae48b080": {
+      "title": "Baik, Yang Mulia!",
+      "description": "Setelah raja meninggal mendadak, Putri Rebecca kembali ke istana dengan menyamar sebagai pria. Dengan bantuan sekutunya, ia menghadapi perebutan kekuasaan, pesaing yang iri, dan wabah mematikan sambil menyelidiki pembunuhan sang raja.",
+      "source": "translated_zh-CN"
+    },
+    "76e916a8-f254-448a-86cb-e89264febd0e": {
+      "title": "Anak Jenius Mempertemukan Kita Lagi",
+      "description": "Caroline meninggalkan John setelah menduga keluarganya terlibat dalam kematian orang tuanya. Sepuluh tahun kemudian, ia kembali sebagai pengacara sukses bersama putranya yang jenius matematika. Sebuah kompetisi mempertemukan mereka lagi, membuka jalan menuju cinta dan kebenaran.",
+      "source": "translated_zh-CN"
+    }
+  }
+}

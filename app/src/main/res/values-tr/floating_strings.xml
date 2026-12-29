@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Yüzen Hatırlatıcıları Aç</string>
+    <string name="floating_permission_message">Kaldığınız yerden izlemeye devam edebilmeniz için %1$s uygulamasının diğer uygulamaların üzerinde yüzen hatırlatıcılar göstermesine izin verin. Bunları istediğiniz zaman kapatabilirsiniz.</string>
+    <string name="floating_permission_not_now">Şimdi Değil</string>
+    <string name="floating_permission_settings">Ayarlara Git</string>
+    <string name="floating_settings_unavailable">Ayarlar açılamadı. Tekrar deneyin.</string>
+    <string name="floating_reminder_title">Hikâyene devam et</string>
+</resources>

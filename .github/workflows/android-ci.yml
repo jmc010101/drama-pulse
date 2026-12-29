@@ -1,0 +1,268 @@
+name: Android CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prod-release-signing
+  cancel-in-progress: false
+
+jobs:
+  prod-aab:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Make Gradle executable
+        run: chmod +x ./gradlew
+
+      - name: Configure ReMax SDK token
+        env:
+          REMAX_SDK_TOKEN: ${{ secrets.REMAX_SDK_TOKEN }}
+          DRAMA_PLUS_SECRETS: ${{ secrets.DRAMA_PLUS_SECRETS }}
+        run: |
+          set -euo pipefail
+
+          TOKEN="${REMAX_SDK_TOKEN:-}"
+          if [ -z "$TOKEN" ] && [ -n "${DRAMA_PLUS_SECRETS:-}" ]; then
+            TOKEN="$(jq -r '.remax_sdk_token // empty' <<< "$DRAMA_PLUS_SECRETS")"
+          fi
+
+          if [ -z "$TOKEN" ]; then
+            echo "Missing REMAX_SDK_TOKEN secret or DRAMA_PLUS_SECRETS.remax_sdk_token." >&2
+            exit 1
+          fi
+
+          echo "::add-mask::$TOKEN"
+          echo "REMAX_SDK_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+
+      - name: Prepare prod signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          REPO_KEYSTORE_PATH="app/src/prod/release/prod-release.jks"
+          TEMP_KEYSTORE_PATH="$RUNNER_TEMP/prod-release.jks"
+          INFO_PATH="$RUNNER_TEMP/prod-signing-info.txt"
+
+          read_config_value() {
+            local key="$1"
+            awk -F= -v key="$key" '
+              $1 == key {
+                value = substr($0, index($0, "=") + 1)
+                gsub(/^[ \t\r\n]+|[ \t\r\n]+$/, "", value)
+                print value
+                exit
+              }
+            ' config/app.properties
+          }
+
+          CONFIG_KEY_ALIAS="$(read_config_value "prod.signingKeyAlias")"
+          CONFIG_STORE_PASSWORD="$(read_config_value "prod.signingStorePassword")"
+          CONFIG_KEY_PASSWORD="$(read_config_value "prod.signingKeyPassword")"
+
+          KEY_ALIAS="${ANDROID_KEY_ALIAS:-${CONFIG_KEY_ALIAS:-}}"
+          STORE_PASSWORD="${ANDROID_KEYSTORE_PASSWORD:-${CONFIG_STORE_PASSWORD:-}}"
+          KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-${CONFIG_KEY_PASSWORD:-}}"
+
+          write_signing_env() {
+            local keystore_path="$1"
+            local resolved_keystore_path="$keystore_path"
+            if [[ "$resolved_keystore_path" != /* ]]; then
+              resolved_keystore_path="$GITHUB_WORKSPACE/$resolved_keystore_path"
+            fi
+            echo "::add-mask::$STORE_PASSWORD"
+            echo "::add-mask::$KEY_PASSWORD"
+            echo "ANDROID_KEYSTORE_PATH=$resolved_keystore_path" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          }
+
+          ensure_signing_values() {
+            local source="$1"
+            if [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
+              echo "$source requires ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS, or prod signing values in config/app.properties." >&2
+              exit 1
+            fi
+            if [ -z "$KEY_PASSWORD" ]; then
+              KEY_PASSWORD="$STORE_PASSWORD"
+            fi
+          }
+
+          if [ -f "$REPO_KEYSTORE_PATH" ]; then
+            ensure_signing_values "Repo prod keystore"
+            write_signing_env "$REPO_KEYSTORE_PATH"
+            echo "Using repo prod keystore at $REPO_KEYSTORE_PATH."
+            exit 0
+          fi
+
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+            ensure_signing_values "ANDROID_KEYSTORE_BASE64"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$TEMP_KEYSTORE_PATH"
+            write_signing_env "$TEMP_KEYSTORE_PATH"
+            echo "Using prod keystore from ANDROID_KEYSTORE_BASE64."
+            exit 0
+          fi
+
+          if [ -z "$STORE_PASSWORD" ]; then
+            STORE_PASSWORD="$(openssl rand -hex 24)"
+          fi
+          if [ -z "$KEY_PASSWORD" ]; then
+            KEY_PASSWORD="$STORE_PASSWORD"
+          fi
+
+          if [ -z "$KEY_ALIAS" ]; then
+            KEY_ALIAS="$(openssl rand -hex 8)"
+          fi
+
+          mkdir -p "$(dirname "$REPO_KEYSTORE_PATH")"
+          keytool -genkeypair \
+            -v \
+            -keystore "$REPO_KEYSTORE_PATH" \
+            -storetype JKS \
+            -storepass "$STORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            -alias "$KEY_ALIAS" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=DramaPluse, OU=Release, O=Kineticafeel, L=Unknown, ST=Unknown, C=US"
+
+          {
+            echo "keystorePath=prod-release.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > "$INFO_PATH"
+
+          write_signing_env "$REPO_KEYSTORE_PATH"
+          echo "PROD_GENERATED_KEYSTORE_PATH=$REPO_KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "PROD_KEYSTORE_COMMIT_PENDING=true" >> "$GITHUB_ENV"
+          echo "PROD_REPO_KEYSTORE_PATH=$REPO_KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "PROD_SIGNING_INFO_PATH=$INFO_PATH" >> "$GITHUB_ENV"
+          echo "Generated prod release keystore at $REPO_KEYSTORE_PATH."
+
+      - name: Commit generated prod keystore
+        if: env.PROD_KEYSTORE_COMMIT_PENDING == 'true'
+        run: |
+          set -euo pipefail
+
+          if [ "${GITHUB_REF_TYPE:-}" != "branch" ]; then
+            echo "Generated prod keystore can only be committed from a branch workflow run." >&2
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$PROD_REPO_KEYSTORE_PATH"
+
+          if git diff --cached --quiet; then
+            echo "No prod keystore changes to commit."
+            exit 0
+          fi
+
+          git commit -m "Add generated prod release keystore"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Build prod AAB and APK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Stream memory usage into the job log even if the build is interrupted.
+          (
+            while true; do
+              echo "Memory snapshot: $(date -u +%FT%TZ)"
+              free -m
+              ps -eo pid,ppid,comm,rss --sort=-rss | sed -n '1,11p'
+              sleep 30
+            done
+          ) &
+          monitor_pid=$!
+          trap 'kill "$monitor_pid" 2>/dev/null || true; wait "$monitor_pid" 2>/dev/null || true' EXIT
+
+          # Leave room for Kotlin, native allocations, and the runner itself.
+          ./gradlew :app:bundleProdRelease :app:assembleProdRelease \
+            --no-daemon --no-parallel --max-workers=2 --stacktrace \
+            '-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 -XX:+HeapDumpOnOutOfMemoryError' \
+            '-Pkotlin.daemon.jvmargs=-Xmx1024m'
+
+      - name: Report memory diagnostics
+        if: always()
+        shell: bash
+        run: |
+          free -m
+          # Kernel OOM kills may not appear in Gradle's own output.
+          sudo -n dmesg --ctime | tail -n 200 | grep -Ei 'out of memory|oom|killed process' || true
+
+      - name: Prepare named APK and AAB
+        id: packages
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          apk_dir="app/build/outputs/apk/prod/release"
+          metadata="$apk_dir/output-metadata.json"
+          version_name="$(jq -er '.elements[0].versionName | strings | select(length > 0)' "$metadata")"
+          version_code="$(jq -er '.elements[0].versionCode | numbers' "$metadata")"
+          apk_file="$(jq -er '.elements[0].outputFile | strings | select(length > 0)' "$metadata")"
+
+          suffix="$(openssl rand -hex 3)"
+          base_path="$RUNNER_TEMP/DramaPluse-${version_name}-build${version_code}-${suffix}-ProdRelease"
+          cp "$apk_dir/$apk_file" "$base_path.apk"
+          cp app/build/outputs/bundle/prodRelease/*.aab "$base_path.aab"
+          echo "base_path=$base_path" >> "$GITHUB_OUTPUT"
+
+      - name: Upload prod AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: prod-release-aab
+          path: ${{ steps.packages.outputs.base_path }}.aab
+          if-no-files-found: error
+
+      - name: Upload prod APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: prod-release-apk
+          path: ${{ steps.packages.outputs.base_path }}.apk
+          if-no-files-found: error
+
+      - name: Upload prod mapping separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: prod-release-mapping
+          path: app/build/outputs/mapping/prodRelease/mapping.txt
+          if-no-files-found: error
+
+      - name: Upload generated prod keystore
+        if: env.PROD_GENERATED_KEYSTORE_PATH != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: prod-generated-keystore
+          path: ${{ env.PROD_GENERATED_KEYSTORE_PATH }}
+          retention-days: 1
+
+      - name: Upload generated signing info
+        if: env.PROD_SIGNING_INFO_PATH != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: prod-signing-info
+          path: ${{ env.PROD_SIGNING_INFO_PATH }}
+          retention-days: 1

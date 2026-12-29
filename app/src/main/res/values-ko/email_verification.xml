@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="withdraw_pay_email">Tremendous</string>
+    <string name="email_link_title">Tremendous</string>
+    <string name="email_link_saved">인증 완료. 이 이메일로 출금합니다.</string>
+    <string name="email_link_close">닫기</string>
+    <string name="email_link_change">이메일 변경</string>
+    <string name="email_link_note">이메일을 인증하면 출금에 사용할 수 있습니다.</string>
+    <string name="email_link_change_note">새 이메일 인증이 완료된 후에만 현재 출금 이메일이 변경됩니다.</string>
+    <string name="email_link_address">이메일 주소</string>
+    <string name="email_link_working">잠시 기다려 주세요…</string>
+    <string name="email_link_resend_wait">%1$d초 후 재전송</string>
+    <string name="email_link_resend">코드 재전송</string>
+    <string name="email_link_send">코드 전송</string>
+    <string name="email_link_sent">코드를 전송했습니다. 받은편지함과 스팸함을 확인해 주세요.</string>
+    <string name="email_link_code">인증 코드</string>
+    <string name="email_link_expired">코드가 만료되었습니다. 새 코드를 요청해 주세요.</string>
+    <string name="email_link_verify">인증 후 저장</string>
+    <string name="email_link_failed">이메일을 인증하지 못했습니다. 다시 시도해 주세요.</string>
+</resources>

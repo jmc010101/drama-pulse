@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Propojit platební účet</string>
+    <string name="wallet_account_holder_name">Jméno majitele účtu</string>
+    <string name="wallet_number_invalid">Číslo musí začínat na 08 a obsahovat 9–14 číslic.</string>
+    <string name="wallet_name_invalid">Zadejte platné jméno majitele účtu.</string>
+    <string name="wallet_name_note">Zadejte celé jméno registrované ve své peněžence. Použijte 3–100 znaků: písmena, mezery, tečky, spojovníky nebo apostrofy.</string>
+</resources>

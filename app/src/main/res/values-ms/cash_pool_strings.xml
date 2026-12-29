@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Tabung Hadiah</string>
+    <string name="cash_pool_participants">%1$s peserta</string>
+    <string name="cash_pool_countdown">Pengiraan detik: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s hari %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Ganjaran bagi tempoh ini</string>
+    <string name="cash_pool_unlock">Buka Kunci Tabung Hadiah Tunai</string>
+    <string name="cash_pool_more_episodes">Baki episod untuk layak: %1$s</string>
+    <string name="cash_pool_ready_to_join">Sedia untuk menyertai</string>
+    <string name="cash_pool_join_now">Buka kunci kumpulan hadiah tunai sekarang!</string>
+    <string name="cash_pool_join_success_title">Kumpulan hadiah tunai dibuka!</string>
+    <string name="cash_pool_join_membership">Anda telah menyertai kumpulan hadiah tunai %1$s!</string>
+    <string name="cash_pool_join_description">Selesaikan tugas acara untuk meningkatkan pengganda dan mendapat bahagian hadiah yang lebih besar.</string>
+    <string name="cash_pool_join_expected_prize">Anggaran ganjaran semasa</string>
+    <string name="cash_pool_join_view_tasks">Lihat tugas saya</string>
+    <string name="cash_pool_episodes">%1$s/%2$s episod</string>
+    <string name="cash_pool_multiplier">Pengganda</string>
+    <string name="cash_pool_estimate">Anggaran ganjaran</string>
+    <string name="cash_pool_tasks">Tugasan acara</string>
+    <string name="cash_pool_ended">Acara ini telah tamat.</string>
+    <string name="cash_pool_locked">Kelayakan belum dibuka</string>
+    <string name="cash_pool_tasks_locked_until_join">Sertai untuk membuka tugas acara</string>
+    <string name="cash_pool_claim_cash">Tuntut Ganjaran Tunai</string>
+    <string name="cash_pool_task_watch_minutes">Tonton %1$s min</string>
+    <string name="cash_pool_task_watch_seconds">Tonton %1$s saat</string>
+    <string name="cash_pool_task_watch_episodes">Tonton %1$s episod</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">Habiskan %1$s drama</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Daftar masuk hari ini</string>
+    <string name="cash_pool_task_ring">Tuntut ganjaran tontonan %1$s kali</string>
+    <string name="cash_pool_task_box">Buka %1$s peti</string>
+    <string name="cash_pool_finished">Selesai</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

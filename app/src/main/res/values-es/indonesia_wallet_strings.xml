@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Vincular cuenta de pago</string>
+    <string name="wallet_account_holder_name">Nombre del titular de la cuenta</string>
+    <string name="wallet_number_invalid">El número debe empezar por 08 y tener entre 9 y 14 dígitos.</string>
+    <string name="wallet_name_invalid">Introduce un nombre de titular válido.</string>
+    <string name="wallet_name_note">Introduce el nombre completo registrado en tu monedero. Usa entre 3 y 100 caracteres: letras, espacios, puntos, guiones o apóstrofos.</string>
+</resources>

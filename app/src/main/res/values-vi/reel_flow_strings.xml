@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Báo cáo</string>
+    <string name="withdraw_success_title">Rút tiền thành công</string>
+    <string name="withdraw_success_received">Đã nhận</string>
+    <string name="withdraw_success_continue_watching">Xem tiếp</string>
+    <string name="withdraw_success_next">Số tiền rút lần tới: %1$s. Xem thêm %2$d tập để rút tiền.</string>
+    <string name="withdraw_success_next_ready">Số tiền rút lần tới: %1$s. Đã đáp ứng điều kiện xem.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Segnala</string>
+    <string name="withdraw_success_title">Prelievo riuscito</string>
+    <string name="withdraw_success_received">Ricevuto</string>
+    <string name="withdraw_success_continue_watching">Continua a guardare</string>
+    <string name="withdraw_success_next">Importo del prossimo prelievo: %1$s. Guarda altri %2$d episodi per prelevare.</string>
+    <string name="withdraw_success_next_ready">Importo del prossimo prelievo: %1$s. Hai guardato gli episodi richiesti.</string>
+</resources>

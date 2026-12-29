@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">เปิดการเตือนแบบลอย</string>
+    <string name="floating_permission_message">อนุญาตให้ %1$s แสดงการเตือนแบบลอยเหนือแอปอื่น เพื่อให้คุณดูต่อจากที่ค้างไว้ คุณปิดได้ทุกเมื่อ</string>
+    <string name="floating_permission_not_now">ยังไม่เปิด</string>
+    <string name="floating_permission_settings">ไปที่การตั้งค่า</string>
+    <string name="floating_settings_unavailable">เปิดการตั้งค่าไม่ได้ โปรดลองอีกครั้ง</string>
+    <string name="floating_reminder_title">ดูเรื่องราวของคุณต่อ</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">現金獎池</string>
+    <string name="cash_pool_participants">%1$s 人參與</string>
+    <string name="cash_pool_countdown">倒數計時：%1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s天%2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">本期獎勵</string>
+    <string name="cash_pool_unlock">解鎖現金獎池</string>
+    <string name="cash_pool_more_episodes">還需觀看 %1$s 集即可參與</string>
+    <string name="cash_pool_ready_to_join">已達標，可以加入</string>
+    <string name="cash_pool_join_now">立即解鎖現金獎池！</string>
+    <string name="cash_pool_join_success_title">現金獎池已解鎖！</string>
+    <string name="cash_pool_join_membership">你已加入 %1$s 現金獎池！</string>
+    <string name="cash_pool_join_description">完成活動任務，提高獎勵倍率，瓜分更多獎金。</string>
+    <string name="cash_pool_join_expected_prize">目前預計獎金</string>
+    <string name="cash_pool_join_view_tasks">查看我的任務</string>
+    <string name="cash_pool_episodes">%1$s/%2$s 集</string>
+    <string name="cash_pool_multiplier">瓜分倍率</string>
+    <string name="cash_pool_estimate">預計獎勵</string>
+    <string name="cash_pool_tasks">活動任務</string>
+    <string name="cash_pool_ended">本期活動已結束。</string>
+    <string name="cash_pool_locked">尚未解鎖參與資格</string>
+    <string name="cash_pool_tasks_locked_until_join">加入獎池後解鎖活動任務</string>
+    <string name="cash_pool_claim_cash">領取現金獎勵</string>
+    <string name="cash_pool_task_watch_minutes">觀看 %1$s 分鐘</string>
+    <string name="cash_pool_task_watch_seconds">觀看 %1$s 秒</string>
+    <string name="cash_pool_task_watch_episodes">觀看 %1$s 集</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">看完 %1$s 部短劇</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">當日完成簽到</string>
+    <string name="cash_pool_task_ring">領取 %1$s 次觀看獎勵</string>
+    <string name="cash_pool_task_box">開啟 %1$s 次寶箱</string>
+    <string name="cash_pool_finished">已完成</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

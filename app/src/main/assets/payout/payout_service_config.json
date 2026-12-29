@@ -1,0 +1,66 @@
+{
+  "baseUrl": "https://perks.docarjaman.com",
+  "bundleId": "com.dramapulse.app.miniseries",
+  "tiers": {
+    "brazil": {
+      "_accountExample": {
+        "_comment": "仅供联调参考。dev/prod 均使用用户传入的 PIX 账户；巴西没有沙盒，调用仍可能产生真实付款。",
+        "name": "Maria Silva Santos",
+        "accountType": "CPF",
+        "account": "11032341882",
+        "documentNumber": "11032341882"
+      },
+      "dev": {
+        "tiers": [
+          { "price": 0.5, "tierId": 1 },
+          { "price": 1.5, "tierId": 2 },
+          { "price": 0.1, "tierId": 7 },
+          { "price": 1, "tierId": 8 }
+        ]
+      },
+      "prod": {
+        "tiers": [
+          { "price": 0.5, "tierId": 1 },
+          { "price": 1.5, "tierId": 2 },
+          { "price": 0.1, "tierId": 7 },
+          { "price": 1, "tierId": 8 }
+        ]
+      }
+    },
+    "indonesia": {
+      "dev": {
+        "accountOverride": {
+          "region": "indonesia",
+          "targetOrg": 1,
+          "fullName": "Antonio Maldonado Evangelista",
+          "account": "081313131313"
+        },
+        "tiers": [
+          { "price": 1000, "tierId": 3 },
+          { "price": 3000, "tierId": 4 }
+        ]
+      },
+      "prod": {
+        "tiers": [
+          { "price": 1000, "tierId": 3 },
+          { "price": 3000, "tierId": 4 }
+        ]
+      }
+    },
+    "unitedStates": {
+      "emailVerificationEnabled": true,
+      "dev": {
+        "tiers": [
+          { "price": 1, "tierId": 5 },
+          { "price": 3, "tierId": 6 }
+        ]
+      },
+      "prod": {
+        "tiers": [
+          { "price": 1, "tierId": 5 },
+          { "price": 3, "tierId": 6 }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Signaler</string>
+    <string name="withdraw_success_title">Retrait effectué</string>
+    <string name="withdraw_success_received">Reçu</string>
+    <string name="withdraw_success_continue_watching">Continuer à regarder</string>
+    <string name="withdraw_success_next">Montant du prochain retrait : %1$s. Regardez encore %2$d épisodes pour retirer ce montant.</string>
+    <string name="withdraw_success_next_ready">Montant du prochain retrait : %1$s. Vous avez atteint le nombre d’épisodes requis.</string>
+</resources>

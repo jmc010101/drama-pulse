@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="withdraw_pay_email">Tremendous</string>
+    <string name="email_link_title">Tremendous</string>
+    <string name="email_link_saved">確認済み。このメールを出金に使用します。</string>
+    <string name="email_link_close">閉じる</string>
+    <string name="email_link_change">メールを変更</string>
+    <string name="email_link_note">メールアドレスを認証すると出金に使用できます。</string>
+    <string name="email_link_change_note">新しいメールアドレスの認証が完了するまで、現在のメールアドレスは変更されません。</string>
+    <string name="email_link_address">メールアドレス</string>
+    <string name="email_link_working">お待ちください…</string>
+    <string name="email_link_resend_wait">%1$d 秒後に再送信</string>
+    <string name="email_link_resend">コードを再送信</string>
+    <string name="email_link_send">コードを送信</string>
+    <string name="email_link_sent">コードを送信しました。受信トレイと迷惑メールをご確認ください。</string>
+    <string name="email_link_code">確認コード</string>
+    <string name="email_link_expired">コードの期限が切れました。再送信してください。</string>
+    <string name="email_link_verify">確認して保存</string>
+    <string name="email_link_failed">メールを確認できませんでした。もう一度お試しください。</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="withdraw_pay_email">Tremendous</string>
+    <string name="email_link_title">Tremendous</string>
+    <string name="email_link_saved">已验证，提现将使用此邮箱。</string>
+    <string name="email_link_close">关闭</string>
+    <string name="email_link_change">修改邮箱</string>
+    <string name="email_link_note">验证邮箱后即可用于提现。</string>
+    <string name="email_link_change_note">新邮箱验证成功后才会替换当前收款邮箱。</string>
+    <string name="email_link_address">邮箱地址</string>
+    <string name="email_link_working">请稍候…</string>
+    <string name="email_link_resend_wait">%1$d 秒后重发</string>
+    <string name="email_link_resend">重新发送验证码</string>
+    <string name="email_link_send">发送验证码</string>
+    <string name="email_link_sent">验证码已发送，请检查收件箱和垃圾邮件。</string>
+    <string name="email_link_code">验证码</string>
+    <string name="email_link_expired">验证码已过期，请重新发送。</string>
+    <string name="email_link_verify">验证并保存</string>
+    <string name="email_link_failed">邮箱验证未完成，请重试。</string>
+</resources>

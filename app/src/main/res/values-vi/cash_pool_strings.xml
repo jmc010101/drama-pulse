@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Quỹ thưởng</string>
+    <string name="cash_pool_participants">%1$s người tham gia</string>
+    <string name="cash_pool_countdown">Đếm ngược: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s ngày %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Phần thưởng kỳ này</string>
+    <string name="cash_pool_unlock">Mở khóa quỹ thưởng tiền mặt</string>
+    <string name="cash_pool_more_episodes">Số tập còn lại để đủ điều kiện: %1$s</string>
+    <string name="cash_pool_ready_to_join">Đã đủ điều kiện tham gia</string>
+    <string name="cash_pool_join_now">Mở khóa quỹ thưởng ngay!</string>
+    <string name="cash_pool_join_success_title">Đã mở khóa quỹ thưởng!</string>
+    <string name="cash_pool_join_membership">Bạn đã tham gia quỹ thưởng %1$s!</string>
+    <string name="cash_pool_join_description">Hoàn thành nhiệm vụ sự kiện để tăng hệ số và nhận phần thưởng lớn hơn.</string>
+    <string name="cash_pool_join_expected_prize">Khoản thưởng dự kiến hiện tại</string>
+    <string name="cash_pool_join_view_tasks">Xem nhiệm vụ của tôi</string>
+    <string name="cash_pool_episodes">%1$s/%2$s tập</string>
+    <string name="cash_pool_multiplier">Hệ số</string>
+    <string name="cash_pool_estimate">Phần thưởng dự kiến</string>
+    <string name="cash_pool_tasks">Nhiệm vụ sự kiện</string>
+    <string name="cash_pool_ended">Sự kiện này đã kết thúc.</string>
+    <string name="cash_pool_locked">Chưa đủ điều kiện tham gia</string>
+    <string name="cash_pool_tasks_locked_until_join">Tham gia để mở khóa nhiệm vụ sự kiện</string>
+    <string name="cash_pool_claim_cash">Nhận thưởng tiền mặt</string>
+    <string name="cash_pool_task_watch_minutes">Xem %1$s phút</string>
+    <string name="cash_pool_task_watch_seconds">Xem %1$s giây</string>
+    <string name="cash_pool_task_watch_episodes">Xem %1$s tập</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">Xem hết %1$s bộ phim</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Điểm danh hôm nay</string>
+    <string name="cash_pool_task_ring">Nhận thưởng xem phim %1$s lần</string>
+    <string name="cash_pool_task_box">Mở %1$s rương</string>
+    <string name="cash_pool_finished">Hoàn thành</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

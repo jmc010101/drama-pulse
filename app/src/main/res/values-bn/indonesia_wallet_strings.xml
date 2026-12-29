@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">পেমেন্ট অ্যাকাউন্ট লিঙ্ক করুন</string>
+    <string name="wallet_account_holder_name">অ্যাকাউন্টধারীর নাম</string>
+    <string name="wallet_number_invalid">নম্বরটি 08 দিয়ে শুরু হতে হবে এবং 9–14 অঙ্কের হতে হবে।</string>
+    <string name="wallet_name_invalid">অ্যাকাউন্টধারীর একটি বৈধ নাম লিখুন।</string>
+    <string name="wallet_name_note">ওয়ালেটে নিবন্ধিত পুরো নাম লিখুন। 3–100টি অক্ষর, ফাঁকা স্থান, বিন্দু, হাইফেন বা অ্যাপস্ট্রফি ব্যবহার করুন।</string>
+</resources>

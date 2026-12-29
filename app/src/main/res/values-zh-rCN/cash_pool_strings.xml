@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">现金奖池</string>
+    <string name="cash_pool_participants">%1$s 人参与</string>
+    <string name="cash_pool_countdown">倒计时：%1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s天%2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">本期奖励</string>
+    <string name="cash_pool_unlock">解锁现金奖池</string>
+    <string name="cash_pool_more_episodes">还需观看 %1$s 集即可参与</string>
+    <string name="cash_pool_ready_to_join">已达标，可以加入</string>
+    <string name="cash_pool_join_now">立即解锁现金奖池！</string>
+    <string name="cash_pool_join_success_title">现金奖池已解锁！</string>
+    <string name="cash_pool_join_membership">你已加入 %1$s 现金奖池！</string>
+    <string name="cash_pool_join_description">完成活动任务，提高奖励倍率，瓜分更多奖金。</string>
+    <string name="cash_pool_join_expected_prize">当前预计奖金</string>
+    <string name="cash_pool_join_view_tasks">查看我的任务</string>
+    <string name="cash_pool_episodes">%1$s/%2$s 集</string>
+    <string name="cash_pool_multiplier">瓜分倍率</string>
+    <string name="cash_pool_estimate">预计奖励</string>
+    <string name="cash_pool_tasks">活动任务</string>
+    <string name="cash_pool_ended">本期活动已结束。</string>
+    <string name="cash_pool_locked">尚未解锁参与资格</string>
+    <string name="cash_pool_tasks_locked_until_join">加入奖池后解锁活动任务</string>
+    <string name="cash_pool_claim_cash">领取现金奖励</string>
+    <string name="cash_pool_task_watch_minutes">观看 %1$s 分钟</string>
+    <string name="cash_pool_task_watch_seconds">观看 %1$s 秒</string>
+    <string name="cash_pool_task_watch_episodes">观看 %1$s 集</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">看完 %1$s 部短剧</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">当日完成签到</string>
+    <string name="cash_pool_task_ring">领取 %1$s 次观看奖励</string>
+    <string name="cash_pool_task_box">开启 %1$s 次宝箱</string>
+    <string name="cash_pool_finished">已完成</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exported from Figma 5932:346; original path data and transforms preserved. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="36dp" android:height="36dp" android:viewportWidth="36" android:viewportHeight="36" android:tint="@color/resident_control">
+    <group android:scaleY="-1" android:translateY="36">
+        <path android:pathData="M11.2998 32.5996C12.6344 32.5996 13.7002 31.4993 13.7002 30.1738V5.82617C13.7002 4.49445 12.6309 3.40039 11.2998 3.40039C9.96536 3.40051 8.90039 4.50068 8.90039 5.82617V30.1738C8.90039 31.5055 9.96881 32.5995 11.2998 32.5996ZM25.7002 32.5996C27.0347 32.5995 28.0996 31.4993 28.0996 30.1738V5.82617C28.0996 4.49451 27.0312 3.40051 25.7002 3.40039C24.3656 3.40039 23.2998 4.50062 23.2998 5.82617V30.1738C23.2998 31.5056 24.3691 32.5996 25.7002 32.5996Z" android:fillColor="#111111" android:strokeColor="#111111" android:strokeWidth="1.2" />
+    </group>
+</vector>

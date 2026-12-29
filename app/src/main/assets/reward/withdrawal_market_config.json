@@ -1,0 +1,611 @@
+{
+  "_comment": "提现地区配置。localMarkets 只做本地审核；realMarkets 必须匹配代码支持的国家/币种/渠道/路由。真实出款档位继续由 payout/payout_service_config.json 管理。",
+  "_rateComment": "普通地区只做本地审核，不能配置真实提现。fallbackUsdRate 为全局唯一固定汇率（1 USD 对应本币金额），仅修改本文件更新，不联网、不读旧汇率缓存。现有值为 2026-09-10 快照；档位 amount 中的地区固定价直接展示、不乘汇率。姓名由 App 名称提供。",
+  "default": {
+    "currencyCode": "USD",
+    "currencyLocale": "en-US",
+    "fallbackUsdRate": 1.0,
+    "currencySymbol": "$",
+    "currencyDecimals": 2,
+    "paymentChannel": "PayPal",
+    "accountFields": [
+      "email"
+    ]
+  },
+  "localMarkets": [
+    {
+      "country": "MX",
+      "currencyCode": "MXN",
+      "currencyLocale": "es-MX",
+      "fallbackUsdRate": 16.89222114,
+      "currencySymbol": "MX$",
+      "currencyDecimals": 2,
+      "paymentChannel": "Mercado Pago",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "AR",
+      "currencyCode": "ARS",
+      "currencyLocale": "es-AR",
+      "fallbackUsdRate": 1513.77462812,
+      "currencySymbol": "AR$",
+      "currencyDecimals": 2,
+      "paymentChannel": "Mercado Pago",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "CO",
+      "currencyCode": "COP",
+      "currencyLocale": "es-CO",
+      "fallbackUsdRate": 3104.94123373,
+      "currencySymbol": "COL$",
+      "currencyDecimals": 0,
+      "paymentChannel": "Nequi",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "CL",
+      "currencyCode": "CLP",
+      "currencyLocale": "es-CL",
+      "fallbackUsdRate": 927.14656461,
+      "currencySymbol": "CLP$",
+      "currencyDecimals": 0,
+      "paymentChannel": "Mercado Pago",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "PE",
+      "currencyCode": "PEN",
+      "currencyLocale": "es-PE",
+      "fallbackUsdRate": 3.34972479,
+      "currencySymbol": "S/",
+      "currencyDecimals": 2,
+      "paymentChannel": "Yape",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "EC",
+      "currencyCode": "USD",
+      "currencyLocale": "es-EC",
+      "fallbackUsdRate": 1.0,
+      "currencySymbol": "$",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "DO",
+      "currencyCode": "DOP",
+      "currencyLocale": "es-DO",
+      "fallbackUsdRate": 58.76632061,
+      "currencySymbol": "RD$",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "PH",
+      "currencyCode": "PHP",
+      "currencyLocale": "fil-PH",
+      "fallbackUsdRate": 62.52458544,
+      "currencySymbol": "₱",
+      "currencyDecimals": 2,
+      "paymentChannel": "GCash",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "IN",
+      "currencyCode": "INR",
+      "currencyLocale": "hi-IN",
+      "fallbackUsdRate": 95.26903971,
+      "currencySymbol": "₹",
+      "currencyDecimals": 2,
+      "paymentChannel": "Paytm (UPI)",
+      "accountFields": [
+        "upi"
+      ]
+    },
+    {
+      "country": "TH",
+      "currencyCode": "THB",
+      "currencyLocale": "th-TH",
+      "fallbackUsdRate": 32.90451238,
+      "currencySymbol": "฿",
+      "currencyDecimals": 2,
+      "paymentChannel": "TrueMoney",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "VN",
+      "currencyCode": "VND",
+      "currencyLocale": "vi-VN",
+      "fallbackUsdRate": 25927.44009544,
+      "currencySymbol": "₫",
+      "currencyDecimals": 0,
+      "paymentChannel": "MoMo",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "MY",
+      "currencyCode": "MYR",
+      "currencyLocale": "ms-MY",
+      "fallbackUsdRate": 4.06199776,
+      "currencySymbol": "RM",
+      "currencyDecimals": 2,
+      "paymentChannel": "Touch 'n Go",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "PK",
+      "currencyCode": "PKR",
+      "currencyLocale": "ur-PK",
+      "fallbackUsdRate": 277.34476379,
+      "currencySymbol": "₨",
+      "currencyDecimals": 0,
+      "paymentChannel": "JazzCash",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "BD",
+      "currencyCode": "BDT",
+      "currencyLocale": "bn-BD",
+      "fallbackUsdRate": 123.08278472,
+      "currencySymbol": "৳",
+      "currencyDecimals": 0,
+      "paymentChannel": "bKash",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "LK",
+      "currencyCode": "LKR",
+      "currencyLocale": "si-LK",
+      "fallbackUsdRate": 328.56775822,
+      "currencySymbol": "Rs",
+      "currencyDecimals": 0,
+      "paymentChannel": "eZ Cash",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "KH",
+      "currencyCode": "KHR",
+      "currencyLocale": "km-KH",
+      "fallbackUsdRate": 4053.488134,
+      "currencySymbol": "៛",
+      "currencyDecimals": 0,
+      "paymentChannel": "ABA Pay",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "SG",
+      "currencyCode": "SGD",
+      "currencyLocale": "en-SG",
+      "fallbackUsdRate": 1.26405551,
+      "currencySymbol": "S$",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayNow",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "JP",
+      "currencyCode": "JPY",
+      "currencyLocale": "ja-JP",
+      "fallbackUsdRate": 153.41058253,
+      "currencySymbol": "¥",
+      "currencyDecimals": 0,
+      "paymentChannel": "PayPay",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "KR",
+      "currencyCode": "KRW",
+      "currencyLocale": "ko-KR",
+      "fallbackUsdRate": 1337.17586403,
+      "currencySymbol": "₩",
+      "currencyDecimals": 0,
+      "paymentChannel": "KakaoPay",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "HK",
+      "currencyCode": "HKD",
+      "currencyLocale": "zh-HK",
+      "fallbackUsdRate": 7.84131086,
+      "currencySymbol": "HK$",
+      "currencyDecimals": 2,
+      "paymentChannel": "FPS",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "TW",
+      "currencyCode": "TWD",
+      "currencyLocale": "zh-TW",
+      "fallbackUsdRate": 31.52191223,
+      "currencySymbol": "NT$",
+      "currencyDecimals": 0,
+      "paymentChannel": "LINE Pay",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "NG",
+      "currencyCode": "NGN",
+      "currencyLocale": "en-NG",
+      "fallbackUsdRate": 1323.23500616,
+      "currencySymbol": "₦",
+      "currencyDecimals": 0,
+      "paymentChannel": "OPay",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "KE",
+      "currencyCode": "KES",
+      "currencyLocale": "sw-KE",
+      "fallbackUsdRate": 129.43010032,
+      "currencySymbol": "KSh",
+      "currencyDecimals": 0,
+      "paymentChannel": "M-Pesa",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "GH",
+      "currencyCode": "GHS",
+      "currencyLocale": "en-GH",
+      "fallbackUsdRate": 11.43155941,
+      "currencySymbol": "GH₵",
+      "currencyDecimals": 2,
+      "paymentChannel": "MTN MoMo",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "EG",
+      "currencyCode": "EGP",
+      "currencyLocale": "ar-EG",
+      "fallbackUsdRate": 51.19325628,
+      "currencySymbol": "E£",
+      "currencyDecimals": 2,
+      "paymentChannel": "Vodafone Cash",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "ZA",
+      "currencyCode": "ZAR",
+      "currencyLocale": "en-ZA",
+      "fallbackUsdRate": 16.04053772,
+      "currencySymbol": "R",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "TZ",
+      "currencyCode": "TZS",
+      "currencyLocale": "sw-TZ",
+      "fallbackUsdRate": 2640.98037291,
+      "currencySymbol": "TSh",
+      "currencyDecimals": 0,
+      "paymentChannel": "M-Pesa",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "SA",
+      "currencyCode": "SAR",
+      "currencyLocale": "ar-SA",
+      "fallbackUsdRate": 3.75,
+      "currencySymbol": "SR",
+      "currencyDecimals": 2,
+      "paymentChannel": "STC Pay",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "AE",
+      "currencyCode": "AED",
+      "currencyLocale": "ar-AE",
+      "fallbackUsdRate": 3.6725,
+      "currencySymbol": "AED",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "TR",
+      "currencyCode": "TRY",
+      "currencyLocale": "tr-TR",
+      "fallbackUsdRate": 48.49219779,
+      "currencySymbol": "₺",
+      "currencyDecimals": 2,
+      "paymentChannel": "Papara",
+      "accountFields": [
+        "account_id"
+      ]
+    },
+    {
+      "country": "IL",
+      "currencyCode": "ILS",
+      "currencyLocale": "he-IL",
+      "fallbackUsdRate": 3.02244974,
+      "currencySymbol": "₪",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "GB",
+      "currencyCode": "GBP",
+      "currencyLocale": "en-GB",
+      "fallbackUsdRate": 0.7377086,
+      "currencySymbol": "£",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "DE",
+      "currencyCode": "EUR",
+      "currencyLocale": "de-DE",
+      "fallbackUsdRate": 0.85925219,
+      "currencySymbol": "€",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "FR",
+      "currencyCode": "EUR",
+      "currencyLocale": "fr-FR",
+      "fallbackUsdRate": 0.85925219,
+      "currencySymbol": "€",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "ES",
+      "currencyCode": "EUR",
+      "currencyLocale": "es-ES",
+      "fallbackUsdRate": 0.85925219,
+      "currencySymbol": "€",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "IT",
+      "currencyCode": "EUR",
+      "currencyLocale": "it-IT",
+      "fallbackUsdRate": 0.85925219,
+      "currencySymbol": "€",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "PT",
+      "currencyCode": "EUR",
+      "currencyLocale": "pt-PT",
+      "fallbackUsdRate": 0.85925219,
+      "currencySymbol": "€",
+      "currencyDecimals": 2,
+      "paymentChannel": "MB Way",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "NL",
+      "currencyCode": "EUR",
+      "currencyLocale": "nl-NL",
+      "fallbackUsdRate": 0.85925219,
+      "currencySymbol": "€",
+      "currencyDecimals": 2,
+      "paymentChannel": "iDEAL",
+      "accountFields": [
+        "bank_account",
+        "bank_name"
+      ]
+    },
+    {
+      "country": "PL",
+      "currencyCode": "PLN",
+      "currencyLocale": "pl-PL",
+      "fallbackUsdRate": 3.70892422,
+      "currencySymbol": "zł",
+      "currencyDecimals": 2,
+      "paymentChannel": "BLIK",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "RU",
+      "currencyCode": "RUB",
+      "currencyLocale": "ru-RU",
+      "fallbackUsdRate": 84.99559005,
+      "currencySymbol": "₽",
+      "currencyDecimals": 0,
+      "paymentChannel": "Payoneer",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "UA",
+      "currencyCode": "UAH",
+      "currencyLocale": "uk-UA",
+      "fallbackUsdRate": 44.67739846,
+      "currencySymbol": "₴",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "RO",
+      "currencyCode": "RON",
+      "currencyLocale": "ro-RO",
+      "fallbackUsdRate": 4.5138422,
+      "currencySymbol": "lei",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "CZ",
+      "currencyCode": "CZK",
+      "currencyLocale": "cs-CZ",
+      "fallbackUsdRate": 20.85785267,
+      "currencySymbol": "Kč",
+      "currencyDecimals": 0,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "SE",
+      "currencyCode": "SEK",
+      "currencyLocale": "sv-SE",
+      "fallbackUsdRate": 9.58828791,
+      "currencySymbol": "kr",
+      "currencyDecimals": 0,
+      "paymentChannel": "Swish",
+      "accountFields": [
+        "phone"
+      ]
+    },
+    {
+      "country": "AU",
+      "currencyCode": "AUD",
+      "currencyLocale": "en-AU",
+      "fallbackUsdRate": 1.38519011,
+      "currencySymbol": "A$",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "NZ",
+      "currencyCode": "NZD",
+      "currencyLocale": "en-NZ",
+      "fallbackUsdRate": 1.7094538,
+      "currencySymbol": "NZ$",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    },
+    {
+      "country": "CA",
+      "currencyCode": "CAD",
+      "currencyLocale": "en-CA",
+      "fallbackUsdRate": 1.38073771,
+      "currencySymbol": "C$",
+      "currencyDecimals": 2,
+      "paymentChannel": "PayPal",
+      "accountFields": [
+        "email"
+      ]
+    }
+  ],
+  "realMarkets": [
+    {
+      "country": "US",
+      "currencyCode": "USD",
+      "currencyLocale": "en-US",
+      "fallbackUsdRate": 1.0,
+      "currencyDecimals": 2,
+      "paymentChannel": "tremendous",
+      "payoutRoute": "UNITED_STATES"
+    },
+    {
+      "country": "BR",
+      "currencyCode": "BRL",
+      "currencyLocale": "pt-BR",
+      "fallbackUsdRate": 5.16,
+      "currencyDecimals": 2,
+      "paymentChannel": "pix",
+      "payoutRoute": "BRAZIL"
+    },
+    {
+      "country": "ID",
+      "currencyCode": "IDR",
+      "currencyLocale": "id-ID",
+      "fallbackUsdRate": 16000.0,
+      "currencyDecimals": 0,
+      "paymentChannel": "indonesia_wallet",
+      "payoutRoute": "INDONESIA"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reward_coin_balance">Coin Balance</string>
+    <string name="reward_cash_balance">Cash Balance</string>
+    <string name="reward_exchange">Exchange</string>
+    <string name="reward_coin_minimum">Min. %1$s coins</string>
+    <string name="reward_coin_amount">%1$s coins</string>
+    <string name="reward_wallet_history">Reward History</string>
+    <string name="reward_history_rewards">Rewards</string>
+    <string name="reward_history_withdrawals">Withdrawals</string>
+    <string name="reward_history_empty">No rewards yet</string>
+    <string name="withdraw_history_empty">No withdrawals yet</string>
+    <string name="reward_history_checkin">Check-in Reward</string>
+    <string name="reward_history_task">Task Reward</string>
+    <string name="reward_history_watch">Watch Reward</string>
+    <string name="reward_history_chest">Treasure Chest</string>
+    <string name="reward_history_game">Game Reward</string>
+    <string name="reward_history_official">Official Bonus</string>
+    <string name="reward_double_extra">+%1$s</string>
+    <string name="reward_ad_mark">Ad</string>
+    <string name="reward_history_watch_ads">Watch Ads Reward</string>
+    <string name="watch_ads_title">Watch Ads &amp; Earn Cash</string>
+    <string name="watch_ads_subtitle">Watch ads for coins</string>
+    <string name="watch_ads_subtitle_double">Watch ads for coins, chance to double!</string>
+    <string name="watch_ads_completed">Completed</string>
+    <string name="watch_ads_unlocked">REWARD UNLOCKED</string>
+    <string name="watch_ads_earned">Nice! You earned</string>
+    <string name="watch_ads_coins_added">Coins added to your balance</string>
+    <string name="watch_ads_make_double">Make It Double.</string>
+    <string name="watch_ads_double_extra">Watch a video. Get %1$s more coins.</string>
+    <string name="watch_ads_double_to">Double to %1$s coins</string>
+    <string name="watch_ads_keep">Keep my %1$s coins</string>
+    <string name="tasks_pool_participants" translatable="false">CURRENT PARTICIPANTS %1$s</string>
+    <string name="tasks_pool_split" translatable="false">SPLIT TO GET</string>
+    <string name="tasks_pool_join" translatable="false">JOIN NOW TO SPLIT %1$s</string>
+    <string name="reward_pool_title">Cash Prize Pool</string>
+    <string name="reward_pool_subtitle">Watch to share the pool</string>
+    <string name="reward_pool_action">View Pool</string>
+    <string name="reward_spin_title">Bonus Cash Spin</string>
+    <string name="reward_spin_subtitle">Exclusive prizes to unlock</string>
+    <string name="reward_spin_action">View Wheel</string>
+    <string name="reward_spin_time">Time left: %1$s</string>
+    <string name="reward_spin_win_up_to">Win up to %1$s per spin!</string>
+    <string name="reward_spin_daily">Up to %1$s spins per day</string>
+    <string name="reward_spin_get_one">Get 1 Spin</string>
+    <string name="reward_spin_later">Not Now</string>
+    <string name="reward_okspin_title">Play &amp; Earn</string>
+    <string name="reward_okspin_subtitle">Play games to win rewards</string>
+    <string name="reward_okspin_action">Play Now</string>
+    <string name="reward_claim_error">Claim failed. Please try it again.</string>
+    <string name="reward_exchange_insufficient">You need %1$s more coins to exchange.</string>
+    <string name="reward_spin_none">No spins left. Exchange coins for cash to get a spin!</string>
+    <string name="reward_spin_limit">Daily spin limit reached. Try again tomorrow!</string>
+    <string name="reward_activity_unavailable">This activity is currently unavailable.</string>
+    <string name="reward_coin_label">Coins</string>
+    <string name="reward_task_list">Task List</string>
+    <string name="reward_okspin_play_more">Play %1$d more sec to earn %2$s coins.</string>
+    <string name="reward_okspin_continue">Keep playing</string>
+    <string name="reward_okspin_insufficient_time">Play longer to earn a reward.</string>
+    <string name="reward_okspin_daily_limit">Daily reward limit reached.</string>
+    <string name="reward_okspin_link_unavailable">Link unavailable.</string>
+</resources>

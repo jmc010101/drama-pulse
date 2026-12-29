@@ -1,0 +1,716 @@
+{
+  "locale": "pt-BR",
+  "generated_at": "2026-06-27T11:21:55+08:00",
+  "source": {
+    "default_snapshot": {
+      "base_url": "https://reel-dev.skylink-gateway.com/api",
+      "list_path": "/client/dramas?offset={offset}&limit={limit}&first_ep=true",
+      "detail_path": "/client/dramas/{id}"
+    },
+    "api_pt_br_usable_count": 62,
+    "generated_count": 78
+  },
+  "drama_count": 140,
+  "dramas": {
+    "79978ab6-353c-4095-a000-b62c3777b735": {
+      "title": "Meu Deus, Meu Cogumelo é um Lorde Demônio",
+      "description": "Uma aluna brilhante invoca um cogumelo inútil, mas ele é o terrível Lorde do Abismo. Eles fazem um acordo: poder divino para ela, vingança brutal contra seus inimigos.",
+      "source": "api_pt-BR"
+    },
+    "3743277f-727b-4d94-a643-e15e114651a9": {
+      "title": "O Deus Mecha Conquista Guerreiras",
+      "description": "Quando monstros invadem a Terra, um excluído da cidade baixa é traído. Ao despertar seu poder SSS, cria laços com mecha-girls de elite e forma o esquadrão mais forte.",
+      "source": "api_pt-BR"
+    },
+    "17ac4d15-bc09-43d9-9519-61cda0822a0a": {
+      "title": "Pesquei uma Noiva Ancestral",
+      "description": "O dilúvio apocalíptico cobre o mundo e todos despertam um sistema de pesca. Traído, ele navega sozinho e pesca um caixão antigo, de onde uma voz o chama de marido.",
+      "source": "api_pt-BR"
+    },
+    "9b2598b3-fc86-4b4f-936c-27db0e32db5f": {
+      "title": "Eu Sou o Rei Tigre",
+      "description": "Ele é um tigre que parece gatinho e vira piada entre os seus. Mas cada fera que devora o faz evoluir, de motivo de riso a monstro mítico temido pelos deuses.",
+      "source": "api_pt-BR"
+    },
+    "ff6ab279-3011-4d8a-bb2f-2fee53da6432": {
+      "title": "Amaldiçoado a Morrer? Vou Desafiar o Destino",
+      "description": "Nascido com maldição de morte jovem, ele se recusa a aceitar. Com artes proibidas, resolve mistérios paranormais e mergulha num submundo de mulheres fatais e facções perigosas.",
+      "source": "api_pt-BR"
+    },
+    "5e743a93-5622-4d66-abbb-bb1b3dc05cc2": {
+      "title": "Todos Saúdem o Rei dos Ossos",
+      "description": "Um jovem invoca um dragão lendário, mas é forçado a trocá-lo pelo esqueleto fraco do meio-irmão. Sua raiva desperta um poder proibido que transforma o esqueleto em rei.",
+      "source": "api_pt-BR"
+    },
+    "5360bac3-6e36-4956-a068-5144a44cc030": {
+      "title": "Renasci Zumbi e Devoro Tudo",
+      "description": "Traído e jogado numa horda zumbi, ele morre e renasce como um morto-vivo poderoso. Com um sistema de devorar infinito, evolui rápido e caça traidores.",
+      "source": "api_pt-BR"
+    },
+    "7e050aad-8b0e-40e6-a3e2-51cf04be2dc1": {
+      "title": "Regra Um: Não Fale com Ela",
+      "description": "Sejak cuidar da namorada do amigo, suas memórias falham e pessoas somem. Ele já não sabe se ela é uma garota a proteger ou o próprio horror.",
+      "source": "api_pt-BR"
+    },
+    "3598217e-30c5-4f7d-bd9f-524f4b2a6fad": {
+      "title": "Galinha? Não, Sou a Fênix",
+      "description": "Num mundo de domadores, renasce como um pintinho rejeitado por uma treinadora de elite. Mas sua linhagem fênix e um sistema de evolução o ligam a uma domadora excluída.",
+      "source": "api_pt-BR"
+    },
+    "1e40005d-b18b-47ff-bdcc-126f55617e65": {
+      "title": "Quer me Sugar? Vá Sofrer na Rua",
+      "description": "O marido fraco leva a família parasita para casa, drenando suas economias e ferindo sua filha. No limite, ela vende a casa em segredo, os prende em dívidas e foge com a filha e a fortuna.",
+      "source": "api_pt-BR"
+    },
+    "32b52a5b-3e1f-49bc-a2ea-d5b18cea5686": {
+      "title": "Sistema do Apocalipse: Meu Harém",
+      "description": "Quando o apocalipse chega, ele desperta um sistema estranho: para sobreviver, deve reconstruir uma seita de cultivo duplo e recrutar beldades como discípulas. Assim nasce seu harém pós-apocalíptico.",
+      "source": "api_pt-BR"
+    },
+    "c36e5e32-0942-4cb9-a72a-84824d3e909c": {
+      "title": "De Preguiçoso Número 1 a Senhor Dragão",
+      "description": "Um funcionário preguiçoso renasce como uma carpa inútil no fundo do mundo dos monstros. Com sistema de devorar e sorte absurda, vira de peixe lixo a senhor dragão.",
+      "source": "api_pt-BR"
+    },
+    "052df665-8951-4721-ba57-fb94e0d1905d": {
+      "title": "De Lixo a Deus: Minha Namorada de Contrato",
+      "description": "Num mundo devastado por monstros, ele desperta o pior talento de domador e é abandonado. Só sua namorada aceita contrato com ele, sem saber que já ativou um sistema divino.",
+      "source": "api_pt-BR"
+    },
+    "1d254fff-d494-4226-b9fa-ba5abe3c8bef": {
+      "title": "Eu Reino com uma Tigela de Mingau",
+      "description": "Um homem vai parar em outro mundo e ganha um sistema de mingau simples ilimitado. Em meio à fome, essa comida comum e barata se torna o recurso mais precioso. Como ele usará esse poder para sobreviver e mudar seu destino?",
+      "source": "api_pt-BR"
+    },
+    "e91bb1e4-b994-43d1-9700-db1b33115f44": {
+      "title": "O jogo de troca de marido",
+      "description": "Quando Lyra finge amnésia para testar seu marido Marcus, ele implacavelmente a entrega a seu irmão, Ethan, alegando que ele é seu verdadeiro esposo. Lyra então descobre a vida dupla de sete anos de S&M e infidelidade de Marcus com sua melhor amiga. Preso entre um marido falso com um coração verdadeiro e um marido verdadeiro com uma alma falsa, a distorcida “Troca de Marido” começa.",
+      "source": "generated"
+    },
+    "9829d66a-1004-4ca9-a74e-fe08a4ffe7db": {
+      "title": "Atraia-o para cair",
+      "description": "Reunidos em um banquete de aniversário, Oliver Jones descobre que o tio de sua falsa namorada, Simon Watson, é seu amor de juventude. Dividido entre a pretendente apaixonada Nina Watson e seu tio obsessivo e dominador, ele cai em um dilema. Desafiando tabus e algemas seculares, o homem dominante persegue o amor ferozmente, revelando um emocionante triângulo amoroso proibido.",
+      "source": "generated"
+    },
+    "4860f29d-17d4-4ef2-8c79-e668aa3a32e4": {
+      "title": "Segredos sob a saia",
+      "description": "Leah, a herdeira há muito perdida que sobreviveu à vida nas ruas, volta para casa apenas para ser vendida para se casar. No dia de seu casamento, seu noivo e sua irmã falsa a traem – e sua própria família permite que ela seja humilhada publicamente. No momento em que toda a esperança está perdida, Zara, a magnata implacável e madrasta gelada de Leo, intervém para reivindicá-la.",
+      "source": "generated"
+    },
+    "b8fea585-59b2-4ed2-944d-225a5ef28378": {
+      "title": "Apelidado de Tchau, Vida Passada, Sou um DRAGÃO",
+      "description": "Um menino reencarna como um ovo de dragão não eclodido. Uma beleza suave do campus o contrata contra todas as probabilidades. Ela dorme com ele, até toma banho com ele. Ela sabe que ele é o último dragão antigo. Ela viveu antes: ela escolheu as artes marciais, sua fera era fraca, ela morreu em uma maré de feras. Desta vez ela escolhe o caminho da besta. Mas será que um ovo e uma menina podem reescrever o destino?",
+      "source": "generated"
+    },
+    "071c38bc-4531-4dea-ab3c-f9ccbb56bd2a": {
+      "title": "Querido, você está tão molhado",
+      "description": "A nerd Alicia esconde uma paixão pelo melhor amigo de seu irmão, Julian, o capitão do basquete que todos adoram. Ela mal consegue dizer oi, até que uma transformação repentina e ousada a torna ousada. E Julian não recua. Em vez disso, escovando a orelha antes de morder os lábios: “Gatinha, me diga quem você é?” O jogo de \"Pegue-me se puder\" fica totalmente fora de controle.",
+      "source": "generated"
+    },
+    "338a8a18-3d63-4445-9a52-bb8f613ea873": {
+      "title": "Até que a Verdade nos Separe",
+      "description": "O casamento relâmpago entre um CEO e uma barista vira caos com planos ocultos, ex ciumenta e segredo familiar. O amor deles precisa sobreviver a mentiras capazes de destruir tudo.",
+      "source": "api_pt-BR"
+    },
+    "7d69ef1f-0203-4e63-9bf9-9fb7781359e2": {
+      "title": "A Babá Ex-Presidiária e o Pai Bilionário",
+      "description": "Recém-saída da prisão, Grace vira babá da filha de um bilionário frio. Aos poucos conquista Alex Hill, mas seu segredo sombrio pode destruir a família que começa a acolhê-la.",
+      "source": "api_pt-BR"
+    },
+    "95776808-aa7c-4f52-b9bc-af3654737555": {
+      "title": "A Executiva que Virou Tirana",
+      "description": "Uma funcionária exausta acorda como uma imperatriz tirana à beira da queda. Cercada por inimigos e segredos antigos, ela luta, faz aliados e cria uma nova ordem sem saber se ainda resta algo de quem foi.",
+      "source": "api_pt-BR"
+    },
+    "394d29f3-764e-4070-aef2-971cc039632d": {
+      "title": "As Ex que Eu Queimei Voltaram",
+      "description": "Ele zera o RPG romântico mais difícil e acaba preso nele como escolhido de sua nação. Lá dentro, oito ex que ele feriu querem vingança, e cada escolha pode destruir um coração.",
+      "source": "api_pt-BR"
+    },
+    "79df8381-d272-47dd-abe9-e39a69db6774": {
+      "title": "Roubei o Ódio Delas, Agora me Amam",
+      "description": "Uma garota vira vilã num mundo de feras. Para sobreviver, precisa conquistar seis comandantes que a odeiam, mas sua fuga vira um jogo perigoso de paixão e posse.",
+      "source": "api_pt-BR"
+    },
+    "a01536bc-a070-4aaf-b29b-1bbd9f97ce88": {
+      "title": "Ops! Minha Linhagem é Divina",
+      "description": "Num mundo onde todos despertam o poder dos ancestrais, ele escolhe uma linhagem lendária logo no começo. Quando pensam que ele chegou ao limite, seu segundo e terceiro despertares estão por vir.",
+      "source": "api_pt-BR"
+    },
+    "ca7cc394-0364-4238-a95d-d5c6d4e2c5bc": {
+      "title": "Uma Avaliação Condenou o Mundo",
+      "description": "Depois de três séculos sem fazer nada, um cultivador ativa um estranho sistema de avaliações durante um ataque demoníaco. Seus comentários fortalecem armas e pílulas, mas também quebram um selo antigo.",
+      "source": "api_pt-BR"
+    },
+    "3414c558-652d-480f-b6d4-1d0a069702f2": {
+      "title": "Meu Deus! Tenho Ataque 10x",
+      "description": "No lançamento de um jogo global, um novato ganha uma habilidade rara: ataque dez vezes mais rápido. Ele sobe rápido demais, conquista prêmios absurdos e chama a atenção de guildas poderosas.",
+      "source": "api_pt-BR"
+    },
+    "e4b6dbb0-8cc8-4386-86f1-f8c910106a0a": {
+      "title": "Meu Time de Futebol é um Harém",
+      "description": "Um time antes ridicularizado agora tem onze mulheres superpoderosas. Elas avançam para a Copa, quebram recordes e fazem o mundo engolir cada risada.",
+      "source": "api_pt-BR"
+    },
+    "42a5e751-9434-48fa-918e-7d75296773f7": {
+      "title": "Minha Imperatriz Planta Despertou",
+      "description": "Um casamento arranjado o prende a uma imperatriz em coma. Seu sistema o fortalece com proximidade, enquanto ela ouve seus pensamentos e se prepara para um despertar que mudará tudo.",
+      "source": "api_pt-BR"
+    },
+    "af1ebcf3-593e-4aab-8a9d-a07389126e4c": {
+      "title": "Sua Classe é... Imperador?",
+      "description": "Num mundo onde a classe define o destino, um jovem nobre já parecia destinado à grandeza. No despertar, porém, ele libera uma classe inédita: Imperador.",
+      "source": "api_pt-BR"
+    },
+    "805a3f90-f1a9-403d-9cb6-5d6fa012eb43": {
+      "title": "Olá, Meu Império Monstro",
+      "description": "Expulso pela família, ele abre um mercado com monstros de nível S como funcionários. De lanches a armas, sua loja vira um império capaz de enfrentar terrores cósmicos.",
+      "source": "api_pt-BR"
+    },
+    "7773add4-c82a-4cb0-bbfc-6324930807e1": {
+      "title": "Quem Matou a Herdeira?",
+      "description": "Uma herdeira precisa escolher entre quatro pretendentes para garantir sua fortuna. No baile, ela morre e acorda de novo, com poucas chances para descobrir o assassino.",
+      "source": "api_pt-BR"
+    },
+    "f4864c3f-4ffe-4c4f-bd23-e7b215febfc6": {
+      "title": "Quando os Guardiões Sumiram",
+      "description": "Uma organização secreta que protegia o mundo some da noite para o dia. Com o caos à solta, uma transmissão global revela memórias de um homem e quem sempre segurou a escuridão.",
+      "source": "api_pt-BR"
+    },
+    "f3a48076-8c5f-4a5d-8a50-a748113c13ee": {
+      "title": "O que Tem Hoje? Zumbis!",
+      "description": "Banido como inútil, ele abre um restaurante do submundo com um sistema estranho. Seus pratos salvam bases ou drenam fortunas, mas o cardápio esconde uma ambição sombria.",
+      "source": "api_pt-BR"
+    },
+    "b408a53b-8ccf-4e0d-8104-8f88fa45f3c2": {
+      "title": "Peraí! Tenho Sete Esposas?",
+      "description": "Único herdeiro de uma seita oculta, ele desce a montanha para encontrar sete mestras lendárias. Na cidade, cura, pune vilões e cria sua lenda, até antigos inimigos voltarem.",
+      "source": "api_pt-BR"
+    },
+    "23a67a8d-0f96-466b-b80b-8c1b9f2ba320": {
+      "title": "Liberto! O Deus Demônio em Mim",
+      "description": "Em outro mundo, ele finge ser vilão para despertar o antigo Deus Demônio selado em si. Quando seu poder sombrio é revelado, para de se esconder e salva o mundo à força.",
+      "source": "api_pt-BR"
+    },
+    "5f98f655-3227-4bb1-93a8-78df813564b6": {
+      "title": "De Mecha Lixo a SSS",
+      "description": "Traído por ter baixo talento de combate, ele ganha um sistema capaz de elevar qualquer mecha-girl quebrada ao nível SSS. Salva uma unidade moribunda e começa sua vingança.",
+      "source": "api_pt-BR"
+    },
+    "10f29d0e-ff18-4237-b150-dc699a45d74b": {
+      "title": "Os Mortos Navegam por Vingança",
+      "description": "Traído e sacrificado no fundo do mar, ele renasce com um poder do além. Liderando uma tripulação de mortos, caça traidores e parte rumo a um reino perdido.",
+      "source": "api_pt-BR"
+    },
+    "ff131caa-3829-474f-9592-5d6fefbcd3b9": {
+      "title": "O Espadachim Cego que Eles Temem",
+      "description": "Ele desperta como um espadachim cego num mundo parecido com a Terra. Quando um sistema de recompensas é transmitido ao mundo, torna-se o escolhido que enxerga o invisível.",
+      "source": "api_pt-BR"
+    },
+    "b0098031-35d9-4ee2-bcda-6ff678bcdb85": {
+      "title": "Seduza a Rainha Demônio ou Morra",
+      "description": "Quando as assombrações no campus começam, um jovem renascido recebe uma missão mortal do sistema. Entre espíritos, exorcistas e um destino sangrento, o amor pode ser sua arma.",
+      "source": "api_pt-BR"
+    },
+    "cbc11b02-8d3e-4a1a-b89f-86b0b3182925": {
+      "title": "Renasci Escravo, Subi Como Rei",
+      "description": "Um entregador acorda num mundo de névoa onde homens são raros e fracos. Vendido por um plano de herdeiros, libera um sistema que transforma laços em poder.",
+      "source": "api_pt-BR"
+    },
+    "37662c87-590f-44ab-9ce1-1391c6136871": {
+      "title": "Meus Adereços de Filme São Armas",
+      "description": "Ele dizia criar adereços de cinema, mas suas invenções lançam satélites e mudam guerras. Para salvar a mulher que ama, seus efeitos especiais começam a abalar o mundo.",
+      "source": "api_pt-BR"
+    },
+    "3a676c43-f7cc-40dd-9f47-3c74adb9a6d5": {
+      "title": "Os Encontros da Mamãe me Fizeram Milionário",
+      "description": "Ela nunca imaginou que a mãe usaria suas fotos para namoros online. Quando homens bonitos aparecem, um sistema torna reais as mentiras da mãe sempre que ela concorda.",
+      "source": "api_pt-BR"
+    },
+    "4bb76028-af8d-420e-93a4-fd40d8beffd3": {
+      "title": "Modo Deus no Apocalipse",
+      "description": "No apocalipse, um rejeitado traído desperta um sistema que o fortalece a cada morte. Ao erguer um refúgio, descobre que a queda do mundo esconde algo maior que vingança.",
+      "source": "api_pt-BR"
+    },
+    "ee520ef9-ee50-4e93-8c9a-8d6771ae7078": {
+      "title": "Minha Secretária é uma Deusa",
+      "description": "Um sistema quebrado lhe dá uma missão absurda: recrutar pesadelos como secretárias. Ele cria um império entre dois mundos, mas quando uma deusa se recusa a sair, quem manda de verdade?",
+      "source": "api_pt-BR"
+    },
+    "7a39b4aa-0d6a-4a71-8b44-d5e081dcf34b": {
+      "title": "Meus Pets Viraram Deusas",
+      "description": "Riem de sua classe inútil, até seu gato de rua e sua raposa ferida virarem uma deusa do raio e uma sedutora de nove caudas. Cada fera lendária que toca vira uma beleza divina.",
+      "source": "api_pt-BR"
+    },
+    "67d34d9e-7f92-44c5-8b54-6ee485a980f7": {
+      "title": "Eu? Imperatriz do Império?",
+      "description": "Lançada num reino sci-fi brutal, ela desperta um sistema supremo e poder mental absoluto. Ao derrotar rivais, toma o trono e conduz o império ao mar de estrelas.",
+      "source": "api_pt-BR"
+    },
+    "02d929d7-f23e-4e0c-9ca8-2328b76439a4": {
+      "title": "Lenda Nível 1, Doce Caos",
+      "description": "Preso no nível 1, ganha um sistema invencível que só funciona na vila inicial. Com blefes e equipamentos divinos, faz seu grupo acreditar que ele é um mestre supremo.",
+      "source": "api_pt-BR"
+    },
+    "cb3c2814-7550-4dce-b3da-aab2e775379c": {
+      "title": "Cozinha, Mate os Deuses",
+      "description": "Num mundo tomado por feras, um cozinheiro desperta o Sistema Gourmet e abre uma banca na Zona Proibida. Seus pratos curam, domam monstros e o transformam em guardião nacional.",
+      "source": "api_pt-BR"
+    },
+    "cb34cd75-fa48-4cb0-a8c1-491cfdad7ae4": {
+      "title": "Me Insultou? Esse é Meu Poder",
+      "description": "Numa escola de poderes, um aluno sem talento ganha pontos sempre que recebe ódio. Para comprar itens divinos, provoca todo mundo, mesmo ferindo sua amiga de infância.",
+      "source": "api_pt-BR"
+    },
+    "a16a2453-20e0-4807-9c6c-ef24fb395a11": {
+      "title": "Casei com 4 Reis Demônio",
+      "description": "Ela acorda como a irmã júnior mais odiada, com quatro futuros maridos querendo matá-la. Com dinheiro, coragem e zero vergonha, transforma homens perigosos em seu harém divino.",
+      "source": "api_pt-BR"
+    },
+    "815de0d3-e676-411c-972b-1df7ef47a7a4": {
+      "title": "Deusas me Deixam Imparável",
+      "description": "Um vírus mortal derruba a civilização e uma universidade cai nas mãos de um tirano. Traído e quase morto, ele desperta um sistema que liga mulheres poderosas a ele, entre salvação e domínio.",
+      "source": "api_pt-BR"
+    },
+    "4ddf8055-c8b7-4c19-8a44-59b51eb918c3": {
+      "title": "Alimente as Feras ou Morra Gordo",
+      "description": "Ela acorda no inferno como uma vilã obesa. O sistema promete um novo rosto se conquistar feras S, mas os monstros domados por comida e desejo se recusam a deixá-la ir.",
+      "source": "api_pt-BR"
+    },
+    "8ac6227b-7560-4c30-8085-eeff37ba55ce": {
+      "title": "Me Largou? Agora Salvo a Bela",
+      "description": "Traído e morto, ele renasce antes do apocalipse. Com uma casa segura e suprimentos infinitos, salva a garota que um dia deu a vida por ele e constrói sua fortaleza enquanto busca a verdade sobre o vírus.",
+      "source": "api_pt-BR"
+    },
+    "ae60aeb9-0f94-45c8-9fa4-2c598a4d501d": {
+      "title": "Alimente a Bela, Salve o Mundo",
+      "description": "Meteoros derrubam o mundo, mas ele ganha um sistema que multiplica por cem tudo que uma bela usa de seus suprimentos. Assim constrói a última grande tribo do deserto.",
+      "source": "api_pt-BR"
+    },
+    "79a961ea-3239-42ce-bafc-5c1d56d15c69": {
+      "title": "Me Largaram, Agora Uso Armas Divinas",
+      "description": "Chamado de fracasso no despertar, é traído pela família e pela noiva gananciosa. Ao ser descartado, libera uma arma mítica e passa a caçar feras por moedas e equipamentos divinos.",
+      "source": "api_pt-BR"
+    },
+    "2d4213e1-2015-45b9-bab5-c6ec89be6408": {
+      "title": "Apocalipse: Minha Fortaleza Mecha",
+      "description": "No apocalipse, um soldado ativa um sistema de bunker com maçarico e colheitadeira hackeada. Entre zumbis e fome, ergue uma fazenda blindada que vira fortaleza mecha.",
+      "source": "api_pt-BR"
+    },
+    "d034a330-8fd9-468c-9b4b-be2ae9b2e1ba": {
+      "title": "Entregador, Mas Sou o Deus da Guerra",
+      "description": "Na era da graça divina, um entregador assassinado revive com poder de Deus da Guerra SSS. Como guarda-costas de uma empresária, luta para trazer sua irmã roubada de volta.",
+      "source": "api_pt-BR"
+    },
+    "616fa305-ab10-47a7-aa53-74deb11fe04a": {
+      "title": "Traída, Renasci para Vingar",
+      "description": "Traído e morto pela ex, renasce dias antes do apocalipse. Para salvar a irmã, vira um espírito vingativo que domina monstros e reescreve as regras do fim do mundo.",
+      "source": "api_pt-BR"
+    },
+    "8c5ce1c0-a03e-44f2-9503-54a621e0daf1": {
+      "title": "Apocalipse e a Rainha dos Pesadelos",
+      "description": "Para um recluso, o terror começa quando a Rainha dos Pesadelos sai da tela do jogo. Um poder absurdo a faz obedecer, mas a realidade começa a rachar.",
+      "source": "api_pt-BR"
+    },
+    "14ee9a81-a3c0-44e3-b00f-d13b4f4714c1": {
+      "title": "6 Assassinos, 1 Mente, Sem Fuga",
+      "description": "Ela acorda num jogo mortal e precisa prender seis assassinos para sobreviver. Eles sentem seu medo, raiva e desejo, e a obsessão deles vira a armadilha real.",
+      "source": "api_pt-BR"
+    },
+    "5be3882d-c218-4f84-8b88-e1e934801b89": {
+      "title": "(Apelidado) Apocalypse Chef Rise to Power",
+      "description": "Depois de acordar em um mundo em ruínas como um zumbi de classe mais baixa, um ex-humano ganha um sistema alimentar e abre um restaurante. Sua comida faz mais do que saciar a fome. Atrai seguidores, ganha poder e começa a mudar o que significa estar vivo. À medida que os aliados se reúnem e os inimigos se aproximam, ele começa a perseguir um objetivo que pode mudar o destino de ambos...",
+      "source": "generated"
+    },
+    "4d10d326-00cb-441e-aa19-ed200f77fce6": {
+      "title": "Condenado? Minha Família é Dona do Inferno",
+      "description": "Puxado para um jogo de terror mortal, um humano rank F parece condenado. Mas os chefes se ajoelham: seu pai é o Rei do Inferno e sua mãe, a Rainha Zumbi.",
+      "source": "api_pt-BR"
+    },
+    "51cde4ff-54da-4aca-a0f2-1f538c09f6c4": {
+      "title": "Morri Uma Vez? Agora Namoro Fantasmas",
+      "description": "Uma universitária morre por virar a noite e acorda como aprendiz de caçadora espiritual. Presa numa escola assombrada, precisa voltar para casa antes que o estranho a engula.",
+      "source": "api_pt-BR"
+    },
+    "4ea301be-e0d7-42bb-b1f6-71e3fdcdf807": {
+      "title": "Cortei Laços e Ganhei uma Rainha Dragão",
+      "description": "Em outro mundo, ele corta laços com a garota que o usou por três anos. Num mercado sombrio, faz contrato com uma Dama Dragão de olhos prateados e começa sua ascensão.",
+      "source": "api_pt-BR"
+    },
+    "54a23881-f9f8-4a9b-8a7a-47b293cc5473": {
+      "title": "Lua de Sangue, Herói Quebrado",
+      "description": "Depois do Horror da Lua de Sangue, ninguém é quem parece. Um viajante que só queria sobreviver acaba escolhendo ser guardião, mesmo que virar herói cobre tudo dele.",
+      "source": "api_pt-BR"
+    },
+    "2e69e3b9-8151-4def-b1d4-3e69c72becde": {
+      "title": "Apocalipse e Meu Harém Mortal",
+      "description": "Traído, morto e renascido com um sistema que o recompensa por reunir criadas. Ergue uma fortaleza, caça traidores e desafia o verdadeiro senhor do apocalipse.",
+      "source": "api_pt-BR"
+    },
+    "3b2a7f18-8e57-4c1f-95a8-11840c3e095d": {
+      "title": "Alquimista no Apocalipse",
+      "description": "Traído e deixado aos zumbis, cai num reino imortal proibido e domina a alquimia antiga. Ao voltar ao apocalipse, se vinga com pílulas divinas, mas seu segredo ameaça dois mundos.",
+      "source": "api_pt-BR"
+    },
+    "db3d8655-5b26-4f48-be29-91b4e41d7ea8": {
+      "title": "(Dublado) Reivindicado pelo Padrinho",
+      "description": "Anne achava que seu romance com o herdeiro da máfia Jimmy era um novo começo – até a noite em que ela planejou dar tudo a ele, apenas para encontrar Adrian em sua cama. Implacável, poderoso. Durante a noite, seu mundo se despedaçou. Em uma festa no dia seguinte, a verdade bate forte: ela dormiu com o homem que governa o submundo – e o pai de seu namorado.",
+      "source": "generated"
+    },
+    "d35850cc-318f-460c-86bd-ee3ef8c03f8b": {
+      "title": "(Dublado) O Porrete de Ouro Me Escolheu!",
+      "description": "Minha alma ficou presa no Vazio Abissal, então o Rei Macaco rosnou da escuridão. Nosso plano? Encontre o Porrete Dourado e pegue emprestado o poder do Grande Sábio. Quando liberei essa força, os caçadores sobrenaturais bateram à minha porta. Agora sou estagiário deles, e o porrete está no cofre deles. Mas libertarei uma lenda... ou libertarei o inferno?",
+      "source": "generated"
+    },
+    "0aee7095-d663-4d1f-8af0-99b4a2836db1": {
+      "title": "(Dublado) Level Up: O Cajado Mítico",
+      "description": "Publicamente humilhado e posto de lado pela noiva, este homem desperta um artefato supremo, o Porrete de Ouro. À medida que sobe ao poder, ele revela uma verdade maior: o homem que ela escolheu é um impostor e ele é o verdadeiro herdeiro destinado a governar. Agora, aquele que o desprezou se ajoelhará diante do imperador que ela traiu.",
+      "source": "generated"
+    },
+    "363940c3-7ffd-45ca-8067-cedf5a5fb1b9": {
+      "title": "(Apelidado) Beast Tamer: De volta à origem",
+      "description": "Expulso como filho ilegítimo, Lin Mo desperta um raro dom de domesticação de feras com todos os atributos, mas é pobre demais para se relacionar até mesmo com a fera espiritual mais fraca. Ridecido por sua escola e traído por seu meio-irmão e namorada, ele desbloqueia um sistema poderoso e transforma uma humilde lagarta no poderoso Void Azure Dragon.",
+      "source": "generated"
+    },
+    "7751b4e5-21fb-42a2-a897-3026dea473c8": {
+      "title": "(dublado) Cinzas do Dragão",
+      "description": "Uma figura lendária do submundo é libertada da prisão, deixando para trás seu passado violento. Ele troca o poder pela paz, dirigindo caminhões, construindo uma vida tranquila com sua esposa. Um dia, um valentão rico o ataca. Seus antigos irmãos correm em seu auxílio, prontos para reacender velhas guerras. Mas ele apenas sorri e vai embora. O gangster se foi. Ou assim eles pensam.",
+      "source": "generated"
+    },
+    "a6800b34-dd34-4d2c-81cd-5e7f0296c1b6": {
+      "title": "Minha adorável esposa é uma figurão",
+      "description": "My Lovely Wife is Big Shot - Uma herdeira fugitiva secreta e um bilionário disfarçado de sem-teto se encontram em um casamento turbulento de identidades trocadas, esquemas ultrajantes e um caos risonho, enquanto lutam contra ex-namorados sedentos de poder e descobrem verdades chocantes - um acidente de cada vez.",
+      "source": "generated"
+    },
+    "b3e4a9f4-eb81-454e-99d5-45cb76bd3bce": {
+      "title": "A Herdeira Mascarada (DUBLADO)",
+      "description": "A rica herdeira Yasmine Lambert planeja ficar noiva de seu amante, Jasper Lynn. No entanto, por ter escondido a sua verdadeira identidade da família dele, ela enfrenta o desprezo deles, pois desprezam a pobreza e admiram a riqueza. No banquete de noivado, Lara Lambert finge ser a rica herdeira, assumindo o crédito pelas realizações de Yasmine e ganhando o favor e a aprovação de toda a família Lynn.",
+      "source": "generated"
+    },
+    "8944c449-6113-4cdd-9975-1a5886cc7cd7": {
+      "title": "Volte para você",
+      "description": "Depois de ser assassinada por seu ex-marido Ricky, Shannon renasceu há 10 anos para iniciar sua vingança por Ricky e um amor de segunda chance com Johnny Wonder.",
+      "source": "generated"
+    },
+    "03a5e024-04a9-405b-92ed-718c0fcea561": {
+      "title": "Amor nas sombras",
+      "description": "Sophie concorda em se casar com um estranho para salvar sua família, acreditando que ele é apenas um empresário quieto e ausente. Mas seu mundo vira de cabeça para baixo quando ela descobre que seu marido é Robert Kensington, um poderoso CEO com uma reputação perigosa e uma família disposta a traí-lo pelo controle de sua empresa. Envolvida em explosivas batalhas de diretoria e segredos de família chocantes, Sophie se encontra em um mundo onde o amor e a sobrevivência são tudo menos garantidos.",
+      "source": "generated"
+    },
+    "7e17ab26-c00c-469f-800f-fb3186f348fb": {
+      "title": "Pare de me chamar de mis",
+      "description": "Uma herdeira privilegiada deve navegar em um jogo distorcido de poder, traição e amor proibido quando seu ex-guarda-costas, agora seu mestre, surge para reivindicar o controle sobre sua vida – e seu coração.",
+      "source": "generated"
+    },
+    "af138d4e-4dd0-4166-8ddb-737082c2978e": {
+      "title": "Como se divorciar de um bilionário",
+      "description": "Uma advogada é inesperadamente contratada por seu ex-marido bilionário para ser sua advogada de divórcio. Em meio a uma série de mal-entendidos, eles redescobrem seus sentimentos um pelo outro.",
+      "source": "generated"
+    },
+    "68fd45af-3a5a-4896-b33a-3e742c6c4c47": {
+      "title": "Desejo a você um Feliz Natal",
+      "description": "Philip volta para casa no Natal para comemorar com sua esposa, Caroline, e sua família, que não tem ideia de que ele é na verdade o presidente do Grupo Wharton e o investidor por trás da Ravenham Auto Plant. Enquanto sua família zomba dele e o menospreza, Caroline começa a duvidar do homem que ama. Quando a pressão atinge o pico num jantar em família, Philip finalmente revela a sua verdadeira identidade, forçando todos a confrontar os seus preconceitos, arrependimentos e a frágil confiança que está no centro do seu casamento.",
+      "source": "generated"
+    },
+    "6ade8b8e-a098-49ca-a394-e2ab811a33c1": {
+      "title": "Seqüestrado pelo Diabo",
+      "description": "No filme Seqüestrado pelo Diabo, quando um cruel traficante de armas sequestra uma noiva depois que seu noivo falha no teste de amor em um jogo mortal de roleta russa, ela se vê dividida entre seus princípios morais e sua crescente atração pelo homem perigoso que não vai parar até torná-la sua.",
+      "source": "generated"
+    },
+    "6278dc3b-576e-460c-9e32-063b7144245f": {
+      "title": "Diga-me para não te amar",
+      "description": "Brie é filha de um servo que trabalha para a família de Teddy. Ela cresceu morando na casa de sua mãe e desenvolveu sentimentos mútuos pelo jovem mestre, Teddy. Assim que atingiram a maioridade, Teddy começou a perseguir Brie apaixonadamente.",
+      "source": "generated"
+    },
+    "4b755cef-867e-418e-ab4e-1657eed2d829": {
+      "title": "Droga, o duque pegou a garota errada",
+      "description": "Depois de uma noite apaixonada, Ava fica surpresa ao saber que Edmund é o novo CEO, tornando-a sua secretária. Ela está presa, guardando o segredo deles. Enquanto isso, sua amiga Chloe manipula Edmund fazendo-o acreditar que ela é sua mulher misteriosa, garantindo um lugar em sua mansão. As tentativas de Chloe de seduzir Edmund e sabotar Ava apenas fortalecem o vínculo entre eles, levando Ava a descobrir sua verdadeira identidade como herdeira de um hotel. Com a verdade exposta, Edmund e Ava encontram seu final feliz.",
+      "source": "generated"
+    },
+    "ccc8b9fe-e4fe-4872-ab0f-9b52dac29d88": {
+      "title": "7 dias trancados com um garoto de programa",
+      "description": "Depois de ser traída pelo ex-namorado, Ellie foi a um bar e confundiu o bilionário Philip Wesley com um callboy. Os dois foram algemados por engano, então foram forçados a morar juntos por uma semana e gradualmente se apaixonaram.",
+      "source": "generated"
+    },
+    "765c5c2d-328a-40b6-8a2f-0d5d7785fd6e": {
+      "title": "Porque você nunca foi meu",
+      "description": "Quando a mãe de Jade adoece, Jade finge trair Dexter para evitar sobrecarregar Bruce, que estava planejando propor casamento. Com o coração partido, Bruce termina com ela. Para se vingar, Bruce abre seu próprio negócio com a ajuda de sua família. Cinco anos depois, como CEO do Grupo Morgan, ele contrata Jade, iniciando assim uma história de amor de tormento mútuo que tocaria corações.",
+      "source": "generated"
+    },
+    "74243ee5-e077-40e4-8ba2-a31782716c98": {
+      "title": "Modelo atraente é um CEO bilionário",
+      "description": "Na noite de seu divórcio, a melhor amiga de Selena convidou o melhor acompanhante, Morgan, para um clube sofisticado. Morgan alegou ser um modelo profissional masculino, enquanto Selena fingiu ser uma funcionária de escritório desempregada. Só quando Selena começou a trabalhar no Grupo ZT ela percebeu que o novo presidente tinha as mesmas marcas de arranhões no pescoço daquela noite, e sua voz magnética era muito familiar.",
+      "source": "generated"
+    },
+    "a1361406-b9a8-4161-92c6-91a38ca9b18d": {
+      "title": "Um casamento relâmpago com o magnata bilionário",
+      "description": "Elise era uma contadora normal do Grupo Hawthorn. Ela trabalhou com muito cuidado para evitar qualquer problema, mas cometeu um grande erro apesar de sua cautela. Ela estava em uma viagem de negócios e estava bêbada, então acidentalmente teve um caso de uma noite com seu chefe Lucian. Seu destino mudou desde então...",
+      "source": "generated"
+    },
+    "be400171-8415-499d-99c5-894809000b29": {
+      "title": "Substituto acidental para meu capitão Ex",
+      "description": "Lucky e Damien eram originalmente um casal muito amoroso, mas Lucky propositalmente deixou Damien interpretar mal sua própria traição para não arrastá-lo para baixo, levando à separação. Cinco anos depois, Lucky acidentalmente substituiu o filho de Daimen, Daimen não sabia que queria retaliar Lucky, mas mais uma vez caiu e, finalmente, os dois mal-entendidos se juntaram novamente!",
+      "source": "generated"
+    },
+    "40814dfa-1405-4302-9f36-b7cbc776ef16": {
+      "title": "Apaixonar-se pelo meu chefe secreto",
+      "description": "Kim era um conhecido influenciador financeiro dos EUA. Sua franqueza irritou o Grupo Garrison e ela acabou em total desgraça. Sem outras opções, ela fechou acordo com Damian do grupo e se juntou ao Grupo G. Lá, ela conheceu Damian, o cara mais jovem, frio e mandão, e seu irmão mais velho, aparentemente gentil e gentil. Por um lado, ela tinha um ódio profundo do qual não conseguia se livrar. Por outro lado, ela sentiu uma paixão incontrolável.",
+      "source": "generated"
+    },
+    "e3f41e12-c94d-4412-a397-6bae0037b7c0": {
+      "title": "Engula-me inteiro",
+      "description": "Preciso saber como chupar um cara. Ashton Levine é irmão do meu melhor amigo e está totalmente fora dos limites, até que uma noite imprudente debaixo de uma mesa de bar mudou tudo. As regras para ele ser meu tutor sexual são simples: nada de beijos. Sem trepar.",
+      "source": "generated"
+    },
+    "8723f1ce-1d37-4702-83f4-546d66033803": {
+      "title": "Reivindicado pelo Alfa que eu odeio",
+      "description": "Durante toda a sua vida, Daisy Storm nunca soube o que havia de errado com ela. Por que ela não conseguia mudar? Por que ela não tinha um lobo? Mesmo sendo odiada por toda a sua matilha, Daisy pensava que pelo menos ela tinha seu companheiro, o Alfa... até que ele a traiu e quebrou o vínculo de companheiro em seu aniversário de dezoito anos, transformando sua maior valentona na nova Luna. Ela fugiu de casa aos prantos, mas apenas seis meses depois sua mãe morre misteriosamente, e ela recebe ordens de retornar pelo novo Alfa responsável - aquele que ela culpa pela morte de sua mãe - Nolan Fenrir. Ela jura que nunca o perdoará por tudo o que ele fez, e ainda assim... Daisy sente uma atração anormal por Alpha Nolan e, apesar de sua superfície dura, de alguma forma, ele sente o mesmo. Ela não pode ter OUTRO vínculo de companheiro, não é? Com o homem que ela mais odeia?!\nLista de episódios",
+      "source": "generated"
+    },
+    "9c86374c-e2c1-4ead-a723-e4e227dfdd5b": {
+      "title": "Apaixonado pelo Alfa",
+      "description": "Apaixonado pelo Alfa, o episódio 1 nos apresentou Maya Woods, uma garota de dezoito anos que ainda não encontrou seu lobo. Seu irmão provocou Maya sobre sua paixão pelo alfa Liam. Apesar da tentativa de Maya de mentir, ela teve que concordar com o irmão. Maya gostava de Liam. Mas ela se considerava fraca para agir de acordo com seus sentimentos. Alpha Liam gostou de Maya Woods?",
+      "source": "generated"
+    },
+    "c16336f3-1ffa-4fbb-ab85-f9125820ec7c": {
+      "title": "Mimado pelo meu bilionário Sugar Daddy",
+      "description": "Uma jovem, sobrecarregada por problemas familiares, inicia um relacionamento remunerado com seu CEO, apenas para descobrir que está substituindo sua ex-namorada.",
+      "source": "generated"
+    },
+    "6c1ef188-3029-40f2-9c21-77a23c7c9689": {
+      "title": "Caindo no abraço do CEO",
+      "description": "Para rejeitar o casamento arranjado pela avó, Lucas afirma que só se casaria se uma noiva caísse do céu, pois seria a vontade de Deus. Imediatamente, Michelle cai de uma árvore ao tentar salvar um cachorrinho. Para aceitar a 'vontade de Deus', Lucas e Michelle se casam às pressas e ele vai para o exterior. Michelle, que não vê Lucas há quatro anos, se apaixona por seu chefe Lucas no trabalho, mas hesita em confessar, por causa de seu estado de casada.",
+      "source": "generated"
+    },
+    "2d4c5d57-fb27-4097-9faa-6221945a265f": {
+      "title": "Destinado ao meu garoto de programa bilionário",
+      "description": "Claire quer ter um filho para dar à sua avó doente algo para viver. Quando o marido traidor de Claire a abandona, ela contrata um garoto de programa para ter um filho com ela. Ela não sabe que o garoto de programa é o bilionário Dominic Bridges, que está apaixonado por ela e fará de tudo para conquistá-la. Mas sua intrigante rival, Gina, fará de tudo para mantê-los separados.",
+      "source": "generated"
+    },
+    "bab22760-92c0-48d4-a897-1e30d0bd8226": {
+      "title": "Acenda meu fogo",
+      "description": "Depois de três anos em um casamento arranjado sem amor e sem sexo, Edith pede o divórcio quando descobre que seu sexy marido bombeiro engravidou outra mulher! Mesmo que isso signifique enterrar sua paixão de uma década por ele! No entanto, seu marido se recusa a assinar, a menos que ela concorde em brincar como um casal amoroso com ele durante um último mês... Edith fica chocada ao descobrir que há um grande mal-entendido entre ela e seu marido...",
+      "source": "generated"
+    },
+    "3e2d9701-1cd7-42cd-85e3-e5e548c4a45f": {
+      "title": "Amanhecer do Leão",
+      "description": "Depois de três anos em coma, o herdeiro paralisado de um império de bilhões de dólares finalmente desperta – apenas para encontrar a mulher que sacrificou tudo por ele sob ameaça. À medida que a humilhação do dia do casamento dá lugar a um silêncio atordoante, o seu regresso desencadeia uma reviravolta dramática, enterra tensões familiares e uma luta feroz para proteger a mulher que esteve ao seu lado quando todos os outros se afastaram.",
+      "source": "generated"
+    },
+    "5c153f4c-2af5-4a5c-8a6a-e89f2ab8e07d": {
+      "title": "Ame-me tudo que você quiser",
+      "description": "Quando um caso impulsivo de uma noite leva a uma gravidez inesperada, Sara se vê atraída para o mundo de luxo e privilégio de Elliot. À medida que ele intervém repetidamente para ajudá-la - salvando-a de um ex, oferecendo-lhe um lugar para ficar e apoiando-a durante os conflitos familiares - a conexão deles se aprofunda. Apesar das diferenças, Sara e Elliot decidem casar-se, confrontando as realidades dos seus mundos contrastantes e descobrindo o amor onde menos esperavam.",
+      "source": "generated"
+    },
+    "f6854d5d-3d36-4aa2-ba83-dbac2473262b": {
+      "title": "Mariage Éclair com um Alpha",
+      "description": "Para escapar do padrasto abusivo, Lilas consegue um emprego em um escritório de advocacia em Nova York e se casa impulsivamente com seu chefe. Presa entre sua carreira e sua busca por vingança contra o lobisomem que uma vez a agrediu, ela percebe que seu marido fica cada vez mais desconfiado. Dividida entre suas dúvidas crescentes e a inegável atração que sente por ele, Lilas não sabe mais que escolha fazer.",
+      "source": "generated"
+    },
+    "c7b5346c-1058-439a-a123-41d3890517dc": {
+      "title": "Senhor CEO, Sra. Samantha tem apenas 3 meses restantes",
+      "description": "Samantha está apaixonada pelo filho do empregador de sua mãe, Kalia, Richard, há 15 anos, mas Kalia está tendo um caso com o pai de Richard, Gavin. A mãe de Richard, Helen, é empurrada de um prédio ao ver Kalia e Gavin a traindo. Richard culpa Samantha erroneamente, enquanto a verdadeira culpada é Ada, uma secretária ciumenta que orquestrou a tragédia. Quando Samantha mais tarde se torna testadora de drogas da mãe de Richard, ela descobre que tem câncer terminal e faltam apenas três meses de vida.",
+      "source": "generated"
+    },
+    "5f635a40-9530-4d4a-ab85-e7bae38802c6": {
+      "title": "Sr. Thompson, você encontrou a garota errada",
+      "description": "Katie acidentalmente entra no quarto de James em uma noite de bebedeira, e eles passam a noite juntos, ambos sem saber a verdadeira identidade um do outro. Na manhã seguinte, Katie percebe que acidentalmente teve um caso de uma noite com o CEO da empresa, James. Ela tenta minimizar a experiência estranha, mas isso leva a cada vez mais interseções em sua vida com James.",
+      "source": "generated"
+    },
+    "3a014bda-93c2-4d2d-b31c-d48f94de5859": {
+      "title": "Meu pobre marido é um bilionário",
+      "description": "Stella teve um caso de uma noite com um estranho e confundiu o homem com alguém que a mergulhou em um escândalo de prostituição e arruinou sua vida. Três anos depois, Stella se casou rapidamente com um homem chamado Ethan e os dois logo se apaixonaram. No entanto, gradualmente Stella encontrou Ethan semelhante ao homem de três anos atrás. Pior ainda, Ethan estava escondendo de Stella sua identidade de CEO. Incapaz de aceitar a verdade, Stella se divorciou de Ethan.",
+      "source": "generated"
+    },
+    "39c5bb2a-ec91-490f-9986-b133ab162f1c": {
+      "title": "Enganar meu marido para dormir com minha melhor amiga novamente",
+      "description": "O marido de Audrey a manipulou e dormiu com sua melhor amiga. Juntos, eles mataram ela e seu bebê. Agora Audrey voltou dos mortos. E desta vez, ela não é a presa – é ela quem puxa os cordelinhos. Um por um, ela está transformando seus aliados em inimigos e seu império em cinzas. E justamente quando o amor parece impossível, Adrian reaparece – o único homem que pode merecer o coração dela... Se a vingança não o destruir primeiro.",
+      "source": "generated"
+    },
+    "c8ca7aee-f46b-413d-920e-de79caef4d6f": {
+      "title": "Punido pelo Seu Amor",
+      "description": "Ela era uma mulher indigente cuja vida dependia de outras pessoas. Ela foi forçada a ser bode expiatório e se negociou, o que resultou em sua gravidez. Ele considerou que ela era a personificação definitiva do mal, pois era gananciosa e enganosa. Ela tentou todos os seus esforços para conquistar seu coração, mas falhou. A partida dela o deixou tão furioso que ele procurou pelos confins do mundo e conseguiu recapturá-la. A cidade inteira sabia que ela seria despedaçada em um milhão de pedaços.",
+      "source": "generated"
+    },
+    "d5c50392-c9d4-471c-8c80-552bef6ca687": {
+      "title": "Ops! Eu sou a herdeira",
+      "description": "A CEO do maior império farmacêutico do mundo é… minha mãe?! Isabella, que já foi uma garota lamentável forçada a se apresentar em transmissões ao vivo por seus pais adotivos, inesperadamente se torna uma herdeira rica aos 23 anos. Mas só Isabella sabe a verdade: a verdadeira herdeira, a dona original do colar, era sua falecida melhor amiga. Para realizar o último desejo de sua amiga, Isabella decide ocupar temporariamente seu lugar e se reunir com sua mãe, Amelia.",
+      "source": "generated"
+    },
+    "f4895575-1171-40e6-b304-5ebe352261c6": {
+      "title": "Herdeira disfarçada",
+      "description": "Selina Murphy, uma rica herdeira, se disfarça como estagiária na empresa de seu noivo - apenas para cruzar o caminho de Grace, uma astuta oportunista do lado errado dos trilhos. Grace rouba descaradamente a identidade de Selina e, com a ajuda de seus colegas de trabalho, intimida implacavelmente a “nova garota”. Mas Grace escolheu o alvo errado desta vez. A verdadeira herdeira está prestes a revidar.",
+      "source": "generated"
+    },
+    "adbbaa03-3d61-44d4-8201-8b40392e10c0": {
+      "title": "A Lenda do Lobo Branco",
+      "description": "Natalia é filha de Alpha, como o lobo da profecia, ela é perseguida por muitas forças, para protegê-la, seu pai pediu para ela deixar a matilha e foi para Nova York para que ela pudesse ficar segura lá, dois anos depois, o perigo ainda existia, mas seu pai achou que era a hora e ele pediu para Natalia voltar e se casar com Blake Hunter, Alfa de outra matilha, ele acreditava que Blake poderia proteger Natalia após seu casamento, suas matilhas seriam unidas.",
+      "source": "generated"
+    },
+    "b2590aca-2eaa-4e3c-b684-5d679ef1fb2c": {
+      "title": "Amante da máfia",
+      "description": "O protagonista, Ace, é um chefe da máfia implacável e decisivo que estabeleceu firmemente a sua posição no topo do submundo de Londres. No entanto, durante uma emboscada orquestrada por seu arquiinimigo, Jack, um jovem estranho chamado Max intervém inesperadamente para salvá-lo. Este ato de bravura desperta o interesse de Ace e ganha sua confiança. Ace traz Max para seu círculo íntimo, vendo-o como um aliado valioso e até contratando-o como seu guarda-costas pessoal.",
+      "source": "generated"
+    },
+    "c0047ab9-0241-4ed2-bb9d-e903c8eae81b": {
+      "title": "Amarrado ao meu perigoso marido mafioso",
+      "description": "\"Lauren, você está grávida de gêmeos...\" Tendo perdido a memória, Laurent retorna ao país para procurar seu pai e irmão adotivo com apenas um colar como pista. Ela acha que poderia aguentar o assédio de Vivian e Jacob pelo visto de trabalho, mas tudo o que conseguiu foram abusos e insultos ininterruptos. Por uma reviravolta do destino, Laurent acaba passando mais uma noite com Ryan após ser demitido. \"Você é o Lorde?\"",
+      "source": "generated"
+    },
+    "6d8fec0a-9282-48dd-ae57-a099932602e5": {
+      "title": "A Lenda da Lua Sangrenta",
+      "description": "Por muito tempo, o lobo e o caçador estiveram em um estado sem fim e, ao mesmo tempo, nasceu uma mestra com sangue de lobo e de caça. Ela foi selada desde a infância com grande habilidade e só consegue suportar em silêncio, mesmo que seja intimidada. Sua bondade e bravura atraíram o próximo líder do clã dos lobos, o vilão e o juiz do clã dos caçadores ao mesmo tempo.",
+      "source": "generated"
+    },
+    "c412bfec-b845-441c-a3a2-ccea071c36e8": {
+      "title": "Meu coração morre em casa",
+      "description": "Desde tenra idade, Greta foi abandonada e forçada a sobreviver sozinha. Em sua busca para reivindicar os salários não pagos de seu pai adotivo, ela encontrou o ridículo e os maus-tratos nas mãos da família Walker. Sem o conhecimento dos Walker, eles procuravam incansavelmente por uma família chamada Clara, sem perceber que Greta, a mesma pessoa que eles estavam menosprezando, era Clara o tempo todo.",
+      "source": "generated"
+    },
+    "4e607fb0-79bd-4062-a352-9871beebb766": {
+      "title": "Meu namorado alfa real",
+      "description": "Royal Alpha Boyfriend conta a história de Bella, uma garota comum, e Allister, um misterioso príncipe britânico, cuja história de amor cresce a partir de um encontro inesperado. Enquanto viajava pelo Japão, Bella acidentalmente esbarra em Allister, derramando café nele e confundindo-o com um guia turístico. Para fazer as pazes, ela insiste que ele a guie.",
+      "source": "generated"
+    },
+    "9098dbd4-9710-4bb7-acc6-444792da5e3d": {
+      "title": "Votos instantâneos",
+      "description": "Para adotar Sarah com sucesso, Alison colocou um anúncio de casamento por contrato. Ela erroneamente pensou que Robert, sentado no canto, era seu futuro parceiro. Na verdade, Robert é um presidente de grupo discreto que se sente profundamente atraído por essa garota brincalhona e charmosa. Ele decide esconder sua identidade e aproveitar esse encontro puro.",
+      "source": "generated"
+    },
+    "99bd8d59-cf44-4650-9f0c-81aacc5e2628": {
+      "title": "Companheiro verdadeiro indesejado",
+      "description": "Uma garota humana, cujo companheiro predestinado foi roubado dela, supera inúmeros obstáculos para recuperar seu companheiro destinado e descobrir sua herança lobisomem.",
+      "source": "generated"
+    },
+    "422a0e4d-203f-426b-a4cb-a7c1a14c438b": {
+      "title": "Vingança da esposa XXL",
+      "description": "Maddy Moss, uma dona de casa de 110 quilos, se transforma em uma beldade depois que seu marido Luke a troca por sua amante Olivia. Com a ajuda de seu amigo de infância e interesse amoroso surpresa Felix, um bilionário, Maddy se vinga de Luke, Olivia e da mãe de Luke.",
+      "source": "generated"
+    },
+    "04a10b86-0752-47bc-b4e4-888afdab6028": {
+      "title": "Deixe ser eu",
+      "description": "Os pais de Charlotte faleceram e ela foi adotada por seu tio e sua tia. À medida que cresciam, seu tio providenciou para que Charlotte se casasse com Mike, da família Davis, em prol de uma parceria comercial. Na verdade, Mike é um playboy e costuma ter relações sexuais com Ella. Ao descobrir isso, Charlotte cancela com raiva seu noivado com Mike e se casa com um morador de rua chamado Jackson, que ela encontrou na rua.",
+      "source": "generated"
+    },
+    "1e1d0114-0bbd-48d9-ab2a-8fc7ad636fdb": {
+      "title": "Eu me tornei a Sra. Grayson por me gabar",
+      "description": "No dia da entrevista, Alice, uma garota comum, salvou o CEO do grupo farmacêutico Grayson e se gabou de ser a financiadora do CEO. Inesperadamente, o CEO não apenas a pediu para ser sua assistente pessoal, mas também se casou com ela num piscar de olhos.",
+      "source": "generated"
+    },
+    "5e91141c-7b9b-4ae6-8bd6-79d44fcd1554": {
+      "title": "Encontro com um Vampiro",
+      "description": "Quando ela descobriu que seu namorado paranóico estava traindo um homem, ela busca vingança namorando um vampiro bonito e misterioso. A partir de então, ela se envolve em uma história de amor que conecta vidas passadas e presentes.",
+      "source": "generated"
+    },
+    "19efdbab-de5c-4b7d-bb16-5e9660c45d7e": {
+      "title": "Ontem mais uma vez",
+      "description": "Cris, uma \"garota\" legal de 50 anos, acidentalmente encontra um companheiro perfeito em um encontro às cegas. Porém, ela percebe que o novo amante que escolheu tem alguns segredos e está cada vez mais parecido com seu “marido falecido”... É quase Natal, ela encontrou outro amor verdadeiro ou ele é seu falecido marido?",
+      "source": "generated"
+    },
+    "ce61c0e5-f58e-47b8-93a0-7275c0836fd7": {
+      "title": "Casamento relâmpago com um marido magnata",
+      "description": "A profissional Ginny é arranjada por sua avó para se casar com Kesten, um homem que ela acabou de conhecer. Após o casamento, Kesten desaparece sem deixar vestígios, e Ginny eventualmente deixa o casamento para trás enquanto trabalha duro para ingressar no Grupo M. Um ano depois, a presidente do Grupo M, Allis Miller, retorna da Europa aos Estados Unidos. Ginny sente que ele parece familiar, mas não consegue se lembrar onde o viu, até descobrir no trabalho que Allis Miller e Kesten são na verdade a mesma pessoa.",
+      "source": "generated"
+    },
+    "ff08da80-ffab-492b-8063-fb4b453db231": {
+      "title": "Recupere meu amante de perda de memória",
+      "description": "Erika é a segunda filha de uma das maiores famílias chaebol da cidade de Nova York. Ela testemunha sua irmã Emma pulando de um prédio. No serviço memorial, ela encontra uma criança chamada Adam. Erika sai de casa para cuidar do filho da irmã, mas conhece Owen no caminho. Owen afirma que a criança é dele. Por que Emma pulou? Quem são os pais da criança? E como Erika e Owen estão conectados?",
+      "source": "generated"
+    },
+    "04ff8fdd-fcdf-4123-adb4-497c886dc835": {
+      "title": "Retorno da Herdeira Secreta",
+      "description": "Há três anos, Laura, herdeira do Grupo Lewis, o conglomerado mais rico do país e uma lenda empresarial, veio a Maplewood para investigar um projeto de investimento. Lá, ela se apaixonou pelo desconhecido Ben Harrison. Ela escondeu sua verdadeira identidade, casou-se com Ben e secretamente ajudou a empresa dele a se tornar uma estrela em ascensão em Maplewood. Após o casamento, Laura trabalhou como faxineira no Grupo Sheppard e ajudou o CEO do grupo, Bryan Shepherd, a resolver uma crise empresarial.",
+      "source": "generated"
+    },
+    "e8c6b5d6-aac5-4402-a357-2de132a9ce1c": {
+      "title": "Enviando para o pai do meu melhor amigo",
+      "description": "Becca precisava de uma folga depois de um ano difícil estudando em Yale e de um rompimento com o namorado. Ela não esperava que seu verão divertido incluísse dormir com James, o garanhão italiano, o pai de sua melhor amiga. Sabendo que é errado, ela permite que James a puxe para um vórtice de prazer que a faz romper a superfície da realidade e buscar a sobrevivência. Becca conseguirá suportar esse prazer sem que Tally descubra? Ou será que seus segredos farão com que seu mundo desmorone ao seu redor?",
+      "source": "generated"
+    },
+    "7d32835b-b7d4-4d77-9803-4d649a24b762": {
+      "title": "O melhor erro de todos os tempos",
+      "description": "Depois de uma noite com o magnata da moda James, Nia o vê confundir sua melhor amiga, Seline, com a mulher com quem passou a noite. Quando as duas mulheres acabam trabalhando como suas assistentes, a amizade, o ciúme e o romance tornam-se irremediavelmente emaranhados.",
+      "source": "generated"
+    },
+    "62f91776-865f-4e0c-8170-398dbe129a7d": {
+      "title": "A vida dupla da minha acompanhante gostosa",
+      "description": "Depois que seu marido a trai e sua carreira vacila, Jade foge para Los Angeles, confundindo o chefe da máfia Domenick com seu acompanhante. Quando ela descobre que herdou um grupo mafioso de seu avô distante, ela pede orientação a Domenick, desencadeando um romance inesperado. Mas à medida que os inimigos se aproximam e o seu ex-marido reaparece, Jade tem de navegar no traiçoeiro mundo do crime para reivindicar o seu destino e lutar pelo amor. Ela pode se tornar a última herdeira da máfia?",
+      "source": "generated"
+    },
+    "8fb96397-e53d-425e-b4de-256cf77e9ca5": {
+      "title": "A tarefa simples do escritório é a verdadeira herdeira",
+      "description": "Katherine Foden, uma herdeira rica, junta-se a uma empresa como estagiária para escapar de um casamento arranjado, apenas para ser intimidada por Kathleen, uma falsa herdeira que roubou sua identidade e afirma ser noiva do CEO. A princípio, sem saber que o par escolhido por seu pai, David McGuire, é o CEO da empresa, Katherine gradualmente se apaixona por ele, à medida que ele se apaixona por ela também.",
+      "source": "generated"
+    },
+    "d56f0b47-559b-4e21-a6e6-d12df1b6f621": {
+      "title": "O Amado do Rei Lycan",
+      "description": "Num mundo onde as emoções correm soltas e os segredos espreitam nas sombras, Kristen, uma serva órfã, fica enredada numa teia de amor e traição. Quando o destino a leva a Justin, um líder enigmático, e a Allen, o recém-nomeado Rei Lycan, Kristen deve navegar por alianças inconstantes, romance e decepção.",
+      "source": "generated"
+    },
+    "523b7a51-8a7e-4c43-8574-c5cfd6481d4e": {
+      "title": "O amante do contrato do CEO",
+      "description": "Há sete anos, o mundo de Emily Wilson virou de cabeça para baixo depois de uma noite fatídica com Henry Anderson, o enigmático CEO do Anderson Group. Agora lutando para sobreviver e salvar seu filho doente, Jack, Emily retorna ao hotel onde tudo começou, apenas para que o destino os atraia para um contrato de casal inesperado.",
+      "source": "generated"
+    },
+    "c6513de2-8f1d-47d1-ba43-eba6d80f4da3": {
+      "title": "A herdeira e seu guarda-costas",
+      "description": "Na quietude da noite, Reginald encontra um fim trágico em seu escritório. Recuperando-se da morte e da cegueira repentina de seu pai, a herdeira Emma se torna alvo do esquema de seu tio Ethan para tomar o império da família, forçando-a a contar com um misterioso guarda-costas à medida que o perigo se aproxima.",
+      "source": "generated"
+    },
+    "cf6e87c9-1bac-4dcd-a169-0c2d7a1804be": {
+      "title": "O vencedor do Oscar é MyEx",
+      "description": "Lois Kane, uma repórter financeira, descobre a infidelidade de seu marido Jim com sua melhor amiga Stella, levando a um amargo divórcio. Forçada a trabalhar com Stella em um novo emprego, Lois se reencontra com seu namorado do ensino médio, o ator Clark Cavill, enquanto o amor reacendido colide com sabotagem, escândalo e vingança.",
+      "source": "generated"
+    },
+    "46675bb4-cd0f-4114-bc4e-400418e2e81f": {
+      "title": "Sob a luz do sol",
+      "description": "Outrora filha de ouro de um proeminente advogado de Los Angeles, Alice Black perde os pais em um trágico acidente que deixa sua irmã gravemente ferida. Em busca de respostas e vingança, ela concorda em se passar por namorada secreta de Sebastian Winker em troca de ajuda, apenas para descobrir segredos de família mais obscuros ao longo do caminho.",
+      "source": "generated"
+    },
+    "67e67acb-89b1-4a89-859a-c970cb999350": {
+      "title": "Armadilha do amor de gêmeos para pai bilionário",
+      "description": "Depois de uma noite com um estranho, Christina acredita que perdeu os gêmeos que carregava. Cinco anos depois, ela conhece Evan, um homem misterioso com filhos gêmeos, e impulsivamente concorda em se casar com ele enquanto suas vidas se tornam inesperadamente entrelaçadas.",
+      "source": "generated"
+    },
+    "a874b9cb-599c-4e61-964d-ceec501635e0": {
+      "title": "Adeus Sr. Sampson",
+      "description": "À medida que seu mundo cai no silêncio e seu casamento desmorona, Lilian Carter enfrenta uma corrida contra o tempo para descobrir segredos mortais e recuperar sua propriedade.\nidentidade anterior ao seu passado e aqueles que a traíram destroem o seu futuro.",
+      "source": "generated"
+    },
+    "532411b1-6136-4f70-8834-5f386701a6ef": {
+      "title": "Acordando casado com minha paixão!",
+      "description": "Jasmine acorda casada com sua paixão de longa data, Patrick, com anos de memórias perdidas, e deve decidir se reconstruirá seu amor ou se redescobrirá primeiro.",
+      "source": "generated"
+    },
+    "59085521-9987-4dc9-ba5d-ebb0205fdca4": {
+      "title": "Não durma comigo",
+      "description": "Clara concorda em se casar com o noivo de sua melhor amiga, apenas para perceber que o noivo é Miles, a paixão que ela nunca esqueceu. Determinada a evitar ultrapassar os limites, ela continua inventando desculpas para ficar distante, mas o falso acordo os aproxima cada vez mais.",
+      "source": "generated"
+    },
+    "6069da86-ae58-4eaf-a766-fa253f117006": {
+      "title": "O segredo perverso do CEO",
+      "description": "Para recuperar o hotel de sua mãe, Sara secretamente concebe um filho com o CEO drogado Henry e vai embora antes que ele acorde. Quando sua meia-irmã intrigante rouba sua identidade, Sara é forçada a voltar à vida de Henry no momento em que descobre que está grávida.",
+      "source": "generated"
+    },
+    "6444ed92-935a-40ae-9bcc-f84e790e7aaf": {
+      "title": "Remédio do Vampiro",
+      "description": "Depois que o Conde Victor é salvo pelo raro sangue curativo de Elena, ele a leva para casa sem saber que ela está ligada a uma conspiração maior. Sob sua fachada inocente, Elena é uma caçadora habilidosa que o abordou em busca de vingança.",
+      "source": "generated"
+    },
+    "e67ec7aa-8c31-4bc8-a0c3-abf9d14635a9": {
+      "title": "Por que a mulher rica mata",
+      "description": "No funeral de seu pai, a herdeira Kendall Bryant é drogada pelo marido, Tristan Corman. Quando ela descobre que ele está planejando roubar sua herança, Kendall foge e acaba em um perigoso envolvimento de uma noite com seu novo estagiário, Elliot Holland, que tem seus próprios segredos.",
+      "source": "generated"
+    },
+    "0dfa0e16-42b1-49e5-bde3-8261ae48b080": {
+      "title": "Sim! Vossa Alteza",
+      "description": "Após a morte repentina do velho rei, a verdadeira princesa Rebecca retorna ao palácio disfarçada de homem. Com a ajuda de Dictetto, ela enfrenta lutas pelo poder real, rivais ciumentos, uma praga mortal e o mistério por trás do assassinato do rei enquanto tenta recuperar seu lugar.",
+      "source": "generated"
+    },
+    "76e916a8-f254-448a-86cb-e89264febd0e": {
+      "title": "A reunião do bebê genial",
+      "description": "Caroline estudou direito na universidade e trabalhou como estagiária na STM Company. Ela conheceu e se apaixonou por John (cuja identidade foi ocultada), um dos herdeiros do Grupo STM na empresa. Os pais biológicos de Caroline pularam do prédio e morreram, e o cérebro nos bastidores apontou para a mãe de John. A mãe de John se opôs ao relacionamento entre os dois e preferiu Elena como nora. A família de seu namorado pode ter sido a assassina de seus pais, o que estimulou profundamente Caroline. Ela saiu sem se despedir e se escondeu em um país estrangeiro. Ela voltou para sua cidade natal 10 anos depois para investigar a verdade e se vingar. Nessa época, Caroline havia se tornado uma advogada de ouro K e trouxe de volta um filho que era um gênio da matemática. Quando seu filho Leo participou de uma competição de matemática, ele se reuniu com John, o organizador da competição. O destino dos dois foi mais uma vez enredado em vingança e amor, e a verdade",
+      "source": "generated"
+    }
+  }
+}

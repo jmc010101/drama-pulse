@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Betaalaccount koppelen</string>
+    <string name="wallet_account_holder_name">Naam van de rekeninghouder</string>
+    <string name="wallet_number_invalid">Het nummer moet beginnen met 08 en 9–14 cijfers bevatten.</string>
+    <string name="wallet_name_invalid">Voer een geldige naam voor de rekeninghouder in.</string>
+    <string name="wallet_name_note">Voer de volledige naam in die in je wallet is geregistreerd. Gebruik 3–100 tekens: letters, spaties, punten, koppeltekens of apostrofs.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Hubungkan Akun Pembayaran</string>
+    <string name="wallet_account_holder_name">Nama Pemilik Akun</string>
+    <string name="wallet_number_invalid">Nomor harus diawali 08 dan terdiri dari 9–14 digit.</string>
+    <string name="wallet_name_invalid">Masukkan nama pemilik akun yang valid.</string>
+    <string name="wallet_name_note">Masukkan nama lengkap yang terdaftar di dompet digital Anda. Gunakan 3–100 karakter berupa huruf, spasi, titik, tanda hubung, atau apostrof.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">පාවෙන මතක් කිරීම් සක්‍රිය කරන්න</string>
+    <string name="floating_permission_message">නැවැත්වූ තැනින් නැරඹීම දිගටම කරගෙන යාමට %1$s හට වෙනත් යෙදුම් මත පාවෙන මතක් කිරීම් පෙන්වීමට ඉඩ දෙන්න. ඔබට ඕනෑම වේලාවක ඒවා වසා දැමිය හැක.</string>
+    <string name="floating_permission_not_now">දැන් එපා</string>
+    <string name="floating_permission_settings">සැකසුම් වෙත යන්න</string>
+    <string name="floating_settings_unavailable">සැකසුම් විවෘත කළ නොහැක. නැවත උත්සාහ කරන්න.</string>
+    <string name="floating_reminder_title">ඔබේ කතාව දිගටම බලන්න</string>
+</resources>

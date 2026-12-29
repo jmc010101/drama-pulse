@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Zahlungskonto verknüpfen</string>
+    <string name="wallet_account_holder_name">Name des Kontoinhabers</string>
+    <string name="wallet_number_invalid">Die Nummer muss mit 08 beginnen und 9–14 Ziffern enthalten.</string>
+    <string name="wallet_name_invalid">Gib einen gültigen Namen für den Kontoinhaber ein.</string>
+    <string name="wallet_name_note">Gib den vollständigen Namen ein, der in deiner Wallet registriert ist. Verwende 3–100 Zeichen: Buchstaben, Leerzeichen, Punkte, Bindestriche oder Apostrophe.</string>
+</resources>

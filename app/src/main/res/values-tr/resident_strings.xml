@@ -1,0 +1,6 @@
+<resources>
+    <string name="resident_episode">%1$d/%2$d. bölüm</string>
+    <string name="resident_previous">Önceki</string>
+    <string name="resident_next">Sonraki</string>
+    <string name="resident_progress_title">Para çekme ilerlemesi</string>
+</resources>

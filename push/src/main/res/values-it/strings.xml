@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+<string name="push_channel_default_name">"Promemoria di ricompensa"</string>
+  <string name="push_channel_default_description">"Ricompensa DramaPluse e promemoria delle attività"</string>
+  <string name="push_channel_heads_up_name">"Avvisi di ricompensa"</string>
+  <string name="push_channel_heads_up_description">"Avvisi di ricompensa DramaPluse che possono apparire sullo schermo"</string>
+</resources>

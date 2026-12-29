@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">מאגר פרסים</string>
+    <string name="cash_pool_participants">%1$s משתתפים</string>
+    <string name="cash_pool_countdown">ספירה לאחור: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="one">%1$s יום %2$s</item>
+        <item quantity="other">%1$s ימים %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">פרסים לתקופה זו</string>
+    <string name="cash_pool_unlock">פתחו את מאגר הפרסים הכספיים</string>
+    <string name="cash_pool_more_episodes">פרקים שנותרו לקבלת זכאות: %1$s</string>
+    <string name="cash_pool_ready_to_join">אפשר להצטרף</string>
+    <string name="cash_pool_join_now">פתחו עכשיו את קופת הפרסים!</string>
+    <string name="cash_pool_join_success_title">קופת הפרסים נפתחה!</string>
+    <string name="cash_pool_join_membership">הצטרפתם לקופת הפרסים בסך %1$s!</string>
+    <string name="cash_pool_join_description">השלימו את משימות האירוע כדי להגדיל את מכפיל הפרס ולקבל חלק גדול יותר.</string>
+    <string name="cash_pool_join_expected_prize">התשלום הצפוי כעת</string>
+    <string name="cash_pool_join_view_tasks">המשימות שלי</string>
+    <string name="cash_pool_episodes">%1$s/%2$s פרקים</string>
+    <string name="cash_pool_multiplier">מכפיל</string>
+    <string name="cash_pool_estimate">פרס משוער</string>
+    <string name="cash_pool_tasks">משימות האירוע</string>
+    <string name="cash_pool_ended">האירוע הסתיים.</string>
+    <string name="cash_pool_locked">הזכאות טרם נפתחה</string>
+    <string name="cash_pool_tasks_locked_until_join">הצטרפו כדי לפתוח את משימות האירוע</string>
+    <string name="cash_pool_claim_cash">קבלת פרס כספי</string>
+    <string name="cash_pool_task_watch_minutes">צפו במשך %1$s דקות</string>
+    <string name="cash_pool_task_watch_seconds">צפו במשך %1$s שניות</string>
+    <string name="cash_pool_task_watch_episodes">צפו ב-%1$s פרקים</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="one">סיימו סדרה אחת</item>
+        <item quantity="two">סיימו שתי סדרות</item>
+        <item quantity="other">סיימו %1$s סדרות</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">בצעו צ׳ק-אין היום</string>
+    <string name="cash_pool_task_ring">קבלו את פרס הצפייה %1$s פעמים</string>
+    <string name="cash_pool_task_box">פתחו %1$s תיבות</string>
+    <string name="cash_pool_finished">הושלם</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

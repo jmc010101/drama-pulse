@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="withdraw_pay_email">Tremendous</string>
+    <string name="email_link_title">Tremendous</string>
+    <string name="email_link_saved">Verificado. Este e-mail será usado nos saques.</string>
+    <string name="email_link_close">Fechar</string>
+    <string name="email_link_change">Alterar e-mail</string>
+    <string name="email_link_note">Verifique seu e-mail para usá-lo em saques.</string>
+    <string name="email_link_change_note">Seu e-mail atual só será substituído após a verificação do novo e-mail.</string>
+    <string name="email_link_address">Endereço de e-mail</string>
+    <string name="email_link_working">Aguarde…</string>
+    <string name="email_link_resend_wait">Reenviar em %1$d s</string>
+    <string name="email_link_resend">Reenviar código</string>
+    <string name="email_link_send">Enviar código</string>
+    <string name="email_link_sent">Código enviado. Confira a caixa de entrada e o spam.</string>
+    <string name="email_link_code">Código de verificação</string>
+    <string name="email_link_expired">Código expirado. Envie um novo código.</string>
+    <string name="email_link_verify">Verificar e salvar</string>
+    <string name="email_link_failed">Não foi possível verificar o e-mail. Tente novamente.</string>
+</resources>

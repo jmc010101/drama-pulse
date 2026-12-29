@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Включить плавающие напоминания</string>
+    <string name="floating_permission_message">Разрешите %1$s показывать плавающие напоминания поверх других приложений, чтобы продолжать просмотр с того места, где вы остановились. Их можно закрыть в любой момент.</string>
+    <string name="floating_permission_not_now">Не сейчас</string>
+    <string name="floating_permission_settings">В настройки</string>
+    <string name="floating_settings_unavailable">Не удалось открыть настройки. Попробуйте ещё раз.</string>
+    <string name="floating_reminder_title">Продолжите свою историю</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Połącz konto płatnicze</string>
+    <string name="wallet_account_holder_name">Imię i nazwisko posiadacza konta</string>
+    <string name="wallet_number_invalid">Numer musi zaczynać się od 08 i zawierać 9–14 cyfr.</string>
+    <string name="wallet_name_invalid">Wpisz prawidłowe imię i nazwisko posiadacza konta.</string>
+    <string name="wallet_name_note">Wpisz pełne imię i nazwisko zarejestrowane w portfelu. Użyj 3–100 znaków: liter, spacji, kropek, łączników lub apostrofów.</string>
+</resources>

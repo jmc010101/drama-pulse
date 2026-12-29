@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="withdraw_pay_email">Tremendous</string>
+    <string name="email_link_title">Tremendous</string>
+    <string name="email_link_saved">Terverifikasi. Email ini digunakan untuk penarikan.</string>
+    <string name="email_link_close">Tutup</string>
+    <string name="email_link_change">Ubah email</string>
+    <string name="email_link_note">Verifikasi email Anda untuk menggunakannya untuk penarikan.</string>
+    <string name="email_link_change_note">Email saat ini hanya akan diganti setelah email baru diverifikasi.</string>
+    <string name="email_link_address">Alamat email</string>
+    <string name="email_link_working">Mohon tunggu…</string>
+    <string name="email_link_resend_wait">Kirim ulang dalam %1$d dtk</string>
+    <string name="email_link_resend">Kirim ulang kode</string>
+    <string name="email_link_send">Kirim kode</string>
+    <string name="email_link_sent">Kode terkirim. Periksa kotak masuk dan folder spam.</string>
+    <string name="email_link_code">Kode verifikasi</string>
+    <string name="email_link_expired">Kode kedaluwarsa. Kirim kode baru.</string>
+    <string name="email_link_verify">Verifikasi dan simpan</string>
+    <string name="email_link_failed">Email belum berhasil diverifikasi. Coba lagi.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Denunciar</string>
+    <string name="withdraw_success_title">Retiro realizado</string>
+    <string name="withdraw_success_received">Recibido</string>
+    <string name="withdraw_success_continue_watching">Seguir viendo</string>
+    <string name="withdraw_success_next">Importe del próximo retiro: %1$s. Mira %2$d episodios más para retirar el importe.</string>
+    <string name="withdraw_success_next_ready">Importe del próximo retiro: %1$s. Ya cumpliste el requisito de visualización.</string>
+</resources>

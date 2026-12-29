@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Pula nagród</string>
+    <string name="cash_pool_participants">%1$s uczestników</string>
+    <string name="cash_pool_countdown">Odliczanie: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="one">%1$s dzień %2$s</item>
+        <item quantity="few">%1$s dni %2$s</item>
+        <item quantity="many">%1$s dni %2$s</item>
+        <item quantity="other">%1$s dnia %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Nagrody za ten okres</string>
+    <string name="cash_pool_unlock">Odblokuj pulę nagród pieniężnych</string>
+    <string name="cash_pool_more_episodes">Liczba odcinków do uzyskania dostępu: %1$s</string>
+    <string name="cash_pool_ready_to_join">Możesz dołączyć</string>
+    <string name="cash_pool_join_now">Odblokuj teraz pulę nagród!</string>
+    <string name="cash_pool_join_success_title">Pula nagród odblokowana!</string>
+    <string name="cash_pool_join_membership">Bierzesz udział w podziale puli nagród o wartości %1$s!</string>
+    <string name="cash_pool_join_description">Wykonuj zadania wydarzenia, aby zwiększyć mnożnik i zdobyć większą część nagrody.</string>
+    <string name="cash_pool_join_expected_prize">Aktualna przewidywana wypłata</string>
+    <string name="cash_pool_join_view_tasks">Zobacz moje zadania</string>
+    <string name="cash_pool_episodes">%1$s/%2$s odcinków</string>
+    <string name="cash_pool_multiplier">Mnożnik</string>
+    <string name="cash_pool_estimate">Szacowana nagroda</string>
+    <string name="cash_pool_tasks">Zadania wydarzenia</string>
+    <string name="cash_pool_ended">To wydarzenie się zakończyło.</string>
+    <string name="cash_pool_locked">Warunki udziału jeszcze niespełnione</string>
+    <string name="cash_pool_tasks_locked_until_join">Dołącz, aby odblokować zadania wydarzenia</string>
+    <string name="cash_pool_claim_cash">Odbierz nagrodę pieniężną</string>
+    <string name="cash_pool_task_watch_minutes">Oglądaj przez %1$s min</string>
+    <string name="cash_pool_task_watch_seconds">Oglądaj przez %1$s s</string>
+    <string name="cash_pool_task_watch_episodes">Obejrzyj %1$s odcinków</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="one">Ukończ %1$s serial</item>
+        <item quantity="few">Ukończ %1$s seriale</item>
+        <item quantity="many">Ukończ %1$s seriali</item>
+        <item quantity="other">Ukończ %1$s seriali</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Zamelduj się dzisiaj</string>
+    <string name="cash_pool_task_ring">Odbierz nagrodę za oglądanie %1$s razy</string>
+    <string name="cash_pool_task_box">Otwórz %1$s skrzyń</string>
+    <string name="cash_pool_finished">Ukończono</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "quietHours": {
+    "start": "02:00",
+    "end": "08:00"
+  },
+  "minPushGapMinutes": 5,
+  "timer": {
+    "enabled": true,
+    "serviceTimerIntervalMinutes": 15
+  }
+}

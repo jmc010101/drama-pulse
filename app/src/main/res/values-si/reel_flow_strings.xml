@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">වාර්තා කරන්න</string>
+    <string name="withdraw_success_title">මුදල් ආපසු ගැනීම සාර්ථකයි</string>
+    <string name="withdraw_success_received">ලැබුණි</string>
+    <string name="withdraw_success_continue_watching">දිගටම නරඹන්න</string>
+    <string name="withdraw_success_next">ඊළඟට ආපසු ගත හැකි මුදල: %1$s. මුදල් ආපසු ගැනීමට තවත් කථාංග %2$d ක් නරඹන්න.</string>
+    <string name="withdraw_success_next_ready">ඊළඟට ආපසු ගත හැකි මුදල: %1$s. නැරඹීමේ අවශ්‍යතාව සපුරා ඇත.</string>
+</resources>

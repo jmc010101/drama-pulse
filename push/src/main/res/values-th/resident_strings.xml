@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">การเล่นในพื้นหลัง</string>
+    <string name="resident_progress_channel">ความคืบหน้าการถอนเงิน</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Zgłoś</string>
+    <string name="withdraw_success_title">Wypłata zakończona pomyślnie</string>
+    <string name="withdraw_success_received">Otrzymano</string>
+    <string name="withdraw_success_continue_watching">Oglądaj dalej</string>
+    <string name="withdraw_success_next">Kwota następnej wypłaty: %1$s. Aby wypłacić środki, obejrzyj jeszcze %2$d odcinków.</string>
+    <string name="withdraw_success_next_ready">Kwota następnej wypłaty: %1$s. Warunek oglądania został spełniony.</string>
+</resources>

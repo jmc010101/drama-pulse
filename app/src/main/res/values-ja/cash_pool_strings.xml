@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">賞金プール</string>
+    <string name="cash_pool_participants">参加者 %1$s人</string>
+    <string name="cash_pool_countdown">カウントダウン：%1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s日%2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">今回の報酬</string>
+    <string name="cash_pool_unlock">賞金プールを解放</string>
+    <string name="cash_pool_more_episodes">参加資格まで残り%1$s話</string>
+    <string name="cash_pool_ready_to_join">参加できます</string>
+    <string name="cash_pool_join_now">今すぐ賞金プールを解放！</string>
+    <string name="cash_pool_join_success_title">賞金プール解放！</string>
+    <string name="cash_pool_join_membership">賞金総額%1$sのプールに参加しました！</string>
+    <string name="cash_pool_join_description">イベントタスクを完了して報酬倍率を上げ、より多くの賞金を獲得しましょう。</string>
+    <string name="cash_pool_join_expected_prize">現在の予想獲得額</string>
+    <string name="cash_pool_join_view_tasks">マイタスクを見る</string>
+    <string name="cash_pool_episodes">%1$s/%2$s話</string>
+    <string name="cash_pool_multiplier">倍率</string>
+    <string name="cash_pool_estimate">見込み報酬</string>
+    <string name="cash_pool_tasks">イベントタスク</string>
+    <string name="cash_pool_ended">イベントは終了しました。</string>
+    <string name="cash_pool_locked">参加資格が未解放です</string>
+    <string name="cash_pool_tasks_locked_until_join">参加するとイベントタスクが解放されます</string>
+    <string name="cash_pool_claim_cash">賞金を受け取る</string>
+    <string name="cash_pool_task_watch_minutes">%1$s分視聴する</string>
+    <string name="cash_pool_task_watch_seconds">%1$s秒視聴する</string>
+    <string name="cash_pool_task_watch_episodes">%1$s話視聴する</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">ドラマを%1$s本見終える</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">今日のチェックインを完了する</string>
+    <string name="cash_pool_task_ring">視聴報酬を%1$s回受け取る</string>
+    <string name="cash_pool_task_box">宝箱を%1$s個開ける</string>
+    <string name="cash_pool_finished">完了</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

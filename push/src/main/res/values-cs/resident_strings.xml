@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Přehrávání na pozadí</string>
+    <string name="resident_progress_channel">Průběh výběru</string>
+</resources>

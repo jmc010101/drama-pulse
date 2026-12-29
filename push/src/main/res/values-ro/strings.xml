@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+<string name="push_channel_default_name">"Mementouri de recompensă"</string>
+  <string name="push_channel_default_description">"Recompensă DramaPluse și mementouri de activitate"</string>
+  <string name="push_channel_heads_up_name">"Alerte de recompensă"</string>
+  <string name="push_channel_heads_up_description">"Alerte de recompensă DramaPluse care pot apărea pe ecran"</string>
+</resources>

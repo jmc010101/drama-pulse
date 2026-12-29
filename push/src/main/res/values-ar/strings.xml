@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+<string name="push_channel_default_name">"تذكيرات المكافأة"</string>
+  <string name="push_channel_default_description">"مكافأة DramaPluse وتذكيرات النشاط"</string>
+  <string name="push_channel_heads_up_name">"تنبيهات المكافأة"</string>
+  <string name="push_channel_heads_up_description">"تنبيهات مكافأة DramaPluse التي يمكن أن تظهر على الشاشة"</string>
+</resources>

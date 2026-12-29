@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Pautkan Akaun Pembayaran</string>
+    <string name="wallet_account_holder_name">Nama Pemegang Akaun</string>
+    <string name="wallet_number_invalid">Nombor mesti bermula dengan 08 dan mengandungi 9–14 digit.</string>
+    <string name="wallet_name_invalid">Masukkan nama pemegang akaun yang sah.</string>
+    <string name="wallet_name_note">Masukkan nama penuh yang didaftarkan dalam dompet digital anda. Gunakan 3–100 aksara yang terdiri daripada huruf, ruang, noktah, sempang atau apostrof.</string>
+</resources>

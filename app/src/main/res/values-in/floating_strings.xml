@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Aktifkan Pengingat Mengambang</string>
+    <string name="floating_permission_message">Izinkan %1$s menampilkan pengingat mengambang di atas aplikasi lain agar Anda dapat melanjutkan tontonan. Anda dapat menutupnya kapan saja.</string>
+    <string name="floating_permission_not_now">Nanti Saja</string>
+    <string name="floating_permission_settings">Buka Setelan</string>
+    <string name="floating_settings_unavailable">Tidak dapat membuka setelan. Coba lagi.</string>
+    <string name="floating_reminder_title">Lanjutkan ceritamu</string>
+</resources>

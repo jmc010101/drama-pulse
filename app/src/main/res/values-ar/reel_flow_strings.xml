@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">إبلاغ</string>
+    <string name="withdraw_success_title">تم السحب بنجاح</string>
+    <string name="withdraw_success_received">تم الاستلام</string>
+    <string name="withdraw_success_continue_watching">متابعة المشاهدة</string>
+    <string name="withdraw_success_next">مبلغ السحب التالي: %1$s. شاهد %2$d من الحلقات الإضافية للسحب.</string>
+    <string name="withdraw_success_next_ready">مبلغ السحب التالي: %1$s. تم استيفاء شرط المشاهدة.</string>
+</resources>

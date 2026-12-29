@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Prijzenpot</string>
+    <string name="cash_pool_participants">%1$s deelnemers</string>
+    <string name="cash_pool_countdown">Aftellen: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="one">%1$s dag %2$s</item>
+        <item quantity="other">%1$s dagen %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Beloningen voor deze periode</string>
+    <string name="cash_pool_unlock">Ontgrendel de geldprijzenpot</string>
+    <string name="cash_pool_more_episodes">Nog te kijken afleveringen om mee te doen: %1$s</string>
+    <string name="cash_pool_ready_to_join">Klaar om mee te doen</string>
+    <string name="cash_pool_join_now">Ontgrendel nu de geldprijzenpot!</string>
+    <string name="cash_pool_join_success_title">Prijzenpot ontgrendeld!</string>
+    <string name="cash_pool_join_membership">Je doet mee met de prijzenpot van %1$s!</string>
+    <string name="cash_pool_join_description">Voltooi evenementtaken om je vermenigvuldiger te verhogen en een groter deel van de prijs te verdienen.</string>
+    <string name="cash_pool_join_expected_prize">Huidige geschatte uitbetaling</string>
+    <string name="cash_pool_join_view_tasks">Mijn taken bekijken</string>
+    <string name="cash_pool_episodes">%1$s/%2$s afleveringen</string>
+    <string name="cash_pool_multiplier">Vermenigvuldiger</string>
+    <string name="cash_pool_estimate">Verwachte beloning</string>
+    <string name="cash_pool_tasks">Eventtaken</string>
+    <string name="cash_pool_ended">Dit event is afgelopen.</string>
+    <string name="cash_pool_locked">Deelname nog niet ontgrendeld</string>
+    <string name="cash_pool_tasks_locked_until_join">Doe mee om de evenementtaken te ontgrendelen</string>
+    <string name="cash_pool_claim_cash">Geldprijs claimen</string>
+    <string name="cash_pool_task_watch_minutes">Kijk %1$s min</string>
+    <string name="cash_pool_task_watch_seconds">Kijk %1$s sec</string>
+    <string name="cash_pool_task_watch_episodes">Bekijk %1$s afleveringen</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="one">Kijk %1$s serie af</item>
+        <item quantity="other">Kijk %1$s series af</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Check vandaag in</string>
+    <string name="cash_pool_task_ring">Claim %1$s keer je kijkbeloning</string>
+    <string name="cash_pool_task_box">Open %1$s kisten</string>
+    <string name="cash_pool_finished">Voltooid</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

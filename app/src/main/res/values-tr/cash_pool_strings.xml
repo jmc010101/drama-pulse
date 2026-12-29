@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Ödül Havuzu</string>
+    <string name="cash_pool_participants">%1$s katılımcı</string>
+    <string name="cash_pool_countdown">Geri sayım: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s gün %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Bu dönemin ödülleri</string>
+    <string name="cash_pool_unlock">Nakit Ödül Havuzunun kilidini aç</string>
+    <string name="cash_pool_more_episodes">Katılım için kalan bölüm: %1$s</string>
+    <string name="cash_pool_ready_to_join">Katılmaya hazırsın</string>
+    <string name="cash_pool_join_now">Nakit ödül havuzunu şimdi aç!</string>
+    <string name="cash_pool_join_success_title">Nakit ödül havuzu açıldı!</string>
+    <string name="cash_pool_join_membership">%1$s tutarındaki nakit ödül havuzuna katıldın!</string>
+    <string name="cash_pool_join_description">Çarpanını artırıp ödülden daha büyük pay almak için etkinlik görevlerini tamamla.</string>
+    <string name="cash_pool_join_expected_prize">Şu anki tahmini ödeme</string>
+    <string name="cash_pool_join_view_tasks">Görevlerimi gör</string>
+    <string name="cash_pool_episodes">%1$s/%2$s bölüm</string>
+    <string name="cash_pool_multiplier">Çarpan</string>
+    <string name="cash_pool_estimate">Tahmini ödül</string>
+    <string name="cash_pool_tasks">Etkinlik Görevleri</string>
+    <string name="cash_pool_ended">Bu etkinlik sona erdi.</string>
+    <string name="cash_pool_locked">Katılım koşulları henüz karşılanmadı</string>
+    <string name="cash_pool_tasks_locked_until_join">Etkinlik görevlerini açmak için katıl</string>
+    <string name="cash_pool_claim_cash">Nakit Ödülü Al</string>
+    <string name="cash_pool_task_watch_minutes">%1$s dk izle</string>
+    <string name="cash_pool_task_watch_seconds">%1$s sn izle</string>
+    <string name="cash_pool_task_watch_episodes">%1$s bölüm izle</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">%1$s dizi bitir</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Bugün giriş yap</string>
+    <string name="cash_pool_task_ring">İzleme ödülünü %1$s kez al</string>
+    <string name="cash_pool_task_box">%1$s sandık aç</string>
+    <string name="cash_pool_finished">Tamamlandı</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

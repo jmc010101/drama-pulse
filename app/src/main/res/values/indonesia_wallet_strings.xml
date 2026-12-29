@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Link Payment Account</string>
+    <string name="wallet_account_holder_name">Account Holder Name</string>
+    <string name="wallet_number_invalid">Must start with 08 and contain 9–14 digits.</string>
+    <string name="wallet_name_invalid">Enter a valid account holder name.</string>
+    <string name="wallet_name_note">Enter the full name registered with your wallet. Use 3–100 letters, spaces, periods, hyphens, or apostrophes.</string>
+</resources>

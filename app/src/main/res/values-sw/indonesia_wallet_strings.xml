@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Unganisha Akaunti ya Malipo</string>
+    <string name="wallet_account_holder_name">Jina la Mwenye Akaunti</string>
+    <string name="wallet_number_invalid">Nambari lazima ianze na 08 na iwe na tarakimu 9–14.</string>
+    <string name="wallet_name_invalid">Weka jina halali la mwenye akaunti.</string>
+    <string name="wallet_name_note">Weka jina kamili lililosajiliwa kwenye pochi yako ya kidijitali. Tumia herufi, nafasi, nukta, vistariungio au alama za apostrofi, jumla ya vibambo 3–100.</string>
+</resources>

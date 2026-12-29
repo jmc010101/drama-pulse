@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Ödeme Hesabını Bağla</string>
+    <string name="wallet_account_holder_name">Hesap Sahibinin Adı</string>
+    <string name="wallet_number_invalid">Numara 08 ile başlamalı ve 9–14 rakam içermelidir.</string>
+    <string name="wallet_name_invalid">Geçerli bir hesap sahibi adı girin.</string>
+    <string name="wallet_name_note">Cüzdanınıza kayıtlı tam adı girin. 3–100 karakter kullanın: harf, boşluk, nokta, kısa çizgi veya kesme işareti.</string>
+</resources>

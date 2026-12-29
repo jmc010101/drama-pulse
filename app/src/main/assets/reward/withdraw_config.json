@@ -1,0 +1,134 @@
+{
+  "_comment": "提现档位配置。baseAmountOverrideByRegion 可按地区覆盖美元结算基准（美国特殊档为 1 / 3），并作为该地区美元展示价；缺失时沿用 amount.us。tiers 按当前地区基准金额升序排列；生效 USD 基准值用于余额校验、扣减和落记录，amount.br / amount.id 分别是巴西 / 印尼固定展示价。印尼普通档不配置 amount.id，按动态汇率展示；特殊档固定为 Rp1000 / Rp3000，余额与奖励使用动态汇率展示。threshold 配置观看/签到门槛，limit 配置展示名额，lottery 配置抽奖激活与档位互斥。payout 对象存在即代表特殊真实出款档，只保留 dailyApiLimitsByAge 客户端日龄限额；支付服务 Tier ID 和实际出款金额不再由本配置或 Firebase 在线参数控制，统一从 assets/payout/payout_service_config.json 读取。可由 Firebase Remote Config 使用 key=withdraw_config 覆盖本配置；旧在线配置中的 payout.us/br.itemId/amount 会被新版客户端忽略。",
+  "_field_comments": {
+    "tiers": "提现档位列表，客户端按当前市场的 USD 基准金额排序。",
+    "tiers[].id": "用于提现记录、额度和抽奖互斥的稳定档位 ID。",
+    "tiers[].markets": "允许展示的市场代码数组。缺省时沿用档位的市场规则。",
+    "tiers[].amount": "按币种市场提供金额。us 为通用 USD 基准，br 和 id 等市场字段为固定展示价。",
+    "tiers[].baseAmountOverrideByRegion": "按市场覆盖实际用于校验和扣减的 USD 基准金额。",
+    "tiers[].thresholdByRegion": "按市场覆盖整档门槛，缺少当前市场时使用 threshold。",
+    "tiers[].threshold.watch": "普通观看集数门槛，0 表示不要求观看。",
+    "tiers[].threshold.unlockCheckIn": "历史最高连续签到达到指定天数才解锁，达标前仍显示锁定档位。",
+    "tiers[].threshold.revealCheckIn": "历史最高连续签到达到指定天数才展示该档。",
+    "tiers[].threshold.watchByPayoutNumber": "从第 2 次起按真实提现序号调整观看门槛。payoutNumber 是第几笔，watch 是所需集数。",
+    "tiers[].threshold.watchActivationPolicy": "外部业务事件激活后的日历阶梯，steps 的 day 为激活后的第几天，watch 为所需集数。",
+    "tiers[].threshold.watchActivationPolicy.postWatchGate": "观看达标后的闸。type=next_day_check_in_loop 表示等待下一次有效签到，type=none 表示关闭；resetWatchProgressOnCheckIn 控制签到后是否推进观看基线。",
+    "tiers[].lottery.gated": "该档通过 D2/D7 抽奖流程激活。特殊档的生效金额作为最终奖金额和广告收益判断门槛。",
+    "tiers[].lottery.hidesTiers": "此档出现时隐藏的其他稳定档位 ID。",
+    "tiers[].limit": "展示用的档位名额，0 表示不限名额。",
+    "tiers[].payout": "特殊档真实出款策略。实际出款参数来自 payout_service_config.json。",
+    "tiers[].payout.dailyApiLimitsByAge": "按用户日龄限制成功受理的单日真实出款。day 为日龄，maxCount 为当日上限。",
+    "tiers[].payout.lifetimeApiLimit": "适用特殊档累计可走真实 API 的次数，例如巴西新增档位。"
+  },
+  "_watchByPayoutNumber_comment": "threshold.watch 是第 1 次真实提现门槛；watchByPayoutNumber 直接配置同一 tierId 第 payoutNumber 次真实提现所需集数。旧配置缺失时始终用 threshold.watch，老版本会忽略本字段。超过最后一个 payoutNumber 后保持最后一级。",
+  "_watchActivationPolicy_comment": "threshold.watchActivationPolicy 只定义由外部业务事件激活后的观看门槛阶梯，格式为 { steps: [{ day, watch }], postWatchGate: { type, resetWatchProgressOnCheckIn } }，配置存在本身不会自动生效。当前 tier_04 在用户进入补足到 $300 的卸载限时特权页时首次激活并记录本地自然日为策略 Day 1，与用户安装日龄无关；之后持续按自然日推进。postWatchGate 缺失时默认等同 type=next_day_check_in_loop 且 resetWatchProgressOnCheckIn=true；显式 type=none 可关闭。循环生效时，已激活用户观看达标点提现只进入「等待之后某日签到」状态，不执行提现；满足签到后推进通用观看基线并开始下一轮。steps 必须含有效 Day 1，缺少中间日或超过最后配置日时沿用最近一天。对象缺失或阶梯非法时入口调用安全无效并沿用 threshold.watch。",
+  "_brazilExtraTiers_comment": "以下仅为巴西新增档位的配置示例，不参与本地档位解析。需要启用时，将两个对象追加到目标人群线上 withdraw_config 的 tiers 数组。br_extra_01 / br_extra_02 分别对应服务端档位 7 / 8，真实接口各限成功受理一次；仅巴西生效。",
+  "_brazilExtraTiers_example": [
+    { "id": "br_extra_01", "markets": ["br"], "amount": { "us": 0.02, "br": 0.1 }, "threshold": { "watch": 6 }, "payout": { "lifetimeApiLimit": 1 } },
+    { "id": "br_extra_02", "markets": ["br"], "amount": { "us": 0.2, "br": 1 }, "threshold": { "watch": 12 }, "payout": { "lifetimeApiLimit": 1 } }
+  ],
+  "tiers": [
+    {
+      "id": "tier_01",
+      "baseAmountOverrideByRegion": { "us": 1 },
+      "amount": { "us": 0.1, "br": 0.5, "id": 1000 },
+      "thresholdByRegion": {
+        "us": {
+          "watch": 18,
+          "watchByPayoutNumber": [
+            { "payoutNumber": 2, "watch": 20 },
+            { "payoutNumber": 3, "watch": 22 },
+            { "payoutNumber": 4, "watch": 24 }
+          ]
+        },
+        "id": {
+          "watch": 18,
+          "watchByPayoutNumber": [
+            { "payoutNumber": 2, "watch": 20 },
+            { "payoutNumber": 3, "watch": 22 },
+            { "payoutNumber": 4, "watch": 24 }
+          ]
+        }
+      },
+      "threshold": {
+        "watch": 8,
+        "watchByPayoutNumber": [
+          { "payoutNumber": 2, "watch": 10 },
+          { "payoutNumber": 3, "watch": 12 },
+          { "payoutNumber": 4, "watch": 14 }
+        ]
+      },
+      "payout": {
+        "dailyApiLimitsByAge": [
+          { "day": 1, "maxCount": 5 },
+          { "day": 2, "maxCount": 5 }
+        ]
+      }
+    },
+    {
+      "id": "tier_02",
+      "baseAmountOverrideByRegion": { "us": 3 },
+      "amount": { "us": 0.3, "br": 1.5, "id": 3000 },
+      "thresholdByRegion": {
+        "us": {
+          "watch": 38,
+          "watchByPayoutNumber": [
+            { "payoutNumber": 2, "watch": 40 },
+            { "payoutNumber": 3, "watch": 42 },
+            { "payoutNumber": 4, "watch": 44 }
+          ]
+        },
+        "id": {
+          "watch": 38,
+          "watchByPayoutNumber": [
+            { "payoutNumber": 2, "watch": 40 },
+            { "payoutNumber": 3, "watch": 42 },
+            { "payoutNumber": 4, "watch": 44 }
+          ]
+        }
+      },
+      "threshold": {
+        "watch": 18,
+        "watchByPayoutNumber": [
+          { "payoutNumber": 2, "watch": 20 },
+          { "payoutNumber": 3, "watch": 22 },
+          { "payoutNumber": 4, "watch": 24 }
+        ]
+      },
+      "lottery": { "gated": true, "hidesTiers": ["tier_03"] },
+      "payout": {
+        "dailyApiLimitsByAge": [
+          { "day": 1, "maxCount": 5 },
+          { "day": 2, "maxCount": 5 }
+        ]
+      }
+    },
+    { "id": "tier_03", "amount": { "us": 100, "br": 516 },   "threshold": { "watch": 0, "unlockCheckIn": 2 } },
+    {
+      "id": "tier_04",
+      "amount": { "us": 300, "br": 1548 },
+      "threshold": {
+        "watch": 0,
+        "watchActivationPolicy": {
+          "steps": [
+            { "day": 1, "watch": 20 },
+            { "day": 2, "watch": 10 },
+            { "day": 3, "watch": 5 },
+            { "day": 4, "watch": 4 },
+            { "day": 5, "watch": 3 },
+            { "day": 6, "watch": 2 },
+            { "day": 7, "watch": 1 }
+          ],
+          "postWatchGate": {
+            "type": "next_day_check_in_loop",
+            "resetWatchProgressOnCheckIn": true
+          }
+        }
+      }
+    },
+    { "id": "tier_05", "amount": { "us": 400, "br": 2064 },  "threshold": { "watch": 0, "revealCheckIn": 7 } },
+    { "id": "tier_06", "amount": { "us": 500, "br": 2580 },  "threshold": { "watch": 0 } },
+    { "id": "tier_07", "amount": { "us": 800, "br": 4128 },  "threshold": { "watch": 0 } },
+    { "id": "tier_08", "amount": { "us": 1000, "br": 5160 }, "threshold": { "watch": 0 } }
+  ]
+}

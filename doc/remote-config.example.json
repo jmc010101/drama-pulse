@@ -1,0 +1,616 @@
+{
+  "_comment": "DramaPluse 1.0.3 · Firebase Remote Config 模拟配置。每个顶层业务键独立配置，_comment 和 _field_comments 只作说明。JSON 对象或数组请按完整 JSON 字符串填写。广告 ID、地址和金额均为模拟值，请勿整份上线。",
+
+  "ad_slot_switch": {
+    "paid": {
+      "APP_OPEN": 1,
+      "INT_REWARD": 1,
+      "INT_WATCH_ADS_EARN": 1,
+      "RV_WATCH_ADS_EARN_DOUBLE": 1,
+      "RV_Normal_ADS_EARN_DOUBLE": 1,
+      "RV_COIN_ADS_EARN_DOUBLE": 1,
+      "INT_EPISODE": 1,
+      "INT_FOR_YOU_SWIPE": 1,
+      "INT_CHECK_IN": 1,
+      "INT_PLAYBACK_BACK_HOME": 1,
+      "REWARDED_UNINSTALL": 1,
+      "NATIVE_MAIN": 1,
+      "NATIVE_PLAYER": 1
+    },
+    "organic": {
+      "APP_OPEN": 1,
+      "INT_REWARD": 1,
+      "INT_WATCH_ADS_EARN": 1,
+      "RV_WATCH_ADS_EARN_DOUBLE": 1,
+      "RV_Normal_ADS_EARN_DOUBLE": 1,
+      "RV_COIN_ADS_EARN_DOUBLE": 1,
+      "INT_EPISODE": 1,
+      "INT_FOR_YOU_SWIPE": 1,
+      "INT_CHECK_IN": 1,
+      "INT_PLAYBACK_BACK_HOME": 1,
+      "REWARDED_UNINSTALL": 1,
+      "NATIVE_MAIN": 1,
+      "NATIVE_PLAYER": 1
+    }
+  },
+
+  "cold_splash_enabled": false,
+
+  "episode_ad_type": "interstitial",
+
+  "interstitial_home_return_interval": 3,
+
+  "adRuntimeIdConfigJson": {
+    "googleMobileAds": {"applicationId": "mock-google-app"},
+    "admob": {
+      "splashId": "mock-admob-splash",
+      "bannerId": "mock-admob-banner",
+      "interstitialId": "mock-admob-interstitial",
+      "nativeId": "mock-admob-native",
+      "fullNativeId": "mock-admob-fullnative",
+      "rewardedId": "mock-admob-rewarded"
+    },
+    "gam": {
+      "splashId": "mock-gam-splash",
+      "bannerId": "mock-gam-banner",
+      "interstitialId": "mock-gam-interstitial",
+      "nativeId": "mock-gam-native",
+      "fullNativeId": "mock-gam-fullnative",
+      "rewardedId": "mock-gam-rewarded"
+    },
+    "pangle": {
+      "applicationId": "mock-pangle-app",
+      "splashId": "mock-pangle-splash",
+      "bannerId": "mock-pangle-banner",
+      "interstitialId": "mock-pangle-interstitial",
+      "nativeId": "mock-pangle-native",
+      "fullNativeId": "mock-pangle-fullnative",
+      "rewardedId": "mock-pangle-rewarded"
+    },
+    "topon": {
+      "applicationId": "mock-topon-app",
+      "appKey": "mock-topon-key",
+      "splashId": "mock-topon-splash",
+      "bannerId": "mock-topon-banner",
+      "interstitialId": "mock-topon-interstitial",
+      "nativeId": "mock-topon-native",
+      "fullNativeId": "mock-topon-fullnative",
+      "rewardedId": "mock-topon-rewarded"
+    }
+  },
+
+  "adConfigNaturalJson": {
+    "app_open": {
+      "bidding_platforms": {"admob": true, "gam": true, "pangle": true, "topon": true},
+      "total_frequency_limits": {"max_daily_show": 18, "max_daily_click": 6},
+      "bidding_frequency_limits": {
+        "admob": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "gam": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "pangle": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "topon": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15}
+      },
+      "compete_with_interstitial": false
+    },
+    "interstitial": {
+      "bidding_platforms": {"admob": true, "gam": true, "pangle": true, "topon": true},
+      "total_frequency_limits": {"max_daily_show": 18, "max_daily_click": 6},
+      "bidding_frequency_limits": {
+        "admob": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "gam": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "pangle": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "topon": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15}
+      }
+    },
+    "rewarded": {
+      "bidding_platforms": {"admob": true, "gam": true, "pangle": true, "topon": true},
+      "total_frequency_limits": {"max_daily_show": 18, "max_daily_click": 6},
+      "bidding_frequency_limits": {
+        "admob": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "gam": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "pangle": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "topon": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15}
+      },
+      "compete_with_interstitial": false
+    },
+    "native": {
+      "bidding_platforms": {"admob": true, "gam": true, "pangle": true, "topon": true},
+      "total_frequency_limits": {"max_daily_show": 18, "max_daily_click": 6},
+      "bidding_frequency_limits": {
+        "admob": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "gam": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "pangle": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "topon": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15}
+      }
+    },
+    "banner": {
+      "bidding_platforms": {"admob": true, "gam": true, "pangle": true, "topon": true},
+      "total_frequency_limits": {"max_daily_show": 18, "max_daily_click": 6},
+      "bidding_frequency_limits": {
+        "admob": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "gam": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "pangle": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15},
+        "topon": {"max_daily_show": 14, "max_daily_click": 4, "min_interval": 15}
+      }
+    },
+    "ad_strategies": {"fullscreen_native_after_interstitial": 0, "app_open_after_interstitial": 0}
+  },
+
+  "adConfigPaidJson": {
+    "app_open": {
+      "bidding_platforms": {"admob": true, "gam": true, "pangle": true, "topon": true},
+      "total_frequency_limits": {"max_daily_show": 24, "max_daily_click": 6},
+      "bidding_frequency_limits": {
+        "admob": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "gam": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "pangle": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "topon": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15}
+      },
+      "compete_with_interstitial": false
+    },
+    "interstitial": {
+      "bidding_platforms": {"admob": true, "gam": true, "pangle": true, "topon": true},
+      "total_frequency_limits": {"max_daily_show": 24, "max_daily_click": 6},
+      "bidding_frequency_limits": {
+        "admob": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "gam": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "pangle": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "topon": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15}
+      }
+    },
+    "rewarded": {
+      "bidding_platforms": {"admob": true, "gam": true, "pangle": true, "topon": true},
+      "total_frequency_limits": {"max_daily_show": 24, "max_daily_click": 6},
+      "bidding_frequency_limits": {
+        "admob": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "gam": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "pangle": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "topon": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15}
+      },
+      "compete_with_interstitial": false
+    },
+    "native": {
+      "bidding_platforms": {"admob": true, "gam": true, "pangle": true, "topon": true},
+      "total_frequency_limits": {"max_daily_show": 24, "max_daily_click": 6},
+      "bidding_frequency_limits": {
+        "admob": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "gam": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "pangle": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "topon": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15}
+      }
+    },
+    "banner": {
+      "bidding_platforms": {"admob": true, "gam": true, "pangle": true, "topon": true},
+      "total_frequency_limits": {"max_daily_show": 24, "max_daily_click": 6},
+      "bidding_frequency_limits": {
+        "admob": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "gam": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "pangle": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15},
+        "topon": {"max_daily_show": 20, "max_daily_click": 4, "min_interval": 15}
+      }
+    },
+    "ad_strategies": {"fullscreen_native_after_interstitial": 0, "app_open_after_interstitial": 0}
+  },
+
+  "adClickProtectionConfig": {
+    "natural": {"protection_enabled": true, "threshold": 3},
+    "paid": {"protection_enabled": true, "threshold": 4}
+  },
+
+  "Admob_Preloading_Config": {
+    "Admob_IV_Preloading_Enable": 1,
+    "Admob_IV_Buffer_Size": 2,
+    "Admob_RV_Preloading_Enable": 0,
+    "Admob_RV_Buffer_Size": 1,
+    "Admob_SP_Preloading_Enable": 0,
+    "Admob_SP_Buffer_Size": 1,
+    "GAM_IV_Preloading_Enable": 1,
+    "GAM_IV_Buffer_Size": 2,
+    "GAM_RV_Preloading_Enable": 0,
+    "GAM_RV_Buffer_Size": 1,
+    "GAM_SP_Preloading_Enable": 0,
+    "GAM_SP_Buffer_Size": 1
+  },
+
+  "Ad_Load_Config": {
+    "preload_retry_enabled": true,
+    "preload_retry_delays_ms": [4000, 12000],
+    "bid_load_timeout_ms": 7500,
+    "normal_cache_max_per_ad_unit": {"Splash": 2, "Interstitial": 2, "Rewarded": 1, "Native": 1, "FullNative": 1, "Banner": 1}
+  },
+
+  "admob_content_targeting_config": {
+    "keyword_groups": [{"keyword_group_id": "demo_drama", "keywords": ["short drama", "series"]}],
+    "ad_units": {
+      "mock-admob-interstitial": {
+        "keyword_group_ids": ["demo_drama"],
+        "content_url": "https://example.invalid/drama",
+        "neighboring_content_urls": ["https://example.invalid/series"]
+      }
+    }
+  },
+
+  "AD_Count2": [
+    {
+      "name": "demo_views",
+      "enabled": true,
+      "ad_types": ["IV", "RV"],
+      "reset_after_trigger": true,
+      "ecpm": 2.5,
+      "ipu": 6
+    }
+  ],
+
+  "adfill_target_fpu": [
+    {
+      "name": "demo_fills",
+      "enabled": true,
+      "ad_types": ["IV", "RV"],
+      "reset_after_trigger": true,
+      "fpu": 8
+    }
+  ],
+
+  "adtarget_total_revenue": [
+    {
+      "name": "demo_revenue",
+      "enabled": true,
+      "ad_types": ["IV", "RV"],
+      "reset_after_trigger": true,
+      "revenue": 0.25
+    }
+  ],
+
+  "player_keep_screen_on": true,
+
+  "player_auto_claim_popup_config": {
+    "noPopup": {"enable": false},
+    "episodeInterval": {"enable": true, "episodeInterval": 3},
+    "ringComplete": {"enable": false}
+  },
+
+  "uninstall_privilege_episode_threshold": 4,
+
+  "floating_reminders_enabled": true,
+
+  "resident_notification_mode": "withdraw_progress",
+
+  "withdraw_config": {
+    "tiers": [
+      {
+        "id": "tier_01",
+        "amount": {"us": 0.12, "br": 0.6, "id": 1200},
+        "baseAmountOverrideByRegion": {"us": 1.2},
+        "threshold": {"watch": 6, "watchByPayoutNumber": [{"payoutNumber": 2, "watch": 10}]},
+        "thresholdByRegion": {"us": {"watch": 12}, "id": {"watch": 14}},
+        "payout": {"dailyApiLimitsByAge": [{"day": 1, "maxCount": 0}], "lifetimeApiLimit": 2}
+      },
+      {
+        "id": "tier_02",
+        "amount": {"us": 0.36, "br": 1.8, "id": 3600},
+        "baseAmountOverrideByRegion": {"us": 3.6},
+        "threshold": {"watch": 12},
+        "lottery": {"gated": true, "hidesTiers": ["tier_03"]},
+        "payout": {"dailyApiLimitsByAge": [{"day": 1, "maxCount": 0}]}
+      },
+      {
+        "id": "tier_03",
+        "amount": {"us": 120, "br": 600},
+        "threshold": {"watch": 0, "unlockCheckIn": 3, "revealCheckIn": 1},
+        "limit": 50
+      },
+      {
+        "id": "tier_04",
+        "amount": {"us": 300, "br": 1500},
+        "threshold": {
+          "watch": 18,
+          "watchActivationPolicy": {
+            "steps": [{"day": 1, "watch": 12}, {"day": 3, "watch": 18}],
+            "postWatchGate": {"type": "next_day_check_in_loop", "resetWatchProgressOnCheckIn": true}
+          }
+        }
+      },
+      {
+        "id": "br_extra_01",
+        "markets": ["br"],
+        "amount": {"us": 0.04, "br": 0.2},
+        "threshold": {"watch": 7},
+        "payout": {"dailyApiLimitsByAge": [{"day": 1, "maxCount": 0}], "lifetimeApiLimit": 1}
+      }
+    ]
+  },
+
+  "withdraw_special_notice_reward_hint_enabled": true,
+
+  "lottery_next_watch_threshold": 6,
+
+  "coin_base_reward_config": {
+    "box": 1200,
+    "watch_ring": 1000,
+    "welcome": 2000,
+    "push_permission": 1000,
+    "floating_permission": 1000,
+    "rewarded_ad": 1000,
+    "watch_ads_earn_cash": [500, 750, 1000, 1250, 1500],
+    "total_drama": [1000, 2000, 3000, 4000, 5000],
+    "unlock_drama": [500, 1000, 1500, 2000, 2500],
+    "box_reward": [500, 700, 900, 1100, 1500],
+    "check_in": [500, 750, 1000, 1500, 1500, 2000, 3000]
+  },
+
+  "coin_reward_doubling_enabled": true,
+
+  "coin_exchange_min_coins": 15000,
+
+  "coin_exchange_user_share_ratio": 0.8,
+
+  "coin_exchange_ecpm_by_market": {
+    "us": 20,
+    "br": 9.5,
+    "id": 6.5
+  },
+
+  "exchange_bonus_spin_enabled": true,
+
+  "exchange_bonus_spin_prizes_by_market": {
+    "us": [
+      {"amount": 0.01, "probability": 60},
+      {"amount": 0.02, "probability": 30},
+      {"amount": 0.05, "probability": 10}
+    ],
+    "br": [{"amount": 0.05, "probability": 80}, {"amount": 0.1, "probability": 20}],
+    "id": [{"amount": 100, "probability": 80}, {"amount": 200, "probability": 20}]
+  },
+
+  "cash_prize_pool_event_enabled": true,
+
+  "cash_prize_pool_config": {
+    "qualifying_episode_count": 4,
+    "initial_multiplier": 1,
+    "pool_amount_by_market": {"us": 800, "br": 4000, "id": 800000},
+    "task_rewards": {
+      "cash_pool_watch_time": {"group_size": 600000, "daily_limit": 4, "multiplier_delta": 0.1, "base_coins": 2000},
+      "cash_pool_watch_episodes": {"group_size": 10, "daily_limit": 3, "multiplier_delta": 0.1, "base_coins": 2000},
+      "cash_pool_full_drama": {"group_size": 1, "daily_limit": 1, "multiplier_delta": 0.3, "base_coins": 5000},
+      "cash_pool_check_in": {"group_size": 1, "daily_limit": 1, "multiplier_delta": 0.02, "base_coins": 1000},
+      "cash_pool_ring_claim": {"group_size": 10, "daily_limit": null, "multiplier_delta": 0.01, "base_coins": 1000},
+      "cash_pool_box_claim": {"group_size": 5, "daily_limit": null, "multiplier_delta": 0.01, "base_coins": 1000}
+    },
+    "simulated_participant_ranges": {"min": [3, 40, 100, 200, 400, 800, 1500], "max": [20, 80, 150, 300, 600, 1000, 2000]}
+  },
+
+  "interactive_ad_entry_enabled": false,
+
+  "interactive_ad_reward_coins": 800,
+
+  "interactive_ad_daily_reward_limit": 4,
+
+  "push_global_config": {
+    "enabled": true,
+    "quietHours": {"start": "22:00", "end": "08:00"},
+    "minPushGapMinutes": 30,
+    "timer": {"enabled": true, "serviceTimerIntervalMinutes": 20}
+  },
+
+  "push_policy_config": {
+    "flowOrder": ["main", "recall", "fallback"],
+    "flows": {
+      "main": {
+        "triggers": ["APP_BACKGROUND", "SERVICE_TIMER"],
+        "priority": ["check_in", "withdraw_sprint", "treasure_chest", "new_episodes"],
+        "maxPerTrigger": 1
+      },
+      "recall": {"triggers": ["FCM"], "priority": ["retention"]},
+      "fallback": {
+        "triggers": ["APP_BACKGROUND", "FCM"],
+        "priority": ["cash_out_marketing"],
+        "onlyIfNoPriorDelivery": true
+      }
+    },
+    "types": {
+      "check_in": {
+        "triggers": ["APP_BACKGROUND"],
+        "dailyLimit": 1,
+        "destination": "tasks",
+        "rules": {"specialWithdraw": {"minAccountAgeDays": 3, "minBalanceBrl": 80}}
+      },
+      "withdraw_sprint": {"triggers": ["APP_BACKGROUND"], "dailyLimit": 1, "destination": "home"},
+      "treasure_chest": {
+        "triggers": ["SERVICE_TIMER"],
+        "dailyLimit": 2,
+        "destination": "home",
+        "rules": {"requireReady": true, "minRemainingDraws": 1}
+      },
+      "new_episodes": {"triggers": ["SERVICE_TIMER"], "dailyLimit": 1, "destination": "home"},
+      "retention": {
+        "triggers": ["FCM"],
+        "dailyLimit": 1,
+        "destination": "home",
+        "rules": {"hours24": 24, "hours48": 48}
+      },
+      "cash_out_marketing": {
+        "triggers": ["APP_BACKGROUND", "FCM"],
+        "dailyLimit": 1,
+        "destination": "home",
+        "rules": {"paidOnly": true}
+      }
+    }
+  },
+
+  "push_content_config": {
+    "types": {
+      "check_in": {
+        "template": "reward_v1",
+        "icon": "check_in",
+        "variants": {
+          "default": {
+            "en": {"title": "Daily check-in", "body": "See today's task.", "cta": "Open tasks"},
+            "zh-CN": {"title": "每日签到", "body": "看看今天的任务吧。", "cta": "查看任务"}
+          },
+          "br_high_balance": {"en": {"title": "See your check-in progress"}}
+        }
+      },
+      "withdraw_sprint": {
+        "template": "reward_v1",
+        "icon": "withdraw",
+        "variants": {"default": {"en": {"title": "Target: {amount}", "body": "Episodes left: {episodes}"}}}
+      },
+      "treasure_chest": {
+        "template": "reward_v1",
+        "icon": "treasure_chest",
+        "variants": {"default": {"en": {"title": "Your chest is ready"}}}
+      },
+      "new_episodes": {
+        "template": "reward_v1",
+        "icon": "reminder",
+        "variants": {"default": {"en": {"title": "Explore more episodes"}}}
+      },
+      "retention": {
+        "template": "reward_v1",
+        "icon": "reminder",
+        "variants": {
+          "inactive_24h": {"en": {"title": "Continue watching"}},
+          "inactive_48h": {"en": {"title": "Find your next series"}}
+        }
+      }
+    }
+  },
+
+  "cash_out_marketing_content_config": {
+    "messages": [
+      {
+        "id": "tier_preview",
+        "locales": {
+          "en": {
+            "title": "Cash-out options",
+            "body": "Compare {amount1} and {amount2}.",
+            "cta": "View options",
+            "compactCta": "View"
+          },
+          "zh-CN": {
+            "title": "提现档位",
+            "body": "查看 {amount1} 和 {amount2} 两档的条件。",
+            "cta": "查看条件",
+            "compactCta": "查看"
+          }
+        }
+      }
+    ]
+  },
+
+  "Grouping": "demo_a",
+
+  "MMUPConfig": {
+    "enable": "0",
+    "app_id": "mock_app",
+    "edge_url": "https://edge.example.invalid",
+    "event_url": "https://events.example.invalid"
+  },
+
+  "rev_adj": [
+    {"name": "applovin_max_sdk", "rate": 60},
+    {"name": "ironsource_sdk", "rate": 40}
+  ],
+
+  "rev_fir": [
+    {"name": "ad_impression", "rate": 90},
+    {"name": "ad_other", "rate": 10}
+  ],
+
+  "rev_rate_adj": "0.80",
+
+  "rev_rate_fir": "0.75",
+
+  "rev_rate_fire": "0.70",
+
+  "isShowLoadingPageWhenBack": false,
+
+  "isShowSplash": true,
+
+  "interactive_ad_url_us": "https://example.invalid/play/us?campaign=demo",
+
+  "interactive_ad_ecpm_us": 8.5,
+
+  "interactive_ad_url_br": "https://example.invalid/play/br?campaign=demo",
+
+  "interactive_ad_ecpm_br": 5.5,
+
+  "interactive_ad_url_id": "https://example.invalid/play/id?campaign=demo",
+
+  "interactive_ad_ecpm_id": 3.5,
+
+  "_field_comments": {
+    "ad_slot_switch": {
+      "说明": "广告位开关。paid 代表买量，organic 代表自然量。两个分组共用下面的广告位说明。1 开启，0 关闭，缺少或拼错广告位默认关闭。共用后台时请保留其他应用已有的广告位。",
+      "APP_OPEN": "开屏广告，冷启动和回前台共用",
+      "INT_REWARD": "通用任务、宝箱、圆环及现金池阶段奖励插屏",
+      "INT_WATCH_ADS_EARN": "任务页看广告赚金币的基础插屏，必须展示成功",
+      "RV_WATCH_ADS_EARN_DOUBLE": "看广告赚金币后的翻倍激励，须收到 SDK 奖励回调",
+      "RV_Normal_ADS_EARN_DOUBLE": "普通金币翻倍激励，到账弹窗和奖励记录共用",
+      "RV_COIN_ADS_EARN_DOUBLE": "金币兑换转盘抽奖前的激励广告",
+      "INT_EPISODE": "进入或切换剧集，实际广告类型由 episode_ad_type 决定",
+      "INT_FOR_YOU_SWIPE": "For You 推荐流每滑过 3 个短剧触发的插屏",
+      "INT_CHECK_IN": "每日签到插屏",
+      "INT_PLAYBACK_BACK_HOME": "从播放器直接返回首页的插屏",
+      "REWARDED_UNINSTALL": "卸载挽留激励广告",
+      "NATIVE_MAIN": "主界面底部原生广告",
+      "NATIVE_PLAYER": "播放器原生广告"
+    },
+    "cold_splash_enabled": "首次冷启动开屏（Boolean）。只影响安装后的第一次冷启动。缺失或非法默认 true，首次最多等 1.5 秒。后续启动仍要通过 APP_OPEN。",
+    "episode_ad_type": "剧集广告类型（String）。interstitial 为插屏，rewarded 为激励。缺失或非法回退插屏，Dev 本地覆盖优先。两种类型共用 INT_EPISODE。",
+    "interstitial_home_return_interval": "返回首页的插屏间隔（Number）。从播放器直接返回首页，每 N 次触发一次 INT_PLAYBACK_BACK_HOME。0 关闭，缺失或非法回退 2。",
+    "adRuntimeIdConfigJson": "按平台覆盖广告单元 ID（String / JSON）。示例 ID 和 appKey 均为占位符，不能用于请求广告。没有覆盖需求时可省略整个参数。googleMobileAds.applicationId 供 AdMob 与 GAM 共用。Pangle、TopOn 各有 applicationId，TopOn 另有 appKey。各平台依次为开屏、横幅、插屏、原生、全屏原生、激励。仅非空字段覆盖缓存或宿主注入值，切换账号需重启进程。",
+    "adConfigNaturalJson": "自然量竞价与频控（String / JSON）。按开屏、插屏、激励、原生、横幅配置。全屏原生复用 native。bidding_platforms 控制四个平台是否参加竞价。total_frequency_limits 限制该格式每日总展示和点击次数。bidding_frequency_limits 分平台配置，min_interval 单位为秒。max_daily_show 和 max_daily_click 最小按 1 处理，关闭广告位请用 ad_slot_switch。compete_with_interstitial 控制开屏或激励是否默认与插屏竞价，调用方可覆盖。ad_strategies 中两项分别控制插屏改为全屏原生、插屏后追加开屏的间隔，0 关闭。追加开屏优先，看广告赚金币禁用追加开屏。各渠道独立读取整份对象。未下发时先用该渠道缓存，再用包内配置。解析抛异常时使用 SDK 模型默认值。",
+    "adConfigPaidJson": "买量竞价与频控（String / JSON）。按开屏、插屏、激励、原生、横幅配置。全屏原生复用 native。bidding_platforms 控制四个平台是否参加竞价。total_frequency_limits 限制该格式每日总展示和点击次数。bidding_frequency_limits 分平台配置，min_interval 单位为秒。max_daily_show 和 max_daily_click 最小按 1 处理，关闭广告位请用 ad_slot_switch。compete_with_interstitial 控制开屏或激励是否默认与插屏竞价，调用方可覆盖。ad_strategies 中两项分别控制插屏改为全屏原生、插屏后追加开屏的间隔，0 关闭。追加开屏优先，看广告赚金币禁用追加开屏。各渠道独立读取整份对象。未下发时先用该渠道缓存，再用包内配置。解析抛异常时使用 SDK 模型默认值。",
+    "adClickProtectionConfig": "广告点击保护（String / JSON）。这里的自然量字段为 natural，买量为 paid。protection_enabled 控制是否启用，threshold 为同一广告标识当日触发保护的点击次数。未下发时沿用缓存或包内规则，模型默认开启，阈值为 3。",
+    "Admob_Preloading_Config": "Google 官方预加载（String / JSON）。Admob 与 GAM 分别设置。IV 为插屏，RV 为激励，SP 为开屏。Preloading_Enable 取 1 启用，其他值走普通加载。Buffer_Size 为正整数，默认 1。读取超时沿用缓存或包内值，空值清缓存，解析失败本次用包内规则，包内默认关闭。",
+    "Ad_Load_Config": "预热重试、竞价超时与库存（String / JSON）。预热或补库存超时才按数组顺序重试，延迟和竞价超时均为正整数毫秒。重试默认关闭，默认延迟 [5000, 15000]，竞价默认 8000。普通模式下各格式按广告单元限制缓存，正整数最多取 2。未配时 AdMob 和 GAM 开屏为 2，其余默认 1。",
+    "admob_content_targeting_config": "AdMob 内容定向（String / JSON）。keyword_group_id 必须唯一。ad_units 以实际广告单元 ID 为键，通过 keyword_group_ids 引用关键词组。content_url 为内容页，neighboring_content_urls 为关联页列表。空配置清除定向，读取或解析出错保留有效配置。",
+    "AD_Count2": "展示次数目标（String / JSON）。ipu 为累计展示次数。仅统计美元展示，eCPM 要严格大于 ecpm，填 0 时不筛价格。name 为事件名，enabled 控制该规则。reset_after_trigger 为 true 时触发后清零，false 时只触发一次。无有效规则不触发。ad_types 可选 SP 开屏、IV 插屏、RV 激励、NA 原生、FULLNA 全屏原生、BA 横幅。宿主已开启目标事件。",
+    "adfill_target_fpu": "填充次数目标（String / JSON）。fpu 为累计填充成功次数，无需实际展示。name 为事件名，enabled 控制该规则。reset_after_trigger 为 true 时触发后清零，false 时只触发一次。无有效规则不触发。ad_types 可选 SP 开屏、IV 插屏、RV 激励、NA 原生、FULLNA 全屏原生、BA 横幅。宿主已开启目标事件。",
+    "adtarget_total_revenue": "累计收益目标（String / JSON）。revenue 为正数美元金额，只累计正的 USD 收益。name 为事件名，enabled 控制该规则。reset_after_trigger 为 true 时触发后清零，false 时只触发一次。无有效规则不触发。ad_types 可选 SP 开屏、IV 插屏、RV 激励、NA 原生、FULLNA 全屏原生、BA 横幅。宿主已开启目标事件。",
+    "player_keep_screen_on": "播放器常亮（Boolean）。进入播放器保持屏幕常亮，离开时移除。默认 false。",
+    "player_auto_claim_popup_config": "圆环奖励自动弹窗（String / JSON）。三个 enable 必须恰好启用一个。noPopup 仅手动领取，episodeInterval 每完整播放 N 集后等圆环满格提醒，ringComplete 每轮满格提醒。集数范围 1 到 100，非法时取 2。模式冲突或缺失回退 noPopup，本地持久化的模式覆盖优先。",
+    "uninstall_privilege_episode_threshold": "卸载挽留分支门槛（Number）。仅买量渠道。支持特殊提现且已观看至少 N 集时进入集数差额分支，其余走特权分支。正整数，默认 3。",
+    "floating_reminders_enabled": "悬浮窗授权提醒（Boolean）。控制首次授权弹框和任务入口，缺失或非法默认 true。本次启动最多等待 1.5 秒。",
+    "resident_notification_mode": "常驻通知模式（String）。playback 为后台播放，withdraw_progress 为提现进度且只向买量用户展示。缺失或非法回退 playback，Dev 可本地覆盖。",
+    "withdraw_config": "提现档位整表（String / JSON）。示例只演示字段，特殊档 maxCount 均设为 0。整份 tiers 覆盖档位列表。解析无有效档位时保留合法缓存或包内版本，构建开关关闭时只读包内。id 为稳定档位标识，markets 限定市场。amount.us 是美元基准，br、id 是当地固定展示价。baseAmountOverrideByRegion 覆盖当地美元基准。thresholdByRegion 按市场整块替换 threshold。watch 为集数，unlockCheckIn 和 revealCheckIn 分别为解锁及展示要求的连续签到天数。limit 是展示名额。watchByPayoutNumber 从第 2 笔真实提现起调整观看门槛。watchActivationPolicy 要由业务激活，steps 从第 1 天开始。postWatchGate.type 可选 next_day_check_in_loop 或 none，resetWatchProgressOnCheckIn 控制签到后是否重置观看进度。lottery.gated 需要抽奖激活，hidesTiers 指出现后隐藏的档位。payout 仅对 tier_01、tier_02 及巴西 br_extra_01、br_extra_02 有效。dailyApiLimitsByAge 从 day 1 起按日龄限次，lifetimeApiLimit 为终身次数。真实接口档位 ID 和金额由包内 payout_service_config.json 决定。",
+    "withdraw_special_notice_reward_hint_enabled": "特殊档领奖说明（Boolean）。只控制提现页的领奖说明，不改变资格或进度。缺失或非法默认 true。",
+    "lottery_next_watch_threshold": "中奖后的下次提现门槛（Number）。中奖时记录抽奖档下一次提现所需集数，0 免看，负数按 0。启动读完前为 5，读取完成后缺失则为 0。",
+    "coin_base_reward_config": "任务金币与每日看广告次数（String / JSON）。金额都是正整数金币。box 为单次宝箱，watch_ring 为圆环，welcome 为新人，push_permission 和 floating_permission 为授权奖励。rewarded_ad 兼容旧入口。watch_ads_earn_cash 按每日顺序发放，数组长度决定次数，[] 关闭入口。基础广告和翻倍广告需分别放行。total_drama、unlock_drama、box_reward 对应累计观看、解锁、开箱，各 5 项，与 daily_tasks_config.json 档位对应。check_in 为 7 日签到。数组按整组校验，单项无效则该组回退。未覆盖时包内看广告有 20 次，每次 1000 金币。",
+    "coin_reward_doubling_enabled": "奖励翻倍总开关（Boolean）。默认 true。符合条件的记录完成激励后可再领等额金币。普通金币翻倍需放行 RV_Normal_ADS_EARN_DOUBLE，看广告赚金币的翻倍需放行 RV_WATCH_ADS_EARN_DOUBLE。",
+    "coin_exchange_min_coins": "起兑金币数（Number）。正整数，实际门槛向上对齐到 100 的整数倍。包内为 20000 金币。",
+    "coin_exchange_user_share_ratio": "用户兑换分成比例（Number）。大于 0 且不超过 1。实际起兑金币数乘以分成比例至少为 1，包内为 1。",
+    "coin_exchange_ecpm_by_market": "按市场设置兑换 eCPM（String / JSON）。正数，单位为美元每千次。可兑换金币 × eCPM × 分成比例，向下取整到微美元。起兑时至少得到 1 微美元。各市场独立回退，未配置的市场按 1 计算。可将特定市场设为 null 移除该值。",
+    "exchange_bonus_spin_enabled": "兑换转盘（Boolean）。默认 true。须有当前市场的有效奖项列表，每日最多发放 3 次资格。抽奖激励需放行 RV_COIN_ADS_EARN_DOUBLE。",
+    "exchange_bonus_spin_prizes_by_market": "各市场转盘奖项（String / JSON）。amount 为正数本币金额，probability 是 0 到 100 的相对权重，至少一个为正。按权重总和归一化。包内 us、br、id 有奖项。单个市场填 null 移除奖项，空数组无效并回退该市场。",
+    "cash_prize_pool_event_enabled": "现金池活动开关（Boolean）。默认 true，当前市场还须有正数奖池金额。已创建的期次按既有规则快照结算。",
+    "cash_prize_pool_config": "奖池、资格与六类任务（String / JSON）。qualifying_episode_count 是达标集数，initial_multiplier 是初始权重，均须为正。pool_amount_by_market 按本币配置，单个市场可用 null 移除。任务依次为前台播放时长、有效集数、整剧看完、签到、领圆环、开宝箱。group_size 为正整数，播放时长用毫秒，其余用次数。daily_limit 为每日可领组数，填正整数限次，填 null 不限次，签到固定每日 1 次。multiplier_delta 为非负权重增量，base_coins 为每组基础金币。simulated_participant_ranges 的 min、max 是按活动日对应的等长正整数数组，逐项 min ≤ max。每期 7 天，超出数组长度沿用最后一项。",
+    "interactive_ad_entry_enabled": "OkSpin 互动入口（Boolean）。包内默认 true。示例使用模拟域名，暂时关闭入口。启用还需要金钱功能开启、当前市场有效 HTTPS 链接及正数 eCPM。",
+    "interactive_ad_reward_coins": "互动达标金币（Number）。正整数。页面加载后有效前台游玩满 30 秒并返回，符合条件时发放。包内为 1000 金币。",
+    "interactive_ad_daily_reward_limit": "互动每日奖励次数（Number）。按返回时的业务日统计，正整数，包内为 5。0 会回退，要关闭入口请用 interactive_ad_entry_enabled。",
+    "push_global_config": "推送总开关与静默时段（String / JSON）。enabled 控制普通推送调度。quietHours 按设备当地时间，含起点、不含终点，可跨午夜，起止相同表示不静默。minPushGapMinutes 为最小间隔，0 到 1440 分钟。timer 必填，serviceTimerIntervalMinutes 至少 15 分钟。独立更新。",
+    "push_policy_config": "触发流程、优先级与限额（String / JSON）。flowOrder 须无重复地列出全部流程。priority 为类型优先级，maxPerTrigger 为 1 或 2。onlyIfNoPriorDelivery 为 true 表示先前均未送达才尝试。流程与类型的 triggers 都要匹配。可选 APP_BACKGROUND、DEVICE_UNLOCK、PERIODIC_WORK、SERVICE_TIMER、FCM。类型默认开启。普通 dailyLimit 为 0 到 10，默认 1。destination 为 home 或 tasks，营销必须跳首页，可用 -1 取消营销日限。specialWithdraw 按账户天数或余额匹配签到文案。requireReady 和 minRemainingDraws 控制宝箱。retention 仅由 FCM 触发，paidOnly 限制买量投放。",
+    "push_content_config": "普通推送多语言文案（String / JSON）。types 覆盖策略中全部普通类型。template 使用 reward_v1。variants 按变体和语言组织，已有变体缺少的语言从包内补齐。每条至少填 title 或 body，可另设 compactText、cta、compactCta。提现冲刺可用 {episodes} 和 {amount}。示例只展示部分语言，发布时保留完整语言表。与策略配对校验，单独提供一项时另一项沿用当前版本。",
+    "cash_out_marketing_content_config": "提现营销轮播文案（String / JSON）。messages 为非空数组，id 唯一并匹配 [a-z][a-z0-9_]*。每条必须有 en，各语言的 title 和 body 都不可为空。{amount1}、{amount2} 为最低两档普通提现金额，含货币单位。少一档就不投放。开关、渠道和限额见 push_policy_config。",
+    "Grouping": "实验分组（String）。非空时写入同名自定义信号并上报 Grouping_demo_a。去除首尾空白后为空则跳过。注意首字母大写。",
+    "MMUPConfig": "MMUp 初始化与上报（String / JSON）。示例关闭。enable 取 \"1\" 且 app_id、edge_url、event_url 都有效时才初始化，缺失或不完整默认关闭。仅匹配目标应用包名时生效，当前 Dev 包不匹配。买量另行激活，修改账号或地址后需重启进程。",
+    "rev_adj": "普通广告和 OkSpin 共用的 Adjust 收益来源权重（String / JSON）。name 是收益来源，rate 为非负整数权重，建议总和为 100。未下发或解析失败时 applovin_max_sdk 和 ironsource_sdk 的默认权重为 70 和 30。配置尚未加载完成或数组为空时使用 admob_sdk。",
+    "rev_fir": "普通广告和 OkSpin 共用的 Firebase 收益事件权重（String / JSON）。name 是事件名，rate 为非负整数权重，建议总和为 100。未下发或解析失败时 ad_impression 和 ad_other 的默认权重为 80 和 20。配置尚未加载完成或数组为空时使用 ad_impression。",
+    "rev_rate_adj": "Adjust 追加收益系数（String）。0 到 1 的字符串。先上报原始收益，再按系数追加来源为 tradplus_sdk 的记录。0 仍追加零值，缺失或非法跳过追加。",
+    "rev_rate_fir": "Firebase 追加收益系数（String）。0 到 1 的字符串。原始收益照常上报，另按系数追加 rev_rate 事件。0 仍追加零值。主键非空但非法时直接跳过。",
+    "rev_rate_fire": "旧版 Firebase 收益系数（String）。兼容键，0 到 1 的字符串。仅当 rev_rate_fir 缺失或空白时读取。两者均无可用值时跳过追加。",
+    "isShowLoadingPageWhenBack": "返回时的加载页标志（Boolean）。Core 读取并保存，默认 false。当前宿主与 Bill 未使用此值控制返回流程。",
+    "isShowSplash": "启动页标志（Boolean）。Core 读取并保存，默认 true。当前宿主开屏由 APP_OPEN 和 cold_splash_enabled 等条件控制。",
+    "interactive_ad_url_us": "美国 · 互动链接（String）",
+    "interactive_ad_ecpm_us": "美国 · 互动 eCPM（Number）",
+    "interactive_ad_url_br": "巴西 · 互动链接（String）",
+    "interactive_ad_ecpm_br": "巴西 · 互动 eCPM（Number）",
+    "interactive_ad_url_id": "印度尼西亚 · 互动链接（String）",
+    "interactive_ad_ecpm_id": "印度尼西亚 · 互动 eCPM（Number）",
+    "读取规则": "App 直接读取明文键。Core、Bill、metrics 优先读取包名对应的 rem_ 加密键。广告位、平台策略及收益参数使用 Core 读取。",
+    "广告位与触发条件": "看广告赚金币需要 coin_base_reward_config.watch_ads_earn_cash 有奖励，基础和翻倍分别检查下方两个独立广告位。",
+    "金币与兑换": "金币、兑换、现金池和互动广告逐字段取有效远端值、已验证缓存、包内默认值。删除键并不会清除已缓存的覆盖值。",
+    "推送": "未下发或校验失败时保留有效缓存，缺少缓存则用 push/src/main/assets/push/。策略与普通文案配对，其余两项独立更新。",
+    "OkSpin 分市场参数": "按 withdrawal_market_config.json 的 50 个市场分别列出两类参数，按需选择，不含 default。us、br、id 有内置 eCPM。包内链接为空且无有效缓存的市场，须下发有效链接才能开启。链接必须为 HTTPS，不含用户名和密码。显式空字符串清除该市场链接，缺失或非法时按缓存、包内值回退。链接查询参数值可用 {gaid} 和 {custom_user_id}，兼容 {custom_iser_id}。无可用 ID 时替换为空。示例域名无法访问。eCPM 为正数，单位为美元每千次，单次收益为 eCPM ÷ 1000。当前市场的链接和 eCPM 均有效且入口开启时才可参与。"
+  }
+}

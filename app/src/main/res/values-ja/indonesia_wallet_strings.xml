@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">受取口座を登録</string>
+    <string name="wallet_account_holder_name">口座名義人の氏名</string>
+    <string name="wallet_number_invalid">番号は08で始まる9～14桁の数字で入力してください。</string>
+    <string name="wallet_name_invalid">有効な口座名義人の氏名を入力してください。</string>
+    <string name="wallet_name_note">ウォレットに登録した氏名を入力してください。文字、スペース、ピリオド、ハイフン、アポストロフィを3～100文字で入力できます。</string>
+</resources>

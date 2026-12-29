@@ -1,0 +1,6 @@
+<resources>
+    <string name="resident_episode">Aflevering %1$d/%2$d</string>
+    <string name="resident_previous">Vorige</string>
+    <string name="resident_next">Volgende</string>
+    <string name="resident_progress_title">Voortgang van opname</string>
+</resources>

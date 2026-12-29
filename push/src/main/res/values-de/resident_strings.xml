@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Hintergrundwiedergabe</string>
+    <string name="resident_progress_channel">Auszahlungsfortschritt</string>
+</resources>

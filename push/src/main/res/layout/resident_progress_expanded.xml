@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/resident_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+    <ImageView android:layout_width="70dp" android:layout_height="70dp" android:layout_marginEnd="8dp" android:padding="9dp" android:background="@drawable/resident_wallet_background" android:src="@drawable/resident_wallet" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:id="@+id/resident_progress_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/resident_title_color" android:fontFamily="sans-serif-medium" android:textSize="14sp" android:maxLines="4" android:ellipsize="end" />
+        <ProgressBar android:id="@+id/resident_progress_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="12dp" android:progressDrawable="@drawable/resident_withdraw_progress" android:indeterminate="false" />
+    </LinearLayout>
+</LinearLayout>

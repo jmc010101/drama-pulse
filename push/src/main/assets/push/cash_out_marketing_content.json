@@ -1,0 +1,4339 @@
+{
+  "_comment": "Firebase Remote Config key: cash_out_marketing_content_config. Messages cycle in array order. Each message requires id and locales keyed by BCP-47 tag, with en required for missing-language fallback. Each locale has title, body, cta, compactCta (compactText defaults to body). amount1/amount2 include market currency.",
+  "messages": [
+    {
+      "id": "cash_out_ready",
+      "locales": {
+        "en": {
+          "title": "Cash out time",
+          "body": "Cash out time — your {amount2} reward is ready to withdraw. Tap to see your balance.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "提现时间到了",
+          "body": "提现时间到了——你的 {amount2} 奖励已可提现。点击查看余额。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "提領時間到了",
+          "body": "提領時間到了——你的 {amount2} 獎勵已可提領。點擊查看餘額。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "出金の時間です",
+          "body": "出金の時間です。{amount2}の報酬を出金できます。タップして残高を確認しましょう。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "출금할 시간이에요",
+          "body": "출금할 시간이에요. {amount2} 보상을 출금할 수 있어요. 눌러서 잔액을 확인하세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Hora de sacar",
+          "body": "Hora de sacar: sua recompensa de {amount2} está pronta para retirada. Toque para ver seu saldo.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Hora de levantar",
+          "body": "Hora de levantar: a tua recompensa de {amount2} está pronta. Toca para veres o saldo.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Es hora de retirar",
+          "body": "Es hora de retirar: tu recompensa de {amount2} está lista. Toca para ver tu saldo.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "C'est l'heure du retrait",
+          "body": "C'est l'heure du retrait : votre récompense de {amount2} est prête. Appuyez pour consulter votre solde.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Zeit zum Auszahlen",
+          "body": "Zeit zum Auszahlen: Deine Belohnung von {amount2} ist bereit. Tippe, um dein Guthaben zu sehen.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "È ora di prelevare",
+          "body": "È ora di prelevare: il tuo premio di {amount2} è pronto. Tocca per vedere il saldo.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Tijd om op te nemen",
+          "body": "Tijd om op te nemen: je beloning van {amount2} staat klaar. Tik om je saldo te bekijken.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Czas na wypłatę",
+          "body": "Czas na wypłatę: nagroda {amount2} jest gotowa. Dotknij, aby sprawdzić saldo.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "E timpul să retragi",
+          "body": "E timpul să retragi: recompensa ta de {amount2} este pregătită. Atinge pentru a vedea soldul.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Je čas vybrat peníze",
+          "body": "Je čas vybrat peníze: tvoje odměna {amount2} je připravena. Klepni a podívej se na zůstatek.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Dags att ta ut",
+          "body": "Dags att ta ut: din belöning på {amount2} är redo. Tryck för att se ditt saldo.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Saatnya tarik dana",
+          "body": "Saatnya tarik dana: hadiah {amount2} milikmu siap ditarik. Ketuk untuk melihat saldo.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Masa untuk pengeluaran",
+          "body": "Masa untuk pengeluaran: ganjaran {amount2} anda sedia dikeluarkan. Ketik untuk melihat baki.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Oras na para mag-withdraw",
+          "body": "Oras na para mag-withdraw: handa na ang reward mong {amount2}. I-tap para makita ang balanse.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Đến lúc rút tiền",
+          "body": "Đến lúc rút tiền: phần thưởng {amount2} của bạn đã sẵn sàng. Nhấn để xem số dư.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Wakati wa kutoa pesa",
+          "body": "Wakati wa kutoa pesa: zawadi yako ya {amount2} iko tayari kutolewa. Gusa kuona salio lako.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Пора выводить деньги",
+          "body": "Пора выводить деньги: ваша награда {amount2} готова к выводу. Нажмите, чтобы проверить баланс.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Час виводити кошти",
+          "body": "Час виводити кошти: ваша винагорода {amount2} готова до виведення. Натисніть, щоб переглянути баланс.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Para çekme zamanı",
+          "body": "Para çekme zamanı: {amount2} ödülün çekilmeye hazır. Bakiyeni görmek için dokun.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "حان وقت السحب",
+          "body": "حان وقت السحب: مكافأتك بقيمة {amount2} جاهزة للسحب. اضغط لعرض رصيدك.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "הגיע הזמן למשוך",
+          "body": "הגיע הזמן למשוך: התגמול שלך בסך {amount2} מוכן למשיכה. אפשר להקיש כדי לראות את היתרה.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "पैसे निकालने का समय",
+          "body": "पैसे निकालने का समय है: आपका {amount2} का रिवॉर्ड निकासी के लिए तैयार है। बैलेंस देखने के लिए टैप करें।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "টাকা তোলার সময়",
+          "body": "টাকা তোলার সময়: আপনার {amount2} পুরস্কার তোলার জন্য প্রস্তুত। ব্যালেন্স দেখতে ট্যাপ করুন।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "رقم نکالنے کا وقت",
+          "body": "رقم نکالنے کا وقت ہے: آپ کا {amount2} کا انعام تیار ہے۔ بیلنس دیکھنے کے لیے ٹیپ کریں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ถึงเวลาถอนเงิน",
+          "body": "ถึงเวลาถอนเงินแล้ว รางวัล {amount2} ของคุณพร้อมถอน แตะเพื่อดูยอดเงิน",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "ដល់ពេលដកប្រាក់",
+          "body": "ដល់ពេលដកប្រាក់ហើយ៖ រង្វាន់ {amount2} របស់អ្នករួចរាល់សម្រាប់ដក។ ចុចដើម្បីមើលសមតុល្យ។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "මුදල් ලබාගන්න වෙලාවයි",
+          "body": "මුදල් ලබාගන්න වෙලාවයි: ඔබේ {amount2} ත්‍යාගය ලබාගැනීමට සූදානම්. ශේෂය බැලීමට තට්ටු කරන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "withdrawal_processing",
+      "locales": {
+        "en": {
+          "title": "Withdrawal update",
+          "body": "Your {amount2} withdrawal is now processing. Track the status in your wallet.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "提现进度更新",
+          "body": "你的 {amount2} 提现正在处理中。前往钱包查看进度。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "提領進度更新",
+          "body": "你的 {amount2} 提領正在處理中。前往錢包查看進度。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "出金状況のお知らせ",
+          "body": "{amount2}の出金を処理しています。ウォレットで進捗を確認できます。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "출금 진행 상황",
+          "body": "{amount2} 출금이 처리 중이에요. 지갑에서 진행 상황을 확인하세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Atualização do saque",
+          "body": "Seu saque de {amount2} está sendo processado. Acompanhe o status na carteira.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Atualização do levantamento",
+          "body": "O teu levantamento de {amount2} está a ser processado. Acompanha o estado na carteira.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Estado del retiro",
+          "body": "Tu retiro de {amount2} se está procesando. Consulta el estado en tu billetera.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Suivi du retrait",
+          "body": "Votre retrait de {amount2} est en cours de traitement. Suivez son état dans votre portefeuille.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Status deiner Auszahlung",
+          "body": "Deine Auszahlung von {amount2} wird bearbeitet. Verfolge den Status in deiner Wallet.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Stato del prelievo",
+          "body": "Il tuo prelievo di {amount2} è in elaborazione. Segui lo stato nel portafoglio.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Status van je opname",
+          "body": "Je opname van {amount2} wordt verwerkt. Volg de status in je wallet.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Status wypłaty",
+          "body": "Twoja wypłata {amount2} jest przetwarzana. Sprawdź jej status w portfelu.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Starea retragerii",
+          "body": "Retragerea ta de {amount2} este în curs de procesare. Urmărește starea în portofel.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Stav výběru",
+          "body": "Tvůj výběr {amount2} se zpracovává. Sleduj stav v peněžence.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Status för uttaget",
+          "body": "Ditt uttag på {amount2} behandlas nu. Följ statusen i din plånbok.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Status penarikan",
+          "body": "Penarikan {amount2} milikmu sedang diproses. Pantau statusnya di dompet.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Status pengeluaran",
+          "body": "Pengeluaran {amount2} anda sedang diproses. Semak status dalam dompet anda.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Status ng withdrawal",
+          "body": "Pinoproseso na ang withdrawal mong {amount2}. Tingnan ang status sa wallet mo.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Cập nhật giao dịch rút tiền",
+          "body": "Giao dịch rút {amount2} của bạn đang được xử lý. Theo dõi trạng thái trong ví.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Hali ya utoaji",
+          "body": "Ombi lako la kutoa {amount2} linashughulikiwa. Fuatilia hali yake kwenye pochi yako.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Статус вывода",
+          "body": "Ваш вывод {amount2} обрабатывается. Следите за статусом в кошельке.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Статус виведення",
+          "body": "Ваше виведення {amount2} обробляється. Стежте за статусом у гаманці.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Çekim durumu",
+          "body": "{amount2} tutarındaki çekimin işleniyor. Durumunu cüzdanından takip et.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "حالة السحب",
+          "body": "جارٍ معالجة طلب سحب {amount2}. تابع حالته في محفظتك.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "מצב המשיכה",
+          "body": "המשיכה שלך בסך {amount2} נמצאת בטיפול. אפשר לעקוב אחר המצב בארנק.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "निकासी की स्थिति",
+          "body": "आपकी {amount2} की निकासी प्रोसेस हो रही है। वॉलेट में स्थिति देखें।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "টাকা তোলার অবস্থা",
+          "body": "আপনার {amount2} তোলার অনুরোধ প্রক্রিয়াধীন। ওয়ালেটে অবস্থা দেখুন।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "رقم نکلوانے کی صورتحال",
+          "body": "آپ کی {amount2} کی رقم نکلوانے کی درخواست پر کارروائی جاری ہے۔ والیٹ میں صورتحال دیکھیں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "สถานะการถอนเงิน",
+          "body": "กำลังดำเนินการถอนเงิน {amount2} ของคุณ ติดตามสถานะได้ในกระเป๋าเงิน",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "ស្ថានភាពដកប្រាក់",
+          "body": "សំណើដកប្រាក់ {amount2} របស់អ្នកកំពុងដំណើរការ។ តាមដានស្ថានភាពក្នុងកាបូបរបស់អ្នក។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "මුදල් ආපසු ගැනීමේ තත්ත්වය",
+          "body": "ඔබේ {amount2} මුදල් ලබාගැනීමේ ඉල්ලීම සැකසෙමින් පවතී. පසුම්බියෙන් තත්ත්වය බලන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "cash_out_threshold",
+      "locales": {
+        "en": {
+          "title": "Cash-out threshold reached",
+          "body": "You've hit the {amount1} cash-out threshold. Claim it now — rewards are waiting.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "已达到提现门槛",
+          "body": "你已达到 {amount1} 提现门槛。立即领取，奖励等着你。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "已達提領門檻",
+          "body": "你已達到 {amount1} 提領門檻。立即領取，獎勵等著你。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "出金条件を達成",
+          "body": "出金条件の{amount1}に達しました。今すぐ報酬を受け取りましょう。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "출금 기준 달성",
+          "body": "{amount1} 출금 기준을 달성했어요. 지금 보상을 받으세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Meta de saque atingida",
+          "body": "Você atingiu o valor mínimo de {amount1} para sacar. Resgate agora, suas recompensas esperam por você.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Meta de levantamento atingida",
+          "body": "Atingiste o mínimo de {amount1} para levantar. Resgata já, as tuas recompensas estão à tua espera.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Meta de retiro alcanzada",
+          "body": "Alcanzaste el mínimo de {amount1} para retirar. Reclámalo ahora, tus recompensas te esperan.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Seuil de retrait atteint",
+          "body": "Vous avez atteint le seuil de retrait de {amount1}. Réclamez votre récompense dès maintenant.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Auszahlungsgrenze erreicht",
+          "body": "Du hast die Auszahlungsgrenze von {amount1} erreicht. Hol dir jetzt deine Belohnung.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Soglia di prelievo raggiunta",
+          "body": "Hai raggiunto la soglia di prelievo di {amount1}. Riscatta subito, i premi ti aspettano.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Opnamedrempel bereikt",
+          "body": "Je hebt de opnamedrempel van {amount1} bereikt. Claim nu, je beloningen wachten op je.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Próg wypłaty osiągnięty",
+          "body": "Próg wypłaty {amount1} został osiągnięty. Odbierz środki teraz, nagrody czekają.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Prag de retragere atins",
+          "body": "Ai atins pragul de retragere de {amount1}. Revendică acum, recompensele te așteaptă.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Limit pro výběr dosažen",
+          "body": "Dosáhl jsi limitu {amount1} pro výběr. Vyzvedni si odměnu hned, čeká na tebe.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Uttagsgränsen är nådd",
+          "body": "Du har nått uttagsgränsen på {amount1}. Hämta din belöning nu, den väntar på dig.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Batas penarikan tercapai",
+          "body": "Kamu sudah mencapai batas penarikan {amount1}. Klaim sekarang, hadiah menantimu.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Ambang pengeluaran dicapai",
+          "body": "Anda telah mencapai ambang pengeluaran {amount1}. Tuntut sekarang, ganjaran menanti anda.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Naabot ang withdrawal threshold",
+          "body": "Naabot mo na ang cash-out threshold na {amount1}. I-claim na, naghihintay ang rewards mo.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Đã đạt ngưỡng rút tiền",
+          "body": "Bạn đã đạt ngưỡng rút tiền {amount1}. Nhận ngay, phần thưởng đang chờ bạn.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Kiwango cha kutoa kimefikiwa",
+          "body": "Umefikia kiwango cha kutoa cha {amount1}. Chukua sasa, zawadi zinakusubiri.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Порог вывода достигнут",
+          "body": "Вы достигли порога вывода {amount1}. Заберите награду сейчас, она вас ждёт.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Поріг виведення досягнуто",
+          "body": "Ви досягли порога виведення {amount1}. Заберіть винагороду зараз, вона чекає на вас.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Çekim eşiğine ulaştın",
+          "body": "{amount1} çekim eşiğine ulaştın. Hemen al, ödüllerin seni bekliyor.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "بلغت حد السحب",
+          "body": "بلغت حد السحب البالغ {amount1}. احصل على مكافأتك الآن، فهي بانتظارك.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "הגעת לסף המשיכה",
+          "body": "הגעת לסף המשיכה של {amount1}. זה הזמן לקבל את התגמול שמחכה לך.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "निकासी सीमा पूरी",
+          "body": "आपने {amount1} की निकासी सीमा पूरी कर ली है। अभी क्लेम करें, रिवॉर्ड आपका इंतज़ार कर रहे हैं।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "টাকা তোলার সীমা পূরণ",
+          "body": "আপনি টাকা তোলার {amount1} সীমায় পৌঁছেছেন। এখনই দাবি করুন, পুরস্কার অপেক্ষা করছে।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "رقم نکالنے کی حد پوری",
+          "body": "آپ رقم نکالنے کی {amount1} حد تک پہنچ گئے ہیں۔ ابھی حاصل کریں، انعام آپ کا منتظر ہے۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ถึงเกณฑ์ถอนเงินแล้ว",
+          "body": "คุณถึงเกณฑ์ถอนเงิน {amount1} แล้ว รับเลย รางวัลกำลังรอคุณอยู่",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "ឈានដល់កម្រិតដកប្រាក់ហើយ",
+          "body": "អ្នកបានឈានដល់កម្រិតដកប្រាក់ {amount1} ហើយ។ ទទួលឥឡូវនេះ រង្វាន់កំពុងរង់ចាំអ្នក។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "මුදල් ලබාගැනීමේ සීමාව සපුරා ඇත",
+          "body": "ඔබ මුදල් ලබාගැනීමේ {amount1} සීමාවට ළඟා වී ඇත. දැන් ලබාගන්න, ත්‍යාග ඔබ වෙනුවෙන් බලා සිටී.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "withdrawal_complete",
+      "locales": {
+        "en": {
+          "title": "Withdrawal complete",
+          "body": "Withdrawal complete — your {amount2} reward has been sent. Keep watching for more.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "提现完成",
+          "body": "提现完成——你的 {amount2} 奖励已发放。继续看剧，赚取更多。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "提領完成",
+          "body": "提領完成——你的 {amount2} 獎勵已發放。繼續看劇，賺取更多。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "出金が完了しました",
+          "body": "出金完了。{amount2}の報酬を送金しました。引き続き視聴して、さらに報酬を獲得しましょう。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "출금 완료",
+          "body": "출금 완료! {amount2} 보상을 보냈어요. 계속 시청하고 더 많은 보상을 받으세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Saque concluído",
+          "body": "Saque concluído: sua recompensa de {amount2} foi enviada. Continue assistindo para ganhar mais.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Levantamento concluído",
+          "body": "Levantamento concluído: a tua recompensa de {amount2} foi enviada. Continua a ver episódios para ganhares mais.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Retiro completado",
+          "body": "Retiro completado: enviamos tu recompensa de {amount2}. Sigue mirando para ganar más.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Retrait effectué",
+          "body": "Retrait effectué : votre récompense de {amount2} a été envoyée. Continuez à regarder pour gagner davantage.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Auszahlung abgeschlossen",
+          "body": "Auszahlung abgeschlossen: Deine Belohnung von {amount2} wurde gesendet. Schau weiter und verdiene mehr.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Prelievo completato",
+          "body": "Prelievo completato: il tuo premio di {amount2} è stato inviato. Continua a guardare per guadagnare di più.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Opname voltooid",
+          "body": "Opname voltooid: je beloning van {amount2} is verstuurd. Blijf kijken om meer te verdienen.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Wypłata zakończona",
+          "body": "Wypłata zakończona: nagroda {amount2} została wysłana. Oglądaj dalej i zdobywaj więcej.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Retragere finalizată",
+          "body": "Retragere finalizată: recompensa ta de {amount2} a fost trimisă. Continuă să urmărești pentru mai multe câștiguri.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Výběr dokončen",
+          "body": "Výběr dokončen: tvoje odměna {amount2} byla odeslána. Sleduj dál a vydělávej více.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Uttaget är klart",
+          "body": "Uttaget är klart: din belöning på {amount2} har skickats. Fortsätt titta för att tjäna mer.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Penarikan selesai",
+          "body": "Penarikan selesai: hadiah {amount2} milikmu telah dikirim. Terus menonton untuk mendapat lebih banyak.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Pengeluaran selesai",
+          "body": "Pengeluaran selesai: ganjaran {amount2} anda telah dihantar. Teruskan menonton untuk memperoleh lebih banyak.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Kumpleto na ang withdrawal",
+          "body": "Kumpleto na ang withdrawal: naipadala na ang reward mong {amount2}. Patuloy na manood para sa mas marami.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Rút tiền hoàn tất",
+          "body": "Rút tiền hoàn tất: phần thưởng {amount2} của bạn đã được gửi. Tiếp tục xem để nhận thêm.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Utoaji umekamilika",
+          "body": "Utoaji umekamilika: zawadi yako ya {amount2} imetumwa. Endelea kutazama ili upate zaidi.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Вывод завершён",
+          "body": "Вывод завершён: ваша награда {amount2} отправлена. Продолжайте смотреть, чтобы получить больше.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Виведення завершено",
+          "body": "Виведення завершено: вашу винагороду {amount2} надіслано. Дивіться далі, щоб отримати більше.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Çekim tamamlandı",
+          "body": "Çekim tamamlandı: {amount2} ödülün gönderildi. Daha fazlası için izlemeye devam et.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "اكتمل السحب",
+          "body": "اكتمل السحب: تم إرسال مكافأتك بقيمة {amount2}. واصل المشاهدة لكسب المزيد.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "המשיכה הושלמה",
+          "body": "המשיכה הושלמה: התגמול שלך בסך {amount2} נשלח. ממשיכים לצפות כדי להרוויח עוד.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "निकासी पूरी हुई",
+          "body": "निकासी पूरी हुई: आपका {amount2} का रिवॉर्ड भेज दिया गया है। और कमाने के लिए देखते रहें।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "টাকা তোলা সম্পন্ন",
+          "body": "টাকা তোলা সম্পন্ন: আপনার {amount2} পুরস্কার পাঠানো হয়েছে। আরও আয় করতে দেখতে থাকুন।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "رقم نکالنے کا عمل مکمل",
+          "body": "رقم نکالنے کا عمل مکمل: آپ کا {amount2} کا انعام بھیج دیا گیا ہے۔ مزید کمانے کے لیے دیکھتے رہیں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ถอนเงินสำเร็จ",
+          "body": "ถอนเงินสำเร็จ ส่งรางวัล {amount2} ของคุณแล้ว ดูต่อเพื่อรับเพิ่ม",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "ការដកប្រាក់បានបញ្ចប់",
+          "body": "ការដកប្រាក់បានបញ្ចប់៖ រង្វាន់ {amount2} របស់អ្នកបានផ្ញើហើយ។ បន្តមើលដើម្បីរកបានបន្ថែម។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "මුදල් ලබාගැනීම සම්පූර්ණයි",
+          "body": "මුදල් ලබාගැනීම සම්පූර්ණයි: ඔබේ {amount2} ත්‍යාගය යවා ඇත. තවත් උපයාගැනීමට දිගටම නරඹන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "watch_reward_ready",
+      "locales": {
+        "en": {
+          "title": "Balance update",
+          "body": "Balance update: your {amount1} watch reward is ready. Withdraw anytime, right from the app.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "余额更新",
+          "body": "余额更新：你的 {amount1} 观看奖励已就绪。随时在 App 内提现。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "餘額更新",
+          "body": "餘額更新：你的 {amount1} 觀看獎勵已就緒。隨時在 App 內提領。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "残高のお知らせ",
+          "body": "残高のお知らせ：{amount1}の視聴報酬が用意できました。アプリからいつでも出金できます。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "잔액 업데이트",
+          "body": "잔액 업데이트: {amount1} 시청 보상이 준비됐어요. 앱에서 언제든 출금하세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Atualização do saldo",
+          "body": "Atualização do saldo: sua recompensa de {amount1} por assistir está pronta. Saque quando quiser, direto no app.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Atualização do saldo",
+          "body": "Atualização do saldo: a tua recompensa de {amount1} por ver episódios está pronta. Levanta quando quiseres, diretamente na app.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Actualización del saldo",
+          "body": "Actualización del saldo: tu recompensa de {amount1} por mirar está lista. Retírala cuando quieras desde la app.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Mise à jour du solde",
+          "body": "Mise à jour du solde : votre récompense de visionnage de {amount1} est prête. Retirez-la à tout moment depuis l'app.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Dein Kontostand",
+          "body": "Kontostand aktualisiert: Deine Belohnung von {amount1} fürs Ansehen ist bereit. Lass sie dir jederzeit direkt in der App auszahlen.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Saldo aggiornato",
+          "body": "Saldo aggiornato: il premio di {amount1} per la visione è pronto. Prelevalo quando vuoi dall'app.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Saldo bijgewerkt",
+          "body": "Saldo bijgewerkt: je kijkbeloning van {amount1} staat klaar. Neem deze op wanneer je wilt, direct in de app.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Aktualizacja salda",
+          "body": "Aktualizacja salda: nagroda {amount1} za oglądanie jest gotowa. Wypłać ją w dowolnej chwili w aplikacji.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Sold actualizat",
+          "body": "Sold actualizat: recompensa de {amount1} pentru vizionare este pregătită. Retrage oricând, direct din aplicație.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Aktualizace zůstatku",
+          "body": "Aktualizace zůstatku: odměna {amount1} za sledování je připravena. Vyber ji kdykoli přímo v aplikaci.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Saldot har uppdaterats",
+          "body": "Saldot har uppdaterats: din tittarbelöning på {amount1} är redo. Ta ut den när du vill direkt i appen.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Pembaruan saldo",
+          "body": "Pembaruan saldo: hadiah menonton {amount1} milikmu sudah siap. Tarik kapan saja langsung dari aplikasi.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Kemas kini baki",
+          "body": "Kemas kini baki: ganjaran tontonan {amount1} anda tersedia. Keluarkan bila-bila masa terus melalui aplikasi.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Update sa balanse",
+          "body": "Update sa balanse: handa na ang reward mong {amount1} sa panonood. Mag-withdraw anumang oras sa app.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Cập nhật số dư",
+          "body": "Cập nhật số dư: phần thưởng xem phim {amount1} đã sẵn sàng. Rút bất cứ lúc nào ngay trong ứng dụng.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Salio limesasishwa",
+          "body": "Salio limesasishwa: zawadi yako ya kutazama ya {amount1} iko tayari. Toa wakati wowote kupitia programu.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Обновление баланса",
+          "body": "Обновление баланса: награда {amount1} за просмотр готова. Выводите в любое время прямо в приложении.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Оновлення балансу",
+          "body": "Оновлення балансу: винагорода {amount1} за перегляд готова. Виводьте будь-коли просто в застосунку.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Bakiye güncellemesi",
+          "body": "Bakiye güncellemesi: {amount1} izleme ödülün hazır. Uygulamadan istediğin zaman çek.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "تحديث الرصيد",
+          "body": "تحديث الرصيد: مكافأة المشاهدة بقيمة {amount1} جاهزة. اسحبها في أي وقت من التطبيق مباشرة.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "עדכון יתרה",
+          "body": "עדכון יתרה: תגמול הצפייה שלך בסך {amount1} מוכן. אפשר למשוך בכל עת, ישירות באפליקציה.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "बैलेंस अपडेट",
+          "body": "बैलेंस अपडेट: देखने का आपका {amount1} का रिवॉर्ड तैयार है। ऐप से कभी भी निकालें।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "ব্যালেন্স আপডেট",
+          "body": "ব্যালেন্স আপডেট: দেখার জন্য আপনার {amount1} পুরস্কার প্রস্তুত। অ্যাপ থেকে যেকোনো সময় তুলুন।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "بیلنس کی تازہ صورتحال",
+          "body": "بیلنس کی تازہ صورتحال: دیکھنے کا آپ کا {amount1} انعام تیار ہے۔ ایپ سے کسی بھی وقت نکالیں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "อัปเดตยอดเงิน",
+          "body": "อัปเดตยอดเงิน: รางวัลจากการดู {amount1} ของคุณพร้อมแล้ว ถอนเมื่อไรก็ได้ผ่านแอป",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "ព័ត៌មានសមតុល្យថ្មី",
+          "body": "ព័ត៌មានសមតុល្យថ្មី៖ រង្វាន់មើល {amount1} របស់អ្នករួចរាល់ហើយ។ ដកបានគ្រប់ពេលតាមកម្មវិធី។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "ශේෂය යාවත්කාලීනයි",
+          "body": "ශේෂය යාවත්කාලීනයි: නැරඹීම සඳහා ඔබේ {amount1} ත්‍යාගය සූදානම්. යෙදුමෙන් ඕනෑම වෙලාවක ලබාගන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "watch_three_episodes",
+      "locales": {
+        "en": {
+          "title": "New task unlocked",
+          "body": "New task unlocked: watch 3 episodes and earn up to {amount1} cash-out credit. Real tasks, real balance.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "新任务已解锁",
+          "body": "新任务已解锁：观看 3 集，最高可赚取 {amount1} 提现奖励。真实任务，真实余额。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "新任務已解鎖",
+          "body": "新任務已解鎖：觀看 3 集，最高可賺取 {amount1} 提領獎勵。真實任務，真實餘額。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "新しいタスクを解放",
+          "body": "新しいタスクを解放：3話視聴すると、最大{amount1}の出金用クレジットを獲得できます。実際のタスクで残高を増やしましょう。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "새 미션이 열렸어요",
+          "body": "새 미션이 열렸어요. 3편을 시청하고 최대 {amount1}의 출금 크레딧을 받으세요. 실제 미션으로 잔액을 쌓으세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Nova tarefa liberada",
+          "body": "Nova tarefa liberada: assista a 3 episódios e ganhe até {amount1} em crédito para saque. Tarefas reais, saldo real.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Nova tarefa desbloqueada",
+          "body": "Nova tarefa desbloqueada: vê 3 episódios e ganha até {amount1} em crédito para levantamento. Tarefas reais, saldo real.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Nueva tarea desbloqueada",
+          "body": "Nueva tarea desbloqueada: mira 3 episodios y gana hasta {amount1} en crédito para retirar. Tareas reales, saldo real.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Nouvelle tâche débloquée",
+          "body": "Nouvelle tâche débloquée : regardez 3 épisodes et gagnez jusqu'à {amount1} de crédit à retirer. De vraies tâches, un vrai solde.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Neue Aufgabe freigeschaltet",
+          "body": "Neue Aufgabe freigeschaltet: Schau 3 Folgen und erhalte bis zu {amount1} auszahlbares Guthaben. Echte Aufgaben, echtes Guthaben.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Nuova attività sbloccata",
+          "body": "Nuova attività sbloccata: guarda 3 episodi e guadagna fino a {amount1} di credito prelevabile. Attività reali, saldo reale.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Nieuwe taak ontgrendeld",
+          "body": "Nieuwe taak ontgrendeld: kijk 3 afleveringen en verdien tot {amount1} opneembaar tegoed. Echte taken, echt saldo.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Nowe zadanie odblokowane",
+          "body": "Nowe zadanie: obejrzyj 3 odcinki i zdobądź do {amount1} środków do wypłaty. Prawdziwe zadania, prawdziwe saldo.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Sarcină nouă deblocată",
+          "body": "Sarcină nouă: urmărește 3 episoade și câștigă până la {amount1} în credit pentru retragere. Sarcini reale, sold real.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Nový úkol odemčen",
+          "body": "Nový úkol: sleduj 3 epizody a získej až {amount1} kreditu k výběru. Skutečné úkoly, skutečný zůstatek.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Ny uppgift upplåst",
+          "body": "Ny uppgift upplåst: titta på 3 avsnitt och tjäna upp till {amount1} i uttagbart saldo. Riktiga uppgifter, riktigt saldo.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Tugas baru terbuka",
+          "body": "Tugas baru terbuka: tonton 3 episode dan dapatkan hingga {amount1} kredit penarikan. Tugas nyata, saldo nyata.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Tugas baharu dibuka",
+          "body": "Tugas baharu dibuka: tonton 3 episod dan dapatkan kredit pengeluaran sehingga {amount1}. Tugas sebenar, baki sebenar.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "May bagong task",
+          "body": "May bagong task: manood ng 3 episode at kumita ng hanggang {amount1} na cash-out credit. Totoong tasks, totoong balanse.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Đã mở nhiệm vụ mới",
+          "body": "Nhiệm vụ mới đã mở: xem 3 tập và nhận tối đa {amount1} vào số dư rút tiền. Nhiệm vụ thật, số dư thật.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Kazi mpya imefunguliwa",
+          "body": "Kazi mpya imefunguliwa: tazama vipindi 3 na upate hadi {amount1} kwenye salio la kutoa. Kazi halisi, salio halisi.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Новое задание открыто",
+          "body": "Новое задание: посмотрите 3 серии и получите до {amount1} на баланс для вывода. Реальные задания, реальный баланс.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Нове завдання відкрито",
+          "body": "Нове завдання: подивіться 3 серії та отримайте до {amount1} на баланс для виведення. Справжні завдання, справжній баланс.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Yeni görev açıldı",
+          "body": "Yeni görev açıldı: 3 bölüm izle, çekilebilir bakiyende {amount1} tutarına kadar kazan. Gerçek görevler, gerçek bakiye.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "مهمة جديدة متاحة",
+          "body": "مهمة جديدة متاحة: شاهد 3 حلقات واكسب رصيدًا للسحب يصل إلى {amount1}. مهام حقيقية ورصيد حقيقي.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "משימה חדשה נפתחה",
+          "body": "משימה חדשה נפתחה: צופים ב-3 פרקים ומרוויחים עד {amount1} בקרדיט למשיכה. משימות אמיתיות, יתרה אמיתית.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "नया टास्क खुल गया",
+          "body": "नया टास्क खुल गया: 3 एपिसोड देखें और निकासी क्रेडिट में {amount1} तक कमाएँ। असली टास्क, असली बैलेंस।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "নতুন কাজ খুলেছে",
+          "body": "নতুন কাজ খুলেছে: ৩টি পর্ব দেখুন এবং টাকা তোলার ক্রেডিট হিসেবে সর্বোচ্চ {amount1} আয় করুন। বাস্তব কাজ, বাস্তব ব্যালেন্স।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "نیا ٹاسک کھل گیا",
+          "body": "نیا ٹاسک کھل گیا: 3 اقساط دیکھیں اور رقم نکلوانے کے کریڈٹ میں {amount1} تک کمائیں۔ حقیقی ٹاسک، حقیقی بیلنس۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ปลดล็อกภารกิจใหม่",
+          "body": "ปลดล็อกภารกิจใหม่: ดู 3 ตอน รับเครดิตสำหรับถอนเงินสูงสุด {amount1} ภารกิจจริง ยอดเงินจริง",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "កិច្ចការថ្មីបានបើក",
+          "body": "កិច្ចការថ្មីបានបើក៖ មើល 3 ភាគ ហើយរកបានរហូតដល់ {amount1} ជាឥណទានសម្រាប់ដកប្រាក់។ កិច្ចការពិត សមតុល្យពិត។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "නව කාර්යයක් විවෘතයි",
+          "body": "නව කාර්යයක් විවෘතයි: කථාංග 3ක් නරඹා මුදල් ලබාගැනීමේ බැර ලෙස {amount1} දක්වා උපයන්න. සැබෑ කාර්යයන්, සැබෑ ශේෂයක්.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "balance_increased",
+      "locales": {
+        "en": {
+          "title": "Your balance went up",
+          "body": "Your balance just went up to {amount2}. See how close you are to the next cash-out.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "余额增加了",
+          "body": "你的余额刚刚增加到 {amount2}。看看距离下次提现还有多远。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "餘額增加了",
+          "body": "你的餘額剛剛增加至 {amount2}。看看距離下次提領還有多遠。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "残高が増えました",
+          "body": "残高が{amount2}に増えました。次の出金まであとどのくらいか確認しましょう。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "잔액이 늘었어요",
+          "body": "잔액이 {amount2}로 늘었어요. 다음 출금까지 얼마나 남았는지 확인하세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Seu saldo aumentou",
+          "body": "Seu saldo acabou de subir para {amount2}. Veja quanto falta para o próximo saque.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "O teu saldo aumentou",
+          "body": "O teu saldo acabou de subir para {amount2}. Vê quanto falta para o próximo levantamento.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Tu saldo aumentó",
+          "body": "Tu saldo acaba de subir a {amount2}. Mira cuánto te falta para el próximo retiro.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Votre solde a augmenté",
+          "body": "Votre solde vient de passer à {amount2}. Découvrez ce qu'il vous reste à gagner avant le prochain retrait.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Dein Guthaben ist gestiegen",
+          "body": "Dein Guthaben ist gerade auf {amount2} gestiegen. Schau nach, wie nah die nächste Auszahlung ist.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Il tuo saldo è aumentato",
+          "body": "Il tuo saldo è appena salito a {amount2}. Scopri quanto manca al prossimo prelievo.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Je saldo is gestegen",
+          "body": "Je saldo is zojuist gestegen naar {amount2}. Bekijk hoe dichtbij je volgende opname is.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Twoje saldo wzrosło",
+          "body": "Twoje saldo wzrosło do {amount2}. Sprawdź, ile brakuje do kolejnej wypłaty.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Soldul tău a crescut",
+          "body": "Soldul tău tocmai a crescut la {amount2}. Vezi cât de aproape ești de următoarea retragere.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Tvůj zůstatek vzrostl",
+          "body": "Tvůj zůstatek právě vzrostl na {amount2}. Podívej se, jak blízko je další výběr.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Ditt saldo har ökat",
+          "body": "Ditt saldo steg just till {amount2}. Se hur nära du är nästa uttag.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Saldomu bertambah",
+          "body": "Saldomu baru saja naik menjadi {amount2}. Lihat seberapa dekat kamu dengan penarikan berikutnya.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Baki anda meningkat",
+          "body": "Baki anda baru meningkat kepada {amount2}. Lihat betapa hampirnya pengeluaran seterusnya.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Tumaas ang balanse mo",
+          "body": "Tumaas na sa {amount2} ang balanse mo. Tingnan kung gaano ka na kalapit sa susunod na cash-out.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Số dư của bạn đã tăng",
+          "body": "Số dư của bạn vừa tăng lên {amount2}. Xem bạn còn cách lần rút tiền tiếp theo bao xa.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Salio lako limeongezeka",
+          "body": "Salio lako limeongezeka hadi {amount2}. Angalia ulivyo karibu na utoaji unaofuata.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Ваш баланс вырос",
+          "body": "Ваш баланс только что вырос до {amount2}. Узнайте, сколько осталось до следующего вывода.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Ваш баланс зріс",
+          "body": "Ваш баланс щойно зріс до {amount2}. Дізнайтеся, скільки залишилося до наступного виведення.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Bakiyen arttı",
+          "body": "Bakiyen az önce {amount2} tutarına yükseldi. Sonraki çekime ne kadar yaklaştığını gör.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "زاد رصيدك",
+          "body": "ارتفع رصيدك للتو إلى {amount2}. اكتشف مدى اقترابك من السحب التالي.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "היתרה שלך גדלה",
+          "body": "היתרה שלך עלתה עכשיו ל-{amount2}. אפשר לבדוק כמה נשאר עד המשיכה הבאה.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "आपका बैलेंस बढ़ा",
+          "body": "आपका बैलेंस अभी {amount2} हो गया है। देखें कि अगली निकासी कितनी करीब है।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "আপনার ব্যালেন্স বেড়েছে",
+          "body": "আপনার ব্যালেন্স এইমাত্র {amount2} হয়েছে। পরের বার টাকা তোলার কতটা কাছে আছেন দেখুন।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "آپ کا بیلنس بڑھ گیا",
+          "body": "آپ کا بیلنس ابھی {amount2} ہو گیا ہے۔ دیکھیں کہ اگلی بار رقم نکالنا کتنا قریب ہے۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ยอดเงินของคุณเพิ่มแล้ว",
+          "body": "ยอดเงินของคุณเพิ่งเพิ่มเป็น {amount2} ดูว่าใกล้การถอนครั้งต่อไปแค่ไหน",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "សមតុល្យរបស់អ្នកកើនឡើង",
+          "body": "សមតុល្យរបស់អ្នកទើបកើនដល់ {amount2}។ មើលថាអ្នកនៅជិតការដកប្រាក់បន្ទាប់ប៉ុណ្ណា។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "ඔබේ ශේෂය වැඩිවී ඇත",
+          "body": "ඔබේ ශේෂය දැන් {amount2} දක්වා වැඩි වී ඇත. ඊළඟ මුදල් ලබාගැනීමට ඔබ කොපමණ ළඟදැයි බලන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "one_more_episode",
+      "locales": {
+        "en": {
+          "title": "One more episode",
+          "body": "Watch one more episode to unlock your {amount1} cash-out. You're one tap away.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "再看一集",
+          "body": "再看一集即可解锁 {amount1} 提现。只差一次点击。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "再看一集",
+          "body": "再看一集即可解鎖 {amount1} 提領。只差一次點擊。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "あと1話",
+          "body": "あと1話視聴すると、{amount1}の出金が解放されます。あとワンタップです。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "한 편만 더",
+          "body": "한 편만 더 시청하면 {amount1} 출금을 해제할 수 있어요. 한 번만 누르면 돼요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Só mais um episódio",
+          "body": "Assista a mais um episódio para liberar seu saque de {amount1}. Falta só um toque.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Só mais um episódio",
+          "body": "Vê mais um episódio para desbloqueares o levantamento de {amount1}. Falta apenas um toque.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Un episodio más",
+          "body": "Mira un episodio más para desbloquear tu retiro de {amount1}. Solo te falta un toque.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Encore un épisode",
+          "body": "Regardez encore un épisode pour débloquer votre retrait de {amount1}. Un seul geste vous en sépare.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Nur noch eine Folge",
+          "body": "Schau noch eine Folge, um deine Auszahlung von {amount1} freizuschalten. Nur ein Tippen fehlt.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Ancora un episodio",
+          "body": "Guarda un altro episodio per sbloccare il prelievo di {amount1}. Manca solo un tocco.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Nog één aflevering",
+          "body": "Kijk nog één aflevering om je opname van {amount1} te ontgrendelen. Je bent er één tik van verwijderd.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Jeszcze jeden odcinek",
+          "body": "Obejrzyj jeszcze jeden odcinek, aby odblokować wypłatę {amount1}. Dzieli Cię od niej jedno dotknięcie.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Încă un episod",
+          "body": "Urmărește încă un episod pentru a debloca retragerea de {amount1}. Te desparte o singură atingere.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Ještě jedna epizoda",
+          "body": "Sleduj ještě jednu epizodu a odemkni výběr {amount1}. Chybí už jen jedno klepnutí.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Ett avsnitt till",
+          "body": "Titta på ett avsnitt till för att låsa upp ditt uttag på {amount1}. Bara ett tryck återstår.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Satu episode lagi",
+          "body": "Tonton satu episode lagi untuk membuka penarikan {amount1}. Tinggal satu ketukan.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Satu episod lagi",
+          "body": "Tonton satu episod lagi untuk membuka pengeluaran {amount1}. Hanya satu ketikan lagi.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Isa pang episode",
+          "body": "Manood ng isa pang episode para ma-unlock ang cash-out mong {amount1}. Isang tap na lang.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Xem thêm một tập",
+          "body": "Xem thêm một tập để mở khóa rút {amount1}. Chỉ còn một lần nhấn nữa.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Kipindi kimoja zaidi",
+          "body": "Tazama kipindi kimoja zaidi ili kufungua utoaji wako wa {amount1}. Umebakiza mguso mmoja tu.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Ещё одна серия",
+          "body": "Посмотрите ещё одну серию, чтобы открыть вывод {amount1}. Осталось одно нажатие.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Ще одна серія",
+          "body": "Подивіться ще одну серію, щоб відкрити виведення {amount1}. Залишилося одне натискання.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Bir bölüm daha",
+          "body": "{amount1} çekimini açmak için bir bölüm daha izle. Sadece bir dokunuş kaldı.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "حلقة واحدة إضافية",
+          "body": "شاهد حلقة إضافية لتفعيل سحب {amount1}. لم يتبقَّ سوى ضغطة واحدة.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "עוד פרק אחד",
+          "body": "צפייה בעוד פרק אחד תפתח משיכה של {amount1}. נותרה רק הקשה אחת.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "बस एक और एपिसोड",
+          "body": "{amount1} की निकासी खोलने के लिए एक और एपिसोड देखें। बस एक टैप बाकी है।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "আর একটি পর্ব",
+          "body": "{amount1} তোলার সুযোগ খুলতে আর একটি পর্ব দেখুন। আর মাত্র একটি ট্যাপ।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "بس ایک اور قسط",
+          "body": "{amount1} نکالنے کی سہولت کھولنے کے لیے ایک اور قسط دیکھیں۔ بس ایک ٹیپ باقی ہے۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ดูอีกหนึ่งตอน",
+          "body": "ดูอีกหนึ่งตอนเพื่อปลดล็อกการถอน {amount1} เหลือเพียงแตะเดียว",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "មើលមួយភាគទៀត",
+          "body": "មើលមួយភាគទៀត ដើម្បីបើកការដកប្រាក់ {amount1}។ នៅសល់តែការចុចមួយប៉ុណ្ណោះ។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "තවත් එක් කථාංගයක්",
+          "body": "{amount1} ලබාගැනීම විවෘත කිරීමට තවත් කථාංගයක් නරඹන්න. ඉතිරිව ඇත්තේ එක් තට්ටුවක් පමණයි.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "check_in_day_five",
+      "locales": {
+        "en": {
+          "title": "Keep your check-in streak",
+          "body": "Daily check-in day 5: {amount1} bonus credited. Keep the streak for the bigger unlock.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "保持签到连胜",
+          "body": "每日签到第 5 天：{amount1} 奖励已到账。保持连续签到，解锁更多奖励。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "持續每日簽到",
+          "body": "每日簽到第 5 天：{amount1} 獎勵已入帳。持續簽到，解鎖更多獎勵。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "毎日のチェックイン",
+          "body": "毎日のチェックイン5日目：{amount1}のボーナスを加算しました。継続して、さらに大きな特典を解放しましょう。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "매일 출석 체크",
+          "body": "매일 출석 5일 차: {amount1} 보너스가 적립됐어요. 연속 출석으로 더 큰 혜택을 해제하세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Continue fazendo check-in",
+          "body": "5º dia de check-in: bônus de {amount1} creditado. Continue a sequência para liberar recompensas maiores.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Continua o check-in diário",
+          "body": "5.º dia de check-in: bónus de {amount1} creditado. Mantém a sequência para desbloqueares recompensas maiores.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Sigue registrándote cada día",
+          "body": "Día 5 del registro diario: bono de {amount1} acreditado. Mantén la racha para desbloquear más recompensas.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Gardez votre série quotidienne",
+          "body": "Connexion quotidienne, jour 5 : un bonus de {amount1} a été crédité. Poursuivez votre série pour débloquer davantage.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Bleib täglich dabei",
+          "body": "Täglicher Check-in, Tag 5: {amount1} Bonus gutgeschrieben. Bleib dabei, um größere Belohnungen freizuschalten.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Continua gli accessi quotidiani",
+          "body": "Accesso quotidiano, giorno 5: bonus di {amount1} accreditato. Continua la serie per sbloccare premi maggiori.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Blijf dagelijks inchecken",
+          "body": "Dagelijkse check-in, dag 5: {amount1} bonus bijgeschreven. Houd je reeks vol voor grotere beloningen.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Zachowaj codzienną serię",
+          "body": "Codzienne logowanie, dzień 5: przyznano bonus {amount1}. Kontynuuj serię, by odblokować większe nagrody.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Continuă seria zilnică",
+          "body": "Conectare zilnică, ziua 5: bonus de {amount1} creditat. Continuă seria pentru a debloca recompense mai mari.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Pokračuj v denní sérii",
+          "body": "Denní přihlášení, den 5: připsán bonus {amount1}. Udrž sérii a odemkni větší odměny.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Fortsätt checka in dagligen",
+          "body": "Daglig incheckning, dag 5: bonus på {amount1} tillagd. Fortsätt serien för att låsa upp större belöningar.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Lanjutkan check-in harian",
+          "body": "Check-in harian hari ke-5: bonus {amount1} telah masuk. Pertahankan rutinitas untuk membuka hadiah lebih besar.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Teruskan daftar masuk harian",
+          "body": "Daftar masuk harian hari ke-5: bonus {amount1} telah dikreditkan. Teruskan rentetan untuk membuka ganjaran lebih besar.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Ituloy ang araw-araw na check-in",
+          "body": "Ika-5 araw ng check-in: na-credit na ang bonus na {amount1}. Ituloy ang streak para sa mas malaking reward.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Duy trì điểm danh hằng ngày",
+          "body": "Điểm danh ngày thứ 5: đã cộng thưởng {amount1}. Duy trì chuỗi để mở khóa phần thưởng lớn hơn.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Endelea kuingia kila siku",
+          "body": "Siku ya 5 ya kuingia kila siku: bonasi ya {amount1} imeongezwa. Endelea mfululizo ili kufungua zawadi kubwa zaidi.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Продолжайте ежедневные отметки",
+          "body": "Ежедневная отметка, день 5: начислен бонус {amount1}. Продолжайте серию, чтобы открыть более крупные награды.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Продовжуйте щоденні відмітки",
+          "body": "Щоденна відмітка, день 5: нараховано бонус {amount1}. Продовжуйте серію, щоб відкрити більші винагороди.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Günlük giriş serini sürdür",
+          "body": "Günlük girişte 5. gün: {amount1} bonus eklendi. Daha büyük ödüller için seriyi sürdür.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "واصل تسجيل الحضور اليومي",
+          "body": "اليوم الخامس من تسجيل الحضور: أُضيفت مكافأة {amount1}. واصل السلسلة لفتح مكافآت أكبر.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "ממשיכים בצ׳ק-אין היומי",
+          "body": "יום 5 בצ׳ק-אין היומי: בונוס של {amount1} נוסף לחשבון. ממשיכים ברצף כדי לפתוח תגמולים גדולים יותר.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "रोज़ चेक-इन जारी रखें",
+          "body": "रोज़ाना चेक-इन का पाँचवाँ दिन: {amount1} का बोनस जुड़ गया है। बड़े रिवॉर्ड खोलने के लिए सिलसिला जारी रखें।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "প্রতিদিন চেক-ইন করুন",
+          "body": "দৈনিক চেক-ইনের পঞ্চম দিন: {amount1} বোনাস যোগ হয়েছে। আরও বড় পুরস্কার পেতে ধারাবাহিকতা বজায় রাখুন।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "روزانہ چیک اِن جاری رکھیں",
+          "body": "روزانہ چیک اِن کا پانچواں دن: {amount1} بونس شامل ہو گیا ہے۔ بڑے انعامات کے لیے سلسلہ جاری رکھیں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "เช็กอินต่อเนื่องทุกวัน",
+          "body": "เช็กอินวันที่ 5: เพิ่มโบนัส {amount1} แล้ว เช็กอินต่อเนื่องเพื่อปลดล็อกรางวัลที่ใหญ่ขึ้น",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "បន្តចូលប្រចាំថ្ងៃ",
+          "body": "ចូលប្រចាំថ្ងៃទី 5៖ ប្រាក់រង្វាន់ {amount1} បានបញ្ចូលហើយ។ បន្តចូលជាប់គ្នា ដើម្បីបើករង្វាន់ធំជាងមុន។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "දිනපතා පැමිණීම දිගටම කරගෙන යන්න",
+          "body": "දිනපතා පැමිණීමේ 5 වැනි දිනය: {amount1} අමතර ත්‍යාගයක් බැර කර ඇත. වැඩි ත්‍යාග විවෘත කිරීමට අඛණ්ඩව පැමිණෙන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "daily_tasks_complete",
+      "locales": {
+        "en": {
+          "title": "Today's tasks are done",
+          "body": "Today's tasks are done — {amount1} credited. The {amount2} cash-out threshold is closer than you think.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "今日任务已完成",
+          "body": "今日任务已完成——{amount1} 已到账。{amount2} 提现门槛比你想象的更近。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "今日任務已完成",
+          "body": "今日任務已完成——{amount1} 已入帳。{amount2} 提領門檻比你想像的更近。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "今日のタスク完了",
+          "body": "今日のタスクが完了し、{amount1}を加算しました。出金条件の{amount2}は思ったより近くにあります。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "오늘 미션 완료",
+          "body": "오늘 미션 완료! {amount1}가 적립됐어요. {amount2} 출금 기준이 생각보다 가까워요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Tarefas de hoje concluídas",
+          "body": "Tarefas de hoje concluídas: {amount1} creditados. A meta de saque de {amount2} está mais perto do que você imagina.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Tarefas de hoje concluídas",
+          "body": "Tarefas de hoje concluídas: {amount1} creditados. A meta de levantamento de {amount2} está mais perto do que pensas.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Tareas de hoy completadas",
+          "body": "Tareas de hoy completadas: {amount1} acreditados. La meta de retiro de {amount2} está más cerca de lo que crees.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Tâches du jour terminées",
+          "body": "Tâches du jour terminées : {amount1} crédités. Le seuil de retrait de {amount2} est plus proche que vous ne le pensez.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Heutige Aufgaben erledigt",
+          "body": "Heutige Aufgaben erledigt: {amount1} gutgeschrieben. Die Auszahlungsgrenze von {amount2} ist näher, als du denkst.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Attività di oggi completate",
+          "body": "Attività di oggi completate: {amount1} accreditati. La soglia di prelievo di {amount2} è più vicina di quanto pensi.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Taken van vandaag voltooid",
+          "body": "Taken van vandaag voltooid: {amount1} bijgeschreven. De opnamedrempel van {amount2} is dichterbij dan je denkt.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Dzisiejsze zadania ukończone",
+          "body": "Dzisiejsze zadania ukończone: przyznano {amount1}. Próg wypłaty {amount2} jest bliżej, niż myślisz.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Sarcinile de azi sunt gata",
+          "body": "Sarcinile de azi sunt gata: {amount1} creditați. Pragul de retragere de {amount2} este mai aproape decât crezi.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Dnešní úkoly jsou hotové",
+          "body": "Dnešní úkoly jsou hotové: připsáno {amount1}. Limit {amount2} pro výběr je blíž, než si myslíš.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Dagens uppgifter är klara",
+          "body": "Dagens uppgifter är klara: {amount1} har lagts till. Uttagsgränsen på {amount2} är närmare än du tror.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Tugas hari ini selesai",
+          "body": "Tugas hari ini selesai: {amount1} telah masuk. Target penarikan {amount2} lebih dekat dari yang kamu kira.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Tugas hari ini selesai",
+          "body": "Tugas hari ini selesai: {amount1} telah dikreditkan. Ambang pengeluaran {amount2} lebih dekat daripada yang anda sangka.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Tapos na ang mga task ngayon",
+          "body": "Tapos na ang mga task ngayon: na-credit na ang {amount1}. Mas malapit na kaysa sa akala mo ang {amount2} cash-out threshold.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Đã xong nhiệm vụ hôm nay",
+          "body": "Đã xong nhiệm vụ hôm nay: {amount1} đã được cộng. Ngưỡng rút {amount2} gần hơn bạn nghĩ.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Kazi za leo zimekamilika",
+          "body": "Kazi za leo zimekamilika: {amount1} zimeongezwa. Kiwango cha kutoa cha {amount2} kiko karibu kuliko unavyofikiri.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Задания на сегодня выполнены",
+          "body": "Задания на сегодня выполнены: начислено {amount1}. Порог вывода {amount2} ближе, чем кажется.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Завдання на сьогодні виконано",
+          "body": "Завдання на сьогодні виконано: нараховано {amount1}. Поріг виведення {amount2} ближче, ніж ви думаєте.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Bugünün görevleri tamamlandı",
+          "body": "Bugünün görevleri tamamlandı: {amount1} eklendi. {amount2} çekim eşiği düşündüğünden daha yakın.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "اكتملت مهام اليوم",
+          "body": "اكتملت مهام اليوم: أُضيفت {amount1} إلى رصيدك. حد السحب {amount2} أقرب مما تظن.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "המשימות להיום הושלמו",
+          "body": "המשימות להיום הושלמו: {amount1} נוספו לחשבון. סף המשיכה של {amount2} קרוב יותר משנדמה.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "आज के टास्क पूरे",
+          "body": "आज के टास्क पूरे: {amount1} जुड़ गए हैं। {amount2} की निकासी सीमा आपकी सोच से ज़्यादा करीब है।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "আজকের কাজ শেষ",
+          "body": "আজকের কাজ শেষ: {amount1} যোগ হয়েছে। টাকা তোলার {amount2} সীমা আপনার ধারণার চেয়েও কাছে।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "آج کے ٹاسک مکمل",
+          "body": "آج کے ٹاسک مکمل: {amount1} شامل ہو گئے ہیں۔ رقم نکالنے کی {amount2} حد آپ کی سوچ سے زیادہ قریب ہے۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ภารกิจวันนี้เสร็จแล้ว",
+          "body": "ภารกิจวันนี้เสร็จแล้ว เพิ่ม {amount1} แล้ว เกณฑ์ถอนเงิน {amount2} ใกล้กว่าที่คิด",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "កិច្ចការថ្ងៃនេះរួចរាល់",
+          "body": "កិច្ចការថ្ងៃនេះរួចរាល់៖ {amount1} បានបញ្ចូលហើយ។ កម្រិតដកប្រាក់ {amount2} ជិតជាងអ្នកគិត។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "අද කාර්යයන් සම්පූර්ණයි",
+          "body": "අද කාර්යයන් සම්පූර්ණයි: {amount1} බැර කර ඇත. මුදල් ලබාගැනීමේ {amount2} සීමාව ඔබ සිතනවාට වඩා ළඟයි.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "invite_friend",
+      "locales": {
+        "en": {
+          "title": "Invite a friend",
+          "body": "Invite a friend, and you both earn {amount1} cash-out credit. Limited-time bonus.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "邀请好友",
+          "body": "邀请一位好友，你们都能获得 {amount1} 提现奖励。限时加奖。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "邀請好友",
+          "body": "邀請一位好友，你們都能獲得 {amount1} 提領獎勵。限時加碼。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "友達を招待",
+          "body": "友達を招待すると、二人とも{amount1}の出金用クレジットを獲得できます。期間限定ボーナスです。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "친구 초대",
+          "body": "친구를 초대하면 두 분 모두 {amount1}의 출금 크레딧을 받아요. 기간 한정 보너스예요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Convide um amigo",
+          "body": "Convide um amigo e vocês dois ganham {amount1} em crédito para saque. Bônus por tempo limitado.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Convida um amigo",
+          "body": "Convida um amigo e ambos ganham {amount1} em crédito para levantamento. Bónus por tempo limitado.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Invita a un amigo",
+          "body": "Invita a un amigo y ambos ganarán {amount1} en crédito para retirar. Bono por tiempo limitado.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Invitez un ami",
+          "body": "Invitez un ami et recevez chacun {amount1} de crédit à retirer. Bonus à durée limitée.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Lade einen Freund ein",
+          "body": "Lade einen Freund ein und ihr erhaltet beide {amount1} auszahlbares Guthaben. Zeitlich begrenzter Bonus.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Invita un amico",
+          "body": "Invita un amico e ricevete entrambi {amount1} di credito prelevabile. Bonus a tempo limitato.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Nodig een vriend uit",
+          "body": "Nodig een vriend uit en ontvang allebei {amount1} opneembaar tegoed. Tijdelijke bonus.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Zaproś znajomego",
+          "body": "Zaproś znajomego, a oboje otrzymacie {amount1} środków do wypłaty. Bonus dostępny przez ograniczony czas.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Invită un prieten",
+          "body": "Invită un prieten și primiți amândoi {amount1} în credit pentru retragere. Bonus pe durată limitată.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Pozvi kamaráda",
+          "body": "Pozvi kamaráda a oba získáte {amount1} kreditu k výběru. Časově omezený bonus.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Bjud in en vän",
+          "body": "Bjud in en vän så får ni båda {amount1} i uttagbart saldo. Tidsbegränsad bonus.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Undang teman",
+          "body": "Undang seorang teman dan kalian berdua mendapat {amount1} kredit penarikan. Bonus waktu terbatas.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Jemput rakan",
+          "body": "Jemput seorang rakan dan anda berdua mendapat kredit pengeluaran {amount1}. Bonus masa terhad.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Mag-imbita ng kaibigan",
+          "body": "Mag-imbita ng kaibigan at pareho kayong kikita ng {amount1} na cash-out credit. Limitadong bonus.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Mời bạn bè",
+          "body": "Mời một người bạn, cả hai cùng nhận {amount1} vào số dư rút tiền. Thưởng có thời hạn.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Alika rafiki",
+          "body": "Alika rafiki, nanyi nyote wawili mpate {amount1} kwenye salio la kutoa. Bonasi ya muda mfupi.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Пригласите друга",
+          "body": "Пригласите друга, и каждый получит {amount1} на баланс для вывода. Бонус действует ограниченное время.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Запросіть друга",
+          "body": "Запросіть друга, і кожен отримає {amount1} на баланс для виведення. Бонус діє обмежений час.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Arkadaşını davet et",
+          "body": "Bir arkadaşını davet et, ikiniz de {amount1} çekilebilir bakiye kazanın. Sınırlı süreli bonus.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "ادعُ صديقًا",
+          "body": "ادعُ صديقًا ليحصل كل منكما على {amount1} في رصيد السحب. مكافأة لفترة محدودة.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "מזמינים חבר",
+          "body": "מזמינים חבר ושניכם מקבלים {amount1} בקרדיט למשיכה. בונוס לזמן מוגבל.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "दोस्त को बुलाएँ",
+          "body": "एक दोस्त को बुलाएँ और आप दोनों को {amount1} का निकासी क्रेडिट मिलेगा। सीमित समय का बोनस।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "বন্ধুকে আমন্ত্রণ জানান",
+          "body": "একজন বন্ধুকে আমন্ত্রণ জানান, দুজনেই {amount1} টাকা তোলার ক্রেডিট পাবেন। সীমিত সময়ের বোনাস।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "دوست کو دعوت دیں",
+          "body": "ایک دوست کو دعوت دیں اور آپ دونوں کو {amount1} رقم نکلوانے کا کریڈٹ ملے گا۔ محدود مدت کا بونس۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ชวนเพื่อน",
+          "body": "ชวนเพื่อนหนึ่งคน แล้วคุณทั้งคู่จะได้รับเครดิตสำหรับถอนเงิน {amount1} โบนัสมีเวลาจำกัด",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "អញ្ជើញមិត្តភក្តិ",
+          "body": "អញ្ជើញមិត្តភក្តិម្នាក់ ហើយអ្នកទាំងពីរទទួលបាន {amount1} ជាឥណទានសម្រាប់ដកប្រាក់។ រង្វាន់មានពេលកំណត់។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "මිතුරෙකුට ආරාධනා කරන්න",
+          "body": "මිතුරෙකුට ආරාධනා කරන්න. ඔබ දෙදෙනාටම මුදල් ලබාගැනීමේ බැර ලෙස {amount1} ලැබේ. සීමිත කාලීන ත්‍යාගයක්.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "watch_ten_minutes",
+      "locales": {
+        "en": {
+          "title": "Watch and earn",
+          "body": "Watch 10 minutes and earn up to {amount1} cash-out credit. Simple as that.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "看剧赚奖励",
+          "body": "观看 10 分钟，最高可赚取 {amount1} 提现奖励。就是这么简单。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "看劇賺獎勵",
+          "body": "觀看 10 分鐘，最高可賺取 {amount1} 提領獎勵。就是這麼簡單。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "視聴して報酬を獲得",
+          "body": "10分間視聴すると、最大{amount1}の出金用クレジットを獲得できます。とても簡単です。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "시청하고 보상 받기",
+          "body": "10분 시청하고 최대 {amount1}의 출금 크레딧을 받으세요. 정말 간단해요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Assista e ganhe",
+          "body": "Assista por 10 minutos e ganhe até {amount1} em crédito para saque. Simples assim.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Vê episódios e ganha",
+          "body": "Vê episódios durante 10 minutos e ganha até {amount1} em crédito para levantamento. É simples.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Mira y gana",
+          "body": "Mira durante 10 minutos y gana hasta {amount1} en crédito para retirar. Así de fácil.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Regardez et gagnez",
+          "body": "Regardez pendant 10 minutes et gagnez jusqu'à {amount1} de crédit à retirer. C'est aussi simple que ça.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Ansehen und verdienen",
+          "body": "Schau 10 Minuten und erhalte bis zu {amount1} auszahlbares Guthaben. So einfach geht's.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Guarda e guadagna",
+          "body": "Guarda per 10 minuti e guadagna fino a {amount1} di credito prelevabile. È così semplice.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Kijk en verdien",
+          "body": "Kijk 10 minuten en verdien tot {amount1} opneembaar tegoed. Zo eenvoudig is het.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Oglądaj i zdobywaj nagrody",
+          "body": "Oglądaj przez 10 minut i zdobądź do {amount1} środków do wypłaty. To takie proste.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Urmărește și câștigă",
+          "body": "Urmărește 10 minute și câștigă până la {amount1} în credit pentru retragere. Atât de simplu.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Sleduj a vydělávej",
+          "body": "Sleduj 10 minut a získej až {amount1} kreditu k výběru. Je to tak jednoduché.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Titta och tjäna",
+          "body": "Titta i 10 minuter och tjäna upp till {amount1} i uttagbart saldo. Så enkelt är det.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Tonton dan dapatkan hadiah",
+          "body": "Tonton 10 menit dan dapatkan hingga {amount1} kredit penarikan. Semudah itu.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Tonton dan dapatkan ganjaran",
+          "body": "Tonton selama 10 minit dan dapatkan kredit pengeluaran sehingga {amount1}. Semudah itu.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Manood at kumita",
+          "body": "Manood nang 10 minuto at kumita ng hanggang {amount1} na cash-out credit. Ganoon lang kasimple.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Xem phim và nhận thưởng",
+          "body": "Xem 10 phút và nhận tối đa {amount1} vào số dư rút tiền. Đơn giản vậy thôi.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Tazama na upate zawadi",
+          "body": "Tazama kwa dakika 10 na upate hadi {amount1} kwenye salio la kutoa. Ni rahisi hivyo.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Смотрите и зарабатывайте",
+          "body": "Смотрите 10 минут и получите до {amount1} на баланс для вывода. Всё просто.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Дивіться й заробляйте",
+          "body": "Дивіться 10 хвилин і отримайте до {amount1} на баланс для виведення. Усе просто.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "İzle ve kazan",
+          "body": "10 dakika izle ve {amount1} tutarına kadar çekilebilir bakiye kazan. İşte bu kadar kolay.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "شاهد واكسب",
+          "body": "شاهد لمدة 10 دقائق واكسب رصيدًا للسحب يصل إلى {amount1}. الأمر بهذه البساطة.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "צופים ומרוויחים",
+          "body": "צופים במשך 10 דקות ומרוויחים עד {amount1} בקרדיט למשיכה. פשוט כך.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "देखें और कमाएँ",
+          "body": "10 मिनट देखें और निकासी क्रेडिट में {amount1} तक कमाएँ। इतना आसान है।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "দেখুন আর আয় করুন",
+          "body": "১০ মিনিট দেখুন এবং টাকা তোলার ক্রেডিট হিসেবে সর্বোচ্চ {amount1} আয় করুন। এতটাই সহজ।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "دیکھیں اور کمائیں",
+          "body": "10 منٹ دیکھیں اور رقم نکلوانے کے کریڈٹ میں {amount1} تک کمائیں۔ اتنا ہی آسان ہے۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ดูและรับรางวัล",
+          "body": "ดู 10 นาที รับเครดิตสำหรับถอนเงินสูงสุด {amount1} ง่ายแค่นี้",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "មើលហើយរករង្វាន់",
+          "body": "មើល 10 នាទី ហើយរកបានរហូតដល់ {amount1} ជាឥណទានសម្រាប់ដកប្រាក់។ ងាយស្រួលប៉ុណ្ណឹង។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "නරඹා උපයන්න",
+          "body": "මිනිත්තු 10ක් නරඹා මුදල් ලබාගැනීමේ බැර ලෙස {amount1} දක්වා උපයන්න. එය එතරම් සරලයි.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "bonus_credit_day",
+      "locales": {
+        "en": {
+          "title": "Bonus credit day",
+          "body": "Bonus credit day: finish today's watch tasks and earn up to {amount2} total.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "加奖日",
+          "body": "加奖日：完成今天的观看任务，累计最高可赚取 {amount2}。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "加碼日",
+          "body": "加碼日：完成今天的觀看任務，累計最高可賺取 {amount2}。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "ボーナスデー",
+          "body": "ボーナスデー：今日の視聴タスクを完了すると、合計最大{amount2}を獲得できます。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "보너스 데이",
+          "body": "보너스 데이: 오늘의 시청 미션을 완료하고 총 최대 {amount2}를 받으세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Dia de bônus",
+          "body": "Dia de bônus: conclua as tarefas de hoje e ganhe até {amount2} no total.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Dia de bónus",
+          "body": "Dia de bónus: conclui as tarefas de visualização de hoje e ganha até {amount2} no total.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Día de bonos",
+          "body": "Día de bonos: completa las tareas de hoy y gana hasta {amount2} en total.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Journée bonus",
+          "body": "Journée bonus : terminez les tâches de visionnage du jour et gagnez jusqu'à {amount2} au total.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Bonustag",
+          "body": "Bonustag: Erledige die heutigen Sehaufgaben und verdiene insgesamt bis zu {amount2}.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Giornata bonus",
+          "body": "Giornata bonus: completa le attività di visione di oggi e guadagna fino a {amount2} in totale.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Bonusdag",
+          "body": "Bonusdag: voltooi de kijktaken van vandaag en verdien in totaal tot {amount2}.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Dzień bonusów",
+          "body": "Dzień bonusów: ukończ dzisiejsze zadania oglądania i zdobądź łącznie do {amount2}.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Zi cu bonus",
+          "body": "Zi cu bonus: termină sarcinile de vizionare de azi și câștigă până la {amount2} în total.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Bonusový den",
+          "body": "Bonusový den: dokonči dnešní úkoly sledování a získej celkem až {amount2}.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Bonusdag",
+          "body": "Bonusdag: slutför dagens tittaruppgifter och tjäna upp till {amount2} totalt.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Hari bonus",
+          "body": "Hari bonus: selesaikan tugas menonton hari ini dan dapatkan total hingga {amount2}.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Hari bonus",
+          "body": "Hari bonus: selesaikan tugas tontonan hari ini dan dapatkan sehingga {amount2} secara keseluruhan.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Araw ng bonus",
+          "body": "Araw ng bonus: tapusin ang mga task sa panonood ngayon at kumita ng hanggang {amount2} sa kabuuan.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Ngày thưởng thêm",
+          "body": "Ngày thưởng thêm: hoàn thành nhiệm vụ xem hôm nay và nhận tổng cộng tối đa {amount2}.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Siku ya bonasi",
+          "body": "Siku ya bonasi: kamilisha kazi za kutazama za leo na upate hadi {amount2} kwa jumla.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Бонусный день",
+          "body": "Бонусный день: выполните сегодняшние задания по просмотру и получите в сумме до {amount2}.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Бонусний день",
+          "body": "Бонусний день: виконайте сьогоднішні завдання з перегляду й отримайте загалом до {amount2}.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Bonus günü",
+          "body": "Bonus günü: bugünün izleme görevlerini tamamla ve toplam {amount2} tutarına kadar kazan.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "يوم المكافآت الإضافية",
+          "body": "يوم المكافآت الإضافية: أكمل مهام المشاهدة اليوم واكسب ما يصل إلى {amount2} إجمالًا.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "יום בונוסים",
+          "body": "יום בונוסים: משלימים את משימות הצפייה של היום ומרוויחים עד {amount2} בסך הכול.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "बोनस का दिन",
+          "body": "बोनस का दिन: आज के देखने वाले टास्क पूरे करें और कुल {amount2} तक कमाएँ।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "বোনাসের দিন",
+          "body": "বোনাসের দিন: আজকের দেখার কাজ শেষ করুন এবং সব মিলিয়ে সর্বোচ্চ {amount2} আয় করুন।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "بونس کا دن",
+          "body": "بونس کا دن: آج کے دیکھنے والے ٹاسک مکمل کریں اور مجموعی طور پر {amount2} تک کمائیں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "วันโบนัส",
+          "body": "วันโบนัส: ทำภารกิจดูวันนี้ให้ครบ รับรวมสูงสุด {amount2}",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "ថ្ងៃប្រាក់រង្វាន់បន្ថែម",
+          "body": "ថ្ងៃប្រាក់រង្វាន់បន្ថែម៖ បញ្ចប់កិច្ចការមើលថ្ងៃនេះ ហើយរកបានសរុបរហូតដល់ {amount2}។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "අමතර ත්‍යාග දිනය",
+          "body": "අමතර ත්‍යාග දිනය: අද නැරඹීමේ කාර්යයන් සම්පූර්ණ කර මුළු එකතුව ලෙස {amount2} දක්වා උපයන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "watch_credit_ready",
+      "locales": {
+        "en": {
+          "title": "Your watch credit is ready",
+          "body": "Your {amount1} watch credit is ready. Withdraw it whenever you like — it's yours.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "观看奖励已就绪",
+          "body": "你的 {amount1} 观看奖励已就绪。随时提现，奖励属于你。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "觀看獎勵已就緒",
+          "body": "你的 {amount1} 觀看獎勵已就緒。隨時提領，獎勵屬於你。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "視聴報酬を受け取ろう",
+          "body": "{amount1}の視聴クレジットが用意できました。あなたの報酬をいつでも出金できます。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "시청 보상 준비 완료",
+          "body": "{amount1} 시청 크레딧이 준비됐어요. 내 보상을 언제든 출금하세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Seu crédito está pronto",
+          "body": "Seu crédito de {amount1} por assistir está pronto. Saque quando quiser, ele é seu.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "O teu crédito está pronto",
+          "body": "O teu crédito de {amount1} por ver episódios está pronto. Levanta quando quiseres, é teu.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Tu crédito está listo",
+          "body": "Tu crédito de {amount1} por mirar está listo. Retíralo cuando quieras, es tuyo.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Votre crédit est prêt",
+          "body": "Votre crédit de visionnage de {amount1} est prêt. Retirez-le quand vous voulez, il vous appartient.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Dein Guthaben ist bereit",
+          "body": "Dein Guthaben von {amount1} fürs Ansehen ist bereit. Lass es dir auszahlen, wann du willst, es gehört dir.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Il tuo credito è pronto",
+          "body": "Il tuo credito di {amount1} per la visione è pronto. Prelevalo quando vuoi, è tuo.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Je tegoed staat klaar",
+          "body": "Je kijktegoed van {amount1} staat klaar. Neem het op wanneer je wilt, het is van jou.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Środki są gotowe",
+          "body": "Twoje środki za oglądanie w wysokości {amount1} są gotowe. Wypłać je, kiedy chcesz, należą do Ciebie.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Creditul tău este pregătit",
+          "body": "Creditul tău de {amount1} pentru vizionare este pregătit. Retrage-l când vrei, este al tău.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Tvůj kredit je připraven",
+          "body": "Tvůj kredit {amount1} za sledování je připraven. Vyber ho, kdy chceš, patří tobě.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Ditt tittarsaldo är klart",
+          "body": "Ditt tittarsaldo på {amount1} är redo. Ta ut det när du vill, det är ditt.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Kredit tontonan siap",
+          "body": "Kredit menonton {amount1} milikmu sudah siap. Tarik kapan saja, itu milikmu.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Kredit tontonan tersedia",
+          "body": "Kredit tontonan {amount1} anda tersedia. Keluarkan bila-bila masa, ia milik anda.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Handa na ang watch credit mo",
+          "body": "Handa na ang watch credit mong {amount1}. I-withdraw kung kailan mo gusto, sa iyo ito.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Phần thưởng xem phim đã sẵn sàng",
+          "body": "Phần thưởng xem phim {amount1} của bạn đã sẵn sàng. Rút bất cứ khi nào bạn muốn, đó là của bạn.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Zawadi yako iko tayari",
+          "body": "Salio lako la kutazama la {amount1} liko tayari. Toa wakati wowote unaotaka, ni lako.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Награда за просмотр готова",
+          "body": "Ваши {amount1} за просмотр готовы. Выводите когда захотите, они ваши.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Винагорода за перегляд готова",
+          "body": "Ваші {amount1} за перегляд готові. Виводьте коли забажаєте, вони ваші.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "İzleme ödülün hazır",
+          "body": "{amount1} izleme kredin hazır. İstediğin zaman çek, o senin.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "رصيد المشاهدة جاهز",
+          "body": "رصيد المشاهدة بقيمة {amount1} جاهز. اسحبه وقتما تشاء، فهو لك.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "קרדיט הצפייה מוכן",
+          "body": "קרדיט הצפייה שלך בסך {amount1} מוכן. אפשר למשוך מתי שרוצים, הוא שלך.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "देखने का रिवॉर्ड तैयार",
+          "body": "देखने का आपका {amount1} का क्रेडिट तैयार है। जब चाहें निकालें, यह आपका है।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "দেখার পুরস্কার প্রস্তুত",
+          "body": "দেখার জন্য আপনার {amount1} ক্রেডিট প্রস্তুত। যখন ইচ্ছা তুলুন, এটি আপনার।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "دیکھنے کا انعام تیار ہے",
+          "body": "دیکھنے کا آپ کا {amount1} کریڈٹ تیار ہے۔ جب چاہیں نکالیں، یہ آپ کا ہے۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "เครดิตจากการดูพร้อมแล้ว",
+          "body": "เครดิตจากการดู {amount1} ของคุณพร้อมแล้ว ถอนเมื่อไรก็ได้ นี่คือรางวัลของคุณ",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "រង្វាន់មើលរបស់អ្នករួចរាល់",
+          "body": "ឥណទានមើល {amount1} របស់អ្នករួចរាល់ហើយ។ ដកនៅពេលអ្នកចង់ ព្រោះវាជារបស់អ្នក។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "නැරඹීමේ ත්‍යාගය සූදානම්",
+          "body": "ඔබේ {amount1} නැරඹීමේ බැර සූදානම්. ඔබ කැමති වෙලාවක ලබාගන්න, එය ඔබේමයි.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "cash_out_window",
+      "locales": {
+        "en": {
+          "title": "Your cash-out window is open",
+          "body": "Cash-out window is open for 48 hours — your {amount2} won't wait forever.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "提现窗口已开启",
+          "body": "提现窗口现已开启，持续 48 小时——你的 {amount2} 不会一直等你。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "提領時段已開放",
+          "body": "提領時段已開放，持續 48 小時——你的 {amount2} 不會一直等你。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "出金受付中",
+          "body": "出金受付は48時間限定です。{amount2}の受け取りをお忘れなく。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "출금 기간이 열렸어요",
+          "body": "출금 기간이 48시간 동안 열려요. {amount2}를 받을 기회를 놓치지 마세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Prazo de saque aberto",
+          "body": "O prazo de saque está aberto por 48 horas. Seus {amount2} não vão esperar para sempre.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Prazo de levantamento aberto",
+          "body": "O prazo de levantamento está aberto durante 48 horas. Os teus {amount2} não vão esperar para sempre.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Plazo de retiro abierto",
+          "body": "El plazo de retiro está abierto durante 48 horas. Tus {amount2} no esperarán para siempre.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Les retraits sont ouverts",
+          "body": "Les retraits sont ouverts pendant 48 heures. Vos {amount2} ne vous attendront pas indéfiniment.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Auszahlungen sind geöffnet",
+          "body": "Das Auszahlungsfenster ist 48 Stunden geöffnet. Deine {amount2} warten nicht ewig.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Prelievi aperti",
+          "body": "I prelievi sono aperti per 48 ore. I tuoi {amount2} non aspetteranno per sempre.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Opnemen is nu mogelijk",
+          "body": "Je kunt nu 48 uur lang opnemen. Je {amount2} blijven niet eeuwig wachten.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Okno wypłat otwarte",
+          "body": "Okno wypłat jest otwarte przez 48 godzin. Twoje {amount2} nie będą czekać wiecznie.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Retragerile sunt deschise",
+          "body": "Retragerile sunt deschise timp de 48 de ore. Cei {amount2} nu vor aștepta la nesfârșit.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Výběry jsou otevřené",
+          "body": "Výběry jsou otevřené na 48 hodin. Tvých {amount2} nebude čekat věčně.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Uttagsperioden är öppen",
+          "body": "Uttagsperioden är öppen i 48 timmar. Dina {amount2} väntar inte för alltid.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Periode penarikan dibuka",
+          "body": "Periode penarikan dibuka selama 48 jam. {amount2} milikmu tidak akan menunggu selamanya.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Tempoh pengeluaran dibuka",
+          "body": "Tempoh pengeluaran dibuka selama 48 jam. {amount2} anda tidak akan menunggu selamanya.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Bukas na ang cash-out window",
+          "body": "Bukas ang cash-out window sa loob ng 48 oras. Hindi maghihintay magpakailanman ang {amount2} mo.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Đã mở thời gian rút tiền",
+          "body": "Thời gian rút tiền đã mở trong 48 giờ. {amount2} của bạn sẽ không chờ mãi.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Muda wa kutoa umefunguliwa",
+          "body": "Muda wa kutoa umefunguliwa kwa saa 48. {amount2} zako hazitakusubiri milele.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Окно вывода открыто",
+          "body": "Окно вывода открыто на 48 часов. Ваши {amount2} не будут ждать вечно.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Вікно виведення відкрито",
+          "body": "Вікно виведення відкрито на 48 годин. Ваші {amount2} не чекатимуть вічно.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Para çekme süresi başladı",
+          "body": "Para çekme süresi 48 saatliğine açıldı. {amount2} ödülün sonsuza kadar beklemeyecek.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "فترة السحب مفتوحة",
+          "body": "فترة السحب مفتوحة لمدة 48 ساعة. مبلغ {amount2} لن ينتظرك إلى الأبد.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "חלון המשיכה פתוח",
+          "body": "חלון המשיכה פתוח ל-48 שעות. {amount2} שלך לא יחכו לנצח.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "निकासी का समय शुरू",
+          "body": "निकासी का समय 48 घंटों के लिए खुला है। आपके {amount2} हमेशा इंतज़ार नहीं करेंगे।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "টাকা তোলার সময় শুরু",
+          "body": "টাকা তোলার সুযোগ ৪৮ ঘণ্টার জন্য খোলা। আপনার {amount2} চিরকাল অপেক্ষা করবে না।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "رقم نکالنے کی مہلت شروع",
+          "body": "رقم نکالنے کی مہلت 48 گھنٹے کے لیے کھلی ہے۔ آپ کے {amount2} ہمیشہ انتظار نہیں کریں گے۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "เปิดช่วงถอนเงินแล้ว",
+          "body": "เปิดช่วงถอนเงินเป็นเวลา 48 ชั่วโมง {amount2} ของคุณจะไม่รอตลอดไป",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "ពេលដកប្រាក់បានបើក",
+          "body": "ពេលដកប្រាក់បានបើករយៈពេល 48 ម៉ោង។ {amount2} របស់អ្នកនឹងមិនរង់ចាំរហូតទេ។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "මුදල් ලබාගැනීමේ කාලය ඇරඹේ",
+          "body": "මුදල් ලබාගැනීමේ කාලය පැය 48කට විවෘතයි. ඔබේ {amount2} සදහටම බලා නොසිටී.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "close_the_gap",
+      "locales": {
+        "en": {
+          "title": "You're getting closer",
+          "body": "You're just {amount1} away from the {amount2} cash-out. Finish today's task to close the gap.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "离目标更近了",
+          "body": "距离 {amount2} 提现，你只差 {amount1}。完成今天的任务，补足差额。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "離目標更近了",
+          "body": "距離 {amount2} 提領，你只差 {amount1}。完成今天的任務，補足差額。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "目標までもう少し",
+          "body": "{amount2}の出金まで、あと{amount1}です。今日のタスクを完了して差額を埋めましょう。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "목표가 가까워졌어요",
+          "body": "{amount2} 출금까지 {amount1}만 더 모으면 돼요. 오늘 미션으로 차이를 채우세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Você está mais perto",
+          "body": "Faltam só {amount1} para sacar {amount2}. Conclua a tarefa de hoje para chegar lá.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Estás mais perto",
+          "body": "Faltam apenas {amount1} para levantares {amount2}. Conclui a tarefa de hoje para chegares à meta.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Estás más cerca",
+          "body": "Solo te faltan {amount1} para retirar {amount2}. Completa la tarea de hoy para llegar a la meta.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Vous approchez du but",
+          "body": "Il ne vous manque que {amount1} pour retirer {amount2}. Terminez la tâche du jour pour combler l'écart.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Du bist dem Ziel näher",
+          "body": "Dir fehlen nur noch {amount1} zur Auszahlung von {amount2}. Schließe die heutige Aufgabe ab, um die Lücke zu füllen.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Sei più vicino",
+          "body": "Ti mancano solo {amount1} per prelevare {amount2}. Completa l'attività di oggi per colmare la differenza.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Je komt dichterbij",
+          "body": "Je hebt nog maar {amount1} nodig om {amount2} op te nemen. Voltooi de taak van vandaag om het verschil aan te vullen.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Cel jest coraz bliżej",
+          "body": "Do wypłaty {amount2} brakuje Ci tylko {amount1}. Ukończ dzisiejsze zadanie, aby uzupełnić różnicę.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Ești mai aproape",
+          "body": "Îți mai lipsesc doar {amount1} pentru a retrage {amount2}. Termină sarcina de azi pentru a acoperi diferența.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Jsi blíž k cíli",
+          "body": "Do výběru {amount2} ti chybí jen {amount1}. Dokonči dnešní úkol a doplň rozdíl.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Du är närmare målet",
+          "body": "Du saknar bara {amount1} för att ta ut {amount2}. Slutför dagens uppgift för att nå målet.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Makin dekat dengan target",
+          "body": "Kamu hanya kurang {amount1} untuk menarik {amount2}. Selesaikan tugas hari ini untuk menutup selisihnya.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Semakin hampir",
+          "body": "Anda hanya perlukan {amount1} lagi untuk mengeluarkan {amount2}. Selesaikan tugas hari ini untuk menampung perbezaan.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Mas malapit ka na",
+          "body": "Kulang ka na lang ng {amount1} para sa cash-out na {amount2}. Tapusin ang task ngayon para punan ang kulang.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Bạn đang gần mục tiêu hơn",
+          "body": "Bạn chỉ còn thiếu {amount1} để rút {amount2}. Hoàn thành nhiệm vụ hôm nay để bù phần còn thiếu.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Unakaribia lengo",
+          "body": "Unahitaji {amount1} tu zaidi ili kutoa {amount2}. Kamilisha kazi ya leo ili kuziba pengo.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Вы ближе к цели",
+          "body": "До вывода {amount2} вам не хватает всего {amount1}. Выполните сегодняшнее задание, чтобы покрыть разницу.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Ви ближче до мети",
+          "body": "До виведення {amount2} вам бракує лише {amount1}. Виконайте сьогоднішнє завдання, щоб покрити різницю.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Hedefe yaklaşıyorsun",
+          "body": "{amount2} çekmek için yalnızca {amount1} eksiğin kaldı. Bugünün görevini tamamlayıp farkı kapat.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "اقتربت من هدفك",
+          "body": "ينقصك فقط {amount1} لسحب {amount2}. أكمل مهمة اليوم لتعويض الفارق.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "מתקרבים ליעד",
+          "body": "חסרים לך רק {amount1} למשיכה של {amount2}. משלימים את המשימה של היום כדי לסגור את הפער.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "लक्ष्य और करीब",
+          "body": "{amount2} निकालने के लिए बस {amount1} और चाहिए। आज का टास्क पूरा करके कमी पूरी करें।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "লক্ষ্য আরও কাছে",
+          "body": "{amount2} তুলতে আর মাত্র {amount1} বাকি। আজকের কাজ শেষ করে ঘাটতি পূরণ করুন।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "ہدف مزید قریب",
+          "body": "{amount2} نکالنے کے لیے صرف {amount1} اور درکار ہیں۔ آج کا ٹاسک مکمل کرکے کمی پوری کریں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ใกล้เป้าหมายอีกนิด",
+          "body": "ขาดอีกเพียง {amount1} ก็ถอน {amount2} ได้ ทำภารกิจวันนี้เพื่อเติมส่วนที่ขาด",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "អ្នកកាន់តែជិតគោលដៅ",
+          "body": "អ្នកខ្វះតែ {amount1} ទៀតដើម្បីដក {amount2}។ បញ្ចប់កិច្ចការថ្ងៃនេះដើម្បីបំពេញចំនួនដែលខ្វះ។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "ඉලක්කයට තවත් ළඟයි",
+          "body": "{amount2} ලබාගැනීමට ඔබට තවත් අවශ්‍ය {amount1} පමණයි. අද කාර්යය සම්පූර්ණ කර හිඟය පුරවන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "reward_expiring",
+      "locales": {
+        "en": {
+          "title": "Reward reminder",
+          "body": "Reminder: your current {amount1} reward expires in 24 hours. Withdraw before it does.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "奖励提醒",
+          "body": "提醒：你当前的 {amount1} 奖励将在 24 小时后过期。请及时提现。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "獎勵提醒",
+          "body": "提醒：你目前的 {amount1} 獎勵將在 24 小時後到期。請及時提領。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "報酬のお知らせ",
+          "body": "お知らせ：現在の{amount1}の報酬は24時間後に失効します。その前に出金しましょう。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "보상 알림",
+          "body": "알림: 현재 {amount1} 보상이 24시간 후 만료돼요. 그 전에 출금하세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Lembrete de recompensa",
+          "body": "Lembrete: sua recompensa atual de {amount1} expira em 24 horas. Saque antes disso.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Lembrete de recompensa",
+          "body": "Lembrete: a tua recompensa atual de {amount1} expira dentro de 24 horas. Levanta antes disso.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Recordatorio de recompensa",
+          "body": "Recordatorio: tu recompensa actual de {amount1} caduca en 24 horas. Retírala antes.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Rappel de récompense",
+          "body": "Rappel : votre récompense actuelle de {amount1} expire dans 24 heures. Retirez-la avant.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Erinnerung an deine Belohnung",
+          "body": "Erinnerung: Deine aktuelle Belohnung von {amount1} verfällt in 24 Stunden. Lass sie dir vorher auszahlen.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Promemoria premio",
+          "body": "Promemoria: il tuo premio attuale di {amount1} scade tra 24 ore. Prelevalo prima.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Herinnering aan je beloning",
+          "body": "Herinnering: je huidige beloning van {amount1} verloopt over 24 uur. Neem deze op voordat het zover is.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Przypomnienie o nagrodzie",
+          "body": "Przypomnienie: Twoja obecna nagroda {amount1} wygasa za 24 godziny. Wypłać ją wcześniej.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Memento pentru recompensă",
+          "body": "Memento: recompensa ta actuală de {amount1} expiră în 24 de ore. Retrage înainte de expirare.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Připomínka odměny",
+          "body": "Připomínka: tvoje současná odměna {amount1} vyprší za 24 hodin. Vyber ji včas.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Påminnelse om belöning",
+          "body": "Påminnelse: din nuvarande belöning på {amount1} löper ut om 24 timmar. Ta ut den innan dess.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Pengingat hadiah",
+          "body": "Pengingat: hadiah {amount1} milikmu akan kedaluwarsa dalam 24 jam. Tarik sebelum waktunya habis.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Peringatan ganjaran",
+          "body": "Peringatan: ganjaran semasa {amount1} anda tamat dalam 24 jam. Keluarkan sebelum tamat.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Paalala sa reward",
+          "body": "Paalala: mag-e-expire sa loob ng 24 oras ang reward mong {amount1}. I-withdraw bago ito mawala.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Nhắc nhở phần thưởng",
+          "body": "Nhắc nhở: phần thưởng {amount1} hiện tại sẽ hết hạn sau 24 giờ. Hãy rút trước khi hết hạn.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Kikumbusho cha zawadi",
+          "body": "Kikumbusho: zawadi yako ya sasa ya {amount1} inaisha baada ya saa 24. Toa kabla haijaisha.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Напоминание о награде",
+          "body": "Напоминание: срок действия вашей награды {amount1} истечёт через 24 часа. Выведите её заранее.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Нагадування про винагороду",
+          "body": "Нагадування: ваша поточна винагорода {amount1} втратить чинність через 24 години. Виведіть її завчасно.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Ödül hatırlatması",
+          "body": "Hatırlatma: mevcut {amount1} ödülünün süresi 24 saat sonra dolacak. Süre dolmadan çek.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "تذكير بالمكافأة",
+          "body": "تذكير: تنتهي صلاحية مكافأتك الحالية بقيمة {amount1} خلال 24 ساعة. اسحبها قبل ذلك.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "תזכורת לתגמול",
+          "body": "תזכורת: התגמול הנוכחי שלך בסך {amount1} יפוג בעוד 24 שעות. כדאי למשוך לפני כן.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "रिवॉर्ड की याद दिलाएँ",
+          "body": "याद दिलाएँ: आपका मौजूदा {amount1} का रिवॉर्ड 24 घंटे में समाप्त हो जाएगा। उससे पहले निकाल लें।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "পুরস্কারের অনুস্মারক",
+          "body": "অনুস্মারক: আপনার বর্তমান {amount1} পুরস্কারের মেয়াদ ২৪ ঘণ্টায় শেষ হবে। তার আগেই তুলে নিন।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "انعام کی یاد دہانی",
+          "body": "یاد دہانی: آپ کے موجودہ {amount1} انعام کی مدت 24 گھنٹے میں ختم ہو جائے گی۔ اس سے پہلے نکال لیں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "แจ้งเตือนรางวัล",
+          "body": "แจ้งเตือน: รางวัล {amount1} ของคุณจะหมดอายุใน 24 ชั่วโมง ถอนก่อนหมดเวลา",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "ការរំលឹកអំពីរង្វាន់",
+          "body": "ការរំលឹក៖ រង្វាន់ {amount1} បច្ចុប្បន្នរបស់អ្នកនឹងផុតកំណត់ក្នុង 24 ម៉ោង។ ដកមុនពេលផុតកំណត់។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "ත්‍යාගය පිළිබඳ මතක් කිරීම",
+          "body": "මතක් කිරීමක්: ඔබේ වත්මන් {amount1} ත්‍යාගය පැය 24කින් කල් ඉකුත් වේ. ඊට පෙර ලබාගන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "weekend_bonus",
+      "locales": {
+        "en": {
+          "title": "Weekend bonus day",
+          "body": "Weekend bonus day — watch 3 episodes and earn {amount2} in cash-out credit. Only this weekend.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "周末加奖日",
+          "body": "周末加奖日——观看 3 集即可获得 {amount2} 提现奖励。仅限本周末。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "週末加碼日",
+          "body": "週末加碼日——觀看 3 集即可獲得 {amount2} 提領獎勵。僅限本週末。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "週末ボーナスデー",
+          "body": "週末ボーナスデー：3話視聴すると、{amount2}の出金用クレジットを獲得できます。今週末限定です。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "주말 보너스 데이",
+          "body": "주말 보너스 데이: 3편을 시청하고 {amount2}의 출금 크레딧을 받으세요. 이번 주말 한정이에요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Bônus de fim de semana",
+          "body": "Bônus de fim de semana: assista a 3 episódios e ganhe {amount2} em crédito para saque. Só neste fim de semana.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Bónus de fim de semana",
+          "body": "Bónus de fim de semana: vê 3 episódios e ganha {amount2} em crédito para levantamento. Só este fim de semana.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Bono de fin de semana",
+          "body": "Bono de fin de semana: mira 3 episodios y gana {amount2} en crédito para retirar. Solo este fin de semana.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Bonus du week-end",
+          "body": "Bonus du week-end : regardez 3 épisodes et gagnez {amount2} de crédit à retirer. Ce week-end uniquement.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Wochenendbonus",
+          "body": "Wochenendbonus: Schau 3 Folgen und erhalte {amount2} auszahlbares Guthaben. Nur dieses Wochenende.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Bonus del weekend",
+          "body": "Bonus del weekend: guarda 3 episodi e guadagna {amount2} di credito prelevabile. Solo questo weekend.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Weekendbonus",
+          "body": "Weekendbonus: kijk 3 afleveringen en verdien {amount2} opneembaar tegoed. Alleen dit weekend.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Bonus weekendowy",
+          "body": "Bonus weekendowy: obejrzyj 3 odcinki i zdobądź {amount2} środków do wypłaty. Tylko w ten weekend.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Bonus de weekend",
+          "body": "Bonus de weekend: urmărește 3 episoade și câștigă {amount2} în credit pentru retragere. Doar în acest weekend.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Víkendový bonus",
+          "body": "Víkendový bonus: sleduj 3 epizody a získej {amount2} kreditu k výběru. Jen tento víkend.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Helgbonus",
+          "body": "Helgbonus: titta på 3 avsnitt och tjäna {amount2} i uttagbart saldo. Bara denna helg.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Bonus akhir pekan",
+          "body": "Bonus akhir pekan: tonton 3 episode dan dapatkan {amount2} kredit penarikan. Hanya akhir pekan ini.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Bonus hujung minggu",
+          "body": "Bonus hujung minggu: tonton 3 episod dan dapatkan kredit pengeluaran {amount2}. Hujung minggu ini sahaja.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Weekend bonus",
+          "body": "Weekend bonus: manood ng 3 episode at kumita ng {amount2} na cash-out credit. Ngayong weekend lang.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Thưởng cuối tuần",
+          "body": "Thưởng cuối tuần: xem 3 tập và nhận {amount2} vào số dư rút tiền. Chỉ cuối tuần này.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Bonasi ya wikendi",
+          "body": "Bonasi ya wikendi: tazama vipindi 3 na upate {amount2} kwenye salio la kutoa. Wikendi hii pekee.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Бонус выходного дня",
+          "body": "Бонус выходного дня: посмотрите 3 серии и получите {amount2} на баланс для вывода. Только в эти выходные.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Бонус вихідного дня",
+          "body": "Бонус вихідного дня: подивіться 3 серії та отримайте {amount2} на баланс для виведення. Лише цими вихідними.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Hafta sonu bonusu",
+          "body": "Hafta sonu bonusu: 3 bölüm izle ve {amount2} çekilebilir bakiye kazan. Sadece bu hafta sonu.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "مكافأة نهاية الأسبوع",
+          "body": "مكافأة نهاية الأسبوع: شاهد 3 حلقات واكسب {amount2} في رصيد السحب. خلال نهاية هذا الأسبوع فقط.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "בונוס סוף שבוע",
+          "body": "בונוס סוף שבוע: צופים ב-3 פרקים ומרוויחים {amount2} בקרדיט למשיכה. רק בסוף השבוע הזה.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "वीकेंड बोनस",
+          "body": "वीकेंड बोनस: 3 एपिसोड देखें और {amount2} का निकासी क्रेडिट कमाएँ। सिर्फ़ इस वीकेंड।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "সাপ্তাহিক ছুটির বোনাস",
+          "body": "সাপ্তাহিক ছুটির বোনাস: ৩টি পর্ব দেখুন এবং {amount2} টাকা তোলার ক্রেডিট পান। শুধু এই সপ্তাহের ছুটিতে।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "ہفتے کے آخر کا بونس",
+          "body": "ہفتے کے آخر کا بونس: 3 اقساط دیکھیں اور {amount2} رقم نکلوانے کا کریڈٹ کمائیں۔ صرف اس ہفتے کے آخر میں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "โบนัสสุดสัปดาห์",
+          "body": "โบนัสสุดสัปดาห์: ดู 3 ตอน รับเครดิตสำหรับถอนเงิน {amount2} เฉพาะสุดสัปดาห์นี้",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "រង្វាន់ចុងសប្តាហ៍",
+          "body": "រង្វាន់ចុងសប្តាហ៍៖ មើល 3 ភាគ ហើយរកបាន {amount2} ជាឥណទានសម្រាប់ដកប្រាក់។ តែចុងសប្តាហ៍នេះប៉ុណ្ណោះ។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "සති අන්ත ත්‍යාග",
+          "body": "සති අන්ත ත්‍යාග: කථාංග 3ක් නරඹා මුදල් ලබාගැනීමේ බැර ලෙස {amount2} උපයන්න. මේ සති අන්තයේ පමණයි.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "weekend_extra_credit",
+      "locales": {
+        "en": {
+          "title": "Bonus balance weekend",
+          "body": "Bonus balance weekend: every watch task earns extra credit, up to {amount2} total. Don't sleep on it.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "周末余额加奖",
+          "body": "周末余额加奖：每个观看任务都有额外奖励，累计最高 {amount2}。别错过。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "週末餘額加碼",
+          "body": "週末餘額加碼：每個觀看任務都有額外獎勵，累計最高 {amount2}。別錯過。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "週末の残高ボーナス",
+          "body": "週末の残高ボーナス：すべての視聴タスクに追加クレジットが付き、合計最大{amount2}を獲得できます。お見逃しなく。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "주말 잔액 보너스",
+          "body": "주말 잔액 보너스: 모든 시청 미션에 추가 크레딧이 지급돼요. 총 최대 {amount2}, 놓치지 마세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Saldo extra no fim de semana",
+          "body": "Saldo extra no fim de semana: cada tarefa de assistir rende crédito extra, até {amount2} no total. Não perca.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Saldo extra no fim de semana",
+          "body": "Saldo extra no fim de semana: cada tarefa de visualização dá crédito extra, até {amount2} no total. Não percas.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Saldo extra de fin de semana",
+          "body": "Saldo extra de fin de semana: cada tarea de visualización da crédito adicional, hasta {amount2} en total. No te lo pierdas.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Solde bonus du week-end",
+          "body": "Solde bonus du week-end : chaque tâche de visionnage rapporte du crédit supplémentaire, jusqu'à {amount2} au total. Profitez-en.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Extra-Guthaben am Wochenende",
+          "body": "Extra-Guthaben am Wochenende: Jede Sehaufgabe bringt zusätzliches Guthaben, insgesamt bis zu {amount2}. Nicht verpassen.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Saldo extra nel weekend",
+          "body": "Saldo extra nel weekend: ogni attività di visione offre credito aggiuntivo, fino a {amount2} in totale. Non perdertelo.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Extra weekendsaldo",
+          "body": "Extra weekendsaldo: elke kijktaak levert extra tegoed op, tot {amount2} in totaal. Mis het niet.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Dodatkowe saldo w weekend",
+          "body": "Dodatkowe saldo w weekend: każde zadanie oglądania daje więcej środków, łącznie do {amount2}. Nie przegap.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Sold suplimentar de weekend",
+          "body": "Sold suplimentar de weekend: fiecare sarcină de vizionare oferă credit în plus, până la {amount2} în total. Nu rata.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Víkendový bonus k zůstatku",
+          "body": "Víkendový bonus k zůstatku: každý úkol sledování přidá kredit navíc, celkem až {amount2}. Nenech si to ujít.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Extra saldo i helgen",
+          "body": "Extra saldo i helgen: varje tittaruppgift ger extra saldo, upp till {amount2} totalt. Missa inte det.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Saldo ekstra akhir pekan",
+          "body": "Saldo ekstra akhir pekan: setiap tugas menonton memberi kredit tambahan, total hingga {amount2}. Jangan lewatkan.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Baki tambahan hujung minggu",
+          "body": "Baki tambahan hujung minggu: setiap tugas tontonan memberi kredit tambahan, sehingga {amount2} keseluruhannya. Jangan terlepas.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Dagdag-balanse ngayong weekend",
+          "body": "Dagdag-balanse ngayong weekend: may dagdag na credit sa bawat watch task, hanggang {amount2} sa kabuuan. Huwag palampasin.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Số dư thưởng cuối tuần",
+          "body": "Số dư thưởng cuối tuần: mỗi nhiệm vụ xem đều có thưởng thêm, tổng cộng tối đa {amount2}. Đừng bỏ lỡ.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Salio la ziada la wikendi",
+          "body": "Salio la ziada la wikendi: kila kazi ya kutazama inatoa salio la ziada, hadi {amount2} kwa jumla. Usikose.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Дополнительный баланс в выходные",
+          "body": "Дополнительный баланс в выходные: каждое задание по просмотру приносит больше средств, всего до {amount2}. Не пропустите.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Додатковий баланс у вихідні",
+          "body": "Додатковий баланс у вихідні: кожне завдання з перегляду приносить додаткові кошти, загалом до {amount2}. Не пропустіть.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Hafta sonu ek bakiyesi",
+          "body": "Hafta sonu ek bakiyesi: her izleme görevi ek kredi verir, toplam {amount2} tutarına kadar. Kaçırma.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "رصيد إضافي في نهاية الأسبوع",
+          "body": "رصيد إضافي في نهاية الأسبوع: كل مهمة مشاهدة تمنحك رصيدًا إضافيًا، حتى {amount2} إجمالًا. لا تفوّت الفرصة.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "יתרה נוספת בסוף השבוע",
+          "body": "יתרה נוספת בסוף השבוע: כל משימת צפייה מעניקה קרדיט נוסף, עד {amount2} בסך הכול. לא כדאי לפספס.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "वीकेंड पर अतिरिक्त बैलेंस",
+          "body": "वीकेंड पर अतिरिक्त बैलेंस: हर देखने वाले टास्क पर अतिरिक्त क्रेडिट, कुल {amount2} तक। मौका न चूकें।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "ছুটিতে বাড়তি ব্যালেন্স",
+          "body": "ছুটিতে বাড়তি ব্যালেন্স: প্রতিটি দেখার কাজে অতিরিক্ত ক্রেডিট, মোট সর্বোচ্চ {amount2}। সুযোগ হারাবেন না।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "ہفتے کے آخر میں اضافی بیلنس",
+          "body": "ہفتے کے آخر میں اضافی بیلنس: ہر دیکھنے والے ٹاسک پر اضافی کریڈٹ، مجموعی طور پر {amount2} تک۔ موقع نہ گنوائیں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ยอดเงินพิเศษสุดสัปดาห์",
+          "body": "ยอดเงินพิเศษสุดสัปดาห์: ทุกภารกิจดูให้เครดิตเพิ่ม รวมสูงสุด {amount2} อย่าพลาด",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "សមតុល្យបន្ថែមចុងសប្តាហ៍",
+          "body": "សមតុល្យបន្ថែមចុងសប្តាហ៍៖ រាល់កិច្ចការមើលផ្តល់ឥណទានបន្ថែម សរុបរហូតដល់ {amount2}។ កុំខកខាន។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "සති අන්ත අමතර ශේෂය",
+          "body": "සති අන්ත අමතර ශේෂය: සෑම නැරඹීමේ කාර්යයකින්ම අමතර බැර ලැබේ, මුළු එකතුව {amount2} දක්වා. මඟ නොහරින්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "saturday_boost",
+      "locales": {
+        "en": {
+          "title": "Saturday boost is live",
+          "body": "Saturday boost is live — your {amount1} reward just became {amount2}. Withdraw anytime.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "周六加奖已开启",
+          "body": "周六加奖已开启——你的 {amount1} 奖励刚刚提升到 {amount2}。随时提现。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "週六加碼已開啟",
+          "body": "週六加碼已開啟——你的 {amount1} 獎勵剛剛提升至 {amount2}。隨時提領。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "土曜日のボーナス開始",
+          "body": "土曜日のボーナスが始まりました。{amount1}の報酬が{amount2}に増額されました。いつでも出金できます。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "토요일 보너스 시작",
+          "body": "토요일 보너스가 시작됐어요. {amount1} 보상이 {amount2}로 늘었어요. 언제든 출금하세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Bônus de sábado disponível",
+          "body": "O bônus de sábado chegou: sua recompensa de {amount1} passou para {amount2}. Saque quando quiser.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Bónus de sábado disponível",
+          "body": "O bónus de sábado já está disponível: a tua recompensa de {amount1} passou para {amount2}. Levanta quando quiseres.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Bono del sábado activo",
+          "body": "El bono del sábado está activo: tu recompensa de {amount1} aumentó a {amount2}. Retírala cuando quieras.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Le bonus du samedi est actif",
+          "body": "Le bonus du samedi est actif : votre récompense de {amount1} vient de passer à {amount2}. Retirez-la à tout moment.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Samstagsbonus ist aktiv",
+          "body": "Der Samstagsbonus ist aktiv: Deine Belohnung von {amount1} ist auf {amount2} gestiegen. Jederzeit auszahlbar.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Bonus del sabato attivo",
+          "body": "Il bonus del sabato è attivo: il tuo premio di {amount1} è diventato {amount2}. Preleva quando vuoi.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Zaterdagbonus is actief",
+          "body": "De zaterdagbonus is actief: je beloning van {amount1} is verhoogd naar {amount2}. Neem deze op wanneer je wilt.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Sobotni bonus już działa",
+          "body": "Sobotni bonus już działa: Twoja nagroda wzrosła z {amount1} do {amount2}. Wypłać ją w dowolnej chwili.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Bonusul de sâmbătă este activ",
+          "body": "Bonusul de sâmbătă este activ: recompensa ta de {amount1} a crescut la {amount2}. Retrage oricând.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Sobotní bonus je aktivní",
+          "body": "Sobotní bonus je aktivní: tvoje odměna {amount1} se zvýšila na {amount2}. Vyber ji kdykoli.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Lördagsbonusen är igång",
+          "body": "Lördagsbonusen är igång: din belöning på {amount1} har ökat till {amount2}. Ta ut när du vill.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Bonus Sabtu aktif",
+          "body": "Bonus Sabtu aktif: hadiah {amount1} milikmu baru saja naik menjadi {amount2}. Tarik kapan saja.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Bonus Sabtu bermula",
+          "body": "Bonus Sabtu bermula: ganjaran {amount1} anda kini menjadi {amount2}. Keluarkan bila-bila masa.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Aktibo na ang Saturday boost",
+          "body": "Aktibo na ang Saturday boost: naging {amount2} na ang reward mong {amount1}. Mag-withdraw anumang oras.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Ưu đãi thứ Bảy đã bắt đầu",
+          "body": "Ưu đãi thứ Bảy đã bắt đầu: phần thưởng {amount1} của bạn vừa tăng thành {amount2}. Rút bất cứ lúc nào.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Bonasi ya Jumamosi imeanza",
+          "body": "Bonasi ya Jumamosi imeanza: zawadi yako ya {amount1} imeongezeka hadi {amount2}. Toa wakati wowote.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Субботний бонус уже действует",
+          "body": "Субботний бонус уже действует: ваша награда выросла с {amount1} до {amount2}. Выводите в любое время.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Суботній бонус уже діє",
+          "body": "Суботній бонус уже діє: ваша винагорода зросла з {amount1} до {amount2}. Виводьте будь-коли.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Cumartesi bonusu başladı",
+          "body": "Cumartesi bonusu başladı: {amount1} ödülün az önce {amount2} oldu. İstediğin zaman çek.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "بدأت مكافأة السبت",
+          "body": "بدأت مكافأة السبت: ارتفعت مكافأتك للتو من {amount1} إلى {amount2}. اسحب في أي وقت.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "בונוס שבת פעיל",
+          "body": "בונוס שבת פעיל: התגמול שלך עלה עכשיו מ-{amount1} ל-{amount2}. אפשר למשוך בכל עת.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "शनिवार का बोनस शुरू",
+          "body": "शनिवार का बोनस शुरू: आपका {amount1} का रिवॉर्ड अब {amount2} हो गया है। कभी भी निकालें।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "শনিবারের বোনাস শুরু",
+          "body": "শনিবারের বোনাস শুরু: আপনার {amount1} পুরস্কার এখন {amount2} হয়েছে। যেকোনো সময় তুলুন।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "ہفتے کا بونس شروع",
+          "body": "ہفتے کے دن کا بونس شروع: آپ کا {amount1} انعام اب {amount2} ہو گیا ہے۔ کسی بھی وقت نکالیں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "โบนัสวันเสาร์เริ่มแล้ว",
+          "body": "โบนัสวันเสาร์เริ่มแล้ว รางวัล {amount1} ของคุณเพิ่งเพิ่มเป็น {amount2} ถอนได้ทุกเมื่อ",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "រង្វាន់ថ្ងៃសៅរ៍ចាប់ផ្តើម",
+          "body": "រង្វាន់ថ្ងៃសៅរ៍ចាប់ផ្តើមហើយ៖ រង្វាន់ {amount1} របស់អ្នកទើបកើនដល់ {amount2}។ ដកបានគ្រប់ពេល។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "සෙනසුරාදා ත්‍යාග ඇරඹේ",
+          "body": "සෙනසුරාදා ත්‍යාග ඇරඹී ඇත: ඔබේ {amount1} ත්‍යාගය දැන් {amount2} වී ඇත. ඕනෑම වෙලාවක ලබාගන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "bonus_forty_eight_hours",
+      "locales": {
+        "en": {
+          "title": "48-hour bonus credit",
+          "body": "48-hour bonus credit starts now. Finish today's tasks and boost your balance to {amount2}.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "48 小时加奖",
+          "body": "48 小时加奖现在开始。完成今天的任务，将余额提升至 {amount2}。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "48 小時加碼",
+          "body": "48 小時加碼現在開始。完成今天的任務，將餘額提升至 {amount2}。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "48時間限定ボーナス",
+          "body": "48時間限定ボーナスが今スタート。今日のタスクを完了して、残高を{amount2}まで増やしましょう。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "48시간 보너스",
+          "body": "48시간 보너스가 지금 시작돼요. 오늘 미션을 완료하고 잔액을 {amount2}까지 늘리세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "48 horas de bônus",
+          "body": "As 48 horas de bônus começam agora. Conclua as tarefas de hoje e aumente seu saldo para {amount2}.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "48 horas de bónus",
+          "body": "As 48 horas de bónus começam agora. Conclui as tarefas de hoje e aumenta o teu saldo para {amount2}.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "48 horas de bonos",
+          "body": "Las 48 horas de bonos empiezan ahora. Completa las tareas de hoy y aumenta tu saldo a {amount2}.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "48 heures de bonus",
+          "body": "Les 48 heures de bonus commencent maintenant. Terminez les tâches du jour et portez votre solde à {amount2}.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "48 Stunden Bonus",
+          "body": "48 Stunden Bonus starten jetzt. Erledige die heutigen Aufgaben und erhöhe dein Guthaben auf {amount2}.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "48 ore di bonus",
+          "body": "Le 48 ore di bonus iniziano ora. Completa le attività di oggi e porta il saldo a {amount2}.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "48 uur bonus",
+          "body": "De 48 uur bonus beginnen nu. Voltooi de taken van vandaag en verhoog je saldo naar {amount2}.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "48 godzin bonusów",
+          "body": "48 godzin bonusów zaczyna się teraz. Ukończ dzisiejsze zadania i zwiększ saldo do {amount2}.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "48 de ore de bonus",
+          "body": "Cele 48 de ore de bonus încep acum. Termină sarcinile de azi și crește-ți soldul la {amount2}.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "48 hodin bonusů",
+          "body": "48 hodin bonusů začíná právě teď. Dokonči dnešní úkoly a zvyš zůstatek na {amount2}.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "48 timmars bonus",
+          "body": "48 timmars bonus börjar nu. Slutför dagens uppgifter och öka ditt saldo till {amount2}.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Bonus 48 jam",
+          "body": "Bonus 48 jam dimulai sekarang. Selesaikan tugas hari ini dan tingkatkan saldomu menjadi {amount2}.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Bonus 48 jam",
+          "body": "Bonus 48 jam bermula sekarang. Selesaikan tugas hari ini dan tingkatkan baki anda kepada {amount2}.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "48 oras na bonus",
+          "body": "Nagsisimula na ang 48 oras na bonus. Tapusin ang mga task ngayon at itaas ang balanse mo sa {amount2}.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "48 giờ thưởng thêm",
+          "body": "48 giờ thưởng thêm bắt đầu ngay. Hoàn thành nhiệm vụ hôm nay và nâng số dư lên {amount2}.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Bonasi ya saa 48",
+          "body": "Bonasi ya saa 48 inaanza sasa. Kamilisha kazi za leo na uongeze salio lako hadi {amount2}.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "48 часов бонусов",
+          "body": "48 часов бонусов начинаются сейчас. Выполните сегодняшние задания и увеличьте баланс до {amount2}.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "48 годин бонусів",
+          "body": "48 годин бонусів починаються зараз. Виконайте сьогоднішні завдання й збільште баланс до {amount2}.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "48 saatlik bonus",
+          "body": "48 saatlik bonus şimdi başlıyor. Bugünün görevlerini tamamla ve bakiyeni {amount2} tutarına çıkar.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "مكافآت لمدة 48 ساعة",
+          "body": "تبدأ الآن مكافآت لمدة 48 ساعة. أكمل مهام اليوم وزد رصيدك إلى {amount2}.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "48 שעות של בונוסים",
+          "body": "48 שעות של בונוסים מתחילות עכשיו. משלימים את משימות היום ומגדילים את היתרה ל-{amount2}.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "48 घंटे का बोनस",
+          "body": "48 घंटे का बोनस अब शुरू है। आज के टास्क पूरे करें और बैलेंस {amount2} तक बढ़ाएँ।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "৪৮ ঘণ্টার বোনাস",
+          "body": "৪৮ ঘণ্টার বোনাস এখন শুরু। আজকের কাজ শেষ করে ব্যালেন্স {amount2} পর্যন্ত বাড়ান।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "48 گھنٹے کا بونس",
+          "body": "48 گھنٹے کا بونس اب شروع ہے۔ آج کے ٹاسک مکمل کریں اور بیلنس {amount2} تک بڑھائیں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "โบนัส 48 ชั่วโมง",
+          "body": "โบนัส 48 ชั่วโมงเริ่มแล้ว ทำภารกิจวันนี้ให้ครบและเพิ่มยอดเงินเป็น {amount2}",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "រង្វាន់បន្ថែមរយៈពេល 48 ម៉ោង",
+          "body": "រង្វាន់បន្ថែមរយៈពេល 48 ម៉ោងចាប់ផ្តើមឥឡូវនេះ។ បញ្ចប់កិច្ចការថ្ងៃនេះ ហើយបង្កើនសមតុល្យដល់ {amount2}។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "පැය 48ක අමතර ත්‍යාග",
+          "body": "පැය 48ක අමතර ත්‍යාග දැන් ඇරඹේ. අද කාර්යයන් සම්පූර්ණ කර ශේෂය {amount2} දක්වා වැඩි කරගන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    },
+    {
+      "id": "weekend_cash_out",
+      "locales": {
+        "en": {
+          "title": "Weekend cash-out special",
+          "body": "Weekend cash-out special: hit the {amount2} threshold by Sunday and get an extra {amount1} bonus.",
+          "cta": "View now",
+          "compactCta": "View"
+        },
+        "zh-CN": {
+          "title": "周末提现特惠",
+          "body": "周末提现特惠：周日前达到 {amount2} 门槛，即可额外获得 {amount1} 奖励。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "zh-TW": {
+          "title": "週末提領優惠",
+          "body": "週末提領優惠：週日前達到 {amount2} 門檻，即可額外獲得 {amount1} 獎勵。",
+          "cta": "立即查看",
+          "compactCta": "查看"
+        },
+        "ja": {
+          "title": "週末の出金特典",
+          "body": "週末の出金特典：日曜日までに{amount2}の条件を達成すると、追加で{amount1}のボーナスを獲得できます。",
+          "cta": "今すぐ見る",
+          "compactCta": "見る"
+        },
+        "ko": {
+          "title": "주말 출금 특별 혜택",
+          "body": "주말 출금 특별 혜택: 일요일까지 {amount2} 기준을 달성하고 {amount1} 보너스를 추가로 받으세요.",
+          "cta": "지금 보기",
+          "compactCta": "보기"
+        },
+        "pt-BR": {
+          "title": "Saque especial de fim de semana",
+          "body": "Saque especial de fim de semana: atinja a meta de {amount2} até domingo e ganhe mais {amount1} de bônus.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "pt-PT": {
+          "title": "Levantamento especial de fim de semana",
+          "body": "Levantamento especial de fim de semana: atinge a meta de {amount2} até domingo e ganha mais {amount1} de bónus.",
+          "cta": "Ver agora",
+          "compactCta": "Ver"
+        },
+        "es": {
+          "title": "Retiro especial de fin de semana",
+          "body": "Retiro especial de fin de semana: alcanza el mínimo de {amount2} antes de que termine el domingo y recibe un bono extra de {amount1}.",
+          "cta": "Ver ahora",
+          "compactCta": "Ver"
+        },
+        "fr": {
+          "title": "Offre de retrait du week-end",
+          "body": "Offre de retrait du week-end : atteignez le seuil de {amount2} d'ici dimanche et recevez un bonus supplémentaire de {amount1}.",
+          "cta": "Voir maintenant",
+          "compactCta": "Voir"
+        },
+        "de": {
+          "title": "Auszahlungsangebot am Wochenende",
+          "body": "Auszahlungsangebot am Wochenende: Erreiche bis Sonntag die Grenze von {amount2} und erhalte zusätzlich {amount1} Bonus.",
+          "cta": "Jetzt ansehen",
+          "compactCta": "Ansicht"
+        },
+        "it": {
+          "title": "Prelievo speciale del weekend",
+          "body": "Prelievo speciale del weekend: raggiungi la soglia di {amount2} entro domenica e ricevi un bonus extra di {amount1}.",
+          "cta": "Visualizza ora",
+          "compactCta": "Visualizza"
+        },
+        "nl": {
+          "title": "Speciale weekendopname",
+          "body": "Speciale weekendopname: bereik uiterlijk zondag de drempel van {amount2} en ontvang {amount1} extra bonus.",
+          "cta": "Bekijk nu",
+          "compactCta": "Bekijk"
+        },
+        "pl": {
+          "title": "Weekendowa oferta wypłat",
+          "body": "Weekendowa oferta wypłat: osiągnij próg {amount2} do niedzieli i otrzymaj dodatkowy bonus {amount1}.",
+          "cta": "Zobacz teraz",
+          "compactCta": "Zobacz"
+        },
+        "ro": {
+          "title": "Ofertă de retragere de weekend",
+          "body": "Ofertă de retragere de weekend: atinge pragul de {amount2} până duminică și primește un bonus suplimentar de {amount1}.",
+          "cta": "Vezi acum",
+          "compactCta": "Vedeți"
+        },
+        "cs": {
+          "title": "Víkendová nabídka výběru",
+          "body": "Víkendová nabídka výběru: dosáhni do neděle limitu {amount2} a získej bonus {amount1} navíc.",
+          "cta": "Zobrazit nyní",
+          "compactCta": "Zobrazit"
+        },
+        "sv": {
+          "title": "Helgens uttagserbjudande",
+          "body": "Helgens uttagserbjudande: nå gränsen på {amount2} senast på söndag och få {amount1} i extra bonus.",
+          "cta": "Visa nu",
+          "compactCta": "Visa"
+        },
+        "id": {
+          "title": "Penarikan spesial akhir pekan",
+          "body": "Penarikan spesial akhir pekan: capai batas {amount2} paling lambat Minggu dan dapatkan bonus tambahan {amount1}.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "ms": {
+          "title": "Pengeluaran istimewa hujung minggu",
+          "body": "Pengeluaran istimewa hujung minggu: capai ambang {amount2} selewat-lewatnya Ahad dan dapatkan bonus tambahan {amount1}.",
+          "cta": "Lihat sekarang",
+          "compactCta": "Lihat"
+        },
+        "fil": {
+          "title": "Espesyal na cash-out sa weekend",
+          "body": "Espesyal na cash-out sa weekend: abutin ang {amount2} threshold hanggang Linggo at makatanggap ng dagdag na {amount1} bonus.",
+          "cta": "Tingnan ngayon",
+          "compactCta": "Tingnan"
+        },
+        "vi": {
+          "title": "Ưu đãi rút tiền cuối tuần",
+          "body": "Ưu đãi rút tiền cuối tuần: đạt ngưỡng {amount2} chậm nhất vào Chủ nhật và nhận thêm {amount1} tiền thưởng.",
+          "cta": "Xem ngay",
+          "compactCta": "Xem"
+        },
+        "sw": {
+          "title": "Ofa ya kutoa ya wikendi",
+          "body": "Ofa ya kutoa ya wikendi: fikia kiwango cha {amount2} kufikia Jumapili na upate bonasi ya ziada ya {amount1}.",
+          "cta": "Tazama sasa",
+          "compactCta": "Tazama"
+        },
+        "ru": {
+          "title": "Специальный вывод в выходные",
+          "body": "Специальный вывод в выходные: достигните порога {amount2} до конца воскресенья и получите дополнительный бонус {amount1}.",
+          "cta": "Посмотреть сейчас",
+          "compactCta": "Посмотреть"
+        },
+        "uk": {
+          "title": "Особлива пропозиція вихідних",
+          "body": "Особлива пропозиція вихідних: досягніть порога {amount2} до кінця неділі й отримайте додатковий бонус {amount1}.",
+          "cta": "Переглянути зараз",
+          "compactCta": "Переглянути"
+        },
+        "tr": {
+          "title": "Hafta sonu çekim fırsatı",
+          "body": "Hafta sonu çekim fırsatı: pazar gününün sonuna kadar {amount2} eşiğine ulaş, ek {amount1} bonus kazan.",
+          "cta": "Şimdi görüntüle",
+          "compactCta": "Görüntüle"
+        },
+        "ar": {
+          "title": "عرض سحب نهاية الأسبوع",
+          "body": "عرض سحب نهاية الأسبوع: بلغ حد {amount2} بحلول الأحد واحصل على مكافأة إضافية بقيمة {amount1}.",
+          "cta": "شاهد الآن",
+          "compactCta": "عرض"
+        },
+        "he": {
+          "title": "מבצע משיכה לסוף השבוע",
+          "body": "מבצע משיכה לסוף השבוע: מגיעים לסף של {amount2} עד יום ראשון ומקבלים בונוס נוסף של {amount1}.",
+          "cta": "הצג עכשיו",
+          "compactCta": "הצג"
+        },
+        "hi": {
+          "title": "वीकेंड निकासी ऑफ़र",
+          "body": "वीकेंड निकासी ऑफ़र: रविवार तक {amount2} की सीमा पूरी करें और {amount1} का अतिरिक्त बोनस पाएँ।",
+          "cta": "अभी देखें",
+          "compactCta": "देखें"
+        },
+        "bn": {
+          "title": "ছুটির বিশেষ টাকা তোলার অফার",
+          "body": "ছুটির বিশেষ অফার: রবিবারের মধ্যে {amount2} সীমায় পৌঁছান এবং অতিরিক্ত {amount1} বোনাস পান।",
+          "cta": "এখন দেখুন",
+          "compactCta": "দেখুন"
+        },
+        "ur": {
+          "title": "ہفتے کے آخر میں خصوصی پیشکش",
+          "body": "ہفتے کے آخر کی خصوصی پیشکش: اتوار تک {amount2} کی حد پوری کریں اور {amount1} کا اضافی بونس حاصل کریں۔",
+          "cta": "ابھی دیکھیں",
+          "compactCta": "دیکھیں"
+        },
+        "th": {
+          "title": "ข้อเสนอถอนเงินสุดสัปดาห์",
+          "body": "ข้อเสนอถอนเงินสุดสัปดาห์: ถึงเกณฑ์ {amount2} ภายในวันอาทิตย์ รับโบนัสเพิ่ม {amount1}",
+          "cta": "ดูเลย",
+          "compactCta": "ดู"
+        },
+        "km": {
+          "title": "ការផ្តល់ជូនដកប្រាក់ចុងសប្តាហ៍",
+          "body": "ការផ្តល់ជូនដកប្រាក់ចុងសប្តាហ៍៖ ឈានដល់កម្រិត {amount2} ត្រឹមថ្ងៃអាទិត្យ ហើយទទួលប្រាក់រង្វាន់បន្ថែម {amount1}។",
+          "cta": "មើលឥឡូវនេះ",
+          "compactCta": "មើល"
+        },
+        "si": {
+          "title": "සති අන්ත මුදල් ලබාගැනීමේ දීමනාව",
+          "body": "සති අන්ත දීමනාව: ඉරිදා වන විට {amount2} සීමාවට ළඟා වී {amount1} අමතර ත්‍යාගයක් ලබාගන්න.",
+          "cta": "දැන් බලන්න",
+          "compactCta": "බලන්න"
+        }
+      }
+    }
+  ]
+}

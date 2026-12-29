@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">เชื่อมโยงบัญชีการชำระเงิน</string>
+    <string name="wallet_account_holder_name">ชื่อเจ้าของบัญชี</string>
+    <string name="wallet_number_invalid">หมายเลขต้องขึ้นต้นด้วย 08 และมีตัวเลข 9–14 หลัก</string>
+    <string name="wallet_name_invalid">ป้อนชื่อเจ้าของบัญชีที่ถูกต้อง</string>
+    <string name="wallet_name_note">ป้อนชื่อเต็มที่ลงทะเบียนไว้กับกระเป๋าเงินของคุณ ใช้ตัวอักษร เว้นวรรค จุด ยัติภังค์ หรืออะพอสทรอฟี รวม 3–100 อักขระ</string>
+</resources>

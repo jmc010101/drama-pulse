@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">ব্যাকগ্রাউন্ডে প্লেব্যাক</string>
+    <string name="resident_progress_channel">টাকা তোলার অগ্রগতি</string>
+</resources>

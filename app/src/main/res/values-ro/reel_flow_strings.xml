@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Raportează</string>
+    <string name="withdraw_success_title">Retragere efectuată cu succes</string>
+    <string name="withdraw_success_received">Primit</string>
+    <string name="withdraw_success_continue_watching">Continuă vizionarea</string>
+    <string name="withdraw_success_next">Suma următoarei retrageri: %1$s. Mai urmărește %2$d episoade pentru a retrage suma.</string>
+    <string name="withdraw_success_next_ready">Suma următoarei retrageri: %1$s. Ai urmărit numărul necesar de episoade.</string>
+</resources>

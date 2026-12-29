@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Ative lembretes flutuantes</string>
+    <string name="floating_permission_message">Permita que %1$s mostre lembretes flutuantes sobre outros apps para continuar de onde parou. Você pode fechá-los a qualquer momento.</string>
+    <string name="floating_permission_not_now">Agora não</string>
+    <string name="floating_permission_settings">Ir às configurações</string>
+    <string name="floating_settings_unavailable">Não foi possível abrir as configurações. Tente novamente.</string>
+    <string name="floating_reminder_title">Continue sua história</string>
+</resources>

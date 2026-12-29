@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Lecture en arrière-plan</string>
+    <string name="resident_progress_channel">Progression du retrait</string>
+</resources>

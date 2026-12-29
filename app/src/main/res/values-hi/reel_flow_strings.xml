@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">रिपोर्ट करें</string>
+    <string name="withdraw_success_title">निकासी सफल रही</string>
+    <string name="withdraw_success_received">प्राप्त राशि</string>
+    <string name="withdraw_success_continue_watching">देखना जारी रखें</string>
+    <string name="withdraw_success_next">अगली निकासी की राशि: %1$s। निकासी के लिए %2$d और एपिसोड देखें।</string>
+    <string name="withdraw_success_next_ready">अगली निकासी की राशि: %1$s। देखने की शर्त पूरी हो गई है।</string>
+</resources>

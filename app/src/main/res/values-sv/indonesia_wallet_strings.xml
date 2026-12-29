@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Länka betalningskonto</string>
+    <string name="wallet_account_holder_name">Kontoinnehavarens namn</string>
+    <string name="wallet_number_invalid">Numret måste börja med 08 och innehålla 9–14 siffror.</string>
+    <string name="wallet_name_invalid">Ange ett giltigt namn på kontoinnehavaren.</string>
+    <string name="wallet_name_note">Ange det fullständiga namnet som registrerats i din plånbok. Använd 3–100 tecken: bokstäver, blanksteg, punkter, bindestreck eller apostrofer.</string>
+</resources>

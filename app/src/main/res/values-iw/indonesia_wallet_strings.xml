@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">קישור חשבון תשלום</string>
+    <string name="wallet_account_holder_name">שם בעל החשבון</string>
+    <string name="wallet_number_invalid">המספר חייב להתחיל ב־08 ולכלול 9 עד 14 ספרות.</string>
+    <string name="wallet_name_invalid">יש להזין שם תקין של בעל החשבון.</string>
+    <string name="wallet_name_note">יש להזין את השם המלא הרשום בארנק שלך. השתמשו ב־3 עד 100 תווים: אותיות, רווחים, נקודות, מקפים או גרשים.</string>
+</resources>

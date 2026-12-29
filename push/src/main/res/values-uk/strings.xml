@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+<string name="push_channel_default_name">"Нагадування про винагороду"</string>
+  <string name="push_channel_default_description">"Винагорода DramaPluse та нагадування про діяльність"</string>
+  <string name="push_channel_heads_up_name">"Сповіщення про винагороду"</string>
+  <string name="push_channel_heads_up_description">"Сповіщення про винагороду DramaPluse, які можуть з’являтися на екрані"</string>
+</resources>

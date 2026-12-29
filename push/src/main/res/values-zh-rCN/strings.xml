@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+<string name="push_channel_default_name">"奖励提醒"</string>
+  <string name="push_channel_default_description">"DramaPluse 奖励及活动提醒"</string>
+  <string name="push_channel_heads_up_name">"奖励提醒"</string>
+  <string name="push_channel_heads_up_description">"可在屏幕上弹出的 DramaPluse 奖励提醒"</string>
+</resources>

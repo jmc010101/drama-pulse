@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Asociază contul de plată</string>
+    <string name="wallet_account_holder_name">Numele titularului contului</string>
+    <string name="wallet_number_invalid">Numărul trebuie să înceapă cu 08 și să conțină între 9 și 14 cifre.</string>
+    <string name="wallet_name_invalid">Introdu un nume valid pentru titularul contului.</string>
+    <string name="wallet_name_note">Introdu numele complet înregistrat în portofelul tău. Folosește între 3 și 100 de caractere: litere, spații, puncte, cratime sau apostrofuri.</string>
+</resources>

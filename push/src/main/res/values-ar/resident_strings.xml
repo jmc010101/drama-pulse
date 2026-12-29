@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">التشغيل في الخلفية</string>
+    <string name="resident_progress_channel">تقدم السحب</string>
+</resources>

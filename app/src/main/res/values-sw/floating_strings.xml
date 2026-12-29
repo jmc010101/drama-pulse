@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Washa Vikumbusho Vinavyoelea</string>
+    <string name="floating_permission_message">Ruhusu %1$s ionyeshe vikumbusho vinavyoelea juu ya programu nyingine ili uendelee kutazama ulipoishia. Unaweza kuvifunga wakati wowote.</string>
+    <string name="floating_permission_not_now">Si Sasa</string>
+    <string name="floating_permission_settings">Fungua Mipangilio</string>
+    <string name="floating_settings_unavailable">Imeshindwa kufungua mipangilio. Jaribu tena.</string>
+    <string name="floating_reminder_title">Endelea na hadithi yako</string>
+</resources>

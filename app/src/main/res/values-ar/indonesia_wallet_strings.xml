@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">ربط حساب الدفع</string>
+    <string name="wallet_account_holder_name">اسم صاحب الحساب</string>
+    <string name="wallet_number_invalid">يجب أن يبدأ الرقم بـ 08 وأن يتكون من 9–14 رقمًا.</string>
+    <string name="wallet_name_invalid">أدخل اسمًا صالحًا لصاحب الحساب.</string>
+    <string name="wallet_name_note">أدخل الاسم الكامل المسجّل في محفظتك. استخدم من 3 إلى 100 حرف أو مسافة أو نقطة أو شرطة أو فاصلة عليا.</string>
+</resources>

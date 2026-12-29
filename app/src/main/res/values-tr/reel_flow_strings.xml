@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Bildir</string>
+    <string name="withdraw_success_title">Para çekme başarılı</string>
+    <string name="withdraw_success_received">Alınan tutar</string>
+    <string name="withdraw_success_continue_watching">İzlemeye devam et</string>
+    <string name="withdraw_success_next">Sonraki çekim tutarı: %1$s. Para çekmek için %2$d bölüm daha izle.</string>
+    <string name="withdraw_success_next_ready">Sonraki çekim tutarı: %1$s. İzleme koşulu tamamlandı.</string>
+</resources>

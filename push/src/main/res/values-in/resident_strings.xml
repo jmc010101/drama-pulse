@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Pemutaran latar belakang</string>
+    <string name="resident_progress_channel">Progres penarikan</string>
+</resources>

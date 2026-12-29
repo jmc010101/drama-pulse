@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Włącz pływające przypomnienia</string>
+    <string name="floating_permission_message">Zezwól %1$s na wyświetlanie pływających przypomnień nad innymi aplikacjami, aby kontynuować oglądanie od miejsca przerwania. Możesz je zamknąć w każdej chwili.</string>
+    <string name="floating_permission_not_now">Nie teraz</string>
+    <string name="floating_permission_settings">Ustawienia</string>
+    <string name="floating_settings_unavailable">Nie można otworzyć ustawień. Spróbuj ponownie.</string>
+    <string name="floating_reminder_title">Kontynuuj swoją historię</string>
+</resources>

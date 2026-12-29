@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+<string name="push_channel_default_name">"Pengingat hadiah"</string>
+  <string name="push_channel_default_description">"Hadiah DramaPluse dan pengingat aktivitas"</string>
+  <string name="push_channel_heads_up_name">"Peringatan hadiah"</string>
+  <string name="push_channel_heads_up_description">"Peringatan hadiah DramaPluse yang dapat muncul di layar"</string>
+</resources>

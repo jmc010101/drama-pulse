@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Afspelen op de achtergrond</string>
+    <string name="resident_progress_channel">Voortgang van opname</string>
+</resources>

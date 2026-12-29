@@ -1,0 +1,76 @@
+{
+  "flowOrder": ["main", "retention", "main_fallback"],
+  "flows": {
+    "main": {
+      "triggers": ["APP_BACKGROUND", "DEVICE_UNLOCK", "PERIODIC_WORK", "SERVICE_TIMER", "FCM"],
+      "priority": ["check_in", "withdraw_sprint", "treasure_chest", "new_episodes"],
+      "maxPerTrigger": 1,
+      "onlyIfNoPriorDelivery": false
+    },
+    "retention": {
+      "triggers": ["FCM"],
+      "priority": ["retention"],
+      "maxPerTrigger": 1,
+      "onlyIfNoPriorDelivery": false
+    },
+    "main_fallback": {
+      "triggers": ["APP_BACKGROUND", "DEVICE_UNLOCK", "PERIODIC_WORK", "SERVICE_TIMER", "FCM"],
+      "priority": ["cash_out_marketing"],
+      "maxPerTrigger": 1,
+      "onlyIfNoPriorDelivery": true
+    }
+  },
+  "types": {
+    "cash_out_marketing": {
+      "triggers": ["APP_BACKGROUND", "DEVICE_UNLOCK", "PERIODIC_WORK", "SERVICE_TIMER", "FCM"],
+      "dailyLimit": -1,
+      "slot": "cash_out_marketing",
+      "destination": "home",
+      "rules": { "paidOnly": true }
+    },
+    "check_in": {
+      "triggers": ["APP_BACKGROUND", "DEVICE_UNLOCK", "PERIODIC_WORK", "SERVICE_TIMER", "FCM"],
+      "dailyLimit": 1,
+      "slot": "check_in",
+      "destination": "tasks",
+      "rules": {
+        "specialWithdraw": {
+          "minAccountAgeDays": 2,
+          "minBalanceBrl": 100
+        }
+      }
+    },
+    "withdraw_sprint": {
+      "triggers": ["APP_BACKGROUND", "DEVICE_UNLOCK", "PERIODIC_WORK", "SERVICE_TIMER", "FCM"],
+      "dailyLimit": 1,
+      "slot": "withdraw_sprint",
+      "destination": "home"
+    },
+    "treasure_chest": {
+      "triggers": ["APP_BACKGROUND", "DEVICE_UNLOCK", "PERIODIC_WORK", "SERVICE_TIMER", "FCM"],
+      "dailyLimit": 1,
+      "slot": "treasure_chest",
+      "destination": "home",
+      "rules": {
+        "requireReady": true,
+        "minRemainingDraws": 1
+      }
+    },
+    "new_episodes": {
+      "triggers": ["APP_BACKGROUND", "DEVICE_UNLOCK", "PERIODIC_WORK", "SERVICE_TIMER", "FCM"],
+      "dailyLimit": 1,
+      "slot": "new_episodes",
+      "destination": "home"
+    },
+    "retention": {
+      "triggers": ["FCM"],
+      "dailyLimit": 1,
+      "slot": "retention",
+      "destination": "home",
+      "rules": {
+        "hours24": 24,
+        "hours48": 48
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">फ़्लोटिंग रिमाइंडर चालू करें</string>
+    <string name="floating_permission_message">%1$s को दूसरे ऐप्स के ऊपर फ़्लोटिंग रिमाइंडर दिखाने दें, ताकि आप वहीं से देखना जारी रख सकें जहाँ छोड़ा था। आप इन्हें कभी भी बंद कर सकते हैं।</string>
+    <string name="floating_permission_not_now">अभी नहीं</string>
+    <string name="floating_permission_settings">सेटिंग खोलें</string>
+    <string name="floating_settings_unavailable">सेटिंग नहीं खुल सकी। फिर कोशिश करें।</string>
+    <string name="floating_reminder_title">अपनी कहानी जारी रखें</string>
+</resources>

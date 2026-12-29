@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">ফ্লোটিং রিমাইন্ডার চালু করুন</string>
+    <string name="floating_permission_message">%1$s-কে অন্য অ্যাপের উপরে ফ্লোটিং রিমাইন্ডার দেখাতে দিন, যাতে আপনি যেখানে থেমেছিলেন সেখান থেকে দেখা চালিয়ে যেতে পারেন। আপনি যেকোনো সময় এগুলি বন্ধ করতে পারেন।</string>
+    <string name="floating_permission_not_now">এখন নয়</string>
+    <string name="floating_permission_settings">সেটিংস খুলুন</string>
+    <string name="floating_settings_unavailable">সেটিংস খোলা যাচ্ছে না। আবার চেষ্টা করুন।</string>
+    <string name="floating_reminder_title">আপনার গল্প চালিয়ে যান</string>
+</resources>

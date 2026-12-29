@@ -1,0 +1,6 @@
+<resources>
+    <string name="resident_episode">%1$d/%2$d화</string>
+    <string name="resident_previous">이전</string>
+    <string name="resident_next">다음</string>
+    <string name="resident_progress_title">출금 진행 상황</string>
+</resources>

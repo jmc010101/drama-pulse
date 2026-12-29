@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">背景播放</string>
+    <string name="resident_progress_channel">提現進度</string>
+</resources>

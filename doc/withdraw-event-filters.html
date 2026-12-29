@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>真实 API 提现成功埋点筛选</title>
+  <style>
+    :root { color-scheme: light; --ink:#182033; --muted:#667085; --line:#e5e7eb; --accent:#6d4aff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f6f7fb; color:var(--ink); font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    main { max-width:1040px; margin:40px auto; padding:0 24px; }
+    header, section { background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px; margin-bottom:20px; }
+    h1 { margin:0 0 12px; font-size:28px; line-height:1.4; }
+    h2 { margin:0 0 16px; font-size:20px; }
+    p { margin:10px 0; }
+    .meta { color:var(--muted); font-size:13px; }
+    code { font:0.92em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; background:#f0edff; padding:2px 5px; border-radius:4px; overflow-wrap:anywhere; }
+    pre { background:#111827; color:#e5e7eb; padding:18px 20px; border-radius:10px; overflow:auto; }
+    pre code { background:none; padding:0; color:inherit; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; text-align:left; }
+    th,td { padding:14px 12px; border:1px solid var(--line); vertical-align:top; }
+    th { background:#f4f2ff; font-weight:600; }
+    li { margin:8px 0; }
+    a { color:var(--accent); text-underline-offset:3px; }
+    @media (max-width:600px) { main { padding:0 12px; margin:20px auto; } header,section { padding:20px; } h1 { font-size:24px; } }
+    @media print { body { background:white; } main { max-width:none; margin:0; padding:0; } header,section { border-radius:0; break-inside:avoid; } pre { white-space:pre-wrap; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="meta">Short Drama · 数据分析筛选说明 · 2026-09-11</p>
+    <h1>真实 API 提现成功埋点筛选</h1>
+    <p>在正式环境的数据源中，使用 <code>withdraw_result</code> 事件，筛选 <code>status = "success"</code> 且 <code>is_real_payout = true</code>，再按地区区分巴西、印尼和美国。</p>
+    <p><strong>这里的“成功”表示真实 API 提交成功，并完成应用侧本地记录；不代表最终到账成功。</strong>最终到账需查询支付服务订单状态，当前没有独立的到账成功埋点。</p>
+  </header>
+
+  <section>
+    <h2>1. 通用筛选条件</h2>
+    <pre><code>事件：withdraw_result
+属性：status = "success"
+属性：is_real_payout = true</code></pre>
+    <p>以上条件是“同时满足”的关系。<code>is_real_payout</code> 为布尔值，选择 <strong>true</strong>，不要填字符串 <code>"true"</code>。</p>
+    <p>不要只筛选 <code>status = "success"</code>：未调用真实出款 API、只生成本地审核记录的提现，也可能上报成功。</p>
+  </section>
+
+  <section>
+    <h2>2. 三地区分别筛选</h2>
+    <p>在通用条件上追加下表的地区条件。收款方式属于可选条件，筛选历史版本时可先不加。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">地区</th><th scope="col">必选地区条件</th><th scope="col">可选收款方式条件</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">巴西</th><td><code>app_market = "br"</code></td><td><code>payment_method = "pix"</code></td></tr>
+          <tr><th scope="row">印尼</th><td><code>app_market = "id"</code></td><td><code>payment_method IN ("dana", "ovo", "shopeepay")</code></td></tr>
+          <tr><th scope="row">美国</th><td><code>app_market = "us"</code></td><td><code>payment_method = "tremendous"</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>印尼三个钱包之间用“或”，地区与成功条件之间用“且”。也可以只加地区条件，然后按 <code>payment_method</code> 分组查看各钱包。</p>
+    <pre><code>巴西：withdraw_result
+      status = "success" AND is_real_payout = true AND app_market = "br"
+
+印尼：withdraw_result
+      status = "success" AND is_real_payout = true AND app_market = "id"
+
+美国：withdraw_result
+      status = "success" AND is_real_payout = true AND app_market = "us"</code></pre>
+    <p>同时比较三个地区：用通用条件，限定 <code>app_market IN ("br", "id", "us")</code>，再按 <code>app_market</code> 分组。</p>
+  </section>
+
+  <section>
+    <h2>3. 次数、人数与档位</h2>
+    <ul>
+      <li><strong>提现次数：</strong>统计符合条件的事件总数。</li>
+      <li><strong>提现人数：</strong>统计符合条件的去重用户数，沿用看板统一的用户标识。</li>
+      <li><strong>档位分布：</strong>按 <code>tier_id</code> 分组；也可同时按地区和档位分组。</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">地区</th><th scope="col">tier_01</th><th scope="col">tier_02</th><th scope="col">事件 amount 口径</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">巴西</th><td>R$0.5</td><td>R$1.5</td><td>当前配置为 0.1 / 0.3，属于 USD 结算基准</td></tr>
+          <tr><th scope="row">印尼</th><td>Rp1,000</td><td>Rp3,000</td><td>当前配置为 0.1 / 0.3，属于 USD 结算基准</td></tr>
+          <tr><th scope="row">美国</th><td>$1</td><td>$3</td><td>当前配置为 1 / 3，属于 USD 结算基准</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>amount_currency = "USD"</code>。不要把巴西或印尼事件的 <code>amount</code> 当作当地实际出款金额；需要统计真实出款总额时，以支付服务订单为准。在线配置可能改变结算基准，表格为当前包内配置。</p>
+  </section>
+
+  <section>
+    <h2>4. 正式环境与历史数据</h2>
+    <ul>
+      <li><strong>正式环境：</strong>先选择正式环境的数据项目或已有环境筛选条件。<code>is_real_payout = true</code> 只表示调用出款 API，不能单独排除 dev 测试；本事件没有新增专用的 prod/dev 属性。</li>
+      <li><strong>字段版本：</strong><code>payment_method</code> 是本次新增到提现事件的属性。历史事件可能没有该字段，加上此条件会漏掉历史数据。</li>
+      <li><strong>地区版本：</strong>新版手动选语言时保留业务地区切换，未手动选择时按系统国家映射，美国 <code>us</code>、巴西 <code>br</code>、印尼 <code>id</code>；普通国家使用小写国家码，未命中为 <code>default</code>。旧版按语言映射，应按 App 版本区分口径；不要用 <code>app_language = "en"</code> 限制新版美国用户。</li>
+      <li><strong>地区含义：</strong><code>app_market</code> 优先采用手动语言选择对应的业务地区，否则采用设备系统国家；不是 IP 定位国家。</li>
+      <li><strong>历史不会自动补写：</strong>新增代码只影响新版本之后产生的事件；以实际发布版本和数据入库情况为准。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. 相关事件与代码</h2>
+    <p><code>withdraw_submit</code> 表示用户发起提现及门槛校验结果；<code>withdraw_confirm</code> 表示确认阶段，尚不能判断提交是否成功。统计本页口径应使用 <code>withdraw_result</code>。</p>
+    <p>邮箱验证事件与其他字段说明见 <a href="withdraw-analytics.md">提现与邮箱验证埋点说明</a>。</p>
+    <ul>
+      <li><a href="../app/src/main/java/com/kineticafeel/shortdrama/analytics/ReelPerksAnalytics.kt">ReelPerksAnalytics.kt</a>：事件名称和业务属性。</li>
+      <li><a href="../app/src/main/java/com/kineticafeel/shortdrama/analytics/RegionalAnalytics.kt">RegionalAnalytics.kt</a>：地区、币种和收款方式属性。</li>
+      <li><a href="../app/src/main/java/com/kineticafeel/shortdrama/ui/screens/withdraw/WithdrawController.kt">WithdrawController.kt</a>：真实 API 分流和结果上报时机。</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">भुगतान खाता लिंक करें</string>
+    <string name="wallet_account_holder_name">खाताधारक का नाम</string>
+    <string name="wallet_number_invalid">नंबर 08 से शुरू होना चाहिए और उसमें 9–14 अंक होने चाहिए।</string>
+    <string name="wallet_name_invalid">खाताधारक का मान्य नाम दर्ज करें।</string>
+    <string name="wallet_name_note">अपने वॉलेट में पंजीकृत पूरा नाम दर्ज करें। 3–100 वर्ण इस्तेमाल करें: अक्षर, स्पेस, बिंदु, हाइफ़न या अपॉस्ट्रॉफ़ी।</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="withdraw_pay_email">Tremendous</string>
+    <string name="email_link_title">Tremendous</string>
+    <string name="email_link_saved">已驗證，提領將使用此信箱。</string>
+    <string name="email_link_close">關閉</string>
+    <string name="email_link_change">修改信箱</string>
+    <string name="email_link_note">驗證信箱後即可用於提領。</string>
+    <string name="email_link_change_note">新信箱驗證成功後才會取代目前的收款信箱。</string>
+    <string name="email_link_address">電子郵件地址</string>
+    <string name="email_link_working">請稍候…</string>
+    <string name="email_link_resend_wait">%1$d 秒後重寄</string>
+    <string name="email_link_resend">重新寄送驗證碼</string>
+    <string name="email_link_send">寄送驗證碼</string>
+    <string name="email_link_sent">驗證碼已寄出，請查看收件匣和垃圾郵件。</string>
+    <string name="email_link_code">驗證碼</string>
+    <string name="email_link_expired">驗證碼已過期，請重新寄送。</string>
+    <string name="email_link_verify">驗證並儲存</string>
+    <string name="email_link_failed">信箱驗證未完成，請重試。</string>
+</resources>

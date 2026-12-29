@@ -1,0 +1,303 @@
+<resources>
+    <!-- 底部 Tab -->
+    <string name="tab_discover">発見</string>
+    <string name="tab_for_you">おすすめ</string>
+    <string name="tab_tasks">タスク</string>
+    <string name="tab_profile">マイページ</string>
+
+    <!-- 首页 -->
+    <string name="search_hint">検索……</string>
+    <string name="withdraw">出金</string>
+    <string name="treasure_draws_left">残り %1$d 回</string>
+    <string name="treasure_claim">受け取る</string>
+    <string name="search_empty">動画がまだありません</string>
+    <string name="cd_clear">クリア</string>
+    <string name="cd_search">検索</string>
+    <string name="search_history_title">最近の検索</string>
+    <string name="cd_clear_history">検索履歴を削除</string>
+
+    <!-- 开屏页标语 -->
+    <string name="splash_watch">視聴</string>
+    <string name="splash_earn">稼ぐ</string>
+    <string name="splash_binge">一気見</string>
+    <string name="splash_enjoy">楽しむ</string>
+    <string name="drama_episodes">%1$d 話</string>
+
+    <!-- 占位页 -->
+    <string name="coming_soon">近日公開</string>
+
+    <!-- 个人页 -->
+    <string name="balance_label">残高：</string>
+    <string name="profile_history">履歴</string>
+    <string name="profile_favorites">お気に入り</string>
+    <string name="profile_likes">いいね</string>
+    <string name="shortcut_history">履歴</string>
+    <string name="shortcut_likes">いいね</string>
+    <string name="shortcut_favorites">お気に入り</string>
+    <string name="menu_language">言語</string>
+    <string name="menu_feedback">フィードバック</string>
+    <string name="menu_privacy">プライバシーポリシー</string>
+    <string name="feedback_unavailable">メールアプリが見つかりません</string>
+    <string name="privacy_unavailable">リンクを開けません</string>
+
+    <!-- 无障碍 -->
+    <string name="cd_back">戻る</string>
+    <string name="cd_close">閉じる</string>
+
+    <string name="list_empty">まだ何もありません</string>
+    <string name="drama_load_failed">読み込みに失敗しました。もう一度お試しください。</string>
+    <string name="retry">再試行</string>
+    <string name="list_no_more">これ以上ありません</string>
+
+    <!-- 播放详情页 / 弹框 -->
+    <string name="ep_current">EP.%1$02d</string>
+    <string name="ep_total">/EP.%1$02d</string>
+    <string name="episodes_title">エピソード</string>
+    <string name="more_title">その他</string>
+    <string name="more_playback_speed">再生速度</string>
+    <string name="more_current_quality">画質</string>
+    <string name="more_try_load_subtitles">字幕を読み込む</string>
+    <string name="more_pip">ピクチャー・イン・ピクチャー</string>
+    <string name="pip_unsupported">この端末はピクチャー・イン・ピクチャーに対応していません</string>
+    <string name="pip_start_failed">ピクチャー・イン・ピクチャーを開始できません。システム権限を確認してください</string>
+    <string name="quality_title">画質</string>
+    <string name="speed_title">再生速度</string>
+    <string name="cd_play">再生</string>
+    <string name="cd_pause">一時停止</string>
+    <string name="cd_more">その他</string>
+    <string name="cd_favorite">お気に入り</string>
+    <string name="cd_like">いいね</string>
+
+    <!-- 短剧详情页 / For u -->
+    <string name="detail_views">%1$s 回再生</string>
+    <string name="detail_episodes_total">全 %1$d 話</string>
+    <string name="more_like_this">おすすめ作品</string>
+    <string name="watch_full">フル視聴</string>
+
+    <!-- Ads -->
+    <string name="fullscreen_loading">読み込み中</string>
+    <string name="tr_bill_ad_loading">広告を読み込み中...</string>
+
+    <!-- Tasks 页 -->
+    <string name="tasks_daily_check_in">デイリーチェックイン</string>
+    <string name="tasks_check_in_banner_line1">毎日</string>
+    <string name="tasks_check_in_banner_line2">チェックイン</string>
+    <string name="tasks_day_streak">%1$d 日連続</string>
+    <string name="tasks_streak_rewards">毎日チェックインで現金 · %1$s〜%2$s</string>
+    <string name="tasks_check_in_cash">現金</string>
+    <string name="tasks_check_in_unlock">解放</string>
+    <string name="tasks_check_in_day">%1$d日目</string>
+    <string name="tasks_check_in_draw">抽選 · 最大 %1$s</string>
+    <string name="tasks_check_in_now">今すぐチェックイン</string>
+    <string name="tasks_check_in_button">今すぐチェックイン</string>
+    <string name="tasks_daily_tasks">デイリータスク</string>
+    <string name="tasks_reward">報酬 %1$s</string>
+    <string name="tasks_claim">受け取る</string>
+    <string name="tasks_enable_notifications">有効にする</string>
+    <string name="tasks_check_in_success_title">チェックイン成功</string>
+    <string name="tasks_check_in_success_msg">%1$s を獲得しました</string>
+    <string name="tasks_check_in_got_it">OK</string>
+    <string name="tasks_draw_toast">近日公開</string>
+    <string name="tasks_live_event_title">ライブイベント</string>
+    <string name="tasks_live_event_prefix">7日目まで到達すると、抽選は</string>
+    <string name="tasks_live_event_highlight">100%当選</string>
+    <string name="tasks_live_event_suffix"> - 大賞を受け取ろう！</string>
+    <string name="day7_promo_title">あと少し！</string>
+    <string name="day7_promo_subtitle_prefix">今回は大賞ではありませんが、</string>
+    <string name="day7_promo_subtitle_highlight">ライブイベント</string>
+    <string name="day7_promo_subtitle_suffix">が始まりました</string>
+    <string name="day7_promo_message_line1_prefix">毎日</string>
+    <string name="day7_promo_message_line1_highlight">チェックイン</string>
+    <string name="day7_promo_message_line2_prefix">7日目は</string>
+    <string name="day7_promo_message_line2_highlight">100%保証</string>
+    <string name="day7_promo_message_line2_suffix">の大賞</string>
+    <!-- 抽奖弹框（第二天签到触发） -->
+    <string name="lottery_title">サインインして限定出金枠を解放</string>
+    <string name="lottery_subtitle">最大 %1$s の出金枠を抽選、出金下限なし。</string>
+    <string name="lottery_cell_no_price">ハズレ</string>
+    <string name="lottery_cell_tier">%1$s 枠</string>
+    <string name="lottery_start">スタート</string>
+    <string name="lottery_drawing">抽選中…</string>
+    <string name="lottery_win_title">おめでとう！新しい出金枠を解放！</string>
+    <string name="lottery_lose_title">残念、今回はハズレです</string>
+    <string name="lottery_lose_subtitle">また次回挑戦してね！</string>
+    <string name="tasks_box_reward_toast">宝箱獲得 · +%1$s</string>
+    <string name="tasks_watch_reward_toast">視聴報酬 · +%1$s</string>
+    <string name="reward_new_user_title">新規ユーザー特典を獲得</string>
+    <string name="reward_claim_title">おめでとうございます</string>
+    <string name="reward_balance">残高 %1$s</string>
+    <!-- 新人奖励弹框（Welcome Bonus） -->
+    <string name="new_user_reward_title">新規ボーナス</string>
+    <string name="new_user_reward_cash_out_at">%1$s 貯まると全額出金できます</string>
+    <string name="new_user_reward_vip_line">VIP特典・回数無制限</string>
+    <string name="new_user_reward_episode_hint">%1$d話視聴ごとに %2$s 出金可能</string>
+    <string name="new_user_reward_claim">今すぐ受け取る</string>
+    <!-- 首次使用引导（首页列表） -->
+    <string name="first_guide_home_hint">"%2$s をキャッシュアウトするには、さらに %1$d のエピソードが必要です"</string>
+    <string name="offline_dialog_title">インターネット接続がありません</string>
+    <string name="offline_dialog_message">接続してから視聴と報酬の受け取りを続けてください。</string>
+    <string name="offline_dialog_confirm">OK</string>
+    <string name="offline_dialog_retry">まだオフラインです。接続を確認してください。</string>
+    <string name="time_dialog_title">端末の時刻が正しくありません</string>
+    <string name="time_dialog_message">自動日時設定をオンにしてから、視聴と報酬の受け取りを続けてください。</string>
+    <string name="time_dialog_confirm">再チェック</string>
+    <string name="time_dialog_retry">時刻がまだ正しくないようです。日付と時刻の設定を確認してください。</string>
+
+    <!-- 提现页 -->
+    <string name="withdraw_record">履歴</string>
+    <string name="withdraw_no_limit">制限なし</string>
+    <string name="withdraw_tier_completed">完了</string>
+    <string name="withdraw_spots_left">残り%1$d枠</string>
+    <string name="withdraw_threshold_watch">%1$d話視聴でこの段階を解除</string>
+    <string name="withdraw_threshold_none">視聴を続けてこの段階を解除</string>
+    <string name="withdraw_threshold_watch_progress">%1$d/%2$d 話視聴でこの段階を解除</string>
+    <string name="withdraw_away">この段階まであと %1$s</string>
+    <string name="withdraw_to_go">あと %1$s</string>
+    <string name="withdraw_watch_more_ep_short">あと%1$d話視聴</string>
+    <string name="withdraw_watch_waived_short">今回は視聴不要</string>
+    <string name="withdraw_special_notice_title">%1$d話視聴 = 出金チャンス1回</string>
+    <string name="withdraw_special_notice_body">あと%1$d話視聴すると次の出金が解放されます</string>
+    <string name="withdraw_special_notice_reward_hint">各話で少なくとも1回報酬を受け取ると、その話が出金の進捗にカウントされます。</string>
+    <string name="withdraw_watch_waived_notice_title">抽選特典が有効です</string>
+    <string name="withdraw_watch_waived_notice_body">今回の出金はエピソードの視聴不要です</string>
+    <string name="withdraw_balance_insufficient">この段階の出金にはあと %1$s 必要です</string>
+    <string name="withdraw_unlock_day">%1$d日目で解除</string>
+    <string name="withdraw_threshold_checkin">%1$d日目までチェックインでこの段階を解除</string>
+    <string name="withdraw_watch_earn">視聴して稼ぐ</string>
+    <string name="exit_retention_watch_more_amount">あと%1$d話見ると%2$sの出金に到達します</string>
+    <string name="exit_retention_only_left_amount">%2$sの出金まであと%1$d話です</string>
+    <string name="exit_retention_only_left_threshold">出金条件まであと%1$d話です。現金はすぐに反映されます！</string>
+    <string name="exit_retention_requirement_met">出金条件を満たしました</string>
+    <string name="exit_retention_check_in_missing">今日のチェックイン報酬をまだ受け取っていません。毎日チェックインして、%1$s の出金を確実に目指しましょう</string>
+    <string name="exit_retention_treasure_missing">今日まだ受け取っていない宝箱報酬があります</string>
+    <string name="exit_retention_more_tasks">さらにタスクを完了して、%1$s の出金に向けて現金を獲得しましょう</string>
+    <string name="exit_retention_confirm_exit">退出を確認</string>
+    <string name="exit_retention_exit">退出</string>
+    <string name="exit_retention_watch_drama">ドラマを見る</string>
+    <string name="exit_retention_go_to_task">タスクへ</string>
+    <string name="withdraw_payment_method">支払い方法</string>
+    <string name="withdraw_now">今すぐ出金</string>
+    <string name="withdraw_pay_coming_soon">近日公開</string>
+    <string name="withdraw_proofs_title">入金実績</string>
+    <string name="withdraw_proof_amount">金額</string>
+    <string name="withdraw_proof_collection">受取方法</string>
+    <string name="withdraw_proof_account">受取口座</string>
+    <string name="pix_link_title">PIX 受取口座を登録</string>
+    <string name="pix_cpf_label">CPF 番号</string>
+    <string name="pix_key_type_label">PIX キーの種類</string>
+    <string name="pix_key_type_email">メール</string>
+    <string name="pix_key_type_phone">電話番号</string>
+    <string name="pix_key_type_random">ランダムキー</string>
+    <string name="pix_key_label">PIX キー口座</string>
+    <string name="pix_key_hint">CPF / メール / 電話番号 / ランダムキー</string>
+    <string name="pix_name_label">氏名</string>
+    <string name="pix_name_hint">受取人の氏名</string>
+    <string name="pix_link_note">登録情報はサーバーへアップロードされ、ローカルにも保存されます。</string>
+    <string name="pix_link_cancel">キャンセル</string>
+    <string name="pix_link_confirm">登録</string>
+    <string name="withdraw_confirm_title">出金</string>
+    <string name="withdraw_confirm_amount">金額</string>
+    <string name="withdraw_confirm_collection">受取方法</string>
+    <string name="withdraw_confirm_account">受取口座</string>
+    <string name="withdraw_confirm_cancel">キャンセル</string>
+    <string name="withdraw_confirm_confirm">確認</string>
+    <string name="withdraw_upgrade_title">より大きな金額を出金</string>
+    <string name="withdraw_upgrade_message">重要：%1$s を出金して対応する特典を受け取れます！</string>
+    <string name="withdraw_upgrade_confirm">%1$s を出金</string>
+    <string name="withdraw_submitted_title">出金申請を送信しました。</string>
+    <string name="withdraw_submitted_amount_status">%1$s · 審査中</string>
+    <string name="withdraw_submitted_got_it">OK</string>
+    <string name="withdraw_records_title">出金履歴</string>
+    <string name="withdraw_record_detail_title">出金詳細</string>
+    <string name="withdraw_record_detail_status">ステータス</string>
+    <string name="withdraw_record_detail_time">申請時間</string>
+    <string name="withdraw_record_detail_record_no">記録番号</string>
+    <string name="withdraw_record_detail_close">閉じる</string>
+    <string name="withdraw_status_pending">審査中</string>
+    <string name="withdraw_status_credited">入金済み</string>
+    <string name="withdraw_status_failed">失敗</string>
+    <string name="withdraw_post_watch_checkin_title">現在、出金を申請できません</string>
+    <string name="withdraw_post_watch_checkin_message">現在の広告価値がまだ基準に達していません。明日チェックインを完了してから、戻って出金をお試しください。</string>
+    <string name="withdraw_post_watch_checkin_message_today">現在の広告価値がまだ基準に達していません。今日のチェックインを完了してから、戻って出金をお試しください。</string>
+    <string name="withdraw_post_watch_checkin_confirm">了解しました</string>
+    <string name="shortcut_uninstall">アンインストール</string>
+    <string name="uninstall_before_title">アンインストールする前に</string>
+    <string name="uninstall_privilege_badge">期間限定の出金特典</string>
+    <string name="uninstall_progress_badge">出金の進捗が失効します</string>
+    <string name="uninstall_privilege_headline">現在の残高は %1$s の出金条件を満たしています</string>
+    <string name="uninstall_progress_headline">あと%1$d話見ると出金できます</string>
+    <string name="uninstall_privilege_description">期間限定ボーナス %1$s を追加しました。残高が %2$s の出金条件を満たしました。</string>
+    <string name="uninstall_progress_description">視聴を続けると、現在の残高と出金進捗を維持できます。</string>
+    <string name="uninstall_qualified">条件達成</string>
+    <string name="uninstall_limited_bonus">期間限定ボーナス</string>
+    <string name="uninstall_away_from_withdrawal">%1$s の出金まであと %2$d 話</string>
+    <string name="uninstall_current_balance">現在の残高</string>
+    <string name="uninstall_eligibility">出金資格</string>
+    <string name="uninstall_withdrawal_goal">出金目標</string>
+    <string name="uninstall_watch_more_to_go">残りの視聴</string>
+    <string name="uninstall_episode_short">%1$d話</string>
+    <string name="uninstall_episode_unit">話</string>
+    <string name="uninstall_withdraw_now">今すぐ出金</string>
+    <string name="uninstall_anyway">それでもアンインストール</string>
+    <string name="uninstall_help_title">改善にご協力ください</string>
+    <string name="uninstall_reason_question">DramaPluse をアンインストールする理由は？</string>
+    <string name="uninstall_reason_subtitle">主な理由を選択してください。</string>
+    <string name="uninstall_reason_withdrawal">出金手続きが複雑すぎる</string>
+    <string name="uninstall_reason_ads">広告が多すぎる</string>
+    <string name="uninstall_reason_shows">番組に興味がない</string>
+    <string name="uninstall_reason_playback">再生またはパフォーマンスの問題</string>
+    <string name="uninstall_reason_other">その他</string>
+    <string name="uninstall_continue">アンインストールを続ける</string>
+    <string name="uninstall_keep_app">アプリを残す</string>
+    <string name="paypal_link_title">PayPal 受取口座を登録</string>
+    <string name="paypal_account_label">PayPal アカウント</string>
+    <string name="paypal_account_hint">メールまたは電話番号</string>
+    <string name="paypal_link_note">PayPal アカウントは出金審査のためローカルに保存されます。</string>
+
+<string name="wallet_number_label">電話番号</string>
+  <string name="wallet_field_hint">入力してください</string>
+  <string name="wallet_name_label">"名前"</string>
+  <string name="menu_dev_tools">"開発ツール"</string>
+  <string name="balance_tip_need_amount">"%2$s の出金には %1$s が必要です"</string>
+  <string name="balance_tip_can_withdraw">"今すぐ退会できます！"</string>
+  <string name="balance_tip_watch_more">"さらに %1$d 個のエピソードを視聴してキャッシュアウトしましょう"</string>
+  <string name="balance_tip_available">"引き出しが可能です"</string>
+  <string name="player_withdraw_hint_need">"%2$s をキャッシュアウトするには、さらに %1$d のエピソードが必要です"</string>
+  <string name="player_withdraw_hint_all_unlocked">"すべての出金報酬がロック解除されています"</string>
+  <string name="player_watch_progress_toast">進捗 +%1$d · あと%2$d話で出金</string>
+  <string name="player_watch_complete_toast">視聴話数を達成しました。今すぐ出金できます！</string>
+  <string name="player_auto_claim_popup_watched">"%1$d 個のエピソードを視聴しました!"</string>
+  <string name="player_auto_claim_popup_more">"さらに %1$d 個のエピソードを視聴すると、%2$s を引き出します。"</string>
+  <string name="player_auto_claim_popup_ready">"%1$s の出金準備が完了しました。"</string>
+  <string name="player_auto_claim_popup_keep_watching">"コインを監視し続ける"</string>
+  <string name="player_auto_claim_popup_quit">"やめる"</string>
+  <string name="player_auto_claim_settlement_title">"このラウンドの報酬が確定しました。"</string>
+  <string name="player_auto_claim_settlement_subtitle">"まだクレジットされていません — 支払い方法を選択してください。"</string>
+  <string name="player_auto_claim_settlement_pending">"保留中"</string>
+  <string name="player_auto_claim_settlement_claim">"今すぐ請求 (%1$ds)"</string>
+  <string name="player_auto_claim_settlement_ad_hint">"今すぐ申請して全画面広告を完成させましょう。"</string>
+
+<string name="local_account_email">メールアドレス</string>
+    <string name="local_account_phone">電話番号</string>
+    <string name="local_account_upi">UPI ID</string>
+    <string name="local_account_id">アカウントID</string>
+    <string name="local_account_bank_account">口座番号</string>
+    <string name="local_account_bank_name">銀行名</string>
+    <string name="local_account_note">出金審査のために口座情報を保存します。</string>
+    <string name="local_account_save">保存</string>
+    <string name="local_account_cancel">キャンセル</string>
+    <string name="balance_tip_goal">出金目標：%1$s</string>
+    <string name="pix_cpf_invalid">"11 桁の CPF を入力してください。"</string>
+    <string name="pix_name_invalid">"名前は文字で始め、文字、スペース、ハイフン、アポストロフィのみを使用してください。"</string>
+    <string name="pix_name_note">"CPF 所有者の本名を入力し、特に最初の単語を確認してください。決済サービスが名前を照合します。"</string>
+    <string name="pix_name_mismatch">"受取人名が PIX 口座と一致しません。名前の最初の単語と CPF を確認し、修正してから再度出金を申請してください。"</string>
+    <string name="pix_complete_details">"出金を続けるには受取人名と CPF を入力してください。"</string>
+    <string name="pix_correct_account">"受取情報を修正"</string>
+    <string name="saved_remove">お気に入りから削除</string>
+    <string name="saved_removed">お気に入りから削除しました</string>
+    <string name="saved_undo">元に戻す</string>
+    <string name="wallet_name_mismatch">"受取人の氏名がウォレットのアカウントと一致しません。氏名とウォレット番号を確認・修正してから、再度出金を申請してください。"</string>
+    <string name="withdraw_watch_requirement_met">視聴条件を達成しました</string>
+    <string name="withdraw_tap_to_withdraw">タップして出金</string>
+    <string name="withdraw_withdrawable">出金可能</string>
+</resources>

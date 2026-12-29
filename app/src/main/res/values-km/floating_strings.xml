@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">បើកការរំលឹកអណ្តែត</string>
+    <string name="floating_permission_message">អនុញ្ញាតឱ្យ %1$s បង្ហាញការរំលឹកអណ្តែតលើកម្មវិធីផ្សេងៗ ដើម្បីឱ្យអ្នកអាចបន្តមើលពីកន្លែងដែលបានឈប់។ អ្នកអាចបិទវាបានគ្រប់ពេល។</string>
+    <string name="floating_permission_not_now">មិនមែនឥឡូវ</string>
+    <string name="floating_permission_settings">ចូលការកំណត់</string>
+    <string name="floating_settings_unavailable">មិនអាចបើកការកំណត់បានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="floating_reminder_title">បន្តរឿងរបស់អ្នក</string>
+</resources>

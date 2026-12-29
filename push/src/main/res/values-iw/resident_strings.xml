@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">ניגון ברקע</string>
+    <string name="resident_progress_channel">התקדמות המשיכה</string>
+</resources>

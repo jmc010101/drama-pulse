@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">バックグラウンド再生</string>
+    <string name="resident_progress_channel">出金までの進捗</string>
+</resources>

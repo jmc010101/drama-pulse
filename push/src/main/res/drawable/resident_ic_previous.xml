@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exported from Figma 5932:346; original path data and transforms preserved. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="32dp" android:height="32dp" android:viewportWidth="32" android:viewportHeight="32" android:tint="@color/resident_control">
+    <group android:rotation="180" android:pivotX="16" android:pivotY="16">
+        <path android:pathData="M16.1508 5.10602C16.1508 4.0385 16.8653 3.69078 17.7277 4.29732L31.3451 14.3499C31.5454 14.4726 31.7107 14.6435 31.8252 14.8465C31.9398 15.0496 32 15.2781 32 15.5104C32 15.7427 31.9398 15.9712 31.8252 16.1742C31.7107 16.3773 31.5454 16.5483 31.3451 16.671L17.7277 26.6831C16.8653 27.322 16.1508 26.9661 16.1508 25.8744V5.10602Z" android:fillColor="#111111" />
+        <path android:pathData="M0.0776802 5.10584C0.0776838 4.03832 0.792355 3.6906 1.65474 4.29715L15.2803 14.3498C15.4806 14.4725 15.6459 14.6433 15.7605 14.8464C15.8751 15.0494 15.9353 15.2779 15.9353 15.5102C15.9353 15.7425 15.8751 15.971 15.7605 16.1741C15.6459 16.3771 15.4807 16.5481 15.2803 16.6708L1.65474 26.6829C0.792366 27.3218 0.0777035 26.966 0.0776802 25.8742V5.10584Z" android:fillColor="#111111" />
+    </group>
+</vector>

@@ -1,0 +1,25 @@
+{
+  "_comment": "底部 Tab 开关配置：把某个 tab 的 enabled 改成 false 即可隐藏它；调整数组顺序即可改变 tab 排列顺序。key 必须与代码中 TabRegistry 注册的 key 一致。title 留空则使用国际化默认文案；如需强制固定某个文案（不随语言变化），在此填写 title 覆盖即可。",
+  "tabs": [
+    {
+      "key": "discover",
+      "title": "",
+      "enabled": true
+    },
+    {
+      "key": "for_you",
+      "title": "",
+      "enabled": true
+    },
+    {
+      "key": "tasks",
+      "title": "",
+      "enabled": true
+    },
+    {
+      "key": "profile",
+      "title": "",
+      "enabled": true
+    }
+  ]
+}

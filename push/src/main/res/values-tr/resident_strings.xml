@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Arka planda oynatma</string>
+    <string name="resident_progress_channel">Para çekme ilerlemesi</string>
+</resources>

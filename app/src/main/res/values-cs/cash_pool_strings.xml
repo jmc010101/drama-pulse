@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Fond odměn</string>
+    <string name="cash_pool_participants">Počet účastníků: %1$s</string>
+    <string name="cash_pool_countdown">Odpočet: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="one">%1$s den %2$s</item>
+        <item quantity="few">%1$s dny %2$s</item>
+        <item quantity="other">%1$s dní %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Odměny za toto období</string>
+    <string name="cash_pool_unlock">Odemkněte fond peněžních odměn</string>
+    <string name="cash_pool_more_episodes">Do splnění podmínek zbývá dílů: %1$s</string>
+    <string name="cash_pool_ready_to_join">Můžete se zapojit</string>
+    <string name="cash_pool_join_now">Odemkněte fond peněžních výher!</string>
+    <string name="cash_pool_join_success_title">Fond výher odemčen!</string>
+    <string name="cash_pool_join_membership">Jste ve fondu peněžních výher v hodnotě %1$s!</string>
+    <string name="cash_pool_join_description">Splňte úkoly akce, zvyšte násobitel a získejte větší podíl z výhry.</string>
+    <string name="cash_pool_join_expected_prize">Aktuální odhad výhry</string>
+    <string name="cash_pool_join_view_tasks">Zobrazit mé úkoly</string>
+    <string name="cash_pool_episodes">%1$s/%2$s dílů</string>
+    <string name="cash_pool_multiplier">Násobitel</string>
+    <string name="cash_pool_estimate">Očekávané odměny</string>
+    <string name="cash_pool_tasks">Úkoly akce</string>
+    <string name="cash_pool_ended">Tato akce skončila.</string>
+    <string name="cash_pool_locked">Podmínky zatím nejsou splněny</string>
+    <string name="cash_pool_tasks_locked_until_join">Zapojte se a odemkněte úkoly akce</string>
+    <string name="cash_pool_claim_cash">Vyzvednout peněžní odměnu</string>
+    <string name="cash_pool_task_watch_minutes">Sledujte %1$s min</string>
+    <string name="cash_pool_task_watch_seconds">Sledujte %1$s s</string>
+    <string name="cash_pool_task_watch_episodes">Zhlédněte %1$s dílů</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="one">Dokončete %1$s seriál</item>
+        <item quantity="few">Dokončete %1$s seriály</item>
+        <item quantity="other">Dokončete %1$s seriálů</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Dnes se přihlaste</string>
+    <string name="cash_pool_task_ring">Vyzvedněte odměnu za sledování %1$skrát</string>
+    <string name="cash_pool_task_box">Otevřete %1$s truhel</string>
+    <string name="cash_pool_finished">Hotovo</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

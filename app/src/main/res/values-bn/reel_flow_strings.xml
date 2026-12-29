@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">রিপোর্ট করুন</string>
+    <string name="withdraw_success_title">টাকা তোলা সফল হয়েছে</string>
+    <string name="withdraw_success_received">পেয়েছেন</string>
+    <string name="withdraw_success_continue_watching">দেখা চালিয়ে যান</string>
+    <string name="withdraw_success_next">পরবর্তী উত্তোলনের পরিমাণ: %1$s। টাকা তুলতে আরও %2$dটি পর্ব দেখুন।</string>
+    <string name="withdraw_success_next_ready">পরবর্তী উত্তোলনের পরিমাণ: %1$s। দেখার শর্ত পূরণ হয়েছে।</string>
+</resources>

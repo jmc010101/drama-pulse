@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">تفعيل التذكيرات العائمة</string>
+    <string name="floating_permission_message">اسمح لتطبيق %1$s بعرض تذكيرات عائمة فوق التطبيقات الأخرى لتتمكن من متابعة المشاهدة من حيث توقفت. يمكنك إغلاقها في أي وقت.</string>
+    <string name="floating_permission_not_now">ليس الآن</string>
+    <string name="floating_permission_settings">فتح الإعدادات</string>
+    <string name="floating_settings_unavailable">تعذر فتح الإعدادات. حاول مرة أخرى.</string>
+    <string name="floating_reminder_title">تابع قصتك</string>
+</resources>

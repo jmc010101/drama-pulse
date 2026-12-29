@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">รายงาน</string>
+    <string name="withdraw_success_title">ถอนเงินสำเร็จ</string>
+    <string name="withdraw_success_received">ได้รับแล้ว</string>
+    <string name="withdraw_success_continue_watching">ดูต่อ</string>
+    <string name="withdraw_success_next">ยอดถอนครั้งถัดไป: %1$s ดูอีก %2$d ตอนเพื่อถอนเงิน</string>
+    <string name="withdraw_success_next_ready">ยอดถอนครั้งถัดไป: %1$s รับชมครบตามเงื่อนไขแล้ว</string>
+</resources>

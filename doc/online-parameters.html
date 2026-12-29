@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Short Drama 业务在线参数</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --ink: #182033;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --accent: #6d4aff;
+      --accent-soft: #f0edff;
+      --green: #087a55;
+      --green-soft: #e9f8f1;
+      --amber: #9a5b00;
+      --amber-soft: #fff5dc;
+      --code: #111827;
+      --shadow: 0 12px 32px rgba(28, 36, 58, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 44px auto 72px;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 36px 40px;
+      border-radius: 22px;
+      color: #fff;
+      background: linear-gradient(135deg, #32206f, #6d4aff 60%, #a45cff);
+      box-shadow: var(--shadow);
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -120px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.25; }
+    h2 { margin: 0 0 16px; font-size: 22px; }
+    p { margin: 0; }
+
+    .subtitle { max-width: 760px; color: rgba(255, 255, 255, 0.84); }
+    .meta { margin-top: 18px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
+
+    .notice {
+      margin: 22px 0;
+      padding: 16px 18px;
+      border: 1px solid #eadcae;
+      border-radius: 14px;
+      color: #705217;
+      background: #fff9e8;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .summary-card, section {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .summary-card { padding: 20px; border-radius: 16px; }
+    .summary-card strong { display: block; font-size: 28px; line-height: 1.2; }
+    .summary-card span { color: var(--muted); font-size: 14px; }
+
+    section {
+      margin-top: 22px;
+      padding: 26px;
+      border-radius: 18px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 960px;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    th, td {
+      padding: 15px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      color: #475467;
+      background: #f8fafc;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td { font-size: 14px; }
+    td:first-child { width: 210px; }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #5135c8;
+      background: var(--accent-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      overflow-wrap: anywhere;
+    }
+
+    .type {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--green);
+      background: var(--green-soft);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .default {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      font-size: 12px;
+    }
+
+    .muted { color: var(--muted); }
+    .stack > * + * { margin-top: 6px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .config-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcfe;
+    }
+
+    .config-card h3 { margin: 0 0 10px; font-size: 16px; }
+    .config-card ul { margin: 8px 0 0; padding-left: 20px; }
+    .config-card li + li { margin-top: 4px; }
+
+    a { color: #5b3fd0; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .flow span {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fbfcfe;
+      font-size: 13px;
+    }
+
+    .flow b { color: #8b92a1; }
+
+    footer {
+      margin-top: 22px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      main { width: min(100% - 20px, 1180px); margin-top: 16px; }
+      header { padding: 26px 22px; border-radius: 16px; }
+      h1 { font-size: 27px; }
+      section { padding: 18px; }
+      .summary, .cards { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      main { width: 100%; margin: 0; }
+      header, section, .summary-card { box-shadow: none; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Short Drama 业务在线参数</h1>
+      <p class="subtitle">当前项目通过 Firebase Remote Config 读取的非广告业务参数清单，包含参数值格式、默认行为和业务含义。</p>
+      <p class="meta">代码盘点日期：2026-08-03 · 参数入口：RemoteConfigCenter</p>
+    </header>
+
+    <div class="notice">
+      <p>新版 <a href="./remote-config.example.json">Firebase 远端参数清单与模拟值（JSON）</a> 包含广告、业务、推送、收益上报和分市场参数。下表保留历史业务说明。</p>
+      <strong>口径说明：</strong>Firebase 控制台当前已发布的真实值不保存在代码仓库中，因此下表的“Value”表示客户端支持的值和仓库内可确认的兜底值。本文只统计业务代码直接读取的在线参数，已排除广告相关参数。
+    </div>
+
+    <div class="summary">
+      <div class="summary-card"><strong>8</strong><span>个非广告业务参数</span></div>
+      <div class="summary-card"><strong>4</strong><span>个 JSON 字符串参数</span></div>
+      <div class="summary-card"><strong>4</strong><span>个基础类型参数</span></div>
+    </div>
+
+    <section>
+      <h2>参数总表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>类型</th>
+              <th>Value</th>
+              <th>未配置 / 异常时</th>
+              <th>代表含义</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>withdraw_config</code></td>
+              <td><span class="type">String / JSON</span></td>
+              <td class="stack">
+                <div>完整的提现档位 JSON。</div>
+                <div class="muted">根结构：<code>{ "tiers": [...] }</code></div>
+              </td>
+              <td>优先保留上次合法缓存；缓存不存在或非法时使用 assets 内置配置。</td>
+              <td>控制提现档位金额、展示金额、看剧/签到门槛、名额、服务端打款参数，以及抽奖档位的激活和互斥关系。</td>
+            </tr>
+            <tr>
+              <td><code>withdraw_special_notice_reward_hint_enabled</code></td>
+              <td><span class="type">Boolean</span></td>
+              <td class="stack">
+                <div><code>true</code> / <code>false</code></div>
+                <div class="muted"><code>false</code>：隐藏特殊档位的领取奖励说明。</div>
+              </td>
+              <td><span class="default">默认 true</span><br>缺失、空值、读取失败或非法值默认展示；拉取失败时优先沿用上次已激活值。</td>
+              <td>仅控制“每集至少领取一次奖励，该集才会计入提现进度”的说明文案。选中特殊档位且未豁免观看时才显示，不影响提现资格、奖励或进度计算。冷启动统一读取并缓存，提现页订阅缓存状态；读取完成前默认展示。日志前缀 <code>WithdrawNoticeConfig</code>，记录启动、原始值、最终生效值及异常兜底。</td>
+            </tr>
+            <tr>
+              <td><code>player_keep_screen_on</code></td>
+              <td><span class="type">Boolean</span></td>
+              <td class="stack">
+                <div><code>true</code> / <code>false</code></div>
+                <div class="muted"><code>true</code>：播放器页面保持屏幕常亮。</div>
+              </td>
+              <td><span class="default">默认 false</span></td>
+              <td>控制进入播放器后是否添加 Android 的 <code>FLAG_KEEP_SCREEN_ON</code>，离开播放器时移除。</td>
+            </tr>
+            <tr>
+              <td><code>player_auto_claim_popup_config</code></td>
+              <td><span class="type">String / JSON</span></td>
+              <td class="stack">
+                <div><code>{ "noPopup": { "enable": true }, "episodeInterval": { "enable": false, "episodeInterval": 2 }, "ringComplete": { "enable": false } }</code></div>
+                <div class="muted">三个语义化模式块必须且只能有一个 <code>enable=true</code>；集数范围 1..100。</div>
+              </td>
+              <td><span class="default">默认启用 noPopup，episodeInterval=2</span><br>空值、非法 JSON、0 个或多个模式启用时均回退 <code>noPopup</code>。</td>
+              <td>控制播放器环形奖励弹框的自动出现时机，所有启用金钱功能的地区生效；弹框金额与本轮实际看剧奖励一致，不改变原有广告和发奖链路。</td>
+            </tr>
+            <tr>
+              <td><code>lottery_next_watch_threshold</code></td>
+              <td><span class="type">Number / Integer</span></td>
+              <td class="stack">
+                <div><code>0</code> 或正整数</div>
+                <div class="muted"><code>0</code>：下一次豁免观看；<code>2</code>：下一次需要看 2 集。</div>
+              </td>
+              <td><span class="default">启动读取完成前默认 5；负数按 0</span></td>
+              <td>中奖时快照为 0.3 档下一次提现的观看门槛，优先于 <code>watchByPayoutNumber</code>；只在该档成功提现后消费，未使用时跨会话保留。</td>
+            </tr>
+            <tr>
+              <td><code>push_content_config</code></td>
+              <td><span class="type">String / JSON</span></td>
+              <td class="stack">
+                <div>完整的推送内容 JSON。</div>
+                <div class="muted">根结构：<code>{ "types": { ... } }</code></div>
+              </td>
+              <td>与策略参数共同校验；任一为空或解析失败时继续使用合法缓存，否则使用 assets 内置内容。</td>
+              <td>控制各推送类型的模板、图标、多语言标题/正文/按钮文案和内容变体。</td>
+            </tr>
+            <tr>
+              <td><code>push_policy_config</code></td>
+              <td><span class="type">String / JSON</span></td>
+              <td class="stack">
+                <div>完整的推送策略 JSON。</div>
+                <div class="muted">根结构：<code>{ "global": {...}, "flows": {...}, "types": {...} }</code></div>
+              </td>
+              <td>与内容参数共同解析；任一为空、解析失败或策略引用了内容中不存在的类型时，继续使用合法缓存或 assets 内置策略。</td>
+              <td>控制推送总开关、静默时段、最小间隔、触发源、优先级、每日次数、跳转页面及各类型业务规则。</td>
+            </tr>
+            <tr>
+              <td><code>Grouping</code></td>
+              <td><span class="type">String</span></td>
+              <td class="stack">
+                <div>任意非空分组标识，例如 <code>A</code>、<code>test_01</code>。</div>
+                <div class="muted">实际上报值会拼成 <code>Grouping_A</code>、<code>Grouping_test_01</code>。</div>
+              </td>
+              <td><span class="default">默认空字符串，不上报</span></td>
+              <td>作为 Remote Config 自定义信号和数据事件上报，用于用户分组、实验或渠道效果识别；不直接改变页面功能。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>金币与活动参数</h2>
+      <article class="config-card">
+        <p>生效顺序为 Firebase 已激活值、已验证的远端缓存、包内默认。缺字段或非法字段只回退到该字段的上一可用值。显式 false 关闭活动。合法远端覆盖值验证后写入本地缓存。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Firebase 键</th><th>类型与用途</th></tr></thead>
+            <tbody>
+              <tr><td><code>coin_base_reward_config</code></td><td>JSON 对象。各入口的基础金币与签到金额，子字段见下方。</td></tr>
+              <tr><td><code>coin_reward_doubling_enabled</code></td><td>布尔值。控制收到激励完成回调后追加一份原始金币。</td></tr>
+              <tr><td><code>coin_exchange_min_coins</code></td><td>正整数。起兑金币数量，小于起兑量时提示差额。按固定步长 100 金币兑换，保留余数。</td></tr>
+              <tr><td><code>coin_exchange_user_share_ratio</code></td><td>小数。用户分成比例，大于 0 且不超过 1。</td></tr>
+              <tr><td><code>coin_exchange_ecpm_by_market</code></td><td>市场到 eCPM 的 JSON 对象。数值为 USD 每千次，缺少对应市场按 1 计算。现金 USD = 兑换金币 × eCPM × 分成 ÷ 1000000。</td></tr>
+              <tr><td><code>exchange_bonus_spin_enabled</code></td><td>布尔值。控制兑换转盘，当前市场须同时配置有效奖项，每日最多发 3 次资格。</td></tr>
+              <tr><td><code>exchange_bonus_spin_prizes_by_market</code></td><td>市场到奖项数组的 JSON 对象。每项 <code>amount</code> 是本币金额，<code>probability</code> 是 0 到 100 的权重。同一市场按权重总和归一化。市场值为 null 时移除该市场。</td></tr>
+              <tr><td><code>cash_prize_pool_event_enabled</code></td><td>布尔值。当前市场还须有奖池金额配置。</td></tr>
+              <tr><td><code>cash_prize_pool_config</code></td><td>JSON 对象。资格、各地奖池、任务分组及模拟参与者，子字段见下方。</td></tr>
+              <tr><td><code>interactive_ad_entry_enabled</code></td><td>布尔值。开启 OkSpin 还需有当前市场 eCPM 和有效链接。</td></tr>
+              <tr><td><code>interactive_ad_url_&lt;市场代码&gt;</code></td><td>当前市场的 HTTPS 链接模板。包内链接为空且没有有效缓存时，需下发有效链接才能开启入口。各市场按远端有效值、最近有效缓存、包内默认值依次取值。显式空字符串关闭该市场入口，启动会话时替换 <code>{gaid}</code> 等支持的参数标记。</td></tr>
+              <tr><td><code>interactive_ad_reward_coins</code></td><td>正整数。前台有效游玩达到 30 秒并返回 App 时的金币。</td></tr>
+              <tr><td><code>interactive_ad_daily_reward_limit</code></td><td>正整数。单用户每日最多发奖次数，默认 5。远端值成功解析后更新缓存。</td></tr>
+              <tr><td><code>interactive_ad_ecpm_&lt;市场代码&gt;</code></td><td>正数。以 <code>us</code>、<code>br</code> 或 <code>id</code> 等市场代码为后缀。单次收益为 eCPM ÷ 1000 美元。每次打开列表首次加载成功时上报一次，链接字段保留原始模板。达到奖励条件并返回时才计入本地账本和支付队列。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>普通广告与 OkSpin 共用的收益分流和折扣规则</h3>
+        <ul>
+          <li>Adjust 按 <code>rev_adj</code> 的权重选择原始收益来源。未下发或解析失败时，<code>applovin_max_sdk</code> 和 <code>ironsource_sdk</code> 的默认权重为 70 和 30。配置尚未加载完成或数组为空时使用 <code>admob_sdk</code>。</li>
+          <li>Firebase 按 <code>rev_fir</code> 的权重选择原始收益事件。未下发或解析失败时，<code>ad_impression</code> 和 <code>ad_other</code> 的默认权重为 80 和 20。配置尚未加载完成或数组为空时使用 <code>ad_impression</code>。OkSpin 向数数单独上报一次 <code>ad_impression</code> 原值。</li>
+          <li>各平台先上报原值，再按原值乘以折扣系数追加记录。Adjust 按 <code>rev_rate_adj</code> 追加 <code>tradplus_sdk</code> 收益，Firebase 按 <code>rev_rate_fir</code> 追加 <code>rev_rate</code> 事件，仅在主键缺失或空白时读取 <code>rev_rate_fire</code>。系数范围为 0 到 1，0 仍追加零值。配置未就绪、系数缺失或无效时跳过追加。数数不追加折扣收益。</li>
+        </ul>
+        <h3><code>coin_base_reward_config</code></h3>
+        <ul>
+          <li><code>box</code> 单次宝箱插屏成功后发放的金币。<code>watch_ring</code> 单轮圆环达标并成功领取后发放的金币。</li>
+          <li><code>welcome</code> 新人首次领取的金币。<code>push_permission</code>、<code>floating_permission</code> 分别为 Tasks 两项授权成功后的金币。</li>
+          <li><code>rewarded_ad</code> V6 独立激励广告的原字段，保留格式兼容。当前 Task List 无独立广告入口。</li>
+          <li><code>total_drama</code>、<code>unlock_drama</code>、<code>box_reward</code> 分别是累计观看、累计解锁、累计开箱的整数金币数组。按 <code>daily_tasks_config.json</code> 每项 <code>tiers</code> 的原有顺序填写一个金额。过渡版对象数组仅读取 <code>coins</code>，缓存保存为数字数组。</li>
+          <li><code>check_in</code> 按 D1 至 D7 排列每日签到金币。D2、D7 的抽奖类型与档位另外读取旧签到及提现配置。</li>
+        </ul>
+        <h3><code>cash_prize_pool_config</code></h3>
+        <ul>
+          <li><code>pool_amount_by_market</code> 各市场的本币奖池金额。<code>qualifying_episode_count</code> 获得本期资格需要的有效集数。<code>initial_multiplier</code> 资格取得时的个人初始权重。</li>
+          <li><code>task_rewards</code> 按任务 ID 配规则。<code>cash_pool_watch_time</code> 有效观看时长，<code>cash_pool_watch_episodes</code> 有效集数，<code>cash_pool_full_drama</code> 完剧数，<code>cash_pool_check_in</code> 签到次数，<code>cash_pool_ring_claim</code> 圆环领取次数，<code>cash_pool_box_claim</code> 开箱次数。</li>
+          <li>每个任务的 <code>group_size</code> 为每组门槛，观看时长用毫秒，其余用集或次。<code>daily_limit</code> 按实际领取日限制金币组数，null 表示不限。<code>multiplier_delta</code> 为手动领取每组后增加的个人权重。<code>base_coins</code> 为一组的基础金币。签到按每日一次处理。</li>
+          <li><code>simulated_participant_ranges.min</code> 与 <code>max</code> 分别为按期内日期排列的模拟人数下限与上限，数组应等长。超出配置天数沿用末项。已取得资格的本人计入展示人数。</li>
+          <li>按本地 2026-12-01 起每 7 天一期，单集有效覆盖达到 90% 计入。从首次有效播放起，期次使用已保存的配置快照。</li>
+        </ul>
+        <p class="muted"><a href="../app/src/main/assets/reward/coin_economy_config.json">内置配置与逐字段说明</a> · <a href="../app/src/main/assets/reward/daily_tasks_config.json">任务目标</a> · <a href="../app/src/main/assets/reward/reward_config.json">宝箱冷却、圆环时长与签到天序</a> · <a href="../app/src/main/assets/reward/lottery_config.json">签到抽奖字段</a></p>
+      </article>
+    </section>
+
+    <section>
+      <h2>当前仓库内置值摘要</h2>
+      <div class="cards">
+        <article class="config-card">
+          <h3><code>withdraw_config</code></h3>
+          <ul>
+            <li><code>tier_01</code>：US 0.1 / BR 0.5，基础观看 8 集；同档真实接口成功 1/2/3 次后为 10/12/14 集；Day 1/2 每天最多真实 API 提现 5 次，之后保持 5 次。</li>
+            <li><code>tier_02</code>：US 0.3 / BR 1.5，基础观看 18 集；同档真实接口成功 1/2/3 次后为 20/22/24 集，由抽奖激活；Day 1/2 每天最多真实 API 提现 5 次，之后保持 5 次。</li>
+            <li><code>tier_03</code>：US 100 / BR 516，签到第 2 天解锁。</li>
+            <li><code>tier_04</code>：US 300 / BR 1548；进入补足到 $300 的卸载限时特权页时激活观看策略，从策略 Day 1 开始，Day 1–7 的门槛依次为 20/10/5/4/3/2/1 集，Day 7 后保持 1 集。激活后每次观看达标点提现都只进入「等待之后某日签到」状态，不执行提现；后续签到会清空通用观看进度并按当日门槛开始下一轮。</li>
+            <li><code>tier_05</code>：US 400 / BR 2064，签到第 7 天后展示。</li>
+            <li><code>tier_06</code>：US 500 / BR 2580。</li>
+            <li><code>tier_07</code>：US 800 / BR 4128。</li>
+            <li><code>tier_08</code>：US 1000 / BR 5160。</li>
+          </ul>
+          <p><code>threshold.watch</code> 表示第 1 次真实提现门槛；<code>threshold.watchByPayoutNumber</code> 用 <code>payoutNumber</code> 直接配置第 2、3、4…次真实提现门槛。缺失或非法时始终使用基础值，老版本会忽略新字段；超过最后一级后保持最后一级门槛。</p>
+          <p><code>threshold.watchActivationPolicy</code> 只定义由外部业务事件激活后的观看门槛阶梯，格式为 <code>{"steps":[{"day":1,"watch":20}, ...],"postWatchGate":{"type":"next_day_check_in_loop","resetWatchProgressOnCheckIn":true}}</code>，配置存在本身不会自动生效。当前 <code>tier_04</code> 在用户进入补足到 $300 的卸载限时特权页时首次激活，本地记录该自然日为策略 Day 1，与用户安装日龄无关；之后按本地自然日推进。对有效策略，<code>postWatchGate</code> 缺失时默认等同 <code>type=next_day_check_in_loop</code> 且 <code>resetWatchProgressOnCheckIn=true</code>；可显式下发 <code>type=none</code> 关闭，未知 type 也按关闭处理。循环仅在策略已激活时生效：观看达标后点提现落一条按档位持久化的 pending，同日签到不能消费，只有严格晚于 pending 创建日的签到才会在同一 Room 事务中推进通用观看基线、清除 pending，随后按当日阶梯重新累计；已激活循环不会进入提现确认或落提现记录。未激活仍保持原提现流程。阶梯必须包含有效 Day 1，缺少中间日或超过最后配置日时沿用最近一天。对象缺失或阶梯非法时入口调用安全无效并沿用 <code>threshold.watch</code>。</p>
+          <p><code>payout.dailyApiLimitsByAge</code> 按特殊档分别配置用户日龄对应的单日真实 API 成功受理次数上限，格式为 <code>[{"day":1,"maxCount":5}, ...]</code>，有效策略必须包含 Day 1。第 N 次包含在 <code>maxCount=N</code> 内，达到上限后的提现继续走现有本地记录流程；API 请求失败不占次数。缺少中间日或超过最后配置日时沿用最近一天，字段缺失、为空或没有 Day 1 时保持旧行为、不增加限制，<code>maxCount=0</code> 可关闭该日及后续沿用日期的真实 API 出款。</p>
+          <p class="muted" style="margin-top: 12px;">
+            <a href="../app/src/main/assets/reward/withdraw_config.json">查看完整内置 JSON</a>
+          </p>
+        </article>
+
+        <article class="config-card">
+          <h3><code>push_policy_config</code></h3>
+          <ul>
+            <li>总开关：<code>enabled=true</code>。</li>
+            <li>静默时段：设备时区 <code>02:00–08:00</code>。</li>
+            <li>最小推送间隔：<code>300</code> 秒。</li>
+            <li>最大活动槽位：<code>5</code>。</li>
+            <li>业务类型：签到、提现冲刺、宝箱、新剧集、留存召回。</li>
+            <li>各类型当前每日上限均为 <code>1</code>。</li>
+          </ul>
+          <p class="muted" style="margin-top: 12px;">
+            <a href="../push/src/main/assets/push/push_policy.json">查看完整内置 JSON</a>
+          </p>
+        </article>
+
+        <article class="config-card">
+          <h3><code>push_content_config</code></h3>
+          <p>当前包含签到、提现冲刺、宝箱、新剧集、留存召回等推送内容，使用 <code>reward_v1</code> 模板，并提供英语、巴西葡萄牙语、简繁中文、日语和韩语等本地化文案。</p>
+          <p class="muted" style="margin-top: 12px;">
+            <a href="../push/src/main/assets/push/push_content.json">查看完整内置 JSON</a>
+          </p>
+        </article>
+
+        <article class="config-card">
+          <h3><code>player_auto_claim_popup_config</code></h3>
+          <p>默认启用 <code>noPopup</code>，不自动展示弹框，与当前行为一致。</p>
+          <ul>
+            <li><code>noPopup</code>：关闭自动弹框。</li>
+            <li><code>episodeInterval</code>：本次播放器会话内独立累计已完整播放集数；每完整播放配置的 <code>episodeInterval</code> 集获得一次提醒机会，并在后续环形进度首次满格时弹一次。满格时未达到间隔则本轮不补弹；触发后扣除一个间隔，超出的集数继续保留。</li>
+            <li><code>ringComplete</code>：每轮环形进度首次满格时弹一次。</li>
+          </ul>
+          <p>自动弹框不限制地区，只要金钱功能开启即可按模式触发。弹框触发时从 <code>reward_config.json</code> 的 <code>dramaReward.bands</code> 预抽本轮金额但不入账，领取时发放同一个金额，确保弹框展示与实际奖励一致；币种随当前 App 地区格式化。</p>
+        </article>
+
+        <article class="config-card">
+          <h3>基础类型当前兜底</h3>
+          <ul>
+            <li><code>withdraw_special_notice_reward_hint_enabled=true</code>：默认展示特殊档位的领取奖励说明。</li>
+            <li><code>player_keep_screen_on=false</code>：默认不强制常亮。</li>
+            <li><code>lottery_next_watch_threshold=5</code>：启动读取完成前默认下一次需要看 5 集；在线值最小为 0，0 表示豁免观看，负数按 0 处理。</li>
+            <li><code>Grouping=""</code>：默认不设置自定义信号、不发送分组事件。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>读取与生效流程</h2>
+      <p class="muted">App 启动时统一拉取并激活全部 Firebase Remote Config 参数。开发包每次允许实时拉取，生产包最小拉取间隔为 12 小时。</p>
+      <div class="flow" aria-label="在线参数读取流程">
+        <span>App 启动</span><b>→</b>
+        <span>fetchAndActivate</span><b>→</b>
+        <span>功能等待配置就绪</span><b>→</b>
+        <span>读取并解析参数</span><b>→</b>
+        <span>合法值生效 / 非法值回退</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>维护约定</h2>
+      <div class="cards">
+        <article class="config-card">
+          <h3>JSON 参数</h3>
+          <p>在 Firebase 控制台中以字符串形式填写完整 JSON。上线前应校验 JSON 语法和业务字段；提现配置仅在能解析出有效档位时写入缓存，推送内容和策略必须成对合法。</p>
+        </article>
+        <article class="config-card">
+          <h3>基础类型参数</h3>
+          <p>类型必须与客户端读取方式一致。布尔参数使用 Firebase Boolean 类型，JSON 配置和分组参数使用 String 类型，单独数值参数使用 Number 类型；参数缺失时按表中的默认行为执行。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>Short Drama · 业务在线参数清单 · 不含广告在线参数</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">フローティング通知をオンにする</string>
+    <string name="floating_permission_message">%1$sが他のアプリの上にリマインダーを表示することを許可すると、前回の続きから視聴できます。いつでも閉じることができます。</string>
+    <string name="floating_permission_not_now">後で</string>
+    <string name="floating_permission_settings">設定へ</string>
+    <string name="floating_settings_unavailable">設定を開けません。もう一度お試しください。</string>
+    <string name="floating_reminder_title">物語の続きを楽しもう</string>
+</resources>

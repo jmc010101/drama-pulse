@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">पुरस्कार पूल</string>
+    <string name="cash_pool_participants">%1$s प्रतिभागी</string>
+    <string name="cash_pool_countdown">उलटी गिनती: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s दिन %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">इस अवधि के पुरस्कार</string>
+    <string name="cash_pool_unlock">नकद पुरस्कार पूल अनलॉक करें</string>
+    <string name="cash_pool_more_episodes">योग्य होने के लिए बाकी एपिसोड: %1$s</string>
+    <string name="cash_pool_ready_to_join">शामिल होने के लिए तैयार</string>
+    <string name="cash_pool_join_now">नकद पुरस्कार पूल अभी अनलॉक करें!</string>
+    <string name="cash_pool_join_success_title">नकद पुरस्कार पूल अनलॉक हो गया!</string>
+    <string name="cash_pool_join_membership">आप %1$s के नकद पुरस्कार पूल में शामिल हैं!</string>
+    <string name="cash_pool_join_description">अपना पुरस्कार गुणक बढ़ाने और इनाम का बड़ा हिस्सा पाने के लिए इवेंट के टास्क पूरे करें।</string>
+    <string name="cash_pool_join_expected_prize">मौजूदा अनुमानित भुगतान</string>
+    <string name="cash_pool_join_view_tasks">मेरे टास्क देखें</string>
+    <string name="cash_pool_episodes">%1$s/%2$s एपिसोड</string>
+    <string name="cash_pool_multiplier">गुणक</string>
+    <string name="cash_pool_estimate">अनुमानित पुरस्कार</string>
+    <string name="cash_pool_tasks">इवेंट के काम</string>
+    <string name="cash_pool_ended">यह इवेंट समाप्त हो चुका है।</string>
+    <string name="cash_pool_locked">योग्यता अभी अनलॉक नहीं हुई</string>
+    <string name="cash_pool_tasks_locked_until_join">इवेंट के टास्क अनलॉक करने के लिए शामिल हों</string>
+    <string name="cash_pool_claim_cash">नकद पुरस्कार लें</string>
+    <string name="cash_pool_task_watch_minutes">%1$s मिनट देखें</string>
+    <string name="cash_pool_task_watch_seconds">%1$s सेकंड देखें</string>
+    <string name="cash_pool_task_watch_episodes">%1$s एपिसोड देखें</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">%1$s सीरीज़ पूरी करें</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">आज चेक इन करें</string>
+    <string name="cash_pool_task_ring">देखने का पुरस्कार %1$s बार लें</string>
+    <string name="cash_pool_task_box">%1$s संदूक खोलें</string>
+    <string name="cash_pool_finished">पूरा हुआ</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

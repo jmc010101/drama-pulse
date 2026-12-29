@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">बैकग्राउंड में प्लेबैक</string>
+    <string name="resident_progress_channel">निकासी की प्रगति</string>
+</resources>

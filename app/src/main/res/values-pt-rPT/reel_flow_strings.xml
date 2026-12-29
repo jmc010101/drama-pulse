@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Denunciar</string>
+    <string name="withdraw_success_title">Levantamento efetuado com sucesso</string>
+    <string name="withdraw_success_received">Recebido</string>
+    <string name="withdraw_success_continue_watching">Continuar a ver</string>
+    <string name="withdraw_success_next">Montante do próximo levantamento: %1$s. Vê mais %2$d episódios para o levantar.</string>
+    <string name="withdraw_success_next_ready">Montante do próximo levantamento: %1$s. Já viste o número de episódios necessário.</string>
+</resources>

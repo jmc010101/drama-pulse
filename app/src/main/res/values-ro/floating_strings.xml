@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Activează mementourile flotante</string>
+    <string name="floating_permission_message">Permite aplicației %1$s să afișeze mementouri flotante peste alte aplicații, ca să reiei vizionarea de unde ai rămas. Le poți închide oricând.</string>
+    <string name="floating_permission_not_now">Nu acum</string>
+    <string name="floating_permission_settings">Deschide setările</string>
+    <string name="floating_settings_unavailable">Setările nu pot fi deschise. Încearcă din nou.</string>
+    <string name="floating_reminder_title">Continuă povestea ta</string>
+</resources>

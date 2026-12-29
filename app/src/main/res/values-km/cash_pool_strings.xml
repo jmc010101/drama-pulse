@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">មូលនិធិរង្វាន់</string>
+    <string name="cash_pool_participants">អ្នកចូលរួម %1$s នាក់</string>
+    <string name="cash_pool_countdown">ការរាប់ថយក្រោយ៖ %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s ថ្ងៃ %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">រង្វាន់សម្រាប់រយៈពេលនេះ</string>
+    <string name="cash_pool_unlock">ដោះសោមូលនិធិរង្វាន់ជាសាច់ប្រាក់</string>
+    <string name="cash_pool_more_episodes">ភាគនៅសល់ដើម្បីមានសិទ្ធិ៖ %1$s</string>
+    <string name="cash_pool_ready_to_join">អាចចូលរួមបាន</string>
+    <string name="cash_pool_join_now">ដោះសោមូលនិធិរង្វាន់ជាសាច់ប្រាក់ឥឡូវនេះ!</string>
+    <string name="cash_pool_join_success_title">បានដោះសោមូលនិធិរង្វាន់!</string>
+    <string name="cash_pool_join_membership">អ្នកបានចូលរួមក្នុងមូលនិធិរង្វាន់ %1$s!</string>
+    <string name="cash_pool_join_description">បំពេញកិច្ចការព្រឹត្តិការណ៍ ដើម្បីបង្កើនមេគុណ និងទទួលបានចំណែករង្វាន់កាន់តែច្រើន។</string>
+    <string name="cash_pool_join_expected_prize">រង្វាន់ប៉ាន់ស្មានបច្ចុប្បន្ន</string>
+    <string name="cash_pool_join_view_tasks">មើលកិច្ចការរបស់ខ្ញុំ</string>
+    <string name="cash_pool_episodes">%1$s/%2$s ភាគ</string>
+    <string name="cash_pool_multiplier">មេគុណ</string>
+    <string name="cash_pool_estimate">រង្វាន់ប៉ាន់ស្មាន</string>
+    <string name="cash_pool_tasks">កិច្ចការព្រឹត្តិការណ៍</string>
+    <string name="cash_pool_ended">ព្រឹត្តិការណ៍នេះបានបញ្ចប់។</string>
+    <string name="cash_pool_locked">មិនទាន់មានសិទ្ធិចូលរួម</string>
+    <string name="cash_pool_tasks_locked_until_join">ចូលរួមដើម្បីដោះសោកិច្ចការព្រឹត្តិការណ៍</string>
+    <string name="cash_pool_claim_cash">ទទួលរង្វាន់ជាសាច់ប្រាក់</string>
+    <string name="cash_pool_task_watch_minutes">មើល %1$s នាទី</string>
+    <string name="cash_pool_task_watch_seconds">មើល %1$s វិនាទី</string>
+    <string name="cash_pool_task_watch_episodes">មើល %1$s ភាគ</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">មើលរឿងចប់ %1$s រឿង</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">ចូលរួមប្រចាំថ្ងៃនៅថ្ងៃនេះ</string>
+    <string name="cash_pool_task_ring">ទទួលរង្វាន់មើល %1$s ដង</string>
+    <string name="cash_pool_task_box">បើកប្រអប់ %1$s</string>
+    <string name="cash_pool_finished">បានបញ្ចប់</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

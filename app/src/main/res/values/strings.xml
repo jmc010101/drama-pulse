@@ -1,0 +1,340 @@
+<resources>
+    <string name="wallet_number_label">Phone Number</string>
+    <string name="wallet_field_hint">Please enter</string>
+    <string name="wallet_name_label">Name</string>
+    <string name="app_name" translatable="false">DramaPluse</string>
+    <string name="brand_prefix" translatable="false">Drama</string>
+    <string name="brand_suffix" translatable="false">Pluse</string>
+    <string name="home_trending" translatable="false">Trending🔥</string>
+
+    <!-- 底部 Tab -->
+    <string name="tab_discover">Home</string>
+    <string name="tab_for_you">For u</string>
+    <string name="tab_tasks">Tasks</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- 首页 -->
+    <string name="search_hint">Search……</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="treasure_draws_left">%1$d draws left</string>
+    <string name="treasure_claim">Claim</string>
+
+    <!-- 搜索页 -->
+    <string name="search_empty">No videos yet</string>
+    <string name="cd_clear">Clear</string>
+    <string name="cd_search">Search</string>
+    <string name="search_history_title">Recent searches</string>
+    <string name="cd_clear_history">Clear search history</string>
+
+    <!-- 开屏页标语 -->
+    <string name="splash_watch">Watch</string>
+    <string name="splash_earn">Earn</string>
+    <string name="splash_binge">Binge</string>
+    <string name="splash_enjoy">Enjoy</string>
+    <string name="drama_episodes">%1$d EP</string>
+
+    <!-- 占位页 -->
+    <string name="coming_soon">Coming soon</string>
+
+    <!-- 个人页 -->
+    <string name="balance_label">Balance:</string>
+    <string name="profile_history">History</string>
+    <string name="profile_favorites">Favorites</string>
+
+    <string name="profile_likes">Likes</string>
+    <string name="profile_saved">Saved</string>
+    <string name="shortcut_history">History</string>
+    <string name="shortcut_likes">Likes</string>
+    <string name="shortcut_favorites">Saved</string>
+    <string name="shortcut_uninstall">Uninstall</string>
+
+    <string name="uninstall_before_title">Before you uninstall</string>
+    <string name="uninstall_privilege_badge">Limited-time withdrawal privilege</string>
+    <string name="uninstall_progress_badge">Your withdrawal progress will expire.</string>
+    <string name="uninstall_privilege_headline">Your balance now qualifies for a %1$s withdrawal</string>
+    <string name="uninstall_progress_headline">Watch %1$d more episodes to withdraw</string>
+    <string name="uninstall_privilege_description">A limited-time bonus of %1$s has been added. Your balance now meets the %2$s withdrawal threshold.</string>
+    <string name="uninstall_progress_description">Keep watching to retain your current balance and withdrawal progress.</string>
+    <string name="uninstall_qualified">Qualified</string>
+    <string name="uninstall_limited_bonus">Limited-time bonus</string>
+    <string name="uninstall_away_from_withdrawal">%2$d episodes remaining to withdraw %1$s</string>
+    <string name="uninstall_current_balance">Current balance</string>
+    <string name="uninstall_eligibility">Eligibility</string>
+    <string name="uninstall_withdrawal_goal">Withdrawal Goal</string>
+    <string name="uninstall_watch_more_to_go">Watch more to go</string>
+    <string name="uninstall_episode_short">%1$d Ep</string>
+    <string name="uninstall_episode_unit">Ep</string>
+    <string name="uninstall_withdraw_now">Withdraw Now</string>
+    <string name="uninstall_anyway">Uninstall anyway</string>
+    <string name="uninstall_help_title">Help us improve</string>
+    <string name="uninstall_reason_question">Why are you uninstalling DramaPluse?</string>
+    <string name="uninstall_reason_subtitle">Choose the main reason.</string>
+    <string name="uninstall_reason_withdrawal">The withdrawal process is too complicated</string>
+    <string name="uninstall_reason_ads">Too many ads</string>
+    <string name="uninstall_reason_shows">I\'m not interested in the shows</string>
+    <string name="uninstall_reason_playback">Playback or performance issues</string>
+    <string name="uninstall_reason_other">Other</string>
+    <string name="uninstall_continue">Continue to uninstall</string>
+    <string name="uninstall_keep_app">Keep the app</string>
+    <string name="menu_language">Language</string>
+    <string name="menu_feedback">Feedback</string>
+    <string name="menu_privacy">Privacy Policy</string>
+    <string name="menu_dev_tools">Dev Tools</string>
+    <string name="feedback_unavailable">No email app found</string>
+    <string name="privacy_unavailable">Unable to open link</string>
+
+    <!-- 无障碍 -->
+    <string name="cd_back">Back</string>
+    <string name="cd_close">Close</string>
+
+    <string name="list_empty">Nothing here yet</string>
+    <string name="drama_load_failed">Load failed. Please try again.</string>
+    <string name="retry">Retry</string>
+    <string name="list_no_more">No more</string>
+
+    <!-- 播放详情页 / 弹框 -->
+    <string name="ep_current">EP.%1$02d</string>
+    <string name="ep_total">/EP.%1$02d</string>
+    <string name="episodes_title">Episodes</string>
+    <string name="more_title">More</string>
+    <string name="more_playback_speed">Playback Speed</string>
+    <string name="more_current_quality">Current Quality</string>
+    <string name="more_try_load_subtitles">Load subtitles</string>
+    <string name="more_pip">Picture-in-Picture</string>
+    <string name="pip_unsupported">Picture-in-Picture is not supported on this device</string>
+    <string name="pip_start_failed">Picture-in-Picture failed. Check system permission.</string>
+    <string name="quality_title">Current Quality</string>
+    <string name="speed_title">Playback speed</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_more">More</string>
+    <string name="cd_favorite">Favorite</string>
+    <string name="cd_like">Like</string>
+
+    <!-- 短剧详情页 / For u -->
+    <string name="detail_views">%1$s Views</string>
+    <string name="detail_episodes_total">%1$d Episodes in total</string>
+    <string name="more_like_this">More Like This</string>
+    <string name="watch_full">Watch Full</string>
+
+    <!-- Ads -->
+    <string name="ad_cta_install" translatable="false">Install</string>
+    <string name="ad_cta_open" translatable="false">Open</string>
+    <string name="ad_label" translatable="false">Ad</string>
+    <string name="fullscreen_loading">Loading</string>
+    <string name="tr_bill_ad_loading">AD loading...</string>
+
+    <!-- Tasks 页 -->
+    <string name="tasks_daily_check_in">Daily Check-in</string>
+    <!-- 签到提醒弹框标题：line1 深色小字（修饰词），line2 渐变大字（主词），分两行叠放 -->
+    <string name="tasks_check_in_banner_line1">Daily</string>
+    <string name="tasks_check_in_banner_line2">Check-in</string>
+    <string name="tasks_streak_count" translatable="false">%1$d</string>
+    <string name="tasks_day_streak">%1$d day streak.</string>
+    <string name="tasks_streak_rewards">Check in daily for cash · %1$s to %2$s</string>
+    <string name="tasks_check_in_cash">Cash</string>
+    <string name="tasks_check_in_unlock">Unlock</string>
+    <string name="tasks_check_in_day">Day%1$d</string>
+    <string name="tasks_check_in_draw">Draw · Up to %1$s</string>
+    <string name="tasks_check_in_now">Check in now</string>
+    <string name="tasks_check_in_button">Check in</string>
+    <string name="tasks_daily_tasks">Daily Tasks</string>
+    <string name="tasks_reward">Reward %1$s</string>
+    <string name="tasks_claim">Claim</string>
+    <string name="tasks_enable_notifications">Enable</string>
+    <string name="tasks_check_in_success_title">Check-in Successful</string>
+    <string name="tasks_check_in_success_msg">You earned %1$s</string>
+    <string name="tasks_check_in_got_it">Got it</string>
+    <string name="tasks_draw_toast">Coming soon</string>
+    <string name="tasks_live_event_title">Live Event</string>
+    <string name="tasks_live_event_prefix">Reach Day 7 and your draw\u0020</string>
+    <string name="tasks_live_event_highlight">is a 100% win</string>
+    <string name="tasks_live_event_suffix">\u0020- claim the grand prize!</string>
+    <string name="day7_promo_title">SO CLOSE!</string>
+    <string name="day7_promo_subtitle_prefix">Not the grand prize this time - but the\u0020</string>
+    <string name="day7_promo_subtitle_highlight">LIVE EVENT</string>
+    <string name="day7_promo_subtitle_suffix">\u0020just started</string>
+    <string name="day7_promo_message_line1_prefix">Check in\u0020</string>
+    <string name="day7_promo_message_line1_highlight">every day</string>
+    <string name="day7_promo_message_line2_prefix">Day 7 is\u0020</string>
+    <string name="day7_promo_message_line2_highlight">100% GUARANTEED</string>
+    <string name="day7_promo_message_line2_suffix">\u0020grand prize</string>
+    <!-- 抽奖弹框（第二天签到触发） -->
+    <string name="lottery_title">Sign In &amp; Unlock Exclusive Withdraw Tier</string>
+    <string name="lottery_subtitle">Draw up to %1$s withdraw tier, zero minimum cash-out limit.</string>
+    <string name="lottery_cell_no_price">No price</string>
+    <string name="lottery_cell_tier">Tier %1$s</string>
+    <string name="lottery_start">Start</string>
+    <string name="lottery_drawing">Drawing…</string>
+    <string name="lottery_win_title">Congratulations! New Withdraw Tier Unlocked!</string>
+    <string name="lottery_lose_title">Sorry, you didn\'t win this time</string>
+    <string name="lottery_lose_subtitle">Try again next time!</string>
+    <string name="tasks_box_reward_toast">Chest opened · +%1$s</string>
+    <string name="tasks_watch_reward_toast">Watch reward · +%1$s</string>
+    <string name="reward_new_user_title">New User Reward</string>
+    <string name="reward_claim_title">Congratulations</string>
+    <string name="reward_balance">Balance %1$s</string>
+    <!-- 新人奖励弹框（Welcome Bonus） -->
+    <string name="new_user_reward_title">Welcome Bonus</string>
+    <string name="new_user_reward_cash_out_at">Cash out everything at %1$s</string>
+    <string name="new_user_reward_vip_line">VIP privilege · no limit</string>
+    <string name="new_user_reward_episode_hint">Every %1$d episodes, cash out %2$s</string>
+    <string name="new_user_reward_claim">Claim now</string>
+    <!-- 首次使用引导（首页列表） -->
+    <string name="first_guide_home_hint">Watch %1$d more episodes to cash out %2$s</string>
+    <string name="offline_dialog_title">No internet connection</string>
+    <string name="offline_dialog_message">Connect to the internet to continue watching and earning rewards.</string>
+    <string name="offline_dialog_confirm">OK</string>
+    <string name="offline_dialog_retry">Still offline. Please check your connection.</string>
+    <string name="time_dialog_title">Device time is incorrect</string>
+    <string name="time_dialog_message">Turn on automatic date and time, then try again to continue watching and earning rewards.</string>
+    <string name="time_dialog_confirm">Check again</string>
+    <string name="time_dialog_retry">Time still looks incorrect. Please check your date and time settings.</string>
+
+    <!-- 提现页 -->
+    <string name="withdraw_record">Record</string>
+    <string name="withdraw_no_limit">No limit</string>
+    <string name="withdraw_tier_completed">Completed</string>
+    <string name="withdraw_spots_left">%1$d spots left</string>
+    <string name="withdraw_threshold_watch">Watch %1$d episodes to unlock this tier</string>
+    <string name="withdraw_threshold_none">Keep watching to unlock this tier</string>
+    <string name="withdraw_threshold_watch_progress">Watch episodes %1$d/%2$d to unlock this tier</string>
+    <string name="withdraw_away">%1$s away from this tier</string>
+    <string name="withdraw_to_go">%1$s to go</string>
+    <string name="withdraw_watch_more_ep_short">%1$d ep. left</string>
+    <string name="withdraw_tap_to_withdraw">Tap to withdraw</string>
+    <string name="withdraw_withdrawable">Withdrawable</string>
+    <string name="withdraw_watch_waived_short">No watch needed</string>
+    <string name="withdraw_special_notice_title">Watch %1$d eps = 1 withdrawal chance</string>
+    <string name="withdraw_special_notice_body">Watch %1$d more episodes to unlock your next withdrawal</string>
+    <string name="withdraw_special_notice_reward_hint">Claim at least one reward in an episode for it to count toward your withdrawal progress.</string>
+    <string name="withdraw_watch_waived_notice_title">Draw reward active</string>
+    <string name="withdraw_watch_waived_notice_body">No need to watch episodes for this withdrawal</string>
+    <string name="withdraw_balance_insufficient">%1$s more needed to withdraw this tier</string>
+    <string name="withdraw_unlock_day">Day %1$d Unlock</string>
+    <string name="withdraw_threshold_checkin">Check in until day %1$d to unlock this tier</string>
+    <string name="withdraw_watch_earn">Watch &amp; Earn</string>
+    <!-- 首页余额提示气泡（余额胶囊下方）。非巴西按差额，巴西按还差观看集数；达标切换为可提现文案。 -->
+    <string name="balance_tip_need_amount">Need %1$s for %2$s withdraw</string>
+    <string name="balance_tip_can_withdraw">You can withdraw now!</string>
+    <string name="balance_tip_watch_more">Watch %1$d more episodes to cash out</string>
+    <string name="balance_tip_available">Your withdrawal is available</string>
+    <!-- 播放器右上角提现进度提醒浮窗：还差 N 集可提现最近可及的特殊档 / 特殊档已全部提现完 -->
+    <string name="player_withdraw_hint_need">Need %1$d more episodes to cash out %2$s</string>
+    <string name="player_withdraw_hint_all_unlocked">All withdrawal rewards are unlocked</string>
+    <string name="player_watch_progress_toast">Progress +%1$d · %2$d more to withdraw</string>
+    <string name="player_watch_complete_toast">Episodes complete – you can withdraw now!</string>
+    <!-- 播放器自动提醒的提现进度弹框（仅巴西生效） -->
+    <string name="player_auto_claim_popup_watched">Watched %1$d episodes!</string>
+    <string name="player_auto_claim_popup_more">Watch %1$d more episodes to withdraw %2$s.</string>
+    <string name="player_auto_claim_popup_ready">Your %1$s withdrawal is ready.</string>
+    <string name="player_auto_claim_popup_keep_watching">Keep Watching for Coins</string>
+    <string name="player_auto_claim_popup_quit">Quit</string>
+    <!-- 播放器奖励结算底部弹框 -->
+    <string name="player_auto_claim_settlement_title">Reward settled for this round.</string>
+    <string name="player_auto_claim_settlement_subtitle">Not credited yet — choose your payout method.</string>
+    <string name="player_auto_claim_settlement_pending">Pending</string>
+    <string name="player_auto_claim_settlement_claim">Claim Now (%1$ds)</string>
+    <string name="player_auto_claim_settlement_ad_hint">Claim now and complete a full-screen ad.</string>
+    <!-- 退出挽留弹框 -->
+    <string name="exit_retention_watch_more_amount">Watch %1$d more episodes to reach %2$s withdrawal</string>
+    <string name="exit_retention_only_left_amount">Only %1$d episodes left to reach %2$s withdrawal</string>
+    <string name="exit_retention_only_left_threshold">Only %1$d episodes left to meet withdrawal threshold, cash arrives instantly!</string>
+    <string name="exit_retention_requirement_met">You\'ve met the withdrawal requirement</string>
+    <string name="exit_retention_check_in_missing">You haven\'t claimed today\'s check-in reward. Sign in daily to cash out %1$s for sure</string>
+    <string name="exit_retention_treasure_missing">You still have unclaimed treasure box rewards today</string>
+    <string name="exit_retention_more_tasks">Finish more tasks to earn cash for %1$s withdrawal</string>
+    <string name="exit_retention_confirm_exit">Confirm Exit</string>
+    <string name="exit_retention_exit">Exit</string>
+    <string name="exit_retention_watch_drama">Watch Drama</string>
+    <string name="exit_retention_go_to_task">Go to Task</string>
+    <string name="withdraw_payment_method">Payment Method</string>
+    <string name="withdraw_now">Withdraw Now</string>
+    <string name="withdraw_pay_pix" translatable="false">Pix</string>
+    <string name="withdraw_pay_pagbank" translatable="false">PagBank</string>
+    <string name="withdraw_pay_coming_soon">Coming soon</string>
+    <string name="withdraw_proofs_title">Payment Proofs</string>
+    <string name="withdraw_proof_amount">Amount</string>
+    <string name="withdraw_proof_collection">Collection</string>
+    <string name="withdraw_proof_account">Account</string>
+    <string name="withdraw_proof_status" translatable="false">Pix enviado</string>
+    <string name="withdraw_proof_txn" translatable="false">ID da transação: %1$s</string>
+    <!-- 绑定 PIX 收款账户弹框 -->
+    <string name="pix_link_title">Link PIX Payment Account</string>
+    <string name="pix_cpf_label">CPF Number</string>
+    <string name="pix_cpf_hint" translatable="false">000.000.000-00</string>
+    <string name="pix_key_type_label">PIX Key Type</string>
+    <string name="pix_key_type_cpf" translatable="false">CPF</string>
+    <string name="pix_key_type_email">Email</string>
+    <string name="pix_key_type_phone">Phone</string>
+    <string name="pix_key_type_random">Random Key</string>
+    <string name="pix_key_label">PIX Key Account</string>
+    <string name="pix_key_hint">CPF / Email / Phone / Random Key</string>
+    <string name="pix_name_label">Full Name</string>
+    <string name="pix_name_hint">Payee Full Name</string>
+    <string name="pix_link_note">Binding will be uploaded to the server and saved locally.</string>
+    <string name="pix_link_cancel">Cancel</string>
+    <string name="pix_link_confirm">Link</string>
+    <!-- 绑定 PayPal 收款账户弹框（非巴西地区） -->
+    <!-- 确认提现 / 提交成功弹框 + 提现记录 -->
+    <string name="withdraw_confirm_title">Withdraw</string>
+    <string name="withdraw_confirm_amount">Amount</string>
+    <string name="withdraw_confirm_collection">Collection</string>
+    <string name="withdraw_confirm_account">Account</string>
+    <string name="withdraw_confirm_cancel">Cancel</string>
+    <string name="withdraw_confirm_confirm">Confirm</string>
+    <string name="withdraw_upgrade_title">Withdraw a bigger amount</string>
+    <string name="withdraw_upgrade_message">Important: you can withdraw %1$s and unlock the matching benefits!</string>
+    <string name="withdraw_upgrade_confirm">Withdraw %1$s</string>
+    <string name="withdraw_submitted_title">Withdrawal request submitted.</string>
+    <string name="withdraw_submitted_amount_status">%1$s · Pending Review</string>
+    <string name="withdraw_submitted_got_it">Got it</string>
+    <string name="withdraw_records_title">Withdrawal Records</string>
+    <string name="withdraw_record_detail_title">Withdrawal Details</string>
+    <string name="withdraw_record_detail_status">Status</string>
+    <string name="withdraw_record_detail_time">Time</string>
+    <string name="withdraw_record_detail_record_no">Record No.</string>
+    <string name="withdraw_record_detail_close">Close</string>
+    <string name="withdraw_status_pending">Pending Review</string>
+    <string name="withdraw_status_credited">Credited</string>
+    <string name="withdraw_status_failed">Failed</string>
+    <string name="withdraw_post_watch_checkin_title">Withdrawal temporarily unavailable</string>
+    <string name="withdraw_post_watch_checkin_message">Your current ad value has not reached the required level. Complete tomorrow’s check-in, then come back and try to withdraw.</string>
+    <string name="withdraw_post_watch_checkin_message_today">Your current ad value has not reached the required level. Complete today’s check-in, then come back and try to withdraw.</string>
+    <string name="withdraw_post_watch_checkin_confirm">Got it</string>
+    <string name="withdraw_pay_paypal" translatable="false">PayPal</string>
+    <string name="paypal_link_title">Link PayPal Payment Account</string>
+    <string name="paypal_account_label">PayPal Account</string>
+    <string name="paypal_account_hint">Email or phone number</string>
+    <string name="paypal_link_note">Your PayPal account will be saved locally for withdrawal review.</string>
+
+<string name="local_account_email">Email</string>
+    <string name="local_account_phone">Phone number</string>
+    <string name="local_account_upi">UPI ID</string>
+    <string name="local_account_id">Account ID</string>
+    <string name="local_account_bank_account">Account number</string>
+    <string name="local_account_bank_name">Bank name</string>
+    <string name="local_account_note">Your account will be saved for withdrawal review.</string>
+    <string name="local_account_save">Save</string>
+    <string name="local_account_cancel">Cancel</string>
+    <string name="balance_tip_goal">Withdrawal goal: %1$s</string>
+    <string name="withdraw_success_title">Withdrawal Successful</string>
+    <string name="withdraw_success_received">Received</string>
+    <string name="withdraw_success_continue_watching">Continue Watching</string>
+    <string name="withdraw_success_next">Next withdrawal amount %1$s Watch %2$d more episodes to withdraw</string>
+    <string name="withdraw_success_next_ready">Next withdrawal amount %1$s Viewing requirement completed</string>
+    <string name="pix_cpf_invalid">Enter a CPF with 11 digits.</string>
+    <string name="pix_name_invalid">Start with a letter. Use only letters, spaces, hyphens and apostrophes.</string>
+    <string name="pix_name_note">Enter the real name of the CPF holder. Make sure the first word is accurate. The payment provider will verify the name.</string>
+    <string name="pix_name_mismatch">The recipient name does not match the PIX account. Check the name, especially the first word, and the CPF. Correct the details before submitting a new withdrawal.</string>
+    <string name="pix_complete_details">Please complete the recipient name and CPF to continue withdrawing.</string>
+    <string name="pix_correct_account">Correct payment details</string>
+    <string name="more_report">Report</string>
+    <string name="history_episode_progress" translatable="false">EP %1$d/%2$d</string>
+    <string name="saved_remove">Remove from Saved</string>
+    <string name="saved_removed">Removed from Saved</string>
+    <string name="saved_undo">Undo</string>
+    <string name="saved_undo_countdown" translatable="false">%1$s · %2$ds</string>
+    <string name="wallet_name_mismatch">"The recipient name does not match the wallet account. Check the name and wallet number before requesting another withdrawal."</string>
+    <string name="withdraw_watch_requirement_met">Watch goal met</string>
+</resources>

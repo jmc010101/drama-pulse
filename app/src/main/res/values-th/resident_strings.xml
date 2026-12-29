@@ -1,0 +1,6 @@
+<resources>
+    <string name="resident_episode">ตอนที่ %1$d/%2$d</string>
+    <string name="resident_previous">ก่อนหน้า</string>
+    <string name="resident_next">ถัดไป</string>
+    <string name="resident_progress_title">ความคืบหน้าการถอนเงิน</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">ភ្ជាប់គណនីទូទាត់</string>
+    <string name="wallet_account_holder_name">ឈ្មោះម្ចាស់គណនី</string>
+    <string name="wallet_number_invalid">លេខត្រូវចាប់ផ្តើមដោយ 08 និងមានពី 9 ដល់ 14 ខ្ទង់។</string>
+    <string name="wallet_name_invalid">សូមបញ្ចូលឈ្មោះម្ចាស់គណនីដែលត្រឹមត្រូវ។</string>
+    <string name="wallet_name_note">សូមបញ្ចូលឈ្មោះពេញដែលបានចុះឈ្មោះក្នុងកាបូបឌីជីថលរបស់អ្នក។ ប្រើពី 3 ដល់ 100 តួអក្សរ ដូចជា អក្សរ ដកឃ្លា សញ្ញាចុច សហសញ្ញា ឬសញ្ញាអាប៉ូស្ត្រូហ្វ។</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Activa recordatorios flotantes</string>
+    <string name="floating_permission_message">Permite que %1$s muestre recordatorios flotantes sobre otras apps para retomar lo que estabas viendo. Puedes cerrarlos cuando quieras.</string>
+    <string name="floating_permission_not_now">Ahora no</string>
+    <string name="floating_permission_settings">Ir a ajustes</string>
+    <string name="floating_settings_unavailable">No se pueden abrir los ajustes. Inténtalo de nuevo.</string>
+    <string name="floating_reminder_title">Continúa tu historia</string>
+</resources>

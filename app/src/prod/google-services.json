@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "274551227766",
+    "project_id": "ag057f1a77f4-556e1-gp",
+    "storage_bucket": "ag057f1a77f4-556e1-gp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:274551227766:android:a17ef1db27665c551fa657",
+        "android_client_info": {
+          "package_name": "com.dramapulse.app.miniseries"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzcOm_st2V8vckoFs9PripszcwF7kcs3s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">상금 풀</string>
+    <string name="cash_pool_participants">참가자 %1$s명</string>
+    <string name="cash_pool_countdown">카운트다운: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s일 %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">이번 기간 보상</string>
+    <string name="cash_pool_unlock">현금 상금 풀 잠금 해제</string>
+    <string name="cash_pool_more_episodes">참가 자격까지 %1$s회 남음</string>
+    <string name="cash_pool_ready_to_join">참여할 수 있어요</string>
+    <string name="cash_pool_join_now">지금 상금 풀을 잠금 해제하세요!</string>
+    <string name="cash_pool_join_success_title">상금 풀이 열렸어요!</string>
+    <string name="cash_pool_join_membership">%1$s 상금 풀에 참가했어요!</string>
+    <string name="cash_pool_join_description">이벤트 미션을 완료해 보상 배율을 높이고 더 많은 상금을 받아 보세요.</string>
+    <string name="cash_pool_join_expected_prize">현재 예상 상금</string>
+    <string name="cash_pool_join_view_tasks">내 미션 보기</string>
+    <string name="cash_pool_episodes">%1$s/%2$s회</string>
+    <string name="cash_pool_multiplier">배율</string>
+    <string name="cash_pool_estimate">예상 보상</string>
+    <string name="cash_pool_tasks">이벤트 미션</string>
+    <string name="cash_pool_ended">이벤트가 종료되었습니다.</string>
+    <string name="cash_pool_locked">아직 참가 자격이 없습니다</string>
+    <string name="cash_pool_tasks_locked_until_join">참여하면 이벤트 미션이 열려요</string>
+    <string name="cash_pool_claim_cash">현금 보상 받기</string>
+    <string name="cash_pool_task_watch_minutes">%1$s분 시청하기</string>
+    <string name="cash_pool_task_watch_seconds">%1$s초 시청하기</string>
+    <string name="cash_pool_task_watch_episodes">%1$s회 시청하기</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">드라마 %1$s편 끝까지 보기</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">오늘 출석하기</string>
+    <string name="cash_pool_task_ring">시청 보상 %1$s회 받기</string>
+    <string name="cash_pool_task_box">보물 상자 %1$s개 열기</string>
+    <string name="cash_pool_finished">완료</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

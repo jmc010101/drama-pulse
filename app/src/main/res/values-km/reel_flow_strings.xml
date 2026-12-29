@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">រាយការណ៍</string>
+    <string name="withdraw_success_title">ដកប្រាក់បានជោគជ័យ</string>
+    <string name="withdraw_success_received">បានទទួល</string>
+    <string name="withdraw_success_continue_watching">បន្តមើល</string>
+    <string name="withdraw_success_next">ចំនួនទឹកប្រាក់ដកលើកក្រោយ៖ %1$s។ មើល %2$d ភាគបន្ថែមដើម្បីដកប្រាក់។</string>
+    <string name="withdraw_success_next_ready">ចំនួនទឹកប្រាក់ដកលើកក្រោយ៖ %1$s។ បានបំពេញលក្ខខណ្ឌនៃការមើល។</string>
+</resources>

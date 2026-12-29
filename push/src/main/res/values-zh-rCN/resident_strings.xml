@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">后台播放</string>
+    <string name="resident_progress_channel">提现进度</string>
+</resources>

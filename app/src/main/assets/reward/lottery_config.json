@@ -1,0 +1,18 @@
+{
+  "_comment": "D2、D7 签到后的提现档抽奖。配置定义转盘格子和展示候选项，最终中奖仍按旧广告收益门槛判定。",
+  "_field_comments": {
+    "cells": "外圈奖格数量，3×3 布局去掉中心按钮后为 8。",
+    "prizes": "奖品配置列表，用于生成外圈的展示顺序与落点。",
+    "prizes[].id": "奖品稳定标识。缺失时按数组位置生成。",
+    "prizes[].type": "cash 显示提现金额，none 表示未中奖格。",
+    "prizes[].amount": "区域固定价。us 为美元基准，br、id 等为市场本币展示价，空奖可省略。",
+    "prizes[].weight": "多种非最终现金奖格填充的相对权重，缺省为 1。与中奖条件独立。",
+    "prizes[].final": "标记中奖落点。实际金额优先取生效 withdraw_config 中首个 lottery.gated 的特殊档。实发现金仍由提现流程结算。"
+  },
+  "cells": 8,
+  "prizes": [
+    { "id": "grand",    "type": "cash", "amount": { "us": 200, "br": 1032, "id": 3200000 } },
+    { "id": "no_price", "type": "none" },
+    { "id": "final",    "type": "cash", "amount": { "us": 0.3, "br": 1.5, "id": 3000 }, "final": true }
+  ]
+}

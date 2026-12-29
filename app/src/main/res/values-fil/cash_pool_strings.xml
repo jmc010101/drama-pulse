@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Pondo ng Premyo</string>
+    <string name="cash_pool_participants">%1$s kalahok</string>
+    <string name="cash_pool_countdown">Pagbilang nang paatras: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s araw %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Mga gantimpala sa panahong ito</string>
+    <string name="cash_pool_unlock">I-unlock ang Pondo ng Premyong Cash</string>
+    <string name="cash_pool_more_episodes">Mga episode na kailangan pa: %1$s</string>
+    <string name="cash_pool_ready_to_join">Handa nang sumali</string>
+    <string name="cash_pool_join_now">I-unlock na ang cash prize pool!</string>
+    <string name="cash_pool_join_success_title">Na-unlock na ang cash pool!</string>
+    <string name="cash_pool_join_membership">Kasali ka na sa cash pool na %1$s!</string>
+    <string name="cash_pool_join_description">Tapusin ang mga gawain sa event para tumaas ang multiplier mo at lumaki ang bahagi mo sa premyo.</string>
+    <string name="cash_pool_join_expected_prize">Kasalukuyang tinatayang payout</string>
+    <string name="cash_pool_join_view_tasks">Tingnan ang mga gawain ko</string>
+    <string name="cash_pool_episodes">%1$s/%2$s episode</string>
+    <string name="cash_pool_multiplier">Multiplier</string>
+    <string name="cash_pool_estimate">Inaasahang gantimpala</string>
+    <string name="cash_pool_tasks">Mga gawain sa event</string>
+    <string name="cash_pool_ended">Tapos na ang event na ito.</string>
+    <string name="cash_pool_locked">Hindi pa kwalipikado</string>
+    <string name="cash_pool_tasks_locked_until_join">Sumali para ma-unlock ang mga gawain sa event</string>
+    <string name="cash_pool_claim_cash">Kunin ang Premyong Cash</string>
+    <string name="cash_pool_task_watch_minutes">Manood nang %1$s min</string>
+    <string name="cash_pool_task_watch_seconds">Manood nang %1$s seg</string>
+    <string name="cash_pool_task_watch_episodes">Manood ng %1$s episode</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">Tapusin ang %1$s serye</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Mag-check in ngayon</string>
+    <string name="cash_pool_task_ring">Kunin ang gantimpala sa panonood nang %1$s beses</string>
+    <string name="cash_pool_task_box">Magbukas ng %1$s kaban</string>
+    <string name="cash_pool_finished">Tapos na</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

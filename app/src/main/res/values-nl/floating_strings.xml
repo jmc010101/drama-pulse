@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Zwevende herinneringen aanzetten</string>
+    <string name="floating_permission_message">Sta %1$s toe zwevende herinneringen boven andere apps te tonen, zodat je verder kunt kijken waar je gebleven was. Je kunt ze op elk moment sluiten.</string>
+    <string name="floating_permission_not_now">Niet nu</string>
+    <string name="floating_permission_settings">Instellingen</string>
+    <string name="floating_settings_unavailable">Kan de instellingen niet openen. Probeer het opnieuw.</string>
+    <string name="floating_reminder_title">Ga verder met je verhaal</string>
+</resources>

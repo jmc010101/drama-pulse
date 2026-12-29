@@ -1,0 +1,59 @@
+{
+  "_comment": "宝箱次数与冷却、圆环时长及原签到转盘天序。金币金额读取 coin_economy_config.json 及 Firebase 覆盖。",
+  "chest": {
+    "_comment": "dailyDrawLimit 是每个本地自然日成功领取的上限。countdownSeconds 是当日进入和成功领取后的冷却秒数。插屏未实际展示时保留待领机会。",
+    "dailyDrawLimit": 20,
+    "countdownSeconds": 60
+  },
+  "dramaReward": {
+    "countdownSeconds": 30,
+    "_comment": "countdownSeconds 为前台有效播放达到圆环满进度所需秒数。bands 用于旧退出挽留的美元预估，maxExclusive 为余额上界（不含，null 表示不限量），min 和 max 是该段的奖励预估范围。圆环金币读取 coin_base_reward_config.watch_ring。",
+    "bands": [
+      { "maxExclusive": 100, "min": 6,    "max": 8 },
+      { "maxExclusive": 200, "min": 3,    "max": 5 },
+      { "maxExclusive": 250, "min": 2,    "max": 3 },
+      { "maxExclusive": 280, "min": 0.5,  "max": 1 },
+      { "maxExclusive": 290, "min": 0.1,  "max": 0.3 },
+      { "maxExclusive": null, "min": 0.01, "max": 0.02 }
+    ]
+  },
+  "checkIn": {
+    "_comment": "days 是签到配置数组。day 为从 1 开始的签到天序。type=cash 表示普通签到，unlock 表示另有抽奖。br 是使用特殊提现规则的市场覆盖项，其 type=unlock 标记 D2、D7。旧格式的 amount 和 br.amount 仅用于兼容读取。签到金币取 coin_base_reward_config.check_in，抽奖档金额和提现门槛取生效 withdraw_config。",
+    "days": [
+      {
+        "day": 1,
+        "type": "cash"
+      },
+      {
+        "day": 2,
+        "type": "cash",
+        "br": {
+          "type": "unlock"
+        }
+      },
+      {
+        "day": 3,
+        "type": "cash"
+      },
+      {
+        "day": 4,
+        "type": "cash"
+      },
+      {
+        "day": 5,
+        "type": "cash"
+      },
+      {
+        "day": 6,
+        "type": "cash"
+      },
+      {
+        "day": 7,
+        "type": "cash",
+        "br": {
+          "type": "unlock"
+        }
+      }
+    ]
+  }
+}

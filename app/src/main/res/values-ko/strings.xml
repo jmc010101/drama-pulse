@@ -1,0 +1,303 @@
+<resources>
+    <!-- 底部 Tab -->
+    <string name="tab_discover">발견</string>
+    <string name="tab_for_you">추천</string>
+    <string name="tab_tasks">미션</string>
+    <string name="tab_profile">프로필</string>
+
+    <!-- 首页 -->
+    <string name="search_hint">검색……</string>
+    <string name="withdraw">출금</string>
+    <string name="treasure_draws_left">%1$d회 남음</string>
+    <string name="treasure_claim">받기</string>
+    <string name="search_empty">아직 영상이 없습니다</string>
+    <string name="cd_clear">지우기</string>
+    <string name="cd_search">검색</string>
+    <string name="search_history_title">최근 검색</string>
+    <string name="cd_clear_history">검색 기록 지우기</string>
+
+    <!-- 开屏页标语 -->
+    <string name="splash_watch">시청</string>
+    <string name="splash_earn">적립</string>
+    <string name="splash_binge">정주행</string>
+    <string name="splash_enjoy">즐기기</string>
+    <string name="drama_episodes">%1$d화</string>
+
+    <!-- 占位页 -->
+    <string name="coming_soon">곧 출시</string>
+
+    <!-- 个人页 -->
+    <string name="balance_label">잔액:</string>
+    <string name="profile_history">기록</string>
+    <string name="profile_favorites">즐겨찾기</string>
+    <string name="profile_likes">좋아요</string>
+    <string name="shortcut_history">기록</string>
+    <string name="shortcut_likes">좋아요</string>
+    <string name="shortcut_favorites">즐겨찾기</string>
+    <string name="menu_language">언어</string>
+    <string name="menu_feedback">피드백</string>
+    <string name="menu_privacy">개인정보 보호정책</string>
+    <string name="feedback_unavailable">메일 앱을 찾을 수 없습니다</string>
+    <string name="privacy_unavailable">링크를 열 수 없습니다</string>
+
+    <!-- 无障碍 -->
+    <string name="cd_back">뒤로</string>
+    <string name="cd_close">닫기</string>
+
+    <string name="list_empty">아직 콘텐츠가 없습니다</string>
+    <string name="drama_load_failed">로드에 실패했습니다. 다시 시도해 주세요.</string>
+    <string name="retry">다시 시도</string>
+    <string name="list_no_more">더 이상 없습니다</string>
+
+    <!-- 播放详情页 / 弹框 -->
+    <string name="ep_current">EP.%1$02d</string>
+    <string name="ep_total">/EP.%1$02d</string>
+    <string name="episodes_title">에피소드</string>
+    <string name="more_title">더보기</string>
+    <string name="more_playback_speed">재생 속도</string>
+    <string name="more_current_quality">화질</string>
+    <string name="more_try_load_subtitles">자막 불러오기</string>
+    <string name="more_pip">PIP 모드</string>
+    <string name="pip_unsupported">이 기기는 PIP 모드를 지원하지 않습니다</string>
+    <string name="pip_start_failed">PIP 모드를 시작하지 못했습니다. 시스템 권한을 확인하세요</string>
+    <string name="quality_title">화질</string>
+    <string name="speed_title">재생 속도</string>
+    <string name="cd_play">재생</string>
+    <string name="cd_pause">일시정지</string>
+    <string name="cd_more">더보기</string>
+    <string name="cd_favorite">즐겨찾기</string>
+    <string name="cd_like">좋아요</string>
+
+    <!-- 短剧详情页 / For u -->
+    <string name="detail_views">%1$s 회 재생</string>
+    <string name="detail_episodes_total">총 %1$d화</string>
+    <string name="more_like_this">비슷한 작품</string>
+    <string name="watch_full">전체 보기</string>
+
+    <!-- Ads -->
+    <string name="fullscreen_loading">로딩 중</string>
+    <string name="tr_bill_ad_loading">광고 로딩 중...</string>
+
+    <!-- Tasks 页 -->
+    <string name="tasks_daily_check_in">출석 체크</string>
+    <string name="tasks_check_in_banner_line1">매일</string>
+    <string name="tasks_check_in_banner_line2">출석 체크</string>
+    <string name="tasks_day_streak">%1$d일 연속 출석</string>
+    <string name="tasks_streak_rewards">매일 출석하고 현금 받기 · %1$s ~ %2$s</string>
+    <string name="tasks_check_in_cash">현금</string>
+    <string name="tasks_check_in_unlock">선물</string>
+    <string name="tasks_check_in_day">%1$d일차</string>
+    <string name="tasks_check_in_draw">추첨 · 최대 %1$s</string>
+    <string name="tasks_check_in_now">지금 출석하기</string>
+    <string name="tasks_check_in_button">지금 출석하기</string>
+    <string name="tasks_daily_tasks">일일 미션</string>
+    <string name="tasks_reward">보상 %1$s</string>
+    <string name="tasks_claim">받기</string>
+    <string name="tasks_enable_notifications">사용</string>
+    <string name="tasks_check_in_success_title">출석 완료</string>
+    <string name="tasks_check_in_success_msg">%1$s 획득</string>
+    <string name="tasks_check_in_got_it">확인</string>
+    <string name="tasks_draw_toast">곧 출시</string>
+    <string name="tasks_live_event_title">라이브 이벤트</string>
+    <string name="tasks_live_event_prefix">7일차에 도달하면 추첨이\u0020</string>
+    <string name="tasks_live_event_highlight">100% 당첨</string>
+    <string name="tasks_live_event_suffix">\u0020- 최고 보상을 받으세요!</string>
+    <string name="day7_promo_title">거의 다 왔어요!</string>
+    <string name="day7_promo_subtitle_prefix">이번엔 최고 보상이 아니지만\u0020</string>
+    <string name="day7_promo_subtitle_highlight">라이브 이벤트</string>
+    <string name="day7_promo_subtitle_suffix">가 시작됐어요</string>
+    <string name="day7_promo_message_line1_prefix">매일\u0020</string>
+    <string name="day7_promo_message_line1_highlight">출석하세요</string>
+    <string name="day7_promo_message_line2_prefix">7일차는\u0020</string>
+    <string name="day7_promo_message_line2_highlight">100% 보장</string>
+    <string name="day7_promo_message_line2_suffix">\u0020최고 보상</string>
+    <!-- 抽奖弹框（第二天签到触发） -->
+    <string name="lottery_title">로그인하고 전용 출금 등급 잠금 해제</string>
+    <string name="lottery_subtitle">최대 %1$s 출금 등급 추첨, 최소 출금 한도 없음.</string>
+    <string name="lottery_cell_no_price">꽝</string>
+    <string name="lottery_cell_tier">%1$s 등급</string>
+    <string name="lottery_start">시작</string>
+    <string name="lottery_drawing">추첨 중…</string>
+    <string name="lottery_win_title">축하합니다! 새 출금 등급 잠금 해제!</string>
+    <string name="lottery_lose_title">아쉽지만 이번엔 꽝이에요</string>
+    <string name="lottery_lose_subtitle">다음 기회에 도전하세요!</string>
+    <string name="tasks_box_reward_toast">상자 획득 · +%1$s</string>
+    <string name="tasks_watch_reward_toast">시청 보상 · +%1$s</string>
+    <string name="reward_new_user_title">신규 유저 보상 획득</string>
+    <string name="reward_claim_title">축하합니다</string>
+    <string name="reward_balance">잔액 %1$s</string>
+    <!-- 新人奖励弹框（Welcome Bonus） -->
+    <string name="new_user_reward_title">신규 보너스</string>
+    <string name="new_user_reward_cash_out_at">%1$s 모으면 전액 출금 가능</string>
+    <string name="new_user_reward_vip_line">VIP 특권 · 횟수 무제한</string>
+    <string name="new_user_reward_episode_hint">%1$d편 시청마다 %2$s 출금 가능</string>
+    <string name="new_user_reward_claim">지금 받기</string>
+    <!-- 首次使用引导（首页列表） -->
+    <string name="first_guide_home_hint">"%2$s을(를) 현금화하려면 %1$d개의 에피소드가 더 필요합니다."</string>
+    <string name="offline_dialog_title">인터넷 연결이 없습니다</string>
+    <string name="offline_dialog_message">인터넷에 연결한 후 시청과 보상 받기를 계속하세요.</string>
+    <string name="offline_dialog_confirm">확인</string>
+    <string name="offline_dialog_retry">아직 오프라인입니다. 연결을 확인해 주세요.</string>
+    <string name="time_dialog_title">기기 시간이 올바르지 않습니다</string>
+    <string name="time_dialog_message">자동 날짜 및 시간을 켠 후 시청과 보상 받기를 계속하세요.</string>
+    <string name="time_dialog_confirm">다시 확인</string>
+    <string name="time_dialog_retry">시간이 아직 올바르지 않습니다. 날짜 및 시간 설정을 확인해 주세요.</string>
+
+    <!-- 提现页 -->
+    <string name="withdraw_record">내역</string>
+    <string name="withdraw_no_limit">제한 없음</string>
+    <string name="withdraw_tier_completed">완료</string>
+    <string name="withdraw_spots_left">%1$d자리 남음</string>
+    <string name="withdraw_threshold_watch">%1$d화 시청 시 이 등급 해제</string>
+    <string name="withdraw_threshold_none">계속 시청하여 이 등급 해제</string>
+    <string name="withdraw_threshold_watch_progress">%1$d/%2$d화 시청 시 이 등급 해제</string>
+    <string name="withdraw_away">이 등급까지 %1$s 남음</string>
+    <string name="withdraw_to_go">%1$s 남음</string>
+    <string name="withdraw_watch_more_ep_short">%1$d화 더 시청</string>
+    <string name="withdraw_watch_waived_short">이번엔 시청 없음</string>
+    <string name="withdraw_special_notice_title">%1$d화 시청 = 출금 기회 1회</string>
+    <string name="withdraw_special_notice_body">%1$d화를 더 시청하면 다음 출금이 해제됩니다</string>
+    <string name="withdraw_special_notice_reward_hint">에피소드에서 보상을 한 번 이상 받아야 해당 에피소드가 출금 진행 상황에 반영됩니다.</string>
+    <string name="withdraw_watch_waived_notice_title">추첨 보상이 적용됨</string>
+    <string name="withdraw_watch_waived_notice_body">이번 출금은 에피소드 시청이 필요 없습니다</string>
+    <string name="withdraw_balance_insufficient">이 등급을 출금하려면 %1$s 더 필요합니다</string>
+    <string name="withdraw_unlock_day">%1$d일째 잠금 해제</string>
+    <string name="withdraw_threshold_checkin">%1$d일째까지 출석하면 이 등급 해제</string>
+    <string name="withdraw_watch_earn">시청하고 적립</string>
+    <string name="exit_retention_watch_more_amount">%1$d편만 더 보면 %2$s 출금에 도달해요</string>
+    <string name="exit_retention_only_left_amount">%2$s 출금까지 %1$d편 남았어요</string>
+    <string name="exit_retention_only_left_threshold">출금 조건까지 %1$d편 남았어요. 현금은 즉시 반영됩니다!</string>
+    <string name="exit_retention_requirement_met">출금 조건을 충족했어요</string>
+    <string name="exit_retention_check_in_missing">오늘 체크인 보상을 아직 받지 않았어요. 매일 체크인하고 %1$s 출금을 꼭 달성해 보세요</string>
+    <string name="exit_retention_treasure_missing">오늘 아직 받지 않은 보물상자 보상이 있어요</string>
+    <string name="exit_retention_more_tasks">더 많은 작업을 완료하고 %1$s 출금을 위한 현금을 모아 보세요</string>
+    <string name="exit_retention_confirm_exit">나가기 확인</string>
+    <string name="exit_retention_exit">나가기</string>
+    <string name="exit_retention_watch_drama">드라마 보기</string>
+    <string name="exit_retention_go_to_task">작업으로 이동</string>
+    <string name="withdraw_payment_method">결제 수단</string>
+    <string name="withdraw_now">지금 출금</string>
+    <string name="withdraw_pay_coming_soon">곧 출시됩니다</string>
+    <string name="withdraw_proofs_title">출금 증빙</string>
+    <string name="withdraw_proof_amount">금액</string>
+    <string name="withdraw_proof_collection">수령 방법</string>
+    <string name="withdraw_proof_account">수령 계좌</string>
+    <string name="pix_link_title">PIX 수령 계좌 연결</string>
+    <string name="pix_cpf_label">CPF 번호</string>
+    <string name="pix_key_type_label">PIX 키 유형</string>
+    <string name="pix_key_type_email">이메일</string>
+    <string name="pix_key_type_phone">전화번호</string>
+    <string name="pix_key_type_random">랜덤 키</string>
+    <string name="pix_key_label">PIX 키 계좌</string>
+    <string name="pix_key_hint">CPF / 이메일 / 전화번호 / 랜덤 키</string>
+    <string name="pix_name_label">이름</string>
+    <string name="pix_name_hint">수취인 이름</string>
+    <string name="pix_link_note">연결 정보는 서버에 업로드되고 로컬에 저장됩니다.</string>
+    <string name="pix_link_cancel">취소</string>
+    <string name="pix_link_confirm">연결</string>
+    <string name="withdraw_confirm_title">출금</string>
+    <string name="withdraw_confirm_amount">금액</string>
+    <string name="withdraw_confirm_collection">수령 방법</string>
+    <string name="withdraw_confirm_account">수령 계좌</string>
+    <string name="withdraw_confirm_cancel">취소</string>
+    <string name="withdraw_confirm_confirm">확인</string>
+    <string name="withdraw_upgrade_title">더 큰 금액 출금</string>
+    <string name="withdraw_upgrade_message">중요: %1$s 을(를) 출금하고 해당 혜택을 받을 수 있습니다!</string>
+    <string name="withdraw_upgrade_confirm">%1$s 출금</string>
+    <string name="withdraw_submitted_title">출금 신청이 접수되었습니다.</string>
+    <string name="withdraw_submitted_amount_status">%1$s · 검토 중</string>
+    <string name="withdraw_submitted_got_it">확인</string>
+    <string name="withdraw_records_title">출금 내역</string>
+    <string name="withdraw_record_detail_title">출금 상세</string>
+    <string name="withdraw_record_detail_status">상태</string>
+    <string name="withdraw_record_detail_time">신청 시간</string>
+    <string name="withdraw_record_detail_record_no">기록 번호</string>
+    <string name="withdraw_record_detail_close">닫기</string>
+    <string name="withdraw_status_pending">검토 중</string>
+    <string name="withdraw_status_credited">입금 완료</string>
+    <string name="withdraw_status_failed">실패</string>
+    <string name="withdraw_post_watch_checkin_title">현재 출금을 신청할 수 없습니다</string>
+    <string name="withdraw_post_watch_checkin_message">현재 광고 가치가 아직 기준에 도달하지 않았습니다. 내일 출석 체크를 완료한 후 돌아와 다시 출금을 시도해 주세요.</string>
+    <string name="withdraw_post_watch_checkin_message_today">현재 광고 가치가 아직 기준에 도달하지 않았습니다. 오늘 출석 체크를 완료한 후 돌아와 다시 출금을 시도해 주세요.</string>
+    <string name="withdraw_post_watch_checkin_confirm">확인했습니다</string>
+    <string name="shortcut_uninstall">삭제</string>
+    <string name="uninstall_before_title">삭제하기 전에</string>
+    <string name="uninstall_privilege_badge">기간 한정 출금 혜택</string>
+    <string name="uninstall_progress_badge">출금 진행 상황이 만료됩니다</string>
+    <string name="uninstall_privilege_headline">현재 잔액이 %1$s 출금 조건을 충족합니다</string>
+    <string name="uninstall_progress_headline">%1$d편 더 시청하면 출금할 수 있어요</string>
+    <string name="uninstall_privilege_description">기간 한정 보너스 %1$s가 추가되었습니다. 이제 잔액이 %2$s 출금 기준을 충족합니다.</string>
+    <string name="uninstall_progress_description">계속 시청하면 현재 잔액과 출금 진행 상황을 유지할 수 있습니다.</string>
+    <string name="uninstall_qualified">조건 충족</string>
+    <string name="uninstall_limited_bonus">기간 한정 보너스</string>
+    <string name="uninstall_away_from_withdrawal">%1$s 출금까지 %2$d편 남음</string>
+    <string name="uninstall_current_balance">현재 잔액</string>
+    <string name="uninstall_eligibility">출금 자격</string>
+    <string name="uninstall_withdrawal_goal">출금 목표</string>
+    <string name="uninstall_watch_more_to_go">남은 시청</string>
+    <string name="uninstall_episode_short">%1$d편</string>
+    <string name="uninstall_episode_unit">편</string>
+    <string name="uninstall_withdraw_now">지금 출금</string>
+    <string name="uninstall_anyway">그래도 삭제</string>
+    <string name="uninstall_help_title">개선에 도움을 주세요</string>
+    <string name="uninstall_reason_question">DramaPluse를 삭제하는 이유는 무엇인가요?</string>
+    <string name="uninstall_reason_subtitle">주된 이유를 선택하세요.</string>
+    <string name="uninstall_reason_withdrawal">출금 절차가 너무 복잡함</string>
+    <string name="uninstall_reason_ads">광고가 너무 많음</string>
+    <string name="uninstall_reason_shows">프로그램에 관심이 없음</string>
+    <string name="uninstall_reason_playback">재생 또는 성능 문제</string>
+    <string name="uninstall_reason_other">기타</string>
+    <string name="uninstall_continue">삭제 계속하기</string>
+    <string name="uninstall_keep_app">앱 유지</string>
+    <string name="paypal_link_title">PayPal 수령 계좌 연결</string>
+    <string name="paypal_account_label">PayPal 계정</string>
+    <string name="paypal_account_hint">이메일 또는 휴대폰 번호</string>
+    <string name="paypal_link_note">PayPal 계정은 출금 검토를 위해 로컬에 저장됩니다.</string>
+
+<string name="wallet_number_label">전화번호</string>
+  <string name="wallet_field_hint">입력해 주세요</string>
+  <string name="wallet_name_label">"이름"</string>
+  <string name="menu_dev_tools">"개발 도구"</string>
+  <string name="balance_tip_need_amount">"%2$s 출금하려면 %1$s 필요"</string>
+  <string name="balance_tip_can_withdraw">"지금 철회할 수 있습니다!"</string>
+  <string name="balance_tip_watch_more">"%1$d개의 에피소드를 더 시청하여 현금화하세요"</string>
+  <string name="balance_tip_available">"출금이 가능합니다"</string>
+  <string name="player_withdraw_hint_need">"%2$s을(를) 현금화하려면 %1$d개의 에피소드가 더 필요합니다."</string>
+  <string name="player_withdraw_hint_all_unlocked">"모든 출금 보상이 잠금 해제되었습니다."</string>
+  <string name="player_watch_progress_toast">진행 +%1$d · 출금까지 %2$d화 남음</string>
+  <string name="player_watch_complete_toast">시청 목표 달성 – 지금 출금할 수 있어요!</string>
+  <string name="player_auto_claim_popup_watched">"%1$d개의 에피소드를 시청했습니다!"</string>
+  <string name="player_auto_claim_popup_more">"%2$s을(를) 인출하려면 %1$d개의 에피소드를 더 시청하세요."</string>
+  <string name="player_auto_claim_popup_ready">"%1$s 인출이 준비되었습니다."</string>
+  <string name="player_auto_claim_popup_keep_watching">"동전을 계속 관찰하세요"</string>
+  <string name="player_auto_claim_popup_quit">"종료"</string>
+  <string name="player_auto_claim_settlement_title">"이번 라운드에 대한 보상이 확정되었습니다."</string>
+  <string name="player_auto_claim_settlement_subtitle">"아직 적립되지 않았습니다. 지급 방법을 선택하세요."</string>
+  <string name="player_auto_claim_settlement_pending">"보류 중"</string>
+  <string name="player_auto_claim_settlement_claim">"지금 신청하세요(%1$ds)"</string>
+  <string name="player_auto_claim_settlement_ad_hint">"지금 청구하고 전체 화면 광고를 완성해 보세요."</string>
+
+<string name="local_account_email">이메일</string>
+    <string name="local_account_phone">휴대폰 번호</string>
+    <string name="local_account_upi">UPI ID</string>
+    <string name="local_account_id">계정 ID</string>
+    <string name="local_account_bank_account">계좌번호</string>
+    <string name="local_account_bank_name">은행명</string>
+    <string name="local_account_note">출금 심사를 위해 계좌 정보를 저장합니다.</string>
+    <string name="local_account_save">저장</string>
+    <string name="local_account_cancel">취소</string>
+    <string name="balance_tip_goal">출금 목표: %1$s</string>
+    <string name="pix_cpf_invalid">"11자리 CPF를 입력하세요."</string>
+    <string name="pix_name_invalid">"이름은 문자로 시작하고 문자, 공백, 하이픈, 아포스트로피만 사용하세요."</string>
+    <string name="pix_name_note">"CPF 소유자의 실명을 입력하고 특히 첫 단어를 확인하세요. 결제 서비스에서 이름을 확인합니다."</string>
+    <string name="pix_name_mismatch">"수취인 이름이 PIX 계좌와 일치하지 않습니다. 이름의 첫 단어와 CPF를 확인하고 수정한 후 다시 출금 신청하세요."</string>
+    <string name="pix_complete_details">"출금을 계속하려면 수취인 이름과 CPF를 입력하세요."</string>
+    <string name="pix_correct_account">"수취 정보 수정"</string>
+    <string name="saved_remove">저장 목록에서 삭제</string>
+    <string name="saved_removed">저장 목록에서 삭제됨</string>
+    <string name="saved_undo">실행 취소</string>
+    <string name="wallet_name_mismatch">"수취인 이름이 지갑 계정과 일치하지 않습니다. 이름과 지갑 번호를 확인하고 수정한 후 다시 출금을 신청하세요."</string>
+    <string name="withdraw_watch_requirement_met">시청 조건 충족</string>
+    <string name="withdraw_tap_to_withdraw">탭하여 출금</string>
+    <string name="withdraw_withdrawable">출금 가능</string>
+</resources>

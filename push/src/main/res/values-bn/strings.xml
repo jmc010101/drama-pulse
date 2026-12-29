@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+<string name="push_channel_default_name">"পুরস্কার অনুস্মারক"</string>
+  <string name="push_channel_default_description">"DramaPluse পুরস্কার এবং কার্যকলাপ অনুস্মারক"</string>
+  <string name="push_channel_heads_up_name">"পুরস্কার সতর্কতা"</string>
+  <string name="push_channel_heads_up_description">"DramaPluse পুরস্কারের সতর্কতা যা স্ক্রিনে পপ করতে পারে"</string>
+</resources>

@@ -1,0 +1,1616 @@
+{
+  "types": {
+    "check_in": {
+      "template": "reward_v1",
+      "icon": "check_in",
+      "variants": {
+        "default": {
+          "en": {
+            "title": "Come sign in today!",
+            "body": "Unlock more cash-out tiers & get double daily withdrawal chances.",
+            "compactText": "Come sign in today!",
+            "cta": "View now",
+            "compactCta": "View"
+          },
+          "pt-BR": {
+            "title": "Seu check-in diário está disponível",
+            "body": "Faça login para liberar mais saques e limite dobrado.",
+            "compactText": "Seu check-in diário está disponível",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "zh-CN": {
+            "title": "今天来签到吧！",
+            "body": "解锁更多提现档位，并获得每日双倍提现机会。",
+            "compactText": "今天来签到吧！",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "zh-TW": {
+            "title": "今天來簽到吧！",
+            "body": "解鎖更多提現檔位，並獲得每日雙倍提現機會。",
+            "compactText": "今天來簽到吧！",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "ja": {
+            "title": "今日のチェックインをお忘れなく！",
+            "body": "出金枠をさらに解放して、毎日の出金チャンスを2倍にしましょう。",
+            "compactText": "今日のチェックインをお忘れなく！",
+            "cta": "今すぐ見る",
+            "compactCta": "見る"
+          },
+          "ko": {
+            "title": "오늘 출석 체크하세요!",
+            "body": "더 많은 출금 단계를 열고 매일 출금 기회를 2배로 받으세요.",
+            "compactText": "오늘 출석 체크하세요!",
+            "cta": "지금 보기",
+            "compactCta": "보기"
+          },
+          "id": {
+            "title": "Jangan lupa check-in hari ini!",
+            "body": "Buka lebih banyak pilihan penarikan dan dapatkan dua kali kesempatan penarikan harian.",
+            "compactText": "Jangan lupa check-in hari ini!",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "es": {
+            "title": "¡Ven a iniciar sesión hoy!",
+            "body": "Desbloquee más niveles de retiro de efectivo y obtenga el doble de posibilidades de retiro diario.",
+            "compactText": "¡Ven a iniciar sesión hoy!",
+            "cta": "Ver ahora",
+            "compactCta": "Ver"
+          },
+          "fil": {
+            "title": "Halina't mag-sign in ngayon!",
+            "body": "I-unlock ang higit pang mga antas ng cash-out at makakuha ng dobleng pang-araw-araw na pagkakataon sa pag-withdraw.",
+            "compactText": "Halina't mag-sign in ngayon!",
+            "cta": "Tingnan ngayon",
+            "compactCta": "Tingnan"
+          },
+          "hi": {
+            "title": "आज ही साइन इन करें!",
+            "body": "अधिक कैश-आउट स्तरों को अनलॉक करें और दैनिक निकासी के दोगुने अवसर प्राप्त करें।",
+            "compactText": "आज ही साइन इन करें!",
+            "cta": "अभी देखें",
+            "compactCta": "देखें"
+          },
+          "th": {
+            "title": "มาลงชื่อเข้าใช้วันนี้!",
+            "body": "ปลดล็อกระดับการถอนเงินเพิ่มเติมและรับโอกาสในการถอนเงินสองเท่าต่อวัน",
+            "compactText": "มาลงชื่อเข้าใช้วันนี้!",
+            "cta": "ดูเลย",
+            "compactCta": "ดู"
+          },
+          "vi": {
+            "title": "Hãy đăng nhập ngay hôm nay!",
+            "body": "Mở khóa nhiều cấp độ rút tiền hơn và nhận được gấp đôi cơ hội rút tiền hàng ngày.",
+            "compactText": "Hãy đăng nhập ngay hôm nay!",
+            "cta": "Xem ngay",
+            "compactCta": "Xem"
+          },
+          "ms": {
+            "title": "Ayuh log masuk hari ini!",
+            "body": "Buka kunci lebih banyak peringkat pengeluaran tunai & dapatkan peluang pengeluaran harian berganda.",
+            "compactText": "Ayuh log masuk hari ini!",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "ur": {
+            "title": "آج ہی سائن ان کریں!",
+            "body": "مزید کیش آؤٹ ٹائرز کو غیر مقفل کریں اور یومیہ رقم نکالنے کے دوگنے مواقع حاصل کریں۔",
+            "compactText": "آج ہی سائن ان کریں!",
+            "cta": "ابھی دیکھیں",
+            "compactCta": "دیکھیں"
+          },
+          "bn": {
+            "title": "আজ সাইন ইন আসুন!",
+            "body": "আরও নগদ-আউট স্তরগুলি আনলক করুন এবং দ্বিগুণ দৈনিক উত্তোলনের সুযোগ পান।",
+            "compactText": "আজ সাইন ইন আসুন!",
+            "cta": "এখন দেখুন",
+            "compactCta": "দেখুন"
+          },
+          "si": {
+            "title": "අදම පුරනය වන්න!",
+            "body": "වැඩිපුර මුදල්-ඉවත් කිරීමේ ස්ථර අගුළු හරින්න සහ දෛනික මුදල් ආපසු ගැනීමේ අවස්ථා දෙගුණයක් ලබා ගන්න.",
+            "compactText": "අදම පුරනය වන්න!",
+            "cta": "දැන් බලන්න",
+            "compactCta": "බලන්න"
+          },
+          "km": {
+            "title": "មកចុះឈ្មោះថ្ងៃនេះ!",
+            "body": "ដោះសោកម្រិតដកប្រាក់កាន់តែច្រើន និងទទួលបានឱកាសដកប្រាក់ប្រចាំថ្ងៃពីរដង។",
+            "compactText": "មកចុះឈ្មោះថ្ងៃនេះ!",
+            "cta": "មើលឥឡូវនេះ",
+            "compactCta": "មើល"
+          },
+          "sw": {
+            "title": "Ingia leo!",
+            "body": "Fungua viwango zaidi vya kutoa pesa na upate nafasi mara mbili ya kila siku ya kutoa pesa.",
+            "compactText": "Ingia leo!",
+            "cta": "Tazama sasa",
+            "compactCta": "Tazama"
+          },
+          "ar": {
+            "title": "تعال سجل الدخول اليوم!",
+            "body": "افتح المزيد من مستويات السحب النقدي واحصل على فرص سحب مضاعفة يوميًا.",
+            "compactText": "تعال سجل الدخول اليوم!",
+            "cta": "شاهد الآن",
+            "compactCta": "عرض"
+          },
+          "he": {
+            "title": "בואו להיכנס עוד היום!",
+            "body": "פתח עוד רמות מזומנים וקבל סיכויי משיכה יומית כפולים.",
+            "compactText": "בואו להיכנס עוד היום!",
+            "cta": "הצג עכשיו",
+            "compactCta": "הצג"
+          },
+          "de": {
+            "title": "Melden Sie sich noch heute an!",
+            "body": "Schalten Sie weitere Auszahlungsstufen frei und erhalten Sie doppelte tägliche Auszahlungschancen.",
+            "compactText": "Melden Sie sich noch heute an!",
+            "cta": "Jetzt ansehen",
+            "compactCta": "Ansicht"
+          },
+          "fr": {
+            "title": "Venez vous connecter aujourd'hui !",
+            "body": "Débloquez davantage de niveaux de retrait et obtenez des chances de retrait quotidiennes doublées.",
+            "compactText": "Venez vous connecter aujourd'hui !",
+            "cta": "Voir maintenant",
+            "compactCta": "Voir"
+          },
+          "it": {
+            "title": "Vieni ad accedere oggi!",
+            "body": "Sblocca più livelli di prelievo e ottieni doppie possibilità di prelievo giornaliere.",
+            "compactText": "Vieni ad accedere oggi!",
+            "cta": "Visualizza ora",
+            "compactCta": "Visualizza"
+          },
+          "pt-PT": {
+            "title": "Venha fazer login hoje!",
+            "body": "Desbloqueie mais níveis de saque e tenha chances duplas de saque diário.",
+            "compactText": "Venha fazer login hoje!",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "nl": {
+            "title": "Kom vandaag nog inloggen!",
+            "body": "Ontgrendel meer uitbetalingsniveaus en krijg dubbele dagelijkse opnamekansen.",
+            "compactText": "Kom vandaag nog inloggen!",
+            "cta": "Bekijk nu",
+            "compactCta": "Bekijk"
+          },
+          "pl": {
+            "title": "Przyjdź i zaloguj się już dziś!",
+            "body": "Odblokuj więcej poziomów wypłat i zyskaj podwójną szansę na wypłatę dziennie.",
+            "compactText": "Przyjdź i zaloguj się już dziś!",
+            "cta": "Zobacz teraz",
+            "compactCta": "Zobacz"
+          },
+          "ru": {
+            "title": "Зарегистрируйтесь сегодня!",
+            "body": "Разблокируйте больше уровней вывода средств и получайте двойные ежедневные шансы на вывод средств.",
+            "compactText": "Зарегистрируйтесь сегодня!",
+            "cta": "Посмотреть сейчас",
+            "compactCta": "Посмотреть"
+          },
+          "uk": {
+            "title": "Приходьте зареєструватися сьогодні!",
+            "body": "Розблокуйте більше рівнів виведення готівки та отримуйте подвійні шанси на зняття грошей на день.",
+            "compactText": "Приходьте зареєструватися сьогодні!",
+            "cta": "Переглянути зараз",
+            "compactCta": "Переглянути"
+          },
+          "ro": {
+            "title": "Conectează-te astăzi!",
+            "body": "Deblocați mai multe niveluri de retragere și obțineți șanse duble de retragere zilnică.",
+            "compactText": "Conectează-te astăzi!",
+            "cta": "Vezi acum",
+            "compactCta": "Vedeți"
+          },
+          "cs": {
+            "title": "Přijďte se přihlásit ještě dnes!",
+            "body": "Odemkněte více úrovní výplat a získejte dvojnásobnou denní šanci na výběr.",
+            "compactText": "Přijďte se přihlásit ještě dnes!",
+            "cta": "Zobrazit nyní",
+            "compactCta": "Zobrazit"
+          },
+          "sv": {
+            "title": "Kom och logga in idag!",
+            "body": "Lås upp fler utbetalningsnivåer och få dubbla dagliga uttagchanser.",
+            "compactText": "Kom och logga in idag!",
+            "cta": "Visa nu",
+            "compactCta": "Visa"
+          },
+          "tr": {
+            "title": "Bugün gelin oturum açın!",
+            "body": "Daha fazla para çekme kademesinin kilidini açın ve günlük iki kat para çekme şansı yakalayın.",
+            "compactText": "Bugün gelin oturum açın!",
+            "cta": "Şimdi görüntüle",
+            "compactCta": "Görüntüle"
+          }
+        },
+        "br_high_balance": {
+          "en": {
+            "title": "Check in today and explore your withdrawal options",
+            "body": "Open the app to check in and view your rewards.",
+            "compactText": "Check in today and explore your withdrawal options",
+            "cta": "View now",
+            "compactCta": "View"
+          },
+          "pt-BR": {
+            "title": "Você já pode sacar R$100!",
+            "body": "Faça check-in hoje para resgatar seus ganhos agora.",
+            "compactText": "Você já pode sacar R$100!",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "id": {
+            "title": "Check-in hari ini, lihat pilihan penarikan Anda",
+            "body": "Buka aplikasi untuk check-in dan melihat hadiah Anda.",
+            "compactText": "Check-in hari ini, lihat pilihan penarikan Anda",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "zh-CN": {
+            "title": "今天来签到，查看提现选项",
+            "body": "打开应用签到，查看你的奖励。",
+            "compactText": "今天来签到，查看提现选项",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "zh-TW": {
+            "title": "今天來簽到，查看提現選項",
+            "body": "開啟應用程式簽到，查看你的獎勵。",
+            "compactText": "今天來簽到，查看提現選項",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "ja": {
+            "title": "今日もチェックインして出金方法を確認",
+            "body": "アプリでチェックインして、報酬を確認しましょう。",
+            "compactText": "今日もチェックインして出金方法を確認",
+            "cta": "今すぐ見る",
+            "compactCta": "見る"
+          },
+          "ko": {
+            "title": "오늘 출석하고 출금 옵션을 확인하세요",
+            "body": "앱을 열어 출석하고 보상을 확인하세요.",
+            "compactText": "오늘 출석하고 출금 옵션을 확인하세요",
+            "cta": "지금 보기",
+            "compactCta": "보기"
+          },
+          "es": {
+            "title": "Regístrate hoy y consulta tus opciones de retiro",
+            "body": "Abre la app para registrar tu visita diaria y ver tus recompensas.",
+            "compactText": "Regístrate hoy y consulta tus opciones de retiro",
+            "cta": "Ver ahora",
+            "compactCta": "Ver"
+          },
+          "fil": {
+            "title": "Mag-check in ngayon at tingnan ang mga opsyon sa pag-withdraw",
+            "body": "Buksan ang app para mag-check in at tingnan ang iyong mga reward.",
+            "compactText": "Mag-check in ngayon at tingnan ang mga opsyon sa pag-withdraw",
+            "cta": "Tingnan ngayon",
+            "compactCta": "Tingnan"
+          },
+          "hi": {
+            "title": "आज चेक-इन करें और पैसे निकालने के विकल्प देखें",
+            "body": "चेक-इन करने और अपने इनाम देखने के लिए ऐप खोलें।",
+            "compactText": "आज चेक-इन करें और पैसे निकालने के विकल्प देखें",
+            "cta": "अभी देखें",
+            "compactCta": "देखें"
+          },
+          "vi": {
+            "title": "Điểm danh hôm nay và xem các lựa chọn rút tiền",
+            "body": "Mở ứng dụng để điểm danh và xem phần thưởng của bạn.",
+            "compactText": "Điểm danh hôm nay và xem các lựa chọn rút tiền",
+            "cta": "Xem ngay",
+            "compactCta": "Xem"
+          },
+          "ms": {
+            "title": "Daftar masuk hari ini dan lihat pilihan pengeluaran anda",
+            "body": "Buka aplikasi untuk daftar masuk harian dan melihat ganjaran anda.",
+            "compactText": "Daftar masuk hari ini dan lihat pilihan pengeluaran anda",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "ur": {
+            "title": "آج چیک اِن کریں اور رقم نکالنے کے طریقے دیکھیں",
+            "body": "چیک اِن کرنے اور اپنے انعامات دیکھنے کے لیے ایپ کھولیں۔",
+            "compactText": "آج چیک اِن کریں اور رقم نکالنے کے طریقے دیکھیں",
+            "cta": "ابھی دیکھیں",
+            "compactCta": "دیکھیں"
+          },
+          "bn": {
+            "title": "আজ চেক-ইন করুন এবং টাকা তোলার বিকল্পগুলি দেখুন",
+            "body": "চেক-ইন করতে এবং আপনার পুরস্কার দেখতে অ্যাপ খুলুন।",
+            "compactText": "আজ চেক-ইন করুন এবং টাকা তোলার বিকল্পগুলি দেখুন",
+            "cta": "এখন দেখুন",
+            "compactCta": "দেখুন"
+          },
+          "si": {
+            "title": "අද පැමිණීම සටහන් කර මුදල් ආපසු ගැනීමේ විකල්ප බලන්න",
+            "body": "පැමිණීම සටහන් කිරීමට සහ ඔබේ ත්‍යාග බැලීමට යෙදුම විවෘත කරන්න.",
+            "compactText": "අද පැමිණීම සටහන් කර මුදල් ආපසු ගැනීමේ විකල්ප බලන්න",
+            "cta": "දැන් බලන්න",
+            "compactCta": "බලන්න"
+          },
+          "km": {
+            "title": "ចូលប្រចាំថ្ងៃនៅថ្ងៃនេះ ហើយមើលជម្រើសដកប្រាក់របស់អ្នក",
+            "body": "បើកកម្មវិធីដើម្បីចូលប្រចាំថ្ងៃ និងមើលរង្វាន់របស់អ្នក។",
+            "compactText": "ចូលប្រចាំថ្ងៃនៅថ្ងៃនេះ ហើយមើលជម្រើសដកប្រាក់របស់អ្នក",
+            "cta": "មើលឥឡូវនេះ",
+            "compactCta": "មើល"
+          },
+          "sw": {
+            "title": "Ingia leo na uangalie chaguo zako za kutoa pesa",
+            "body": "Fungua programu ili kuthibitisha mahudhurio ya leo na kuona zawadi zako.",
+            "compactText": "Ingia leo na uangalie chaguo zako za kutoa pesa",
+            "cta": "Tazama sasa",
+            "compactCta": "Tazama"
+          },
+          "ar": {
+            "title": "سجّل حضورك اليوم واطّلع على خيارات السحب",
+            "body": "افتح التطبيق لتسجيل حضورك والاطّلاع على مكافآتك.",
+            "compactText": "سجّل حضورك اليوم واطّلع على خيارات السحب",
+            "cta": "شاهد الآن",
+            "compactCta": "عرض"
+          },
+          "he": {
+            "title": "בצעו צ׳ק-אין היום ובדקו את אפשרויות המשיכה",
+            "body": "פתחו את האפליקציה כדי לבצע צ׳ק-אין ולצפות בתגמולים שלכם.",
+            "compactText": "בצעו צ׳ק-אין היום ובדקו את אפשרויות המשיכה",
+            "cta": "הצג עכשיו",
+            "compactCta": "הצג"
+          },
+          "de": {
+            "title": "Checke heute ein und sieh dir deine Auszahlungsoptionen an",
+            "body": "Öffne die App, um einzuchecken und deine Belohnungen anzusehen.",
+            "compactText": "Checke heute ein und sieh dir deine Auszahlungsoptionen an",
+            "cta": "Jetzt ansehen",
+            "compactCta": "Ansicht"
+          },
+          "fr": {
+            "title": "Faites votre pointage quotidien et consultez vos options de retrait",
+            "body": "Ouvrez l’application pour effectuer votre pointage et voir vos récompenses.",
+            "compactText": "Faites votre pointage quotidien et consultez vos options de retrait",
+            "cta": "Voir maintenant",
+            "compactCta": "Voir"
+          },
+          "it": {
+            "title": "Fai il check-in oggi e scopri le opzioni di prelievo",
+            "body": "Apri l’app per fare il check-in e vedere i tuoi premi.",
+            "compactText": "Fai il check-in oggi e scopri le opzioni di prelievo",
+            "cta": "Visualizza ora",
+            "compactCta": "Visualizza"
+          },
+          "pt-PT": {
+            "title": "Faz o check-in hoje e consulta as opções de levantamento",
+            "body": "Abre a aplicação para fazer o check-in e ver as tuas recompensas.",
+            "compactText": "Faz o check-in hoje e consulta as opções de levantamento",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "nl": {
+            "title": "Check vandaag in en bekijk je opnamemogelijkheden",
+            "body": "Open de app om in te checken en je beloningen te bekijken.",
+            "compactText": "Check vandaag in en bekijk je opnamemogelijkheden",
+            "cta": "Bekijk nu",
+            "compactCta": "Bekijk"
+          },
+          "pl": {
+            "title": "Zamelduj się dziś i sprawdź opcje wypłaty",
+            "body": "Otwórz aplikację, aby się zameldować i zobaczyć swoje nagrody.",
+            "compactText": "Zamelduj się dziś i sprawdź opcje wypłaty",
+            "cta": "Zobacz teraz",
+            "compactCta": "Zobacz"
+          },
+          "ru": {
+            "title": "Отметьтесь сегодня и узнайте о вариантах вывода средств",
+            "body": "Откройте приложение, чтобы отметиться и посмотреть свои награды.",
+            "compactText": "Отметьтесь сегодня и узнайте о вариантах вывода средств",
+            "cta": "Посмотреть сейчас",
+            "compactCta": "Посмотреть"
+          },
+          "uk": {
+            "title": "Відмітьтеся сьогодні та перегляньте варіанти виведення коштів",
+            "body": "Відкрийте застосунок, щоб відмітитися й переглянути свої винагороди.",
+            "compactText": "Відмітьтеся сьогодні та перегляньте варіанти виведення коштів",
+            "cta": "Переглянути зараз",
+            "compactCta": "Переглянути"
+          },
+          "ro": {
+            "title": "Fă check-in astăzi și vezi opțiunile de retragere",
+            "body": "Deschide aplicația pentru a face check-in și a vedea recompensele tale.",
+            "compactText": "Fă check-in astăzi și vezi opțiunile de retragere",
+            "cta": "Vezi acum",
+            "compactCta": "Vedeți"
+          },
+          "cs": {
+            "title": "Přihlaste se dnes a podívejte se na možnosti výběru",
+            "body": "Otevřete aplikaci, zaznamenejte dnešní návštěvu a prohlédněte si odměny.",
+            "compactText": "Přihlaste se dnes a podívejte se na možnosti výběru",
+            "cta": "Zobrazit nyní",
+            "compactCta": "Zobrazit"
+          },
+          "sv": {
+            "title": "Checka in idag och se dina uttagsalternativ",
+            "body": "Öppna appen för att checka in och se dina belöningar.",
+            "compactText": "Checka in idag och se dina uttagsalternativ",
+            "cta": "Visa nu",
+            "compactCta": "Visa"
+          },
+          "th": {
+            "title": "เช็กอินวันนี้และดูตัวเลือกการถอนเงินของคุณ",
+            "body": "เปิดแอปเพื่อเช็กอินและดูรางวัลของคุณ",
+            "compactText": "เช็กอินวันนี้และดูตัวเลือกการถอนเงินของคุณ",
+            "cta": "ดูเลย",
+            "compactCta": "ดู"
+          },
+          "tr": {
+            "title": "Bugün giriş yapın ve para çekme seçeneklerinizi görün",
+            "body": "Günlük giriş yapmak ve ödüllerinizi görmek için uygulamayı açın.",
+            "compactText": "Bugün giriş yapın ve para çekme seçeneklerinizi görün",
+            "cta": "Şimdi görüntüle",
+            "compactCta": "Görüntüle"
+          }
+        }
+      }
+    },
+    "withdraw_sprint": {
+      "template": "reward_v1",
+      "icon": "withdraw",
+      "variants": {
+        "default": {
+          "en": {
+            "title": "Watch {episodes} more episodes to withdraw {amount}",
+            "body": "Stream dramas to cash out your balance",
+            "compactText": "Watch {episodes} more episodes to withdraw {amount}",
+            "cta": "View now",
+            "compactCta": "View"
+          },
+          "pt-BR": {
+            "title": "Mais {episodes} capítulos para sacar {amount}",
+            "body": "Assista dramas para resgatar seu saldo",
+            "compactText": "Mais {episodes} capítulos para sacar {amount}",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "zh-CN": {
+            "title": "再看 {episodes} 集即可提现 {amount}",
+            "body": "看短剧即可提现账户余额",
+            "compactText": "再看 {episodes} 集即可提现 {amount}",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "zh-TW": {
+            "title": "再看 {episodes} 集即可提現 {amount}",
+            "body": "看短劇即可提現帳戶餘額",
+            "compactText": "再看 {episodes} 集即可提現 {amount}",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "ja": {
+            "title": "あと{episodes}話で{amount}を出金できます",
+            "body": "ショートドラマを見て残高を出金しましょう",
+            "compactText": "あと{episodes}話で{amount}を出金できます",
+            "cta": "今すぐ見る",
+            "compactCta": "見る"
+          },
+          "ko": {
+            "title": "{episodes}편만 더 보면 {amount} 출금 가능",
+            "body": "숏드라마를 보고 잔액을 출금하세요",
+            "compactText": "{episodes}편만 더 보면 {amount} 출금 가능",
+            "cta": "지금 보기",
+            "compactCta": "보기"
+          },
+          "id": {
+            "title": "Tonton {episodes} episode lagi untuk menarik {amount}",
+            "body": "Tonton drama untuk menarik saldo Anda.",
+            "compactText": "Tonton {episodes} episode lagi untuk menarik {amount}",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "es": {
+            "title": "Mire {episodes} más episodios para retirar {amount}",
+            "body": "Transmita dramas para retirar su saldo",
+            "compactText": "Mire {episodes} más episodios para retirar {amount}",
+            "cta": "Ver ahora",
+            "compactCta": "Ver"
+          },
+          "fil": {
+            "title": "Manood ng {episodes} pang mga episode para ma-withdraw ang {amount}",
+            "body": "Mag-stream ng mga drama para ma-cash out ang iyong balanse",
+            "compactText": "Manood ng {episodes} pang mga episode para ma-withdraw ang {amount}",
+            "cta": "Tingnan ngayon",
+            "compactCta": "Tingnan"
+          },
+          "hi": {
+            "title": "{amount} को वापस लेने के लिए {episodes} के और एपिसोड देखें",
+            "body": "अपना बैलेंस भुनाने के लिए नाटक स्ट्रीम करें",
+            "compactText": "{amount} को वापस लेने के लिए {episodes} के और एपिसोड देखें",
+            "cta": "अभी देखें",
+            "compactCta": "देखें"
+          },
+          "th": {
+            "title": "ดู {episodes} ตอนเพิ่มเติมเพื่อถอน {amount}",
+            "body": "สตรีมละครเพื่อถอนยอดคงเหลือของคุณ",
+            "compactText": "ดู {episodes} ตอนเพิ่มเติมเพื่อถอน {amount}",
+            "cta": "ดูเลย",
+            "compactCta": "ดู"
+          },
+          "vi": {
+            "title": "Xem thêm các tập {episodes} để rút {amount}",
+            "body": "Phát trực tuyến phim truyền hình để rút số dư của bạn",
+            "compactText": "Xem thêm các tập {episodes} để rút {amount}",
+            "cta": "Xem ngay",
+            "compactCta": "Xem"
+          },
+          "ms": {
+            "title": "Tonton lebih banyak episod {episodes} untuk menarik balik {amount}",
+            "body": "Strim drama untuk mengeluarkan baki anda",
+            "compactText": "Tonton lebih banyak episod {episodes} untuk menarik balik {amount}",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "ur": {
+            "title": "{amount} نکالنے کے لیے مزید {episodes} ایپی سوڈ دیکھیں",
+            "body": "اپنے بیلنس کو کیش کرنے کے لیے ڈراموں کو اسٹریم کریں۔",
+            "compactText": "{amount} نکالنے کے لیے مزید {episodes} ایپی سوڈ دیکھیں",
+            "cta": "ابھی دیکھیں",
+            "compactCta": "دیکھیں"
+          },
+          "bn": {
+            "title": "{amount} তোলার জন্য আরও {episodes}টি পর্ব দেখুন",
+            "body": "আপনার ব্যালেন্স ক্যাশ আউট করতে নাটক স্ট্রিম করুন",
+            "compactText": "{amount} তোলার জন্য আরও {episodes}টি পর্ব দেখুন",
+            "cta": "এখন দেখুন",
+            "compactCta": "দেখুন"
+          },
+          "si": {
+            "title": "{amount} ආපසු ගැනීමට {episodes} තවත් කථාංග නරඹන්න",
+            "body": "ඔබේ ශේෂය මුදල් ලබා ගැනීමට නාට්‍ය ප්‍රවාහ කරන්න",
+            "compactText": "{amount} ආපසු ගැනීමට {episodes} තවත් කථාංග නරඹන්න",
+            "cta": "දැන් බලන්න",
+            "compactCta": "බලන්න"
+          },
+          "km": {
+            "title": "មើល {episodes} ភាគបន្ថែមទៀតដើម្បីដក {amount}",
+            "body": "ចាក់ផ្សាយរឿងភាគ ដើម្បីដកសមតុល្យរបស់អ្នក។",
+            "compactText": "មើល {episodes} ភាគបន្ថែមទៀតដើម្បីដក {amount}",
+            "cta": "មើលឥឡូវនេះ",
+            "compactCta": "មើល"
+          },
+          "sw": {
+            "title": "Tazama vipindi {episodes} zaidi ili kuondoa {amount}",
+            "body": "Tiririsha drama ili kutoa salio lako",
+            "compactText": "Tazama vipindi {episodes} zaidi ili kuondoa {amount}",
+            "cta": "Tazama sasa",
+            "compactCta": "Tazama"
+          },
+          "ar": {
+            "title": "شاهد المزيد من حلقات {episodes} لسحب {amount}",
+            "body": "قم ببث الأعمال الدرامية لصرف رصيدك",
+            "compactText": "شاهد المزيد من حلقات {episodes} لسحب {amount}",
+            "cta": "شاهد الآن",
+            "compactCta": "عرض"
+          },
+          "he": {
+            "title": "צפה ב-{episodes} פרקים נוספים כדי למשוך {amount}",
+            "body": "הזרם דרמות כדי לפדות את היתרה שלך",
+            "compactText": "צפה ב-{episodes} פרקים נוספים כדי למשוך {amount}",
+            "cta": "הצג עכשיו",
+            "compactCta": "הצג"
+          },
+          "de": {
+            "title": "Sehen Sie sich {episodes} weitere Episoden an, um {amount} abzuheben",
+            "body": "Streamen Sie Dramen, um Ihr Guthaben auszuzahlen",
+            "compactText": "Sehen Sie sich {episodes} weitere Episoden an, um {amount} abzuheben",
+            "cta": "Jetzt ansehen",
+            "compactCta": "Ansicht"
+          },
+          "fr": {
+            "title": "Regardez {episodes} plus d'épisodes pour retirer {amount}",
+            "body": "Diffusez des drames pour encaisser votre solde",
+            "compactText": "Regardez {episodes} plus d'épisodes pour retirer {amount}",
+            "cta": "Voir maintenant",
+            "compactCta": "Voir"
+          },
+          "it": {
+            "title": "Guarda altri episodi di {episodes} per ritirare {amount}",
+            "body": "Trasmetti in streaming drammi per incassare il tuo saldo",
+            "compactText": "Guarda altri episodi di {episodes} per ritirare {amount}",
+            "cta": "Visualizza ora",
+            "compactCta": "Visualizza"
+          },
+          "pt-PT": {
+            "title": "Assista a {episodes} mais episódios para sacar {amount}",
+            "body": "Transmita dramas para sacar seu saldo",
+            "compactText": "Assista a {episodes} mais episódios para sacar {amount}",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "nl": {
+            "title": "Bekijk nog meer afleveringen van {episodes} om {amount} in te trekken",
+            "body": "Stream drama's om uw saldo te verzilveren",
+            "compactText": "Bekijk nog meer afleveringen van {episodes} om {amount} in te trekken",
+            "cta": "Bekijk nu",
+            "compactCta": "Bekijk"
+          },
+          "pl": {
+            "title": "Obejrzyj więcej odcinków {episodes}, aby wycofać {amount}",
+            "body": "Streamuj dramaty, aby wypłacić saldo",
+            "compactText": "Obejrzyj więcej odcinków {episodes}, aby wycofać {amount}",
+            "cta": "Zobacz teraz",
+            "compactCta": "Zobacz"
+          },
+          "ru": {
+            "title": "Посмотрите еще {episodes} серий, чтобы вывести {amount}",
+            "body": "Смотрите дорамы, чтобы обналичить свой баланс",
+            "compactText": "Посмотрите еще {episodes} серий, чтобы вывести {amount}",
+            "cta": "Посмотреть сейчас",
+            "compactCta": "Посмотреть"
+          },
+          "uk": {
+            "title": "Перегляньте ще {episodes} серій, щоб зняти {amount}",
+            "body": "Транслюйте драми, щоб отримати готівку",
+            "compactText": "Перегляньте ще {episodes} серій, щоб зняти {amount}",
+            "cta": "Переглянути зараз",
+            "compactCta": "Переглянути"
+          },
+          "ro": {
+            "title": "Urmăriți încă {episodes} episoade pentru a retrage {amount}",
+            "body": "Redați în flux drame pentru a vă încasa soldul",
+            "compactText": "Urmăriți încă {episodes} episoade pentru a retrage {amount}",
+            "cta": "Vezi acum",
+            "compactCta": "Vedeți"
+          },
+          "cs": {
+            "title": "Sledujte další epizody {episodes} a stáhněte si {amount}",
+            "body": "Streamujte dramata, abyste zinkasovali svůj zůstatek",
+            "compactText": "Sledujte další epizody {episodes} a stáhněte si {amount}",
+            "cta": "Zobrazit nyní",
+            "compactCta": "Zobrazit"
+          },
+          "sv": {
+            "title": "Titta på {episodes} avsnitt till för att ta ut {amount}",
+            "body": "Streama drama för att ta ut ditt saldo",
+            "compactText": "Titta på {episodes} avsnitt till för att ta ut {amount}",
+            "cta": "Visa nu",
+            "compactCta": "Visa"
+          },
+          "tr": {
+            "title": "{amount}'yi geri çekmek için {episodes} bölümlerini daha izleyin",
+            "body": "Bakiyenizi nakde çevirmek için drama izleyin",
+            "compactText": "{amount}'yi geri çekmek için {episodes} bölümlerini daha izleyin",
+            "cta": "Şimdi görüntüle",
+            "compactCta": "Görüntüle"
+          }
+        }
+      }
+    },
+    "treasure_chest": {
+      "template": "reward_v1",
+      "icon": "treasure_chest",
+      "variants": {
+        "default": {
+          "en": {
+            "title": "Unclaimed treasure box rewards available",
+            "body": "Open the app to claim extra coin rewards",
+            "compactText": "Unclaimed treasure box rewards available",
+            "cta": "View now",
+            "compactCta": "View"
+          },
+          "pt-BR": {
+            "title": "Recompensas do baú não resgatadas",
+            "body": "Abra o app para resgatar moedas extras",
+            "compactText": "Recompensas do baú não resgatadas",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "zh-CN": {
+            "title": "宝箱奖励待领取",
+            "body": "打开 App 领取额外金币奖励",
+            "compactText": "宝箱奖励待领取",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "zh-TW": {
+            "title": "寶箱獎勵待領取",
+            "body": "開啟 App 領取額外金幣獎勵",
+            "compactText": "寶箱獎勵待領取",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "ja": {
+            "title": "宝箱の報酬をまだ受け取っていません",
+            "body": "アプリを開いて追加のコイン報酬を受け取りましょう",
+            "compactText": "宝箱の報酬をまだ受け取っていません",
+            "cta": "今すぐ見る",
+            "compactCta": "見る"
+          },
+          "ko": {
+            "title": "받지 않은 보물상자 보상이 있어요",
+            "body": "앱을 열고 추가 코인 보상을 받으세요",
+            "compactText": "받지 않은 보물상자 보상이 있어요",
+            "cta": "지금 보기",
+            "compactCta": "보기"
+          },
+          "id": {
+            "title": "Hadiah peti harta menunggu Anda",
+            "body": "Buka aplikasi untuk mengklaim koin bonus",
+            "compactText": "Hadiah peti harta menunggu Anda",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "es": {
+            "title": "Recompensas de cajas del tesoro no reclamadas disponibles",
+            "body": "Abra la aplicación para reclamar monedas extra",
+            "compactText": "Recompensas de cajas del tesoro no reclamadas disponibles",
+            "cta": "Ver ahora",
+            "compactCta": "Ver"
+          },
+          "fil": {
+            "title": "Available ang mga hindi na-claim na treasure box reward",
+            "body": "Buksan ang app para mag-claim ng dagdag na coin rewards",
+            "compactText": "Available ang mga hindi na-claim na treasure box reward",
+            "cta": "Tingnan ngayon",
+            "compactCta": "Tingnan"
+          },
+          "hi": {
+            "title": "लावारिस खजाना बॉक्स पुरस्कार उपलब्ध हैं",
+            "body": "इनाम में अतिरिक्त सिक्के पाने के लिए ऐप खोलें",
+            "compactText": "लावारिस खजाना बॉक्स पुरस्कार उपलब्ध हैं",
+            "cta": "अभी देखें",
+            "compactCta": "देखें"
+          },
+          "th": {
+            "title": "มีรางวัลกล่องสมบัติที่ไม่มีการอ้างสิทธิ์",
+            "body": "เปิดแอปเพื่อรับเหรียญรางวัลเพิ่มเติม",
+            "compactText": "มีรางวัลกล่องสมบัติที่ไม่มีการอ้างสิทธิ์",
+            "cta": "ดูเลย",
+            "compactCta": "ดู"
+          },
+          "vi": {
+            "title": "Phần thưởng hộp kho báu chưa có người nhận có sẵn",
+            "body": "Mở ứng dụng để nhận thêm xu thưởng",
+            "compactText": "Phần thưởng hộp kho báu chưa có người nhận có sẵn",
+            "cta": "Xem ngay",
+            "compactCta": "Xem"
+          },
+          "ms": {
+            "title": "Ganjaran kotak harta karun yang tidak dituntut tersedia",
+            "body": "Buka apl untuk menuntut ganjaran syiling tambahan",
+            "compactText": "Ganjaran kotak harta karun yang tidak dituntut tersedia",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "ur": {
+            "title": "غیر دعوی شدہ خزانہ باکس انعامات دستیاب ہیں۔",
+            "body": "اضافی انعامی سکے حاصل کرنے کے لیے ایپ کھولیں۔",
+            "compactText": "غیر دعوی شدہ خزانہ باکس انعامات دستیاب ہیں۔",
+            "cta": "ابھی دیکھیں",
+            "compactCta": "دیکھیں"
+          },
+          "bn": {
+            "title": "দাবি না করা ট্রেজার বক্স পুরষ্কার উপলব্ধ",
+            "body": "অতিরিক্ত পুরস্কারের কয়েন পেতে অ্যাপ খুলুন",
+            "compactText": "দাবি না করা ট্রেজার বক্স পুরষ্কার উপলব্ধ",
+            "cta": "এখন দেখুন",
+            "compactCta": "দেখুন"
+          },
+          "si": {
+            "title": "හිමිකම් නොගත් නිධන් පෙට්ටි ත්‍යාග තිබේ",
+            "body": "අමතර කාසි ත්‍යාග ලබා ගැනීමට යෙදුම විවෘත කරන්න",
+            "compactText": "හිමිකම් නොගත් නිධන් පෙට්ටි ත්‍යාග තිබේ",
+            "cta": "දැන් බලන්න",
+            "compactCta": "බලන්න"
+          },
+          "km": {
+            "title": "រង្វាន់ប្រអប់កំណប់ដែលមិនបានទាមទារអាចរកបាន",
+            "body": "បើកកម្មវិធីដើម្បីទទួលបានរង្វាន់កាក់បន្ថែម",
+            "compactText": "រង្វាន់ប្រអប់កំណប់ដែលមិនបានទាមទារអាចរកបាន",
+            "cta": "មើលឥឡូវនេះ",
+            "compactCta": "មើល"
+          },
+          "sw": {
+            "title": "Zawadi za sanduku la hazina ambazo hazijadaiwa zinapatikana",
+            "body": "Fungua programu ili udai zawadi za sarafu za ziada",
+            "compactText": "Zawadi za sanduku la hazina ambazo hazijadaiwa zinapatikana",
+            "cta": "Tazama sasa",
+            "compactCta": "Tazama"
+          },
+          "ar": {
+            "title": "تتوفر مكافآت صندوق الكنز غير المطالب بها",
+            "body": "افتح التطبيق لتحصل على عملات إضافية كمكافأة",
+            "compactText": "تتوفر مكافآت صندوق الكنز غير المطالب بها",
+            "cta": "شاهد الآن",
+            "compactCta": "عرض"
+          },
+          "he": {
+            "title": "זמינים פרסים בקופסת אוצר שלא נתבעו",
+            "body": "פתחו את האפליקציה כדי לקבל מטבעות בונוס",
+            "compactText": "זמינים פרסים בקופסת אוצר שלא נתבעו",
+            "cta": "הצג עכשיו",
+            "compactCta": "הצג"
+          },
+          "de": {
+            "title": "Nicht beanspruchte Schatzkiste-Belohnungen verfügbar",
+            "body": "Öffnen Sie die App, um zusätzliche Münzen zu erhalten",
+            "compactText": "Nicht beanspruchte Schatzkiste-Belohnungen verfügbar",
+            "cta": "Jetzt ansehen",
+            "compactCta": "Ansicht"
+          },
+          "fr": {
+            "title": "Récompenses de coffres au trésor non réclamées disponibles",
+            "body": "Ouvrez l’application pour récupérer des pièces bonus",
+            "compactText": "Récompenses de coffres au trésor non réclamées disponibles",
+            "cta": "Voir maintenant",
+            "compactCta": "Voir"
+          },
+          "it": {
+            "title": "Sono disponibili ricompense dello scrigno del tesoro non reclamate",
+            "body": "Apri l’app per riscattare monete extra",
+            "compactText": "Sono disponibili ricompense dello scrigno del tesoro non reclamate",
+            "cta": "Visualizza ora",
+            "compactCta": "Visualizza"
+          },
+          "pt-PT": {
+            "title": "Recompensas de caixas de tesouro não reclamadas disponíveis",
+            "body": "Abre a aplicação para resgatar moedas extra",
+            "compactText": "Recompensas de caixas de tesouro não reclamadas disponíveis",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "nl": {
+            "title": "Niet-geclaimde schatkistbeloningen beschikbaar",
+            "body": "Open de app om extra munten te claimen",
+            "compactText": "Niet-geclaimde schatkistbeloningen beschikbaar",
+            "cta": "Bekijk nu",
+            "compactCta": "Bekijk"
+          },
+          "pl": {
+            "title": "Dostępne są nieodebrane nagrody w skrzyniach skarbów",
+            "body": "Otwórz aplikację, aby odebrać dodatkowe monety",
+            "compactText": "Dostępne są nieodebrane nagrody w skrzyniach skarbów",
+            "cta": "Zobacz teraz",
+            "compactCta": "Zobacz"
+          },
+          "ru": {
+            "title": "Доступны невостребованные награды из сундуков с сокровищами",
+            "body": "Откройте приложение, чтобы получить дополнительные монеты",
+            "compactText": "Доступны невостребованные награды из сундуков с сокровищами",
+            "cta": "Посмотреть сейчас",
+            "compactCta": "Посмотреть"
+          },
+          "uk": {
+            "title": "Доступні винагороди за невитребувану скриню зі скарбами",
+            "body": "Відкрийте застосунок, щоб отримати додаткові монети",
+            "compactText": "Доступні винагороди за невитребувану скриню зі скарбами",
+            "cta": "Переглянути зараз",
+            "compactCta": "Переглянути"
+          },
+          "ro": {
+            "title": "Sunt disponibile recompense de cutie de comori nerevendicate",
+            "body": "Deschideți aplicația pentru a revendica monede bonus",
+            "compactText": "Sunt disponibile recompense de cutie de comori nerevendicate",
+            "cta": "Vezi acum",
+            "compactCta": "Vedeți"
+          },
+          "cs": {
+            "title": "K dispozici jsou nevyzvednuté odměny za pokladničku",
+            "body": "Otevřete aplikaci a vyzvedněte si mince navíc",
+            "compactText": "K dispozici jsou nevyzvednuté odměny za pokladničku",
+            "cta": "Zobrazit nyní",
+            "compactCta": "Zobrazit"
+          },
+          "sv": {
+            "title": "Ohämtade skattbox-belöningar tillgängliga",
+            "body": "Öppna appen för att hämta extra mynt",
+            "compactText": "Ohämtade skattbox-belöningar tillgängliga",
+            "cta": "Visa nu",
+            "compactCta": "Visa"
+          },
+          "tr": {
+            "title": "Talep edilmeyen hazine kutusu ödülleri mevcut",
+            "body": "Ekstra jeton ödüllerini almak için uygulamayı açın",
+            "compactText": "Talep edilmeyen hazine kutusu ödülleri mevcut",
+            "cta": "Şimdi görüntüle",
+            "compactCta": "Görüntüle"
+          }
+        }
+      }
+    },
+    "new_episodes": {
+      "template": "reward_v1",
+      "icon": "reminder",
+      "variants": {
+        "default": {
+          "en": {
+            "title": "New drama episodes & rewards waiting",
+            "body": "Watch episodes to earn coin rewards",
+            "compactText": "New drama episodes & rewards waiting",
+            "cta": "View now",
+            "compactCta": "View"
+          },
+          "pt-BR": {
+            "title": "Novos capítulos e recompensas te esperam",
+            "body": "Assista aos episódios para acumular moedas",
+            "compactText": "Novos capítulos e recompensas te esperam",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "zh-CN": {
+            "title": "新剧集和奖励等你来看",
+            "body": "观看剧集，积累金币奖励",
+            "compactText": "新剧集和奖励等你来看",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "zh-TW": {
+            "title": "新劇集和獎勵等你來看",
+            "body": "觀看劇集，累積金幣獎勵",
+            "compactText": "新劇集和獎勵等你來看",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "ja": {
+            "title": "新しいエピソードと報酬が待っています",
+            "body": "エピソードを見てコインを貯めましょう",
+            "compactText": "新しいエピソードと報酬が待っています",
+            "cta": "今すぐ見る",
+            "compactCta": "見る"
+          },
+          "ko": {
+            "title": "새 에피소드와 보상이 기다리고 있어요",
+            "body": "에피소드를 보고 보상으로 코인을 모으세요",
+            "compactText": "새 에피소드와 보상이 기다리고 있어요",
+            "cta": "지금 보기",
+            "compactCta": "보기"
+          },
+          "id": {
+            "title": "Episode drama baru dan hadiah menunggu",
+            "body": "Tonton episode untuk mengumpulkan koin",
+            "compactText": "Episode drama baru dan hadiah menunggu",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "es": {
+            "title": "Nuevos episodios dramáticos y recompensas esperando",
+            "body": "Vea los episodios para acumular monedas",
+            "compactText": "Nuevos episodios dramáticos y recompensas esperando",
+            "cta": "Ver ahora",
+            "compactCta": "Ver"
+          },
+          "fil": {
+            "title": "Mga bagong drama episode at reward na naghihintay",
+            "body": "Manood ng mga episode para makaipon ng mga coin",
+            "compactText": "Mga bagong drama episode at reward na naghihintay",
+            "cta": "Tingnan ngayon",
+            "compactCta": "Tingnan"
+          },
+          "hi": {
+            "title": "नए ड्रामा एपिसोड और पुरस्कारों की प्रतीक्षा है",
+            "body": "एपिसोड देखें और इनाम में सिक्के जमा करें",
+            "compactText": "नए ड्रामा एपिसोड और पुरस्कारों की प्रतीक्षा है",
+            "cta": "अभी देखें",
+            "compactCta": "देखें"
+          },
+          "th": {
+            "title": "ละครตอนใหม่และของรางวัลรออยู่",
+            "body": "ดูตอนต่าง ๆ เพื่อสะสมเหรียญรางวัล",
+            "compactText": "ละครตอนใหม่และของรางวัลรออยู่",
+            "cta": "ดูเลย",
+            "compactCta": "ดู"
+          },
+          "vi": {
+            "title": "Các tập phim truyền hình mới và phần thưởng đang chờ đợi",
+            "body": "Xem các tập phim để tích lũy xu thưởng",
+            "compactText": "Các tập phim truyền hình mới và phần thưởng đang chờ đợi",
+            "cta": "Xem ngay",
+            "compactCta": "Xem"
+          },
+          "ms": {
+            "title": "Episod drama baharu & ganjaran menanti",
+            "body": "Tonton episod untuk mengumpul syiling",
+            "compactText": "Episod drama baharu & ganjaran menanti",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "ur": {
+            "title": "ڈرامہ کی نئی اقساط اور انعامات کا انتظار",
+            "body": "انعامی سکے جمع کرنے کے لیے اقساط دیکھیں۔",
+            "compactText": "ڈرامہ کی نئی اقساط اور انعامات کا انتظار",
+            "cta": "ابھی دیکھیں",
+            "compactCta": "دیکھیں"
+          },
+          "bn": {
+            "title": "নতুন নাটকের পর্ব এবং পুরস্কার অপেক্ষা করছে",
+            "body": "পর্বগুলো দেখে পুরস্কারের কয়েন জমা করুন",
+            "compactText": "নতুন নাটকের পর্ব এবং পুরস্কার অপেক্ষা করছে",
+            "cta": "এখন দেখুন",
+            "compactCta": "দেখুন"
+          },
+          "si": {
+            "title": "නව නාට්‍ය කථාංග සහ ත්‍යාග බලා සිටීම",
+            "body": "කාසි ත්‍යාග එකතු කිරීමට කථාංග නරඹන්න",
+            "compactText": "නව නාට්‍ය කථාංග සහ ත්‍යාග බලා සිටීම",
+            "cta": "දැන් බලන්න",
+            "compactCta": "බලන්න"
+          },
+          "km": {
+            "title": "រឿងភាគថ្មី និងរង្វាន់កំពុងរង់ចាំ",
+            "body": "មើលភាគនីមួយៗដើម្បីសន្សំកាក់រង្វាន់",
+            "compactText": "រឿងភាគថ្មី និងរង្វាន់កំពុងរង់ចាំ",
+            "cta": "មើលឥឡូវនេះ",
+            "compactCta": "មើល"
+          },
+          "sw": {
+            "title": "Vipindi vipya vya drama na zawadi zinangoja",
+            "body": "Tazama vipindi ili ukusanye sarafu za zawadi",
+            "compactText": "Vipindi vipya vya drama na zawadi zinangoja",
+            "cta": "Tazama sasa",
+            "compactCta": "Tazama"
+          },
+          "ar": {
+            "title": "حلقات دراما جديدة ومكافآت في انتظاركم",
+            "body": "شاهد الحلقات لتجمع العملات كمكافآت",
+            "compactText": "حلقات دراما جديدة ومكافآت في انتظاركم",
+            "cta": "شاهد الآن",
+            "compactCta": "عرض"
+          },
+          "he": {
+            "title": "פרקי דרמה חדשים ותגמולים מחכים",
+            "body": "צפו בפרקים כדי לצבור מטבעות",
+            "compactText": "פרקי דרמה חדשים ותגמולים מחכים",
+            "cta": "הצג עכשיו",
+            "compactCta": "הצג"
+          },
+          "de": {
+            "title": "Neue Drama-Episoden und Belohnungen warten auf Sie",
+            "body": "Sehen Sie sich Folgen an, um Münzen zu sammeln",
+            "compactText": "Neue Drama-Episoden und Belohnungen warten auf Sie",
+            "cta": "Jetzt ansehen",
+            "compactCta": "Ansicht"
+          },
+          "fr": {
+            "title": "Nouveaux épisodes dramatiques et récompenses en attente",
+            "body": "Regardez des épisodes pour accumuler des pièces",
+            "compactText": "Nouveaux épisodes dramatiques et récompenses en attente",
+            "cta": "Voir maintenant",
+            "compactCta": "Voir"
+          },
+          "it": {
+            "title": "Nuovi episodi drammatici e premi in attesa",
+            "body": "Guarda gli episodi per accumulare monete",
+            "compactText": "Nuovi episodi drammatici e premi in attesa",
+            "cta": "Visualizza ora",
+            "compactCta": "Visualizza"
+          },
+          "pt-PT": {
+            "title": "Novos episódios de drama e recompensas aguardando",
+            "body": "Vê os episódios para acumular moedas",
+            "compactText": "Novos episódios de drama e recompensas aguardando",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "nl": {
+            "title": "Nieuwe drama-afleveringen en beloningen wachten",
+            "body": "Bekijk afleveringen om munten te verzamelen",
+            "compactText": "Nieuwe drama-afleveringen en beloningen wachten",
+            "cta": "Bekijk nu",
+            "compactCta": "Bekijk"
+          },
+          "pl": {
+            "title": "Nowe odcinki dramy i nagrody czekają",
+            "body": "Oglądaj odcinki, aby zbierać monety",
+            "compactText": "Nowe odcinki dramy i nagrody czekają",
+            "cta": "Zobacz teraz",
+            "compactCta": "Zobacz"
+          },
+          "ru": {
+            "title": "Ожидаются новые драматические эпизоды и награды",
+            "body": "Смотрите серии, чтобы копить монеты",
+            "compactText": "Ожидаются новые драматические эпизоды и награды",
+            "cta": "Посмотреть сейчас",
+            "compactCta": "Посмотреть"
+          },
+          "uk": {
+            "title": "Чекають нові епізоди драми та нагороди",
+            "body": "Дивіться серії, щоб накопичувати монети",
+            "compactText": "Чекають нові епізоди драми та нагороди",
+            "cta": "Переглянути зараз",
+            "compactCta": "Переглянути"
+          },
+          "ro": {
+            "title": "Noi episoade drame și recompense în așteptare",
+            "body": "Urmăriți episoadele pentru a aduna monede",
+            "compactText": "Noi episoade drame și recompense în așteptare",
+            "cta": "Vezi acum",
+            "compactCta": "Vedeți"
+          },
+          "cs": {
+            "title": "Nové epizody dramatu a čekající odměny",
+            "body": "Sledujte epizody a sbírejte mince",
+            "compactText": "Nové epizody dramatu a čekající odměny",
+            "cta": "Zobrazit nyní",
+            "compactCta": "Zobrazit"
+          },
+          "sv": {
+            "title": "Nya dramaavsnitt och belöningar väntar",
+            "body": "Titta på avsnitt för att samla mynt",
+            "compactText": "Nya dramaavsnitt och belöningar väntar",
+            "cta": "Visa nu",
+            "compactCta": "Visa"
+          },
+          "tr": {
+            "title": "Yeni dizi bölümleri ve ödüller bekleniyor",
+            "body": "Jeton biriktirmek için bölümleri izleyin",
+            "compactText": "Yeni dizi bölümleri ve ödüller bekleniyor",
+            "cta": "Şimdi görüntüle",
+            "compactCta": "Görüntüle"
+          }
+        }
+      }
+    },
+    "retention": {
+      "template": "reward_v1",
+      "icon": "reminder",
+      "variants": {
+        "inactive_24h": {
+          "en": {
+            "title": "Your balance is ready to withdraw",
+            "body": "Come back to cash out your earnings",
+            "compactText": "Your balance is ready to withdraw",
+            "cta": "View now",
+            "compactCta": "View"
+          },
+          "pt-BR": {
+            "title": "Seu saldo está aguardando saque",
+            "body": "Volte para resgatar os valores acumulados",
+            "compactText": "Seu saldo está aguardando saque",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "zh-CN": {
+            "title": "你的余额可以提现了",
+            "body": "回来提现已赚取的奖励",
+            "compactText": "你的余额可以提现了",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "zh-TW": {
+            "title": "你的餘額可以提現了",
+            "body": "回來提現已賺取的獎勵",
+            "compactText": "你的餘額可以提現了",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "ja": {
+            "title": "残高を出金できます",
+            "body": "アプリに戻って獲得した報酬を出金しましょう",
+            "compactText": "残高を出金できます",
+            "cta": "今すぐ見る",
+            "compactCta": "見る"
+          },
+          "ko": {
+            "title": "잔액을 출금할 수 있어요",
+            "body": "돌아와서 적립한 보상을 출금하세요",
+            "compactText": "잔액을 출금할 수 있어요",
+            "cta": "지금 보기",
+            "compactCta": "보기"
+          },
+          "id": {
+            "title": "Saldo Anda menunggu untuk ditarik",
+            "body": "Kembali ke aplikasi untuk melihat penarikan Anda.",
+            "compactText": "Saldo Anda menunggu untuk ditarik",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "es": {
+            "title": "Tu saldo está listo para retirar",
+            "body": "Vuelve para retirar tus ganancias",
+            "compactText": "Tu saldo está listo para retirar",
+            "cta": "Ver ahora",
+            "compactCta": "Ver"
+          },
+          "fil": {
+            "title": "Handa nang i-withdraw ang iyong balanse",
+            "body": "Bumalik upang i-cash out ang iyong mga kita",
+            "compactText": "Handa nang i-withdraw ang iyong balanse",
+            "cta": "Tingnan ngayon",
+            "compactCta": "Tingnan"
+          },
+          "hi": {
+            "title": "आपकी शेष राशि निकालने के लिए तैयार है",
+            "body": "अपनी कमाई भुनाने के लिए वापस आएँ",
+            "compactText": "आपकी शेष राशि निकालने के लिए तैयार है",
+            "cta": "अभी देखें",
+            "compactCta": "देखें"
+          },
+          "th": {
+            "title": "ยอดคงเหลือของคุณพร้อมที่จะถอนออกแล้ว",
+            "body": "กลับมาเพื่อถอนรายได้ของคุณ",
+            "compactText": "ยอดคงเหลือของคุณพร้อมที่จะถอนออกแล้ว",
+            "cta": "ดูเลย",
+            "compactCta": "ดู"
+          },
+          "vi": {
+            "title": "Số dư của bạn đã sẵn sàng để rút",
+            "body": "Quay lại để rút tiền thu nhập của bạn",
+            "compactText": "Số dư của bạn đã sẵn sàng để rút",
+            "cta": "Xem ngay",
+            "compactCta": "Xem"
+          },
+          "ms": {
+            "title": "Baki anda sedia untuk dikeluarkan",
+            "body": "Kembali untuk mengeluarkan pendapatan anda",
+            "compactText": "Baki anda sedia untuk dikeluarkan",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "ur": {
+            "title": "آپ کا بیلنس نکالنے کے لیے تیار ہے۔",
+            "body": "اپنی کمائی کیش آؤٹ کرنے کے لیے واپس آئیں",
+            "compactText": "آپ کا بیلنس نکالنے کے لیے تیار ہے۔",
+            "cta": "ابھی دیکھیں",
+            "compactCta": "دیکھیں"
+          },
+          "bn": {
+            "title": "আপনার ব্যালেন্স প্রত্যাহারের জন্য প্রস্তুত",
+            "body": "আপনার উপার্জন নগদ আউট ফিরে আসা",
+            "compactText": "আপনার ব্যালেন্স প্রত্যাহারের জন্য প্রস্তুত",
+            "cta": "এখন দেখুন",
+            "compactCta": "দেখুন"
+          },
+          "si": {
+            "title": "ඔබේ ශේෂය ආපසු ගැනීමට සූදානම්",
+            "body": "ඔබේ ඉපැයීම් මුදල් ලබා ගැනීමට ආපසු එන්න",
+            "compactText": "ඔබේ ශේෂය ආපසු ගැනීමට සූදානම්",
+            "cta": "දැන් බලන්න",
+            "compactCta": "බලන්න"
+          },
+          "km": {
+            "title": "សមតុល្យរបស់អ្នករួចរាល់ដើម្បីដក",
+            "body": "ត្រលប់មកវិញដើម្បីដកប្រាក់ចេញពីប្រាក់ចំណូលរបស់អ្នក។",
+            "compactText": "សមតុល្យរបស់អ្នករួចរាល់ដើម្បីដក",
+            "cta": "មើលឥឡូវនេះ",
+            "compactCta": "មើល"
+          },
+          "sw": {
+            "title": "Salio lako liko tayari kutolewa",
+            "body": "Rudi ili kutoa mapato yako",
+            "compactText": "Salio lako liko tayari kutolewa",
+            "cta": "Tazama sasa",
+            "compactCta": "Tazama"
+          },
+          "ar": {
+            "title": "رصيدك جاهز للسحب",
+            "body": "أعود لصرف أرباحك",
+            "compactText": "رصيدك جاهز للسحب",
+            "cta": "شاهد الآن",
+            "compactCta": "عرض"
+          },
+          "he": {
+            "title": "היתרה שלך מוכנה למשיכה",
+            "body": "חזור לפדות את הרווחים שלך",
+            "compactText": "היתרה שלך מוכנה למשיכה",
+            "cta": "הצג עכשיו",
+            "compactCta": "הצג"
+          },
+          "de": {
+            "title": "Ihr Guthaben ist zur Auszahlung bereit",
+            "body": "Kommen Sie zurück, um sich Ihre Einnahmen auszahlen zu lassen",
+            "compactText": "Ihr Guthaben ist zur Auszahlung bereit",
+            "cta": "Jetzt ansehen",
+            "compactCta": "Ansicht"
+          },
+          "fr": {
+            "title": "Votre solde est prêt à être retiré",
+            "body": "Revenez pour encaisser vos gains",
+            "compactText": "Votre solde est prêt à être retiré",
+            "cta": "Voir maintenant",
+            "compactCta": "Voir"
+          },
+          "it": {
+            "title": "Il tuo saldo è pronto per essere prelevato",
+            "body": "Torna per incassare i tuoi guadagni",
+            "compactText": "Il tuo saldo è pronto per essere prelevato",
+            "cta": "Visualizza ora",
+            "compactCta": "Visualizza"
+          },
+          "pt-PT": {
+            "title": "Seu saldo está pronto para retirada",
+            "body": "Volte para sacar seus ganhos",
+            "compactText": "Seu saldo está pronto para retirada",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "nl": {
+            "title": "Uw saldo is klaar om op te nemen",
+            "body": "Kom terug om uw inkomsten uit te betalen",
+            "compactText": "Uw saldo is klaar om op te nemen",
+            "cta": "Bekijk nu",
+            "compactCta": "Bekijk"
+          },
+          "pl": {
+            "title": "Twoje saldo jest gotowe do wypłaty",
+            "body": "Wróć, aby wypłacić swoje zarobki",
+            "compactText": "Twoje saldo jest gotowe do wypłaty",
+            "cta": "Zobacz teraz",
+            "compactCta": "Zobacz"
+          },
+          "ru": {
+            "title": "Ваш баланс готов к выводу",
+            "body": "Вернитесь, чтобы обналичить свой заработок",
+            "compactText": "Ваш баланс готов к выводу",
+            "cta": "Посмотреть сейчас",
+            "compactCta": "Посмотреть"
+          },
+          "uk": {
+            "title": "Ваш баланс готовий до зняття",
+            "body": "Поверніться, щоб отримати готівку",
+            "compactText": "Ваш баланс готовий до зняття",
+            "cta": "Переглянути зараз",
+            "compactCta": "Переглянути"
+          },
+          "ro": {
+            "title": "Soldul dvs. este gata de retragere",
+            "body": "Întoarceți-vă pentru a vă încasa câștigurile",
+            "compactText": "Soldul dvs. este gata de retragere",
+            "cta": "Vezi acum",
+            "compactCta": "Vedeți"
+          },
+          "cs": {
+            "title": "Váš zůstatek je připraven k výběru",
+            "body": "Vraťte se a vyberte si své výdělky",
+            "compactText": "Váš zůstatek je připraven k výběru",
+            "cta": "Zobrazit nyní",
+            "compactCta": "Zobrazit"
+          },
+          "sv": {
+            "title": "Ditt saldo är redo att tas ut",
+            "body": "Kom tillbaka för att ta ut dina intäkter",
+            "compactText": "Ditt saldo är redo att tas ut",
+            "cta": "Visa nu",
+            "compactCta": "Visa"
+          },
+          "tr": {
+            "title": "Bakiyeniz çekilmeye hazır",
+            "body": "Kazançlarınızı nakde çevirmek için geri gelin",
+            "compactText": "Bakiyeniz çekilmeye hazır",
+            "cta": "Şimdi görüntüle",
+            "compactCta": "Görüntüle"
+          }
+        },
+        "inactive_48h": {
+          "en": {
+            "title": "Double withdrawal chances await you",
+            "body": "Daily check-in unlocks extra cash-out times",
+            "compactText": "Double withdrawal chances await you",
+            "cta": "View now",
+            "compactCta": "View"
+          },
+          "pt-BR": {
+            "title": "Dobre seus limites de saque hoje",
+            "body": "Faça check-in diário para ganhar mais tentativas",
+            "compactText": "Dobre seus limites de saque hoje",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "zh-CN": {
+            "title": "双倍提现机会等你领取",
+            "body": "每日签到可获得更多提现次数",
+            "compactText": "双倍提现机会等你领取",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "zh-TW": {
+            "title": "雙倍提現機會等你領取",
+            "body": "每日簽到可獲得更多提現次數",
+            "compactText": "雙倍提現機會等你領取",
+            "cta": "立即查看",
+            "compactCta": "查看"
+          },
+          "ja": {
+            "title": "出金チャンスが2倍になります",
+            "body": "毎日のチェックインで出金回数が増えます",
+            "compactText": "出金チャンスが2倍になります",
+            "cta": "今すぐ見る",
+            "compactCta": "見る"
+          },
+          "ko": {
+            "title": "2배 출금 기회가 기다리고 있어요",
+            "body": "매일 출석하면 추가 출금 횟수를 받을 수 있어요",
+            "compactText": "2배 출금 기회가 기다리고 있어요",
+            "cta": "지금 보기",
+            "compactCta": "보기"
+          },
+          "id": {
+            "title": "Kesempatan penarikan ganda menanti",
+            "body": "Check-in setiap hari untuk membuka kesempatan penarikan tambahan.",
+            "compactText": "Kesempatan penarikan ganda menanti",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "es": {
+            "title": "Te esperan dobles posibilidades de retiro",
+            "body": "El check-in diario desbloquea tiempos de retiro de efectivo adicionales",
+            "compactText": "Te esperan dobles posibilidades de retiro",
+            "cta": "Ver ahora",
+            "compactCta": "Ver"
+          },
+          "fil": {
+            "title": "Naghihintay sa iyo ang dobleng pagkakataon sa pag-withdraw",
+            "body": "Ang pang-araw-araw na check-in ay nagbubukas ng mga dagdag na oras ng paglabas ng pera",
+            "compactText": "Naghihintay sa iyo ang dobleng pagkakataon sa pag-withdraw",
+            "cta": "Tingnan ngayon",
+            "compactCta": "Tingnan"
+          },
+          "hi": {
+            "title": "दोहरी निकासी के अवसर आपका इंतजार कर रहे हैं",
+            "body": "दैनिक चेक-इन अतिरिक्त कैश-आउट समय को अनलॉक करता है",
+            "compactText": "दोहरी निकासी के अवसर आपका इंतजार कर रहे हैं",
+            "cta": "अभी देखें",
+            "compactCta": "देखें"
+          },
+          "th": {
+            "title": "โอกาสในการถอนเงินสองเท่ารอคุณอยู่",
+            "body": "การเช็คอินรายวันจะปลดล็อคเวลาการถอนเงินเพิ่มเติม",
+            "compactText": "โอกาสในการถอนเงินสองเท่ารอคุณอยู่",
+            "cta": "ดูเลย",
+            "compactCta": "ดู"
+          },
+          "vi": {
+            "title": "Cơ hội rút tiền gấp đôi đang chờ bạn",
+            "body": "Nhận phòng hàng ngày sẽ mở khóa thêm thời gian rút tiền",
+            "compactText": "Cơ hội rút tiền gấp đôi đang chờ bạn",
+            "cta": "Xem ngay",
+            "compactCta": "Xem"
+          },
+          "ms": {
+            "title": "Peluang pengeluaran berganda menanti anda",
+            "body": "Daftar masuk harian membuka kunci masa keluar tunai tambahan",
+            "compactText": "Peluang pengeluaran berganda menanti anda",
+            "cta": "Lihat sekarang",
+            "compactCta": "Lihat"
+          },
+          "ur": {
+            "title": "واپسی کے دوہرے امکانات آپ کے منتظر ہیں۔",
+            "body": "روزانہ چیک ان اضافی کیش آؤٹ اوقات کو کھولتا ہے۔",
+            "compactText": "واپسی کے دوہرے امکانات آپ کے منتظر ہیں۔",
+            "cta": "ابھی دیکھیں",
+            "compactCta": "دیکھیں"
+          },
+          "bn": {
+            "title": "ডাবল প্রত্যাহারের সম্ভাবনা আপনার জন্য অপেক্ষা করছে",
+            "body": "দৈনিক চেক-ইন অতিরিক্ত নগদ-আউট বার আনলক করে",
+            "compactText": "ডাবল প্রত্যাহারের সম্ভাবনা আপনার জন্য অপেক্ষা করছে",
+            "cta": "এখন দেখুন",
+            "compactCta": "দেখুন"
+          },
+          "si": {
+            "title": "ද්විත්ව මුදල් ආපසු ගැනීමේ අවස්ථා ඔබ බලා සිටී",
+            "body": "දිනපතා ඇතුල් වීම අමතර මුදල් ලබා ගැනීමේ වේලාවන් අගුළු හරියි",
+            "compactText": "ද්විත්ව මුදල් ආපසු ගැනීමේ අවස්ථා ඔබ බලා සිටී",
+            "cta": "දැන් බලන්න",
+            "compactCta": "බලන්න"
+          },
+          "km": {
+            "title": "ឱកាសដកប្រាក់ពីរដងកំពុងរង់ចាំអ្នក។",
+            "body": "ការចុះឈ្មោះចូលប្រចាំថ្ងៃ ដោះសោពេលវេលាដកប្រាក់បន្ថែម",
+            "compactText": "ឱកាសដកប្រាក់ពីរដងកំពុងរង់ចាំអ្នក។",
+            "cta": "មើលឥឡូវនេះ",
+            "compactCta": "មើល"
+          },
+          "sw": {
+            "title": "Uwezekano wa kujiondoa mara mbili unakungoja",
+            "body": "Kuingia kila siku hufungua nyakati za ziada za kutoa pesa",
+            "compactText": "Uwezekano wa kujiondoa mara mbili unakungoja",
+            "cta": "Tazama sasa",
+            "compactCta": "Tazama"
+          },
+          "ar": {
+            "title": "فرص انسحاب مضاعفة بانتظارك",
+            "body": "يفتح تسجيل الوصول اليومي أوقاتًا إضافية لسحب الأموال",
+            "compactText": "فرص انسحاب مضاعفة بانتظارك",
+            "cta": "شاهد الآن",
+            "compactCta": "عرض"
+          },
+          "he": {
+            "title": "סיכויי משיכה כפולים מחכים לך",
+            "body": "צ'ק-אין יומי פותח זמני מזומנים נוספים",
+            "compactText": "סיכויי משיכה כפולים מחכים לך",
+            "cta": "הצג עכשיו",
+            "compactCta": "הצג"
+          },
+          "de": {
+            "title": "Es erwarten Sie doppelte Auszahlungschancen",
+            "body": "Durch den täglichen Check-in werden zusätzliche Auszahlungszeiten freigeschaltet",
+            "compactText": "Es erwarten Sie doppelte Auszahlungschancen",
+            "cta": "Jetzt ansehen",
+            "compactCta": "Ansicht"
+          },
+          "fr": {
+            "title": "Des chances de retrait doubles vous attendent",
+            "body": "L'enregistrement quotidien débloque des délais de retrait supplémentaires",
+            "compactText": "Des chances de retrait doubles vous attendent",
+            "cta": "Voir maintenant",
+            "compactCta": "Voir"
+          },
+          "it": {
+            "title": "Ti aspettano doppie possibilità di prelievo",
+            "body": "Il check-in giornaliero sblocca tempi di prelievo extra",
+            "compactText": "Ti aspettano doppie possibilità di prelievo",
+            "cta": "Visualizza ora",
+            "compactCta": "Visualizza"
+          },
+          "pt-PT": {
+            "title": "Chances duplas de retirada esperam por você",
+            "body": "O check-in diário desbloqueia tempos extras de saque",
+            "compactText": "Chances duplas de retirada esperam por você",
+            "cta": "Ver agora",
+            "compactCta": "Ver"
+          },
+          "nl": {
+            "title": "Dubbele opnamekansen wachten op u",
+            "body": "Dagelijks inchecken ontgrendelt extra uitbetalingstijden",
+            "compactText": "Dubbele opnamekansen wachten op u",
+            "cta": "Bekijk nu",
+            "compactCta": "Bekijk"
+          },
+          "pl": {
+            "title": "Czekają na Ciebie podwójne szanse na wypłatę",
+            "body": "Codzienne zameldowanie odblokowuje dodatkowe czasy wypłaty gotówki",
+            "compactText": "Czekają na Ciebie podwójne szanse na wypłatę",
+            "cta": "Zobacz teraz",
+            "compactCta": "Zobacz"
+          },
+          "ru": {
+            "title": "Вас ждут двойные шансы на вывод средств",
+            "body": "Ежедневная регистрация открывает дополнительное время для вывода наличных",
+            "compactText": "Вас ждут двойные шансы на вывод средств",
+            "cta": "Посмотреть сейчас",
+            "compactCta": "Посмотреть"
+          },
+          "uk": {
+            "title": "На вас чекають подвійні шанси на зняття",
+            "body": "Щоденна реєстрація відкриває додатковий час виведення грошей",
+            "compactText": "На вас чекають подвійні шанси на зняття",
+            "cta": "Переглянути зараз",
+            "compactCta": "Переглянути"
+          },
+          "ro": {
+            "title": "Vă așteaptă șanse duble de retragere",
+            "body": "Înregistrarea zilnică deblochează orele suplimentare de încasare",
+            "compactText": "Vă așteaptă șanse duble de retragere",
+            "cta": "Vezi acum",
+            "compactCta": "Vedeți"
+          },
+          "cs": {
+            "title": "Čekají na vás dvojnásobné šance na výběr",
+            "body": "Denní check-in odemyká extra časy pro výběr peněz",
+            "compactText": "Čekají na vás dvojnásobné šance na výběr",
+            "cta": "Zobrazit nyní",
+            "compactCta": "Zobrazit"
+          },
+          "sv": {
+            "title": "Dubbla uttagschanser väntar på dig",
+            "body": "Daglig incheckning låser upp extra uttagstider",
+            "compactText": "Dubbla uttagschanser väntar på dig",
+            "cta": "Visa nu",
+            "compactCta": "Visa"
+          },
+          "tr": {
+            "title": "Çifte para çekme şansı sizi bekliyor",
+            "body": "Günlük check-in, ekstra nakit çıkış sürelerinin kilidini açar",
+            "compactText": "Çifte para çekme şansı sizi bekliyor",
+            "cta": "Şimdi görüntüle",
+            "compactCta": "Görüntüle"
+          }
+        }
+      }
+    }
+  }
+}

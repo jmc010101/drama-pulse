@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Zapnout plovoucí připomenutí</string>
+    <string name="floating_permission_message">Povolte aplikaci %1$s zobrazovat plovoucí připomenutí nad ostatními aplikacemi, abyste mohli pokračovat ve sledování. Kdykoli je můžete zavřít.</string>
+    <string name="floating_permission_not_now">Teď ne</string>
+    <string name="floating_permission_settings">Otevřít nastavení</string>
+    <string name="floating_settings_unavailable">Nastavení nelze otevřít. Zkuste to znovu.</string>
+    <string name="floating_reminder_title">Pokračujte ve svém příběhu</string>
+</resources>

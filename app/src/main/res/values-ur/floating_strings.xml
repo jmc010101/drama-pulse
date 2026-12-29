@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">فلوٹنگ یاد دہانیاں آن کریں</string>
+    <string name="floating_permission_message">%1$s کو دوسری ایپس کے اوپر فلوٹنگ یاد دہانیاں دکھانے دیں تاکہ آپ وہیں سے دیکھنا جاری رکھ سکیں جہاں چھوڑا تھا۔ آپ انہیں کسی بھی وقت بند کر سکتے ہیں۔</string>
+    <string name="floating_permission_not_now">ابھی نہیں</string>
+    <string name="floating_permission_settings">سیٹنگز کھولیں</string>
+    <string name="floating_settings_unavailable">سیٹنگز نہیں کھل سکیں۔ دوبارہ کوشش کریں۔</string>
+    <string name="floating_reminder_title">اپنی کہانی جاری رکھیں</string>
+</resources>

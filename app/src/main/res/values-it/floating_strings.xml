@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Attiva i promemoria mobili</string>
+    <string name="floating_permission_message">Consenti a %1$s di mostrare promemoria mobili sopra le altre app per riprendere la visione da dove eri rimasto. Puoi chiuderli in qualsiasi momento.</string>
+    <string name="floating_permission_not_now">Non ora</string>
+    <string name="floating_permission_settings">Apri impostazioni</string>
+    <string name="floating_settings_unavailable">Impossibile aprire le impostazioni. Riprova.</string>
+    <string name="floating_reminder_title">Continua la tua storia</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">I-report</string>
+    <string name="withdraw_success_title">Matagumpay ang pag-withdraw</string>
+    <string name="withdraw_success_received">Natanggap</string>
+    <string name="withdraw_success_continue_watching">Magpatuloy sa panonood</string>
+    <string name="withdraw_success_next">Halaga ng susunod na withdrawal: %1$s. Manood pa ng %2$d episode para makapag-withdraw.</string>
+    <string name="withdraw_success_next_ready">Halaga ng susunod na withdrawal: %1$s. Nakumpleto na ang kailangang panoorin.</string>
+</resources>

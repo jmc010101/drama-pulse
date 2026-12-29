@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">ادائیگی اکاؤنٹ کو لنک کریں</string>
+    <string name="wallet_account_holder_name">اکاؤنٹ ہولڈر کا نام</string>
+    <string name="wallet_number_invalid">نمبر 08 سے شروع ہونا چاہیے اور اس میں 9 سے 14 ہندسے ہونے چاہئیں۔</string>
+    <string name="wallet_name_invalid">اکاؤنٹ ہولڈر کا درست نام درج کریں۔</string>
+    <string name="wallet_name_note">اپنے والٹ میں رجسٹرڈ مکمل نام درج کریں۔ 3 سے 100 حروف، خالی جگہیں، نقطے، ہائفن یا اپاسٹرافی استعمال کریں۔</string>
+</resources>

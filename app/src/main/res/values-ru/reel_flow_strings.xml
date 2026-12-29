@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Пожаловаться</string>
+    <string name="withdraw_success_title">Средства успешно выведены</string>
+    <string name="withdraw_success_received">Получено</string>
+    <string name="withdraw_success_continue_watching">Продолжить просмотр</string>
+    <string name="withdraw_success_next">Сумма следующего вывода: %1$s. Чтобы вывести средства, посмотрите ещё %2$d эпизодов.</string>
+    <string name="withdraw_success_next_ready">Сумма следующего вывода: %1$s. Условие просмотра выполнено.</string>
+</resources>

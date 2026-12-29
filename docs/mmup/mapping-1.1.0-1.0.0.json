@@ -1,0 +1,79 @@
+{
+    "schemaVersion": 1,
+    "sdkVersion": "1.1.0",
+    "originalPackage": "com.pgl.ssdk.ces.out.mn",
+    "targetPackageName": "com.earn.reelperks.drama.credit.dailyrewards",
+    "generatedPackage": "com.earn.reelperks.drama.credit.dailyrewards.cuujk",
+    "classes": [
+        {
+            "original": "com.pgl.ssdk.ces.out.mn.mn_replace",
+            "generated": "com.earn.reelperks.drama.credit.dailyrewards.cuujk.zbf",
+            "obfuscated": "com.earn.reelperks.drama.credit.dailyrewards.cuujk.zbf"
+        }
+    ],
+    "methods": [
+        {
+            "original": "initSDK",
+            "generated": "nhqks",
+            "obfuscated": "nhqks",
+            "signature": "void initSDK(Context, Application, String, String, String)"
+        },
+        {
+            "original": "set_test_mode",
+            "generated": "sjngd",
+            "obfuscated": "sjngd",
+            "signature": "void set_test_mode()"
+        },
+        {
+            "original": "unInit",
+            "generated": "drhy",
+            "obfuscated": "drhy",
+            "signature": "void unInit(Context, Application)"
+        },
+        {
+            "original": "onImpression",
+            "generated": "tmoo",
+            "obfuscated": "tmoo",
+            "signature": "void onImpression(JSONObject)"
+        },
+        {
+            "original": "onClick",
+            "generated": "sgjj",
+            "obfuscated": "sgjj",
+            "signature": "void onClick(JSONObject)"
+        },
+        {
+            "original": "adShow",
+            "generated": "roihg",
+            "obfuscated": "roihg",
+            "signature": "void adShow(JSONObject)"
+        },
+        {
+            "original": "onAdClose",
+            "generated": "gltfy",
+            "obfuscated": "gltfy",
+            "signature": "void onAdClose(JSONObject)"
+        },
+        {
+            "original": "onAdShowFail",
+            "generated": "ucmcm",
+            "obfuscated": "ucmcm",
+            "signature": "void onAdShowFail(JSONObject)"
+        },
+        {
+            "original": "canAdShow",
+            "generated": "mjz",
+            "obfuscated": "mjz",
+            "signature": "boolean canAdShow(JSONObject)"
+        },
+        {
+            "original": "onStatusChange",
+            "generated": "pzpnp",
+            "obfuscated": "pzpnp",
+            "signature": "void onStatusChange(int)"
+        }
+    ],
+    "interfaces": [
+        
+    ]
+}

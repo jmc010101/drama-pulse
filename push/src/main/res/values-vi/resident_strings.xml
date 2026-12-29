@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Phát trong nền</string>
+    <string name="resident_progress_channel">Tiến độ rút tiền</string>
+</resources>

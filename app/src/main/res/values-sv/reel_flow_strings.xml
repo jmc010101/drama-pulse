@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Rapportera</string>
+    <string name="withdraw_success_title">Uttaget lyckades</string>
+    <string name="withdraw_success_received">Mottaget</string>
+    <string name="withdraw_success_continue_watching">Fortsätt titta</string>
+    <string name="withdraw_success_next">Nästa uttagsbelopp: %1$s. Titta på %2$d avsnitt till för att kunna göra uttaget.</string>
+    <string name="withdraw_success_next_ready">Nästa uttagsbelopp: %1$s. Du har tittat på det antal avsnitt som krävs.</string>
+</resources>

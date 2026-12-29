@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">報告</string>
+    <string name="withdraw_success_title">出金が完了しました</string>
+    <string name="withdraw_success_received">受け取り済み</string>
+    <string name="withdraw_success_continue_watching">視聴を続ける</string>
+    <string name="withdraw_success_next">次回の出金額：%1$s。あと%2$d話視聴すると出金できます。</string>
+    <string name="withdraw_success_next_ready">次回の出金額：%1$s。視聴条件を達成しました。</string>
+</resources>

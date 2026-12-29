@@ -1,0 +1,10 @@
+<resources>
+    <color name="resident_control">#EAEAEA</color>
+    <color name="resident_title_color">#F2F2F2</color>
+    <color name="resident_secondary">#BDBDBD</color>
+    <color name="resident_playback_track">#33FFFFFF</color>
+    <color name="resident_playback_fill">#BDBDBD</color>
+    <color name="resident_progress_track">#FFEDDB</color>
+    <color name="resident_progress_start">#FF3D68</color>
+    <color name="resident_progress_end">#FF873F</color>
+</resources>

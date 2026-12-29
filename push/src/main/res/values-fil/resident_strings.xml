@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Pag-play sa background</string>
+    <string name="resident_progress_channel">Progreso ng withdrawal</string>
+</resources>

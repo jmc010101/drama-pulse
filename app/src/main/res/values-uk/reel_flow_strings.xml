@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Поскаржитися</string>
+    <string name="withdraw_success_title">Кошти успішно виведено</string>
+    <string name="withdraw_success_received">Отримано</string>
+    <string name="withdraw_success_continue_watching">Продовжити перегляд</string>
+    <string name="withdraw_success_next">Сума наступного виведення: %1$s. Щоб вивести кошти, перегляньте ще %2$d епізодів.</string>
+    <string name="withdraw_success_next_ready">Сума наступного виведення: %1$s. Умову перегляду виконано.</string>
+</resources>

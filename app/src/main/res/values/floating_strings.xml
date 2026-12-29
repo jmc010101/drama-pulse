@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Turn On Floating Reminders</string>
+    <string name="floating_permission_message">Allow %1$s to show floating reminders over other apps, so you can pick up where you left off. You can close them anytime.</string>
+    <string name="floating_permission_not_now">Not Now</string>
+    <string name="floating_permission_settings">Go to Settings</string>
+    <string name="floating_settings_unavailable">Unable to open settings. Please try again.</string>
+    <string name="floating_reminder_title">Continue your story</string>
+</resources>

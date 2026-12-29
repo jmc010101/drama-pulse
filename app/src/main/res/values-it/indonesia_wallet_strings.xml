@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Collega il conto di pagamento</string>
+    <string name="wallet_account_holder_name">Nome del titolare del conto</string>
+    <string name="wallet_number_invalid">Il numero deve iniziare con 08 e contenere da 9 a 14 cifre.</string>
+    <string name="wallet_name_invalid">Inserisci un nome valido per il titolare del conto.</string>
+    <string name="wallet_name_note">Inserisci il nome completo registrato nel tuo portafoglio. Usa da 3 a 100 caratteri: lettere, spazi, punti, trattini o apostrofi.</string>
+</resources>

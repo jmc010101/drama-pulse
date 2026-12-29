@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_ads_episode_type" translatable="false">剧集广告类型</string>
+    <string name="dev_ads_reward" translatable="false">奖励插屏广告</string>
+    <string name="dev_ads_reward_description" translatable="false">%1$s · 宝箱、圆环须展示插屏。新人、累计任务和现金池阶段奖励仍可发放。</string>
+    <string name="dev_ads_check_in_description" translatable="false">%1$s · 关闭广告后仍可签到领基础金币。</string>
+</resources>

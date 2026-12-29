@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Ripoti</string>
+    <string name="withdraw_success_title">Umetoa pesa</string>
+    <string name="withdraw_success_received">Imepokelewa</string>
+    <string name="withdraw_success_continue_watching">Endelea kutazama</string>
+    <string name="withdraw_success_next">Kiasi cha pesa utakachotoa mara ijayo: %1$s. Tazama vipindi %2$d zaidi ili kutoa pesa.</string>
+    <string name="withdraw_success_next_ready">Kiasi cha pesa utakachotoa mara ijayo: %1$s. Umetimiza sharti la kutazama.</string>
+</resources>

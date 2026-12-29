@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">דיווח</string>
+    <string name="withdraw_success_title">המשיכה בוצעה בהצלחה</string>
+    <string name="withdraw_success_received">התקבל</string>
+    <string name="withdraw_success_continue_watching">המשך צפייה</string>
+    <string name="withdraw_success_next">סכום המשיכה הבאה: %1$s. כדי למשוך אותו, יש לצפות בעוד %2$d פרקים.</string>
+    <string name="withdraw_success_next_ready">סכום המשיכה הבאה: %1$s. דרישת הצפייה הושלמה.</string>
+</resources>

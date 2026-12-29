@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Melden</string>
+    <string name="withdraw_success_title">Opname gelukt</string>
+    <string name="withdraw_success_received">Ontvangen</string>
+    <string name="withdraw_success_continue_watching">Verder kijken</string>
+    <string name="withdraw_success_next">Bedrag van de volgende opname: %1$s. Kijk nog %2$d afleveringen om dit bedrag op te nemen.</string>
+    <string name="withdraw_success_next_ready">Bedrag van de volgende opname: %1$s. Je hebt het vereiste aantal afleveringen bekeken.</string>
+</resources>

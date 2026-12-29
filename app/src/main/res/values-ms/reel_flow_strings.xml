@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Laporkan</string>
+    <string name="withdraw_success_title">Pengeluaran berjaya</string>
+    <string name="withdraw_success_received">Diterima</string>
+    <string name="withdraw_success_continue_watching">Teruskan menonton</string>
+    <string name="withdraw_success_next">Jumlah pengeluaran seterusnya: %1$s. Tonton %2$d episod lagi untuk membuat pengeluaran.</string>
+    <string name="withdraw_success_next_ready">Jumlah pengeluaran seterusnya: %1$s. Syarat tontonan telah dipenuhi.</string>
+</resources>

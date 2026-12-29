@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallet_link_title">Привязать платёжный счёт</string>
+    <string name="wallet_account_holder_name">Имя владельца счёта</string>
+    <string name="wallet_number_invalid">Номер должен начинаться с 08 и содержать от 9 до 14 цифр.</string>
+    <string name="wallet_name_invalid">Введите корректное имя владельца счёта.</string>
+    <string name="wallet_name_note">Введите полное имя, указанное в вашем кошельке. Используйте от 3 до 100 символов: буквы, пробелы, точки, дефисы или апострофы.</string>
+</resources>

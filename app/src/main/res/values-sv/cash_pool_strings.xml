@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Prispott</string>
+    <string name="cash_pool_participants">%1$s deltagare</string>
+    <string name="cash_pool_countdown">Nedräkning: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="one">%1$s dag %2$s</item>
+        <item quantity="other">%1$s dagar %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Belöningar för denna period</string>
+    <string name="cash_pool_unlock">Lås upp prispotten med pengar</string>
+    <string name="cash_pool_more_episodes">Avsnitt kvar för att kvalificera dig: %1$s</string>
+    <string name="cash_pool_ready_to_join">Klar att gå med</string>
+    <string name="cash_pool_join_now">Lås upp prispotten nu!</string>
+    <string name="cash_pool_join_success_title">Prispotten är upplåst!</string>
+    <string name="cash_pool_join_membership">Du deltar i prispotten på %1$s!</string>
+    <string name="cash_pool_join_description">Slutför eventuppgifter för att höja din multiplikator och få en större andel av priset.</string>
+    <string name="cash_pool_join_expected_prize">Aktuell beräknad utbetalning</string>
+    <string name="cash_pool_join_view_tasks">Visa mina uppgifter</string>
+    <string name="cash_pool_episodes">%1$s/%2$s avsnitt</string>
+    <string name="cash_pool_multiplier">Multiplikator</string>
+    <string name="cash_pool_estimate">Beräknad belöning</string>
+    <string name="cash_pool_tasks">Evenemangsuppgifter</string>
+    <string name="cash_pool_ended">Evenemanget har avslutats.</string>
+    <string name="cash_pool_locked">Kraven är ännu inte uppfyllda</string>
+    <string name="cash_pool_tasks_locked_until_join">Gå med för att låsa upp eventuppgifterna</string>
+    <string name="cash_pool_claim_cash">Hämta kontantbelöning</string>
+    <string name="cash_pool_task_watch_minutes">Titta i %1$s min</string>
+    <string name="cash_pool_task_watch_seconds">Titta i %1$s sek</string>
+    <string name="cash_pool_task_watch_episodes">Titta på %1$s avsnitt</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="one">Se färdigt %1$s serie</item>
+        <item quantity="other">Se färdigt %1$s serier</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Checka in idag</string>
+    <string name="cash_pool_task_ring">Hämta tittarbelöningen %1$s gånger</string>
+    <string name="cash_pool_task_box">Öppna %1$s kistor</string>
+    <string name="cash_pool_finished">Klart</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

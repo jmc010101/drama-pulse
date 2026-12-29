@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="withdraw_pay_email">Tremendous</string>
+    <string name="email_link_title">Tremendous</string>
+    <string name="email_link_saved">Verified. This email will be used for withdrawals.</string>
+    <string name="email_link_close">Close</string>
+    <string name="email_link_change">Change email</string>
+    <string name="email_link_note">Verify your email to use it for withdrawals.</string>
+    <string name="email_link_change_note">Your current email will be replaced only after the new email is verified.</string>
+    <string name="email_link_address">Email address</string>
+    <string name="email_link_working">Please wait…</string>
+    <string name="email_link_resend_wait">Resend in %1$d s</string>
+    <string name="email_link_resend">Resend code</string>
+    <string name="email_link_send">Send code</string>
+    <string name="email_link_sent">Code sent. Check your inbox and spam folder.</string>
+    <string name="email_link_code">Verification code</string>
+    <string name="email_link_expired">Code expired. Please send a new code.</string>
+    <string name="email_link_verify">Verify and save</string>
+    <string name="email_link_failed">Could not verify your email. Please try again.</string>
+</resources>

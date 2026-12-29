@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Призовой фонд</string>
+    <string name="cash_pool_participants">Участников: %1$s</string>
+    <string name="cash_pool_countdown">Обратный отсчёт: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="one">%1$s день %2$s</item>
+        <item quantity="few">%1$s дня %2$s</item>
+        <item quantity="many">%1$s дней %2$s</item>
+        <item quantity="other">%1$s дня %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Награды за этот период</string>
+    <string name="cash_pool_unlock">Откройте денежный призовой фонд</string>
+    <string name="cash_pool_more_episodes">Серий до участия: %1$s</string>
+    <string name="cash_pool_ready_to_join">Можно участвовать</string>
+    <string name="cash_pool_join_now">Откройте призовой фонд сейчас!</string>
+    <string name="cash_pool_join_success_title">Призовой фонд открыт!</string>
+    <string name="cash_pool_join_membership">Вы участвуете в розыгрыше фонда %1$s!</string>
+    <string name="cash_pool_join_description">Выполняйте задания события, чтобы повысить множитель и получить большую долю приза.</string>
+    <string name="cash_pool_join_expected_prize">Ожидаемая выплата сейчас</string>
+    <string name="cash_pool_join_view_tasks">Мои задания</string>
+    <string name="cash_pool_episodes">%1$s/%2$s серий</string>
+    <string name="cash_pool_multiplier">Множитель</string>
+    <string name="cash_pool_estimate">Ожидаемая награда</string>
+    <string name="cash_pool_tasks">Задания события</string>
+    <string name="cash_pool_ended">Событие завершилось.</string>
+    <string name="cash_pool_locked">Условия участия ещё не выполнены</string>
+    <string name="cash_pool_tasks_locked_until_join">Присоединитесь, чтобы открыть задания события</string>
+    <string name="cash_pool_claim_cash">Получить денежную награду</string>
+    <string name="cash_pool_task_watch_minutes">Смотрите %1$s мин</string>
+    <string name="cash_pool_task_watch_seconds">Смотрите %1$s сек</string>
+    <string name="cash_pool_task_watch_episodes">Посмотрите %1$s серий</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="one">Досмотрите %1$s сериал</item>
+        <item quantity="few">Досмотрите %1$s сериала</item>
+        <item quantity="many">Досмотрите %1$s сериалов</item>
+        <item quantity="other">Досмотрите %1$s сериалов</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Отметьтесь сегодня</string>
+    <string name="cash_pool_task_ring">Получите награду за просмотр %1$s раз</string>
+    <string name="cash_pool_task_box">Откройте %1$s сундуков</string>
+    <string name="cash_pool_finished">Выполнено</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

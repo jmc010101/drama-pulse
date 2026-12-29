@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">开启悬浮提醒</string>
+    <string name="floating_permission_message">允许%1$s在其他应用上方显示悬浮提醒，方便你继续上次观看。你可以随时关闭提醒。</string>
+    <string name="floating_permission_not_now">暂不开启</string>
+    <string name="floating_permission_settings">去设置</string>
+    <string name="floating_settings_unavailable">无法打开设置，请重试。</string>
+    <string name="floating_reminder_title">继续你的故事</string>
+</resources>

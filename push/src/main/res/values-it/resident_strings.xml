@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Riproduzione in background</string>
+    <string name="resident_progress_channel">Avanzamento del prelievo</string>
+</resources>

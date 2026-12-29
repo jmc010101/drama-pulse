@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">플로팅 알림 켜기</string>
+    <string name="floating_permission_message">%1$s가 다른 앱 위에 플로팅 알림을 표시하도록 허용하면 이어서 시청할 수 있어요. 언제든지 닫을 수 있어요.</string>
+    <string name="floating_permission_not_now">나중에</string>
+    <string name="floating_permission_settings">설정으로 이동</string>
+    <string name="floating_settings_unavailable">설정을 열 수 없어요. 다시 시도해 주세요.</string>
+    <string name="floating_reminder_title">이야기를 이어서 보세요</string>
+</resources>

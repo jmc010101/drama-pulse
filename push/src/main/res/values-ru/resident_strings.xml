@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Фоновое воспроизведение</string>
+    <string name="resident_progress_channel">Прогресс вывода</string>
+</resources>

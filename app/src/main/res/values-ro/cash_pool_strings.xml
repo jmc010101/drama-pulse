@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Fond de premii</string>
+    <string name="cash_pool_participants">%1$s participanți</string>
+    <string name="cash_pool_countdown">Numărătoare inversă: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="one">%1$s zi %2$s</item>
+        <item quantity="few">%1$s zile %2$s</item>
+        <item quantity="other">%1$s de zile %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Recompense pentru această perioadă</string>
+    <string name="cash_pool_unlock">Deblochează fondul de premii în bani</string>
+    <string name="cash_pool_more_episodes">Episoade rămase pentru calificare: %1$s</string>
+    <string name="cash_pool_ready_to_join">Poți participa</string>
+    <string name="cash_pool_join_now">Deblochează acum fondul de premii!</string>
+    <string name="cash_pool_join_success_title">Fondul de premii a fost deblocat!</string>
+    <string name="cash_pool_join_membership">Participi la fondul de premii de %1$s!</string>
+    <string name="cash_pool_join_description">Finalizează sarcinile evenimentului pentru a crește multiplicatorul și a primi o parte mai mare din premiu.</string>
+    <string name="cash_pool_join_expected_prize">Plata estimată în acest moment</string>
+    <string name="cash_pool_join_view_tasks">Vezi sarcinile mele</string>
+    <string name="cash_pool_episodes">%1$s/%2$s episoade</string>
+    <string name="cash_pool_multiplier">Multiplicator</string>
+    <string name="cash_pool_estimate">Recompensă estimată</string>
+    <string name="cash_pool_tasks">Sarcinile evenimentului</string>
+    <string name="cash_pool_ended">Acest eveniment s-a încheiat.</string>
+    <string name="cash_pool_locked">Condițiile nu sunt încă îndeplinite</string>
+    <string name="cash_pool_tasks_locked_until_join">Participă pentru a debloca sarcinile evenimentului</string>
+    <string name="cash_pool_claim_cash">Revendică premiul în bani</string>
+    <string name="cash_pool_task_watch_minutes">Urmărește %1$s min</string>
+    <string name="cash_pool_task_watch_seconds">Urmărește %1$s sec</string>
+    <string name="cash_pool_task_watch_episodes">Urmărește %1$s episoade</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="one">Termină %1$s serial</item>
+        <item quantity="few">Termină %1$s seriale</item>
+        <item quantity="other">Termină %1$s de seriale</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Fă check-in astăzi</string>
+    <string name="cash_pool_task_ring">Revendică recompensa de vizionare de %1$s ori</string>
+    <string name="cash_pool_task_box">Deschide %1$s cufere</string>
+    <string name="cash_pool_finished">Finalizat</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

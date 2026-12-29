@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Hidupkan Peringatan Terapung</string>
+    <string name="floating_permission_message">Benarkan %1$s memaparkan peringatan terapung di atas aplikasi lain supaya anda boleh menyambung tontonan. Anda boleh menutupnya pada bila-bila masa.</string>
+    <string name="floating_permission_not_now">Bukan Sekarang</string>
+    <string name="floating_permission_settings">Buka Tetapan</string>
+    <string name="floating_settings_unavailable">Tidak dapat membuka tetapan. Cuba lagi.</string>
+    <string name="floating_reminder_title">Sambung kisah anda</string>
+</resources>

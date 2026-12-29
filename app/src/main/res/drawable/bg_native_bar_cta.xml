@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部原生广告条 CTA：金色胶囊底（配黑字），与 app 余额/任务金色体系一致。
+     专用于 STANDARD 小原生，不复用 SDK 默认蓝底 bg_ad_cta_button。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FED001" />
+    <corners android:radius="20dp" />
+</shape>

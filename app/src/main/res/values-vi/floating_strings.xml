@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Bật lời nhắc nổi</string>
+    <string name="floating_permission_message">Cho phép %1$s hiển thị lời nhắc nổi trên các ứng dụng khác để bạn tiếp tục xem từ nơi đã dừng. Bạn có thể đóng bất cứ lúc nào.</string>
+    <string name="floating_permission_not_now">Để sau</string>
+    <string name="floating_permission_settings">Mở cài đặt</string>
+    <string name="floating_settings_unavailable">Không thể mở cài đặt. Vui lòng thử lại.</string>
+    <string name="floating_reminder_title">Tiếp tục câu chuyện của bạn</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Schwebende Erinnerungen aktivieren</string>
+    <string name="floating_permission_message">Erlaube %1$s, schwebende Erinnerungen über anderen Apps anzuzeigen, damit du dort weiterschauen kannst, wo du aufgehört hast. Du kannst sie jederzeit schließen.</string>
+    <string name="floating_permission_not_now">Nicht jetzt</string>
+    <string name="floating_permission_settings">Einstellungen</string>
+    <string name="floating_settings_unavailable">Einstellungen können nicht geöffnet werden. Versuche es erneut.</string>
+    <string name="floating_reminder_title">Setze deine Geschichte fort</string>
+</resources>

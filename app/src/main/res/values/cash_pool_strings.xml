@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">Prize Pool</string>
+    <string name="cash_pool_participants">%1$s Participants</string>
+    <string name="cash_pool_countdown">Count Down: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="one">%1$s day %2$s</item>
+        <item quantity="other">%1$s days %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">Rewards for this period</string>
+    <string name="cash_pool_unlock">Unlock the Cash Prize Pool</string>
+    <string name="cash_pool_more_episodes">Episodes left to qualify: %1$s</string>
+    <string name="cash_pool_ready_to_join">Ready to join</string>
+    <string name="cash_pool_join_now">Unlock the Cash Prize Pool Now!</string>
+    <string name="cash_pool_join_success_title">Cash Pool Unlocked!</string>
+    <string name="cash_pool_join_membership">You’re in the %1$s cash pool!</string>
+    <string name="cash_pool_join_description">Finish event tasks to raise your reward multiplier and earn more when sharing the prize.</string>
+    <string name="cash_pool_join_expected_prize">Current expected payout</string>
+    <string name="cash_pool_join_view_tasks">View My Tasks</string>
+    <string name="cash_pool_episodes">%1$s/%2$s episodes</string>
+    <string name="cash_pool_multiplier">Multiplier</string>
+    <string name="cash_pool_estimate">Expected Rewards</string>
+    <string name="cash_pool_tasks">Event Tasks</string>
+    <string name="cash_pool_ended">This event has ended.</string>
+    <string name="cash_pool_locked">Eligibility not yet unlocked</string>
+    <string name="cash_pool_tasks_locked_until_join">Join to unlock event tasks</string>
+    <string name="cash_pool_claim_cash">Claim Cash Reward</string>
+    <string name="cash_pool_task_watch_minutes">Watch %1$s min</string>
+    <string name="cash_pool_task_watch_seconds">Watch %1$s sec</string>
+    <string name="cash_pool_task_watch_episodes">Watch %1$s episodes</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="one">Finish a drama</item>
+        <item quantity="other">Finish %1$s dramas</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">Check in today</string>
+    <string name="cash_pool_task_ring">Claim the watch reward %1$s times</string>
+    <string name="cash_pool_task_box">Open %1$s chests</string>
+    <string name="cash_pool_finished">Finished</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

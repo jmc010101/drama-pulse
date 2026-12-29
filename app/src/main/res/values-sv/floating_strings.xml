@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Aktivera flytande påminnelser</string>
+    <string name="floating_permission_message">Tillåt %1$s att visa flytande påminnelser ovanpå andra appar så att du kan fortsätta titta där du slutade. Du kan stänga dem när som helst.</string>
+    <string name="floating_permission_not_now">Inte nu</string>
+    <string name="floating_permission_settings">Öppna inställningar</string>
+    <string name="floating_settings_unavailable">Det går inte att öppna inställningarna. Försök igen.</string>
+    <string name="floating_reminder_title">Fortsätt din berättelse</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cash_pool_title">กองรางวัล</string>
+    <string name="cash_pool_participants">ผู้เข้าร่วม %1$s คน</string>
+    <string name="cash_pool_countdown">นับถอยหลัง: %1$s</string>
+    <plurals name="cash_pool_countdown_days">
+        <item quantity="other">%1$s วัน %2$s</item>
+    </plurals>
+    <string name="cash_pool_settlement">รางวัลรอบนี้</string>
+    <string name="cash_pool_unlock">ปลดล็อกกองรางวัลเงินสด</string>
+    <string name="cash_pool_more_episodes">เหลืออีก %1$s ตอนจึงจะมีสิทธิ์</string>
+    <string name="cash_pool_ready_to_join">พร้อมเข้าร่วม</string>
+    <string name="cash_pool_join_now">ปลดล็อกกองรางวัลเงินสดเลย!</string>
+    <string name="cash_pool_join_success_title">ปลดล็อกกองรางวัลแล้ว!</string>
+    <string name="cash_pool_join_membership">คุณเข้าร่วมกองรางวัลเงินสด %1$s แล้ว!</string>
+    <string name="cash_pool_join_description">ทำภารกิจกิจกรรมให้สำเร็จเพื่อเพิ่มตัวคูณและรับส่วนแบ่งรางวัลที่มากขึ้น</string>
+    <string name="cash_pool_join_expected_prize">รางวัลที่คาดว่าจะได้รับตอนนี้</string>
+    <string name="cash_pool_join_view_tasks">ดูภารกิจของฉัน</string>
+    <string name="cash_pool_episodes">%1$s/%2$s ตอน</string>
+    <string name="cash_pool_multiplier">ตัวคูณ</string>
+    <string name="cash_pool_estimate">รางวัลโดยประมาณ</string>
+    <string name="cash_pool_tasks">ภารกิจกิจกรรม</string>
+    <string name="cash_pool_ended">กิจกรรมนี้สิ้นสุดแล้ว</string>
+    <string name="cash_pool_locked">ยังไม่ได้รับสิทธิ์เข้าร่วม</string>
+    <string name="cash_pool_tasks_locked_until_join">เข้าร่วมเพื่อปลดล็อกภารกิจกิจกรรม</string>
+    <string name="cash_pool_claim_cash">รับรางวัลเงินสด</string>
+    <string name="cash_pool_task_watch_minutes">ดู %1$s นาที</string>
+    <string name="cash_pool_task_watch_seconds">ดู %1$s วินาที</string>
+    <string name="cash_pool_task_watch_episodes">ดู %1$s ตอน</string>
+    <plurals name="cash_pool_task_dramas">
+        <item quantity="other">ดูละครจบ %1$s เรื่อง</item>
+    </plurals>
+    <string name="cash_pool_task_check_in">เช็กอินวันนี้</string>
+    <string name="cash_pool_task_ring">รับรางวัลการรับชม %1$s ครั้ง</string>
+    <string name="cash_pool_task_box">เปิดหีบ %1$s ใบ</string>
+    <string name="cash_pool_finished">เสร็จแล้ว</string>
+    <string name="okspin_title">OkSpin</string>
+</resources>

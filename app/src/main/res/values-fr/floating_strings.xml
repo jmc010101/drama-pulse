@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Activer les rappels flottants</string>
+    <string name="floating_permission_message">Autorisez %1$s à afficher des rappels flottants au-dessus des autres applis pour reprendre votre visionnage. Vous pouvez les fermer à tout moment.</string>
+    <string name="floating_permission_not_now">Pas maintenant</string>
+    <string name="floating_permission_settings">Paramètres</string>
+    <string name="floating_settings_unavailable">Impossible d’ouvrir les paramètres. Réessayez.</string>
+    <string name="floating_reminder_title">Continuez votre histoire</string>
+</resources>

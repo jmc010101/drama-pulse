@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_report">Melden</string>
+    <string name="withdraw_success_title">Auszahlung erfolgreich</string>
+    <string name="withdraw_success_received">Erhalten</string>
+    <string name="withdraw_success_continue_watching">Weiterschauen</string>
+    <string name="withdraw_success_next">Nächster Auszahlungsbetrag: %1$s. Sieh dir noch %2$d Folgen an, um dir den Betrag auszahlen zu lassen.</string>
+    <string name="withdraw_success_next_ready">Nächster Auszahlungsbetrag: %1$s. Die Wiedergabeanforderung ist erfüllt.</string>
+</resources>

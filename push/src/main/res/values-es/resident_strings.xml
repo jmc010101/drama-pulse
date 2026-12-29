@@ -1,0 +1,4 @@
+<resources>
+    <string name="resident_playback_channel">Reproducción en segundo plano</string>
+    <string name="resident_progress_channel">Progreso del retiro</string>
+</resources>

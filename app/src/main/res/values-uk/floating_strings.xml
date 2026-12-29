@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="floating_permission_title">Увімкнути плаваючі нагадування</string>
+    <string name="floating_permission_message">Дозвольте %1$s показувати плаваючі нагадування поверх інших застосунків, щоб продовжити перегляд із місця зупинки. Їх можна закрити будь-коли.</string>
+    <string name="floating_permission_not_now">Не зараз</string>
+    <string name="floating_permission_settings">До налаштувань</string>
+    <string name="floating_settings_unavailable">Не вдалося відкрити налаштування. Спробуйте ще раз.</string>
+    <string name="floating_reminder_title">Продовжуйте свою історію</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+<string name="push_channel_default_name">"ការរំលឹករង្វាន់"</string>
+  <string name="push_channel_default_description">"រង្វាន់ DramaPluse និងការរំលឹកសកម្មភាព"</string>
+  <string name="push_channel_heads_up_name">"ការជូនដំណឹងអំពីរង្វាន់"</string>
+  <string name="push_channel_heads_up_description">"ការជូនដំណឹងរង្វាន់ DramaPluse ដែលអាចលេចឡើងនៅលើអេក្រង់"</string>
+</resources>
