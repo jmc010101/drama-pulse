@@ -21,7 +21,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,7 +33,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -40,14 +45,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kineticafeel.shortdrama.ad.AdPositions
 import com.kineticafeel.shortdrama.ui.navigation.TabDestination
-import com.kineticafeel.shortdrama.ui.theme.DividerGray
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksTabActive
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksTabInactive
+import com.kineticafeel.shortdrama.ui.theme.BackgroundBlack
+import com.kineticafeel.shortdrama.ui.theme.SunsetAccent
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetMuted
 
-/**
- * 自定义底部导航栏，复刻设计稿：黑底、顶部 1px 分割线，
- * 图标使用各自选中/未选中切图，文字选中紫色、未选中灰色。
- */
+/** 底栏跟随渠道的标签顺序，广告及手势区域保持独立。 */
 @Composable
 fun BottomBar(
     tabs: List<TabDestination>,
@@ -59,18 +62,13 @@ fun BottomBar(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color(0xFF060606))
+            .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+            .background(Brush.verticalGradient(listOf(Color(0xFF251D1F), BackgroundBlack)))
     ) {
-        androidx.compose.foundation.layout.Box(
-            Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(DividerGray)
-        )
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(49.dp),
+                .height(54.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             tabs.forEach { tab ->
@@ -99,7 +97,7 @@ private fun BottomBarItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val tint = if (selected) ReelPerksTabActive else ReelPerksTabInactive
+    val tint = if (selected) SunsetAccent else SunsetMuted
     val interaction = remember { MutableInteractionSource() }
     // JSON 配了 title 则用其覆盖，否则用国际化默认文案
     val label = tab.labelOverride ?: stringResource(tab.labelRes)
@@ -152,7 +150,9 @@ private fun BottomBarItem(
         // 各 tab 的文案也因此落在同一条水平线上。
         androidx.compose.foundation.layout.Box(
             modifier = Modifier
-                .height(22.dp)
+                .width(58.dp)
+                .height(30.dp)
+                .background(if (selected) SunsetAction else SolidColor(Color.Transparent), CircleShape, alpha = 0.17f)
                 .graphicsLayer {
                     val s = pop.value
                     scaleX = s
@@ -190,7 +190,9 @@ private fun BottomBarItem(
         Text(
             text = label,
             color = tint,
-            fontSize = 12.sp,
+            fontSize = 11.sp,
+            lineHeight = 13.sp,
+            maxLines = 1,
             fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
         )
     }

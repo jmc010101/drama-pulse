@@ -20,7 +20,6 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -487,8 +486,8 @@ fun MainScreen(
     }
 
     // 首页首次引导（Figma 2575-9，仅巴西：SpecialWithdrawGate 统一开关）：新人奖励弹框流程了结后、
-    // 首页列表有内容时展示一次，盖住整个主框架（含底部 Tab 栏）。页内条件与第一张卡片定位由
-    // DiscoverScreen 经 [LocalHomeGuideController] 提交；展示即持久化标记，点引导层任意位置都开播并关闭。
+    // 首页列表有内容时展示一次。页内条件与第一张卡片定位由 DiscoverScreen 经
+    // [LocalHomeGuideController] 提交；展示即持久化标记，点引导内容区开播并关闭。
     val guideStore = remember(context) { GuideStore.get(context) }
     val specialWithdrawPromo = specialWithdrawEnabled()
     val newUserRewardSettled = welcomeChecked && (!welcomeAvailable || newUserRewardDismissed) &&
@@ -543,8 +542,6 @@ fun MainScreen(
             }
 
             Scaffold(
-                // 首页首次引导展示期间，整个主框架（含底部 Tab 栏）轻微模糊（Android 12+ 生效，低版本仅有引导层压暗）。
-                modifier = if (homeGuideRequest != null) Modifier.blur(2.dp) else Modifier,
                 containerColor = BackgroundBlack,
                 // 自己处理系统栏 inset：内容区延伸到状态栏后面，底部栏单独处理导航栏 inset
                 contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
@@ -721,8 +718,7 @@ fun MainScreen(
                 }
             }
 
-            // 首页首次引导层：盖住 Scaffold（含底部 Tab 栏与原生广告条）。
-            // 点任意位置都直接开播高亮短剧并关闭引导；返回键不允许关闭。
+            // 引导期间继续拦截底部 Tab 和原生广告条的触摸，只有引导内容区可以触发开播。
             homeGuideRequest?.let { request ->
                 HomeFirstGuideOverlay(
                     request = request,
@@ -899,7 +895,7 @@ private fun Modifier.cachedTabPage(active: Boolean): Modifier = this
  * 全屏 overlay 自身也要参与 pointer hit test；否则 overlay 的视觉空白处没有命中目标时，
  * 点击会落到下面常驻的 Tab 页面（例如首页 Banner）。
  */
-private fun Modifier.blockUnderlyingTouches(): Modifier = pointerInput(Unit) {
+internal fun Modifier.blockUnderlyingTouches(): Modifier = pointerInput(Unit) {
     awaitPointerEventScope {
         while (true) {
             awaitPointerEvent()

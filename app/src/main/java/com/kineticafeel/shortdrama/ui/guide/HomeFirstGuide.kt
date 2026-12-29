@@ -5,60 +5,64 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.config.SpecialWithdrawTierResolution
 import com.kineticafeel.shortdrama.config.WithdrawTier
 import com.kineticafeel.shortdrama.data.LocalCurrencyController
+import com.kineticafeel.shortdrama.ui.blockUnderlyingTouches
 import com.kineticafeel.shortdrama.ui.components.DramaCard
-import kotlin.math.roundToInt
 
 /** 高亮边框相对卡片的外扩量。 */
-internal val HighlightInset = 3.dp
+internal val HighlightInset = 4.dp
 
-/** 以网格可视区为基准，返回露出完整卡片和白框所需的上移像素。0 表示可以展示，null 表示上移也无法完整展示。 */
+/** 以网格可视区为基准，返回露出完整卡片和高亮框所需的上移像素。0 表示可以展示，null 表示上移也无法完整展示。 */
 internal fun homeGuideScrollDistance(cardTop: Int, cardHeight: Int, viewportHeight: Int, inset: Int): Int? {
     if (cardHeight <= 0 || cardTop < inset || cardHeight + 2 * inset > viewportHeight) return null
     return (cardTop + cardHeight + inset - viewportHeight).coerceAtLeast(0)
 }
 
-private val HintArrowWidth = 76.dp
-private val HintArrowHeight = 34.dp
-private val HintTextGap = 24.dp
-
-/**
- * 首页列表首次引导：全屏压暗（背景模糊由 MainScreen 对主框架施加），原位复刻第一张
- * 短剧卡片并以白色圆角框高亮，白色文字展示当前提现档位进度，弯曲箭头指向卡片。
- *
- * 点击引导层任意位置都走 [onOpenCard]（关闭引导并直接开播高亮短剧）；
+/** 全屏拦截引导点击，内容区压暗，首卡和上方的奖励气泡保持高亮。
+ * 只有点击遮罩和首卡才走 [onOpenCard]，底栏不透传，也不计为首卡点击。
  * 返回键仅被消费，不允许关闭引导。点击带防幽灵点击守卫（见 [rememberGuideTapGuard]）。
  */
 @Composable
@@ -77,9 +81,8 @@ fun HomeFirstGuideOverlay(
         Modifier
             .fillMaxSize()
             .onGloballyPositioned { origin = it.positionInRoot() }
-            // 全屏参与命中：任意位置轻点都进入高亮短剧。
-            .pointerInput(Unit) { detectTapGestures { if (canTap()) onOpenCard() } }
-            .background(Color.Black.copy(alpha = 0.6f)),
+            .blockUnderlyingTouches(),
+        contentAlignment = AbsoluteAlignment.TopLeft,
     ) {
         val cardTopLeft = request.cardBounds.topLeft - origin
         val cardX = with(density) { cardTopLeft.x.toDp() }
@@ -87,19 +90,21 @@ fun HomeFirstGuideOverlay(
         val cardW = with(density) { request.cardBounds.width.toDp() }
         val cardH = with(density) { request.cardBounds.height.toDp() }
 
-        // 白色圆角描边只高亮第一张短剧卡片。
+        val contentHeight = with(density) { (request.contentBottom - origin.y).toDp() }
         Box(
-            Modifier
-                .offset(cardX - HighlightInset, cardY - HighlightInset)
-                .size(cardW + HighlightInset * 2, cardH + HighlightInset * 2)
-                .border(1.5.dp, Color.White, RoundedCornerShape(12.dp)),
+            Modifier.fillMaxWidth().height(contentHeight.coerceIn(0.dp, maxHeight))
+                .background(Color(0xB8090406))
+                .pointerInput(request.drama.id) { detectTapGestures { if (canTap()) onOpenCard() } },
         )
 
-        // 原位复刻的第一张卡片（不受压暗/模糊影响）；点击与真实卡片同行为，直接开播。
+        val frame = RoundedCornerShape(14.dp)
         Box(
             Modifier
-                .offset(cardX, cardY)
-                .size(cardW, cardH),
+                .absoluteOffset(cardX - HighlightInset, cardY - HighlightInset)
+                .size(cardW + HighlightInset * 2, cardH + HighlightInset * 2)
+                .background(Color(0xFF181013), frame)
+                .border(2.dp, Color(0xFFFF762F), frame)
+                .padding(HighlightInset),
         ) {
             DramaCard(
                 drama = request.drama,
@@ -107,35 +112,42 @@ fun HomeFirstGuideOverlay(
             )
         }
 
-        // 无底色文案。长文案可换行，始终以底边定位，避免覆盖箭头及卡片。
-        val hintStart = (cardX + cardW - 28.dp).coerceAtLeast(16.dp)
-        var hintHeight by remember { mutableIntStateOf(0) }
-        Text(
-            text = request.hintText,
-            color = Color.White,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-            lineHeight = 18.sp,
+        // 尖角始终紧贴首卡，较长的本地化文案向上扩展。
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+        val availableWidth = (maxWidth - 32.dp).coerceAtLeast(0.dp)
+        val left = if (rtl) cardX + cardW - availableWidth else cardX
+        Column(
             modifier = Modifier
-                .offset {
-                    IntOffset(
-                        x = hintStart.toPx().roundToInt(),
-                        y = (cardTopLeft.y - (HighlightInset + HintTextGap).toPx() - hintHeight).roundToInt(),
-                    )
-                }
-                .widthIn(max = (maxWidth - hintStart - 16.dp).coerceAtLeast(1.dp))
-                .onSizeChanged { hintHeight = it.height }
-                // 首帧未量到高度前不可见，避免位置跳变
-                .graphicsLayer { alpha = if (hintHeight > 0) 1f else 0f },
-        )
-
-        Image(
-            painter = painterResource(R.drawable.ic_home_guide_curve_arrow),
-            contentDescription = null,
-            modifier = Modifier
-                .offset(cardX + cardW + 10.dp, cardY - HighlightInset - 20.dp)
-                .size(HintArrowWidth, HintArrowHeight),
-        )
+                .absoluteOffset(x = left.coerceIn(0.dp, maxWidth - availableWidth))
+                .width(availableWidth)
+                .height((cardY - HighlightInset - 1.dp).coerceAtLeast(0.dp)),
+            verticalArrangement = Arrangement.spacedBy((-1).dp, Alignment.Bottom),
+        ) {
+            val shape = RoundedCornerShape(14.dp)
+            Row(
+                modifier = Modifier
+                    .widthIn(min = 276.dp).heightIn(min = 48.dp)
+                    .background(Brush.horizontalGradient(listOf(Color(0xFFEB6519), Color(0xFFDE2630))), shape)
+                    .border(1.dp, Color(0xCCFFC888), shape)
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            ) {
+                Image(painterResource(R.drawable.sunset_home_coin), null, Modifier.size(34.dp))
+                Text(
+                    text = request.hintText,
+                    color = Color(0xFFF7F8FA),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    lineHeight = 16.sp,
+                    textAlign = TextAlign.Center,
+                )
+            }
+            Image(
+                painterResource(R.drawable.sunset_guide_tail), null,
+                Modifier.offset(x = cardW / 3),
+            )
+        }
     }
 }
 

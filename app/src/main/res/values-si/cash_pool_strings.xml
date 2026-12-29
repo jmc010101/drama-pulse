@@ -2,13 +2,15 @@
 <resources>
     <string name="cash_pool_title">ත්‍යාග අරමුදල</string>
     <string name="cash_pool_participants">සහභාගිවන්නන් %1$s</string>
-    <string name="cash_pool_countdown">ආපසු ගණන් කිරීම: %1$s</string>
+    <string name="cash_pool_countdown">ආපසු ගණන් කිරීම:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="other">දින %1$s %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">මෙම කාලසීමාවේ ත්‍යාග</string>
     <string name="cash_pool_unlock">මුදල් ත්‍යාග අරමුදල විවෘත කරන්න</string>
-    <string name="cash_pool_more_episodes">සුදුසුකම් ලැබීමට ඉතිරි කොටස්: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">සුදුසුකම් ලැබීමට ඉතිරි කොටස්: %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">එක් වීමට සූදානම්</string>
     <string name="cash_pool_join_now">මුදල් ත්‍යාග සංචිතය දැන් විවෘත කරන්න!</string>
     <string name="cash_pool_join_success_title">මුදල් ත්‍යාග සංචිතය විවෘතයි!</string>
@@ -26,6 +28,8 @@
     <string name="cash_pool_claim_cash">මුදල් ත්‍යාගය ලබාගන්න</string>
     <string name="cash_pool_task_watch_minutes">මිනිත්තු %1$sක් නරඹන්න</string>
     <string name="cash_pool_task_watch_seconds">තත්පර %1$sක් නරඹන්න</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$sමිනි.</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$sතත්.</string>
     <string name="cash_pool_task_watch_episodes">කොටස් %1$sක් නරඹන්න</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="other">නාට්‍ය %1$sක් අවසන් කරන්න</item>

@@ -5,8 +5,8 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 
 private val DarkColors = darkColorScheme(
-    primary = ReelPerksTabActive,
-    secondary = PlayerProgressPurple,
+    primary = SunsetAccent,
+    secondary = PlayerProgress,
     onPrimary = androidx.compose.ui.graphics.Color.White,
     onSecondary = androidx.compose.ui.graphics.Color.White,
     background = BackgroundBlack,

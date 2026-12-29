@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="push_text_primary">#333333</color>
-    <color name="push_text_secondary">#666666</color>
+    <color name="push_text_primary">#FFF9F6</color>
+    <color name="push_text_secondary">#DFCFCF</color>
     <color name="push_white">#FFFFFF</color>
-    <color name="push_notification_accent">#644CFF</color>
+    <color name="push_notification_accent">#FF642D</color>
+    <color name="push_background">#332627</color>
 </resources>

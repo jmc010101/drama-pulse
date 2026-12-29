@@ -33,6 +33,11 @@
   <string name="cd_clear">"صاف"</string>
   <string name="cd_search">"تلاش کریں۔"</string>
   <string name="search_history_title">"حالیہ تلاشیں۔"</string>
+  <string name="search_results_title">”%1$s“ کے نتائج</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d نتیجہ</item>
+    <item quantity="other">%1$d نتائج</item>
+  </plurals>
   <string name="cd_clear_history">"تلاش کی سرگزشت صاف کریں۔"</string>
   <string name="splash_watch">"دیکھو"</string>
   <string name="splash_earn">"کمائیں"</string>
@@ -88,8 +93,8 @@
   <string name="drama_load_failed">"لوڈ ناکام ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔"</string>
   <string name="retry">"دوبارہ کوشش کریں۔"</string>
   <string name="list_no_more">"مزید نہیں۔"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">قسط %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"اقساط"</string>
   <string name="more_title">"مزید"</string>
   <string name="more_playback_speed">"پلے بیک کی رفتار"</string>
@@ -143,15 +148,17 @@
   <string name="day7_promo_message_line2_prefix">"دن 7 ہے۔ "</string>
   <string name="day7_promo_message_line2_highlight">"100% گارنٹی"</string>
   <string name="day7_promo_message_line2_suffix">" عظیم انعام"</string>
-  <string name="lottery_title">"سائن ان کریں اور انلاک خصوصی واپسی ٹائر"</string>
-  <string name="lottery_subtitle">"%1$s تک نکالیں ٹائر، صفر کی کم از کم کیش آؤٹ کی حد۔"</string>
-  <string name="lottery_cell_no_price">"کوئی قیمت نہیں۔"</string>
+  <string name="lottery_milestone">چیک اِن · دن 2 اور 7</string>
+  <string name="lottery_title">رقم نکلوانے کی قرعہ اندازی</string>
+  <string name="lottery_subtitle">%1$s نکلوانے کا موقع پانے کے لیے قرعہ اندازی میں حصہ لیں۔</string>
+  <string name="lottery_cell_no_price">دوبارہ کوشش کریں</string>
   <string name="lottery_cell_tier">"ٹائر %1$s"</string>
   <string name="lottery_start">"شروع کریں۔"</string>
   <string name="lottery_drawing">"ڈرائنگ…"</string>
-  <string name="lottery_win_title">"مبارک ہو! نیا واپس لینے کا ٹیر کھلا!"</string>
-  <string name="lottery_lose_title">"معذرت، آپ اس بار نہیں جیتے۔"</string>
-  <string name="lottery_lose_subtitle">"اگلی بار دوبارہ کوشش کریں!"</string>
+  <string name="lottery_win_title">رقم نکلوانے کی اہلیت مل گئی</string>
+  <string name="lottery_win_subtitle">اب آپ اپنے بیلنس سے %1$s نکلوانے کی درخواست کر سکتے ہیں۔</string>
+  <string name="lottery_lose_title">اس بار کامیابی نہیں ملی</string>
+  <string name="lottery_lose_subtitle">آپ کا چیک اِن شمار ہو گیا ہے۔ اگلے بونس والے دن دوبارہ کوشش کریں۔</string>
   <string name="tasks_box_reward_toast">"سینہ کھلا · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"انعام دیکھیں · +%1$s"</string>
   <string name="reward_new_user_title">"نیا صارف انعام"</string>
@@ -293,4 +300,5 @@
     <string name="withdraw_watch_requirement_met">دیکھنے کی شرط پوری ہو گئی</string>
     <string name="withdraw_tap_to_withdraw">نکالنے کے لیے ٹیپ کریں</string>
     <string name="withdraw_withdrawable">نکالنے کے لیے دستیاب</string>
+    <string name="home_watch_now">ابھی دیکھیں</string>
 </resources>

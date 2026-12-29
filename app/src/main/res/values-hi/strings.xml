@@ -33,6 +33,11 @@
   <string name="cd_clear">"स्पष्ट"</string>
   <string name="cd_search">"खोजें"</string>
   <string name="search_history_title">"हाल की खोजें"</string>
+  <string name="search_results_title">“%1$s” के लिए नतीजे</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d नतीजा</item>
+    <item quantity="other">%1$d नतीजे</item>
+  </plurals>
   <string name="cd_clear_history">"खोज इतिहास साफ़ करें"</string>
   <string name="splash_watch">"देखो"</string>
   <string name="splash_earn">"कमाओ"</string>
@@ -88,8 +93,8 @@
   <string name="drama_load_failed">"लोड विफल रहा. कृपया पुन: प्रयास करें।"</string>
   <string name="retry">"पुनः प्रयास करें"</string>
   <string name="list_no_more">"अब और नहीं"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"एपिसोड"</string>
   <string name="more_title">"अधिक"</string>
   <string name="more_playback_speed">"प्लेबैक गति"</string>
@@ -143,15 +148,17 @@
   <string name="day7_promo_message_line2_prefix">"दिन 7 है "</string>
   <string name="day7_promo_message_line2_highlight">"100% गारंटी"</string>
   <string name="day7_promo_message_line2_suffix">" भव्य पुरस्कार"</string>
-  <string name="lottery_title">"साइन इन करें और विशेष निकासी स्तर को अनलॉक करें"</string>
-  <string name="lottery_subtitle">"%1$s निकासी स्तर तक ड्रा करें, शून्य न्यूनतम कैश-आउट सीमा।"</string>
-  <string name="lottery_cell_no_price">"कोई कीमत नहीं"</string>
+  <string name="lottery_milestone">चेक-इन · दिन 2 और 7</string>
+  <string name="lottery_title">निकासी का ड्रॉ</string>
+  <string name="lottery_subtitle">ड्रॉ में भाग लेकर %1$s निकालने का मौका पाएँ।</string>
+  <string name="lottery_cell_no_price">फिर कोशिश करें</string>
   <string name="lottery_cell_tier">"टियर %1$s"</string>
   <string name="lottery_start">"प्रारंभ करें"</string>
   <string name="lottery_drawing">"चित्रकारी..."</string>
-  <string name="lottery_win_title">"बधाई हो! नया निकासी स्तर अनलॉक!"</string>
-  <string name="lottery_lose_title">"क्षमा करें, आप इस बार नहीं जीत सके"</string>
-  <string name="lottery_lose_subtitle">"अगली बार पुनः प्रयास करें!"</string>
+  <string name="lottery_win_title">निकासी की सुविधा मिली</string>
+  <string name="lottery_win_subtitle">अब आप अपने बैलेंस से %1$s निकालने का अनुरोध कर सकते हैं।</string>
+  <string name="lottery_lose_title">इस बार किस्मत ने साथ नहीं दिया</string>
+  <string name="lottery_lose_subtitle">आपका चेक-इन दर्ज हो गया है। अगले बोनस दिन फिर कोशिश करें।</string>
   <string name="tasks_box_reward_toast">"संदूक खुल गया · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"इनाम देखें · +%1$s"</string>
   <string name="reward_new_user_title">"नया उपयोगकर्ता पुरस्कार"</string>
@@ -293,4 +300,5 @@
     <string name="withdraw_watch_requirement_met">देखने की शर्त पूरी हो गई</string>
     <string name="withdraw_tap_to_withdraw">निकालने के लिए टैप करें</string>
     <string name="withdraw_withdrawable">निकासी के लिए उपलब्ध</string>
+    <string name="home_watch_now">अभी देखें</string>
 </resources>

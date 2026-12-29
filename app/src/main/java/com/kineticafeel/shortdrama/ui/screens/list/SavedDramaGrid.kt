@@ -50,7 +50,7 @@ internal fun SavedDramaGrid(
         return
     }
     LazyVerticalGrid(
-        columns = GridCells.Fixed(3),
+        columns = GridCells.Fixed(1),
         modifier = Modifier.fillMaxSize(),
         state = gridState,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 112.dp),

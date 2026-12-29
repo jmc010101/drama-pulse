@@ -33,6 +33,11 @@
   <string name="cd_clear">"Duidelijk"</string>
   <string name="cd_search">"Zoeken"</string>
   <string name="search_history_title">"Recente zoekopdrachten"</string>
+  <string name="search_results_title">Resultaten voor ‘%1$s’</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d resultaat</item>
+    <item quantity="other">%1$d resultaten</item>
+  </plurals>
   <string name="cd_clear_history">"Zoekgeschiedenis wissen"</string>
   <string name="splash_watch">"Kijk"</string>
   <string name="splash_earn">"Verdien"</string>
@@ -88,8 +93,8 @@
   <string name="drama_load_failed">"Laden mislukt. Probeer het opnieuw."</string>
   <string name="retry">"Opnieuw proberen"</string>
   <string name="list_no_more">"Niet meer"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Afleveringen"</string>
   <string name="more_title">"Meer"</string>
   <string name="more_playback_speed">"Afspeelsnelheid"</string>
@@ -143,15 +148,17 @@
   <string name="day7_promo_message_line2_prefix">"Dag 7 zit "</string>
   <string name="day7_promo_message_line2_highlight">"100% GEGARANDEERD"</string>
   <string name="day7_promo_message_line2_suffix">" hoofdprijs"</string>
-  <string name="lottery_title">"Meld u aan en ontgrendel het exclusieve opnameniveau"</string>
-  <string name="lottery_subtitle">"Trek tot %1$s opnameniveau op, nul minimale uitbetalingslimiet."</string>
-  <string name="lottery_cell_no_price">"Geen prijs"</string>
+  <string name="lottery_milestone">INCHECKEN · DAG 2 EN 7</string>
+  <string name="lottery_title">Trekking voor uitbetaling</string>
+  <string name="lottery_subtitle">Doe mee en maak kans om %1$s op te nemen.</string>
+  <string name="lottery_cell_no_price">Opnieuw</string>
   <string name="lottery_cell_tier">"Niveau %1$s"</string>
   <string name="lottery_start">"Begin"</string>
   <string name="lottery_drawing">"Tekening…"</string>
-  <string name="lottery_win_title">"Gefeliciteerd! Nieuw opnameniveau ontgrendeld!"</string>
-  <string name="lottery_lose_title">"Sorry, je hebt deze keer niet gewonnen"</string>
-  <string name="lottery_lose_subtitle">"Probeer het de volgende keer opnieuw!"</string>
+  <string name="lottery_win_title">Opname ontgrendeld</string>
+  <string name="lottery_win_subtitle">Je kunt nu een opname van %1$s uit je saldo aanvragen.</string>
+  <string name="lottery_lose_title">Deze keer geen geluk</string>
+  <string name="lottery_lose_subtitle">Je check-in telt wel mee. Probeer het op de volgende bonusdag opnieuw.</string>
   <string name="tasks_box_reward_toast">"Kist geopend · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Bekijk beloning · +%1$s"</string>
   <string name="reward_new_user_title">"Nieuwe gebruikersbeloning"</string>
@@ -293,4 +300,5 @@
     <string name="withdraw_watch_requirement_met">Kijkvereiste behaald</string>
     <string name="withdraw_tap_to_withdraw">Tik om op te nemen</string>
     <string name="withdraw_withdrawable">Opneembaar</string>
+    <string name="home_watch_now">Nu kijken</string>
 </resources>

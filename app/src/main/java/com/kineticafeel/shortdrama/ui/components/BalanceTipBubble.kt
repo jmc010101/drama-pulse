@@ -28,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
@@ -37,9 +36,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -48,35 +47,29 @@ import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.config.SpecialWithdrawTierResolution
 import com.kineticafeel.shortdrama.config.WithdrawConfigManager
 import com.kineticafeel.shortdrama.config.WithdrawTier
-import com.kineticafeel.shortdrama.config.specialWithdrawEnabled
 import com.kineticafeel.shortdrama.config.resolveSpecialWithdrawTier
+import com.kineticafeel.shortdrama.config.specialWithdrawEnabled
 import com.kineticafeel.shortdrama.data.LocalCurrencyController
 import com.kineticafeel.shortdrama.data.economy.BalanceStore
 import com.kineticafeel.shortdrama.data.economy.EconomyDao
 import com.kineticafeel.shortdrama.data.economy.EconomyDatabase
 import com.kineticafeel.shortdrama.data.economy.LotteryState
 import com.kineticafeel.shortdrama.data.economy.LotteryStore
-import com.kineticafeel.shortdrama.data.economy.WithdrawalStatus
 import com.kineticafeel.shortdrama.data.economy.WithdrawalRecordEntity
+import com.kineticafeel.shortdrama.data.economy.WithdrawalStatus
 import com.kineticafeel.shortdrama.data.economy.realPayoutCountsByTierId
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
 import com.kineticafeel.shortdrama.ui.theme.CoinGold
+import kotlin.math.ceil
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
-import kotlin.math.ceil
 
 /** 非巴西地区的提现目标金额（基准美元值）。与 withdraw_config 的 $300 档（tier_04）同口径。 */
 private const val WITHDRAW_TARGET_USD = 300.0
 
 /** 气泡整体缩小到 0 时的入场起点；spring 会先过冲再回落到 1，形成「果冻弹入」。 */
 private const val ENTER_FROM_SCALE = 0f
-
-/**
- * 尾巴距气泡右缘的内边距。气泡右缘与余额胶囊右缘对齐，胶囊中心约在右缘左侧 52dp；
- * 尾巴宽 12dp（apex 在 end 内边距 + 6dp 处），故取 ~46dp 让 apex 正对胶囊中心。
- */
-private val TAIL_END_PADDING = 46.dp
 
 /**
  * 首页余额提示气泡的状态控制器：只持有「原始数据 + 本次运行是否已关闭」，
@@ -237,20 +230,14 @@ fun BalanceTipBubble(
         modifier = modifier.graphicsLayer {
             val s = enter.value
             alpha = s.coerceIn(0f, 1f)
-            // 入场缩放从右上角（贴近尾巴 / 余额胶囊）为锚点，弹入更自然。
+            // 以尖角为缩放原点，弹入过程中也保持指向现金余额。
             scaleX = s
             scaleY = s
-            transformOrigin = TransformOrigin(0.86f, 0f)
+            transformOrigin = TransformOrigin(0.5f, 0f)
         },
     ) {
-        // 尾巴锚定在气泡右侧固定距离处（≈余额胶囊中心正下方），apex 朝上；
-        // 用 End 对齐 + 固定 end 内边距，文案宽度随地区变化时尾巴仍稳定指向胶囊。
-        Column(horizontalAlignment = Alignment.End) {
-            Canvas(
-                modifier = Modifier
-                    .padding(end = TAIL_END_PADDING)
-                    .size(width = 12.dp, height = 7.dp),
-            ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Canvas(Modifier.size(width = 12.dp, height = 7.dp)) {
                 val tail = Path().apply {
                     moveTo(size.width / 2f, 0f)
                     lineTo(0f, size.height)
@@ -267,7 +254,7 @@ fun BalanceTipBubble(
             var contentWidthPx by remember(text) { mutableStateOf<Int?>(null) }
             val widthMod = contentWidthPx?.let { w ->
                 Modifier.width(with(density) { (w + hPaddingPx * 2).toDp() })
-            } ?: Modifier.widthIn(max = 176.dp)
+            } ?: Modifier.widthIn(max = 272.dp)
             Text(
                 text = text,
                 color = Color.White,
@@ -285,7 +272,7 @@ fun BalanceTipBubble(
                     .clip(RoundedCornerShape(12.dp))
                     .background(BubbleBackground)
                     .noRippleClickable(onClick)
-                    .padding(horizontal = hPadding, vertical = 8.dp),
+                    .padding(horizontal = hPadding, vertical = 5.dp),
             )
         }
         // 独立覆盖层扩大关闭热区，不撑大气泡；18dp 圆底及叉号保持原位。
@@ -318,7 +305,7 @@ fun BalanceTipBubble(
 }
 
 /** 气泡底色：纯黑半透明（≈60%），与设计稿一致的通透感，压在 Banner 上文字仍清晰。 */
-private val BubbleBackground = Color(0x99000000)
+private val BubbleBackground = Color(0xF03A1C16)
 
 /** 把 [full] 中依次出现的 [parts] 各首个匹配片段标为金色 Medium（其余保持传入的默认色）。 */
 private fun highlightGold(full: String, parts: List<String>) = buildAnnotatedString {

@@ -21,7 +21,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -55,16 +55,16 @@ import com.kineticafeel.shortdrama.data.economy.WithdrawalStatus
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
 import com.kineticafeel.shortdrama.ui.theme.BadgeOrange
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardPurple
+import com.kineticafeel.shortdrama.ui.theme.SheetRowBg
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
 import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-internal val HistoryCardSurface = Color(0xFF1A1A23)
-internal val HistoryRowDivider = Color(0xFF2A2A33)
-private val HistorySurface = Color(0xFF060606)
+internal val HistoryCardSurface = Color(0xFF221E21)
+private val HistorySurface = Color(0xFF110F12)
 private val StatusPending = BadgeOrange            // 待审核（橙）
 private val StatusCredited = Color(0xFF1AA251)     // 已到账（绿）
 private val StatusFailed = Color(0xFFFF4D5E)       // 失败（红）
@@ -246,7 +246,7 @@ private fun RecordsTabs(showRewards: Boolean, select: (Boolean) -> Unit) {
             Box(
                 modifier = Modifier.weight(1f).heightIn(min = 42.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(if (selected) ReelPerksRewardPurple else Color.Transparent)
+                    .background(if (selected) SunsetAction else SolidColor(SheetRowBg))
                     .selectable(selected = selected, role = Role.Tab, onClick = { select(choice) })
                     .padding(horizontal = 8.dp, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
@@ -277,22 +277,13 @@ private fun MonthSection(
             lineHeight = 18.sp,
             fontWeight = FontWeight.Medium,
         )
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(HistoryCardSurface)
-                .padding(horizontal = 16.dp, vertical = 7.dp),
-        ) {
-            group.records.forEachIndexed { index, record ->
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            group.records.forEach { record ->
                 RecordRow(
                     record = record,
                     amountText = formatAmount(record),
                     onClick = { onRecordClick(record) },
                 )
-                if (index != group.records.lastIndex) {
-                    HorizontalDivider(color = HistoryRowDivider)
-                }
             }
         }
     }
@@ -303,9 +294,10 @@ private fun RecordRow(record: WithdrawalRecord, amountText: String, onClick: () 
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp)).background(HistoryCardSurface)
             .noRippleClickable(onClick = onClick)
             .heightIn(min = 70.dp)
-            .padding(vertical = 8.dp),
+            .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -315,7 +307,7 @@ private fun RecordRow(record: WithdrawalRecord, amountText: String, onClick: () 
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Image(
-                    painter = painterResource(R.drawable.ic_reelperks_dollar),
+                    painter = painterResource(R.drawable.sunset_wallet),
                     contentDescription = null,
                     modifier = Modifier.size(24.dp),
                 )

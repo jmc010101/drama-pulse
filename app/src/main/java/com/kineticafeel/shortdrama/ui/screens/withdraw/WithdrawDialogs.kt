@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -38,21 +37,25 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.window.Dialog
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.i18n.appLocalizedContext
+import com.kineticafeel.shortdrama.ui.components.FittedAmountText
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksTabActive
-import com.kineticafeel.shortdrama.ui.theme.PlayerProgressPurple
 import com.kineticafeel.shortdrama.ui.theme.BadgePink
+import com.kineticafeel.shortdrama.ui.theme.CoinGold
+import com.kineticafeel.shortdrama.ui.theme.SunsetAccent
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
+import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 
-private val DialogSurface = Color(0xFF1E1E20)
+private val DialogSurface = Color(0xFF221E21)
 private val RowLabelGray = Color(0xFF999999)
-private val CancelBg = Color(0xFF39393B)
+private val CancelBg = Color(0xFF402C29)
 private val CancelText = Color(0xFFFFF5F5)
 private val SubmittedGold = Color(0xFFFED001)
 
@@ -94,13 +97,14 @@ fun WithdrawConfirmDialog(
         LocalizedDialogContent {
             Column(
                 modifier = Modifier
-                    .width(315.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(DialogSurface)
+                    .width(343.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(DialogSurface).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
                     .padding(horizontal = 16.dp, vertical = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
+                PaymentAccountIcon()
                 Text(
                     text = stringResource(R.string.withdraw_confirm_title),
                     color = Color.White,
@@ -131,7 +135,7 @@ fun WithdrawConfirmDialog(
                     PillButton(
                         text = stringResource(R.string.withdraw_confirm_confirm),
                         textColor = Color.White,
-                        background = Brush.horizontalGradient(listOf(ReelPerksTabActive, PlayerProgressPurple)),
+                        background = SunsetAction,
                         modifier = Modifier.weight(1f),
                         loading = submitting,
                         onClick = onConfirm,
@@ -184,10 +188,10 @@ fun WithdrawRecordDetailDialog(
         LocalizedDialogContent {
             Column(
                 modifier = Modifier
-                    .width(315.dp)
+                    .width(343.dp)
                     .heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.85f).dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(DialogSurface)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(DialogSurface).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -220,7 +224,7 @@ fun WithdrawRecordDetailDialog(
                     PillButton(
                         text = stringResource(R.string.pix_correct_account),
                         textColor = Color.White,
-                        background = Brush.horizontalGradient(listOf(ReelPerksTabActive, PlayerProgressPurple)),
+                        background = SunsetAction,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = correct,
                     )
@@ -228,7 +232,7 @@ fun WithdrawRecordDetailDialog(
                 PillButton(
                     text = stringResource(R.string.withdraw_record_detail_close),
                     textColor = Color.White,
-                    background = Brush.horizontalGradient(listOf(ReelPerksTabActive, PlayerProgressPurple)),
+                    background = SunsetAction,
                     modifier = Modifier.fillMaxWidth(),
                     onClick = onDismiss,
                 )
@@ -250,9 +254,9 @@ fun WithdrawSubmittedDialog(
         LocalizedDialogContent {
             Column(
                 modifier = Modifier
-                    .width(315.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(DialogSurface)
+                    .width(343.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(DialogSurface).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
                     .padding(start = 15.dp, end = 14.dp, top = 20.dp, bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(24.dp),
@@ -262,7 +266,7 @@ fun WithdrawSubmittedDialog(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     Image(
-                        painter = painterResource(R.mipmap.withdraw_submitted),
+                        painter = painterResource(R.drawable.sunset_wallet),
                         contentDescription = null,
                         modifier = Modifier.size(84.dp),
                         contentScale = ContentScale.Fit,
@@ -285,7 +289,7 @@ fun WithdrawSubmittedDialog(
                 PillButton(
                     text = stringResource(R.string.withdraw_post_watch_checkin_confirm),
                     textColor = Color.White,
-                    background = Brush.horizontalGradient(listOf(ReelPerksTabActive, PlayerProgressPurple)),
+                    background = SunsetAction,
                     modifier = Modifier.fillMaxWidth(),
                     onClick = onGotIt,
                 )
@@ -294,7 +298,7 @@ fun WithdrawSubmittedDialog(
     }
 }
 
-/** 真实 API 提现成功弹框，Figma 6562:1470。金额和下一轮观看要求由结算结果传入。 */
+/** 真实 API 提现成功弹框。金额和下一轮观看要求由结算结果传入。 */
 @Composable
 fun WithdrawSuccessDialog(
     amount: String,
@@ -307,9 +311,9 @@ fun WithdrawSuccessDialog(
         LocalizedDialogContent {
             Column(
                 modifier = Modifier
-                    .width(315.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(DialogSurface)
+                    .width(343.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(DialogSurface).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
                     .verticalScroll(rememberScrollState())
                     .padding(start = 15.dp, end = 14.dp, top = 20.dp, bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -332,42 +336,14 @@ fun WithdrawSuccessDialog(
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center,
                     )
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.withdraw_success_received),
-                            color = Color(0xFFA1A1A1),
-                            fontSize = 14.sp,
-                        )
-                        Text(
-                            text = amount,
-                            color = SubmittedGold,
-                            fontSize = 32.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
+                    FittedAmountText(amount, CoinGold, 32.sp, FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text(stringResource(R.string.withdraw_success_received), color = TextSecondary, fontSize = 14.sp)
                 }
                 Column(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = if (nextAmount != null) 145.dp else 100.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    PillButton(
-                        text = stringResource(R.string.withdraw_submitted_got_it),
-                        textColor = Color.White,
-                        background = Brush.horizontalGradient(listOf(ReelPerksTabActive, PlayerProgressPurple)),
-                        modifier = Modifier.fillMaxWidth(),
-                        onClick = onGotIt,
-                    )
-                    PillButton(
-                        text = stringResource(R.string.withdraw_success_continue_watching),
-                        textColor = ReelPerksTabActive,
-                        background = SolidColor(Color.Transparent),
-                        modifier = Modifier.fillMaxWidth().border(1.dp, ReelPerksTabActive, RoundedCornerShape(32.dp)),
-                        onClick = onContinueWatching,
-                    )
                     if (nextAmount != null) {
                         val template = stringResource(
                             if (remainingEpisodes > 0) R.string.withdraw_success_next
@@ -383,10 +359,30 @@ fun WithdrawSuccessDialog(
                                 }
                                 if (parts.size > 1) append(parts[1])
                             },
-                            color = Color(0xFFA1A1A1),
+                            color = Color(0xFFBAAEAE),
                             fontSize = 12.sp,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.width(270.dp),
+                        )
+                    }
+                    if (nextAmount != null) {
+                        PillButton(
+                            text = stringResource(R.string.withdraw_success_continue_watching),
+                            textColor = Color.White, background = SunsetAction,
+                            modifier = Modifier.fillMaxWidth(), onClick = onContinueWatching,
+                        )
+                    }
+                    PillButton(
+                        text = stringResource(R.string.withdraw_submitted_got_it),
+                        textColor = Color.White,
+                        background = if (nextAmount == null) SunsetAction else SolidColor(CancelBg),
+                        modifier = Modifier.fillMaxWidth(), onClick = onGotIt,
+                    )
+                    if (nextAmount == null) {
+                        PillButton(
+                            text = stringResource(R.string.withdraw_success_continue_watching),
+                            textColor = SunsetAccent, background = SolidColor(Color.Transparent),
+                            modifier = Modifier.fillMaxWidth(), onClick = onContinueWatching,
                         )
                     }
                 }
@@ -417,9 +413,9 @@ fun WithdrawPostWatchCheckInDialog(
         LocalizedDialogContent {
             Column(
                 modifier = Modifier
-                    .width(315.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(DialogSurface)
+                    .width(343.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(DialogSurface).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
                     .padding(horizontal = 16.dp, vertical = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -448,7 +444,7 @@ fun WithdrawPostWatchCheckInDialog(
                 PillButton(
                     text = stringResource(R.string.withdraw_submitted_got_it),
                     textColor = Color.White,
-                    background = Brush.horizontalGradient(listOf(ReelPerksTabActive, PlayerProgressPurple)),
+                    background = SunsetAction,
                     modifier = Modifier.fillMaxWidth(),
                     onClick = onGotIt,
                 )
@@ -482,9 +478,9 @@ fun WithdrawUpgradeDialog(
             }
             Column(
                 modifier = Modifier
-                    .width(315.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(DialogSurface)
+                    .width(343.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(DialogSurface).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
                     .padding(horizontal = 16.dp, vertical = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -528,7 +524,7 @@ fun WithdrawUpgradeDialog(
                     PillButton(
                         text = stringResource(R.string.withdraw_upgrade_confirm, higherAmount),
                         textColor = Color.White,
-                        background = Brush.horizontalGradient(listOf(ReelPerksTabActive, PlayerProgressPurple)),
+                        background = SunsetAction,
                         modifier = Modifier.weight(1f),
                         onClick = onConfirm,
                     )
@@ -552,7 +548,7 @@ private fun PillButton(
     val clickable = enabled && !loading
     Box(
         modifier = modifier
-            .height(42.dp)
+            .heightIn(min = 44.dp)
             .clip(RoundedCornerShape(32.dp))
             .background(background)
             .graphicsLayer { this.alpha = if (enabled) 1f else 0.5f }
@@ -566,7 +562,7 @@ private fun PillButton(
                 strokeWidth = 2.dp,
             )
         } else {
-            Text(text = text, color = textColor, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(text, Modifier.padding(6.dp), color = textColor, fontSize = 14.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
         }
     }
 }

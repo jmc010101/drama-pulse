@@ -199,6 +199,11 @@ class DramaApi(
             isFavorited = o.nullableBoolean("is_favorited"),
             favorites = o.nullableLong("favorite_count")?.toString().orEmpty(),
             views = formatDramaCount(o.nullableLong("total_play_count")),
+            genres = o.optJSONArray("tags")?.let { tags ->
+                (0 until tags.length()).mapNotNull { index ->
+                    (tags.opt(index) as? String)?.trim()?.takeIf { it.isNotEmpty() }
+                }.distinct()
+            }.orEmpty(),
             firstEpisode = firstEpisode?.let { parseEpisode(it, o.getString("id")) },
             typeCode = o.stringOrEmpty("type").takeIf { it.isNotBlank() },
         )

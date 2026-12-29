@@ -14,6 +14,11 @@
     <string name="cd_clear">Limpar</string>
     <string name="cd_search">Pesquisar</string>
     <string name="search_history_title">Pesquisas recentes</string>
+    <string name="search_results_title">Resultados para “%1$s”</string>
+    <plurals name="search_results_count">
+        <item quantity="one">%1$d resultado</item>
+        <item quantity="other">%1$d resultados</item>
+    </plurals>
     <string name="cd_clear_history">Limpar histórico de pesquisa</string>
 
     <!-- 开屏页标语 -->
@@ -50,8 +55,8 @@
     <string name="list_no_more">Não há mais</string>
 
     <!-- 播放详情页 / 弹框 -->
-    <string name="ep_current">EP.%1$02d</string>
-    <string name="ep_total">/EP.%1$02d</string>
+    <string name="player_episode_heading">EP. %1$s</string>
+    <string name="player_episode_progress">%1$d / %2$d</string>
     <string name="episodes_title">Episódios</string>
     <string name="more_title">Mais</string>
     <string name="more_playback_speed">Velocidade</string>
@@ -112,15 +117,17 @@
     <string name="day7_promo_message_line2_highlight">100% GARANTIDO</string>
     <string name="day7_promo_message_line2_suffix">\u0020prêmio principal</string>
     <!-- 抽奖弹框（第二天签到触发） -->
-    <string name="lottery_title">Entre e Desbloqueie um Nível de Saque Exclusivo</string>
-    <string name="lottery_subtitle">Sorteie um nível de saque de até %1$s, sem valor mínimo de resgate.</string>
-    <string name="lottery_cell_no_price">Sem prêmio</string>
+    <string name="lottery_milestone">CHECK-IN · DIAS 2 E 7</string>
+    <string name="lottery_title">Sorteio de saque</string>
+    <string name="lottery_subtitle">Participe para ter a chance de sacar %1$s.</string>
+    <string name="lottery_cell_no_price">Tentar de novo</string>
     <string name="lottery_cell_tier">Nível %1$s</string>
     <string name="lottery_start">Começar</string>
     <string name="lottery_drawing">Sorteando…</string>
-    <string name="lottery_win_title">Parabéns! Novo Nível de Saque Desbloqueado!</string>
-    <string name="lottery_lose_title">Você não ganhou desta vez</string>
-    <string name="lottery_lose_subtitle">Tente novamente na próxima!</string>
+    <string name="lottery_win_title">Saque desbloqueado</string>
+    <string name="lottery_win_subtitle">Agora você pode solicitar um saque de %1$s do seu saldo.</string>
+    <string name="lottery_lose_title">Não foi desta vez</string>
+    <string name="lottery_lose_subtitle">Seu check-in continua valendo. Tente novamente no próximo dia de bônus.</string>
     <string name="tasks_box_reward_toast">Baú aberto · +%1$s</string>
     <string name="tasks_watch_reward_toast">Recompensa · +%1$s</string>
     <string name="reward_new_user_title">Recompensa de Novo Usuário</string>
@@ -310,4 +317,5 @@
     <string name="saved_undo">Desfazer</string>
     <string name="wallet_name_mismatch">"O nome do destinatário não corresponde à conta da carteira. Confira o nome e o número da carteira antes de solicitar outro saque."</string>
     <string name="withdraw_watch_requirement_met">Meta atingida</string>
+    <string name="home_watch_now">Assistir</string>
 </resources>

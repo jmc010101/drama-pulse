@@ -4,20 +4,24 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,53 +30,38 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
+import androidx.compose.ui.unit.sp
+import com.kineticafeel.shortdrama.R
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import kotlin.math.abs
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.abs
-import kotlin.math.sin
 
-/**
- * 可复用的沉浸式轮播。
- *
- * 特性：
- *  - 无限循环 + 自动翻页（[autoAdvanceMillis]），用户拖动会暂停并重置计时
- *  - 翻页用「弧形揭示」过渡：相邻页从一侧带弧形边界揭示出来（见 [RevealShape]）
- *  - 手势可随时打断正在跑的落定/回弹动画，方向由 offset 符号天然决定
- *  - 底部自带轮播指示点
- *  - [overlay] 插槽用于叠加页面专属内容（遮罩、顶栏等），绘制在图片之上、指示点之下
- *
- * @param images 轮播图片 URL 列表
- */
+/** 首页轮播。整行可滑动，只有当前页参与点击和曝光。 */
 @Composable
 fun BannerCarousel(
     images: List<String>,
     modifier: Modifier = Modifier,
-    height: Dp = 422.dp,
     autoAdvanceMillis: Long = 4000,
-    indicatorBottomPadding: Dp = 24.dp,
     onClick: (Int) -> Unit = {},
     onImpression: (Int) -> Unit = {},
-    overlay: @Composable BoxScope.() -> Unit = {},
 ) {
     val pageCount = images.size
     val scope = rememberCoroutineScope()
@@ -93,10 +82,6 @@ fun BannerCarousel(
     var interactionTick by remember { mutableIntStateOf(0) }
 
     val currentIndex = ((current % pageCount) + pageCount) % pageCount
-    val currentIndexState = rememberUpdatedState(currentIndex)
-    val mag = abs(offset)                        // 揭示进度 0→1
-    val fromRight = offset > 0f                   // 顶层从哪侧揭示
-    val topIndex = if (offset >= 0f) current + 1 else current - 1
 
     LaunchedEffect(currentIndex) {
         onImpression(currentIndex)
@@ -127,20 +112,14 @@ fun BannerCarousel(
         }
     }
 
-    BoxWithConstraints(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height),
-    ) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val watchNow = stringResource(R.string.home_watch_now)
+        val cardWidth = minOf(maxWidth * 0.672f, 300.dp)
+        val cardHeight = cardWidth * (4f / 3f)
         val widthPx = constraints.maxWidth.toFloat()
-        val density = LocalDensity.current
-
         Box(
             Modifier
-                .fillMaxSize()
-                .pointerInput(Unit) {
-                    detectTapGestures { onClick(currentIndexState.value) }
-                }
+                .fillMaxWidth().height(cardHeight + 20.dp)
                 .pointerInput(pageCount) {
                     val tracker = VelocityTracker()
                     detectHorizontalDragGestures(
@@ -178,46 +157,59 @@ fun BannerCarousel(
                     }
                 },
         ) {
-            // 底层：当前页，始终完整、固定不动
-            CarouselImage(
-                url = images[((current % pageCount) + pageCount) % pageCount],
-                modifier = Modifier.fillMaxSize(),
-            )
-
-            // 顶层：相邻页，用带弧形的边界从一侧揭示。offset==0 时不画。
-            if (offset != 0f) {
-                val arcPx = with(density) { 40.dp.toPx() } * sin(mag * Math.PI.toFloat())
-                CarouselImage(
-                    url = images[((topIndex % pageCount) + pageCount) % pageCount],
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .zIndex(1f)
-                        .clip(RevealShape(mag, fromRight, arcPx)),
-                )
+            val shape = RoundedCornerShape(18.dp)
+            val step = with(LocalDensity.current) { (cardWidth + 11.dp).toPx() }
+            val range = if (pageCount == 1) 0..0 else -2..2
+            for (relative in range) {
+                val distance = relative - offset
+                val depth = abs(distance).coerceAtMost(1f)
+                if (abs(distance) > 1.55f) continue
+                val index = Math.floorMod(current + relative, pageCount)
+                Box(
+                    Modifier.align(Alignment.TopCenter).size(cardWidth, cardHeight)
+                        .graphicsLayer {
+                            translationX = step * distance
+                            scaleX = 1f - 0.143f * depth
+                            scaleY = scaleX
+                        }
+                        .clip(shape).border(1.dp, Color(0x57FFDAAF), shape)
+                        .then(
+                            if (relative == 0) Modifier.clickable(
+                                interactionSource = null,
+                                indication = null,
+                                role = Role.Button,
+                                onClickLabel = watchNow,
+                            ) { onClick(index) } else Modifier,
+                        ),
+                ) {
+                    DramaCover(images[index], null, Modifier.fillMaxSize())
+                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
+                        0.45f to Color.Transparent, 1f to Color(0xB310080D),
+                    )).background(Color.Black.copy(alpha = 0.43f * depth)))
+                    if (depth < 1f) {
+                        Row(
+                            Modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp)
+                                .graphicsLayer { alpha = 1f - depth }
+                                .background(SunsetAction, RoundedCornerShape(22.dp))
+                                .height(39.dp).widthIn(min = 138.dp).padding(horizontal = 16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Image(painterResource(R.drawable.sunset_play), null, Modifier.size(10.dp, 14.dp))
+                            Text(watchNow, fontSize = 14.sp,
+                                color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1)
+                        }
+                    }
+                }
             }
         }
-
-        // 页面专属叠加层（遮罩 / 顶栏等）
-        overlay()
-
         CarouselIndicator(
             count = pageCount,
             activeIndex = currentIndex,
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = indicatorBottomPadding),
+                .align(Alignment.BottomCenter),
         )
     }
-}
-
-@Composable
-private fun CarouselImage(url: String, modifier: Modifier = Modifier) {
-    DramaCover(
-        url = url,
-        contentDescription = null,
-        modifier = modifier,
-        alignment = Alignment.TopCenter,
-    )
 }
 
 @Composable
@@ -228,66 +220,23 @@ private fun CarouselIndicator(
 ) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         repeat(count) { index ->
             val active = index == activeIndex
             // 选中项变宽，切换时带动画
             val barWidth by animateDpAsState(
-                targetValue = if (active) 14.dp else 8.dp,
+                targetValue = if (active) 20.dp else 5.dp,
                 label = "indicatorWidth",
             )
             Box(
                 Modifier
-                    .height(3.dp)
+                    .height(5.dp)
                     .width(barWidth)
                     .clip(RoundedCornerShape(100))
-                    .background(if (active) Color.White else Color(0xFF808080))
+                    .background(if (active) SunsetAction else SolidColor(Color(0xFF705A58)))
             )
         }
-    }
-}
-
-/**
- * 轮播「揭示」动画用的裁剪形状：把上层(进入中)的页面从一侧揭示出来，
- * 揭示边界不是竖直线，而是一条凸出的弧线（类似一道弧形的幕布边）。
- *
- * @param fraction 揭示进度，0 = 完全未揭示（0 宽），1 = 完全揭示（铺满）
- * @param fromRight true = 从右侧揭示，false = 从左侧揭示
- * @param arc      弧线中部相对边界的水平凸出量（px），翻页中途最大、两端为 0
- */
-private class RevealShape(
-    private val fraction: Float,
-    private val fromRight: Boolean,
-    private val arc: Float,
-) : Shape {
-    override fun createOutline(
-        size: Size,
-        layoutDirection: LayoutDirection,
-        density: Density,
-    ): Outline {
-        val w = size.width
-        val h = size.height
-        val f = fraction.coerceIn(0f, 1f)
-        val path = Path().apply {
-            if (fromRight) {
-                // 从右侧揭示：已显示的是右边这块，左边界 x 从 w 推到 0，并向左凸出弧形
-                val edgeX = (1f - f) * w
-                moveTo(edgeX, 0f)
-                quadraticTo(edgeX - 2f * arc, h / 2f, edgeX, h)
-                lineTo(w, h)
-                lineTo(w, 0f)
-            } else {
-                // 从左侧揭示：已显示的是左边这块，右边界 x 从 0 推到 w，并向右凸出弧形
-                val edgeX = f * w
-                moveTo(edgeX, 0f)
-                quadraticTo(edgeX + 2f * arc, h / 2f, edgeX, h)
-                lineTo(0f, h)
-                lineTo(0f, 0f)
-            }
-            close()
-        }
-        return Outline.Generic(path)
     }
 }

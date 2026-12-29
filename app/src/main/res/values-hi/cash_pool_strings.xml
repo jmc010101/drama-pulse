@@ -2,13 +2,15 @@
 <resources>
     <string name="cash_pool_title">पुरस्कार पूल</string>
     <string name="cash_pool_participants">%1$s प्रतिभागी</string>
-    <string name="cash_pool_countdown">उलटी गिनती: %1$s</string>
+    <string name="cash_pool_countdown">उलटी गिनती:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="other">%1$s दिन %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">इस अवधि के पुरस्कार</string>
     <string name="cash_pool_unlock">नकद पुरस्कार पूल अनलॉक करें</string>
-    <string name="cash_pool_more_episodes">योग्य होने के लिए बाकी एपिसोड: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">योग्य होने के लिए बाकी एपिसोड: %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">शामिल होने के लिए तैयार</string>
     <string name="cash_pool_join_now">नकद पुरस्कार पूल अभी अनलॉक करें!</string>
     <string name="cash_pool_join_success_title">नकद पुरस्कार पूल अनलॉक हो गया!</string>
@@ -26,6 +28,8 @@
     <string name="cash_pool_claim_cash">नकद पुरस्कार लें</string>
     <string name="cash_pool_task_watch_minutes">%1$s मिनट देखें</string>
     <string name="cash_pool_task_watch_seconds">%1$s सेकंड देखें</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$sमिनट</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$sसेकंड</string>
     <string name="cash_pool_task_watch_episodes">%1$s एपिसोड देखें</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="other">%1$s सीरीज़ पूरी करें</item>

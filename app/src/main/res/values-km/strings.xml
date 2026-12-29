@@ -33,6 +33,10 @@
   <string name="cd_clear">"ច្បាស់"</string>
   <string name="cd_search">"ស្វែងរក"</string>
   <string name="search_history_title">"ការស្វែងរកថ្មីៗ"</string>
+  <string name="search_results_title">លទ្ធផលសម្រាប់ «%1$s»</string>
+  <plurals name="search_results_count">
+    <item quantity="other">%1$d លទ្ធផល</item>
+  </plurals>
   <string name="cd_clear_history">"សម្អាតប្រវត្តិស្វែងរក"</string>
   <string name="splash_watch">"មើល"</string>
   <string name="splash_earn">"រកបាន។"</string>
@@ -88,8 +92,8 @@
   <string name="drama_load_failed">"ការផ្ទុកបរាជ័យ។ សូមព្យាយាមម្តងទៀត។"</string>
   <string name="retry">"ព្យាយាមម្តងទៀត"</string>
   <string name="list_no_more">"គ្មានទៀតទេ"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"ភាគ"</string>
   <string name="more_title">"ច្រើនទៀត"</string>
   <string name="more_playback_speed">"ល្បឿនចាក់សារថ្មី។"</string>
@@ -143,15 +147,17 @@
   <string name="day7_promo_message_line2_prefix">"ថ្ងៃទី 7 គឺ "</string>
   <string name="day7_promo_message_line2_highlight">"ធានា 100%"</string>
   <string name="day7_promo_message_line2_suffix">" រង្វាន់ធំ"</string>
-  <string name="lottery_title">"ចូល និងដោះសោកម្រិតដកប្រាក់ផ្តាច់មុខ"</string>
-  <string name="lottery_subtitle">"គូរកម្រិតដកប្រាក់រហូតដល់ %1$s គ្មានដែនកំណត់ដកប្រាក់អប្បបរមា។"</string>
-  <string name="lottery_cell_no_price">"គ្មានតម្លៃទេ។"</string>
+  <string name="lottery_milestone">ចុះវត្តមាន · ថ្ងៃទី 2 និង 7</string>
+  <string name="lottery_title">ចាប់ឆ្នោតសិទ្ធិដកប្រាក់</string>
+  <string name="lottery_subtitle">ចាប់ឆ្នោតដើម្បីមានឱកាសដកប្រាក់ %1$s។</string>
+  <string name="lottery_cell_no_price">សាកម្តងទៀត</string>
   <string name="lottery_cell_tier">"កម្រិត %1$s"</string>
   <string name="lottery_start">"ចាប់ផ្តើម"</string>
   <string name="lottery_drawing">"គំនូរ…"</string>
-  <string name="lottery_win_title">"អបអរសាទរ! ការដោះសោកម្រិតដកថ្មី!"</string>
-  <string name="lottery_lose_title">"សូមទោស អ្នកមិនឈ្នះលើកនេះទេ។"</string>
-  <string name="lottery_lose_subtitle">"ព្យាយាមម្តងទៀតនៅពេលក្រោយ!"</string>
+  <string name="lottery_win_title">បានសិទ្ធិដកប្រាក់</string>
+  <string name="lottery_win_subtitle">ឥឡូវនេះ អ្នកអាចស្នើដកប្រាក់ %1$s ពីសមតុល្យរបស់អ្នក។</string>
+  <string name="lottery_lose_title">លើកនេះមិនឈ្នះទេ</string>
+  <string name="lottery_lose_subtitle">ការចុះវត្តមានរបស់អ្នកនៅតែរាប់។ អ្នកអាចសាកម្តងទៀតនៅថ្ងៃរង្វាន់បន្ទាប់។</string>
   <string name="tasks_box_reward_toast">"បានបើកទ្រូង · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"មើលរង្វាន់ · +%1$s"</string>
   <string name="reward_new_user_title">"រង្វាន់អ្នកប្រើប្រាស់ថ្មី។"</string>
@@ -293,4 +299,5 @@
     <string name="withdraw_watch_requirement_met">បានបំពេញលក្ខខណ្ឌនៃការមើល</string>
     <string name="withdraw_tap_to_withdraw">ប៉ះដើម្បីដកប្រាក់</string>
     <string name="withdraw_withdrawable">អាចដកប្រាក់បាន</string>
+    <string name="home_watch_now">មើលឥឡូវ</string>
 </resources>

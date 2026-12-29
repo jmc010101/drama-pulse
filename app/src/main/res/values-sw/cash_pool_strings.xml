@@ -2,13 +2,15 @@
 <resources>
     <string name="cash_pool_title">Mfuko wa Zawadi</string>
     <string name="cash_pool_participants">Washiriki %1$s</string>
-    <string name="cash_pool_countdown">Hesabu ya kurudi nyuma: %1$s</string>
+    <string name="cash_pool_countdown">Hesabu ya kurudi nyuma:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="other">%1$s siku %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">Zawadi za kipindi hiki</string>
     <string name="cash_pool_unlock">Fungua Mfuko wa Zawadi za Pesa</string>
-    <string name="cash_pool_more_episodes">Vipindi vilivyobaki ili kufuzu: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">Vipindi vilivyobaki ili kufuzu: %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">Uko tayari kujiunga</string>
     <string name="cash_pool_join_now">Fungua mfuko wa zawadi za pesa sasa!</string>
     <string name="cash_pool_join_success_title">Mfuko wa zawadi umefunguliwa!</string>
@@ -26,6 +28,8 @@
     <string name="cash_pool_claim_cash">Dai Zawadi ya Pesa</string>
     <string name="cash_pool_task_watch_minutes">Tazama dakika %1$s</string>
     <string name="cash_pool_task_watch_seconds">Tazama sekunde %1$s</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$sdk</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$ssek</string>
     <string name="cash_pool_task_watch_episodes">Tazama vipindi %1$s</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="other">Maliza tamthilia %1$s</item>

@@ -14,6 +14,10 @@
     <string name="cd_clear">清除</string>
     <string name="cd_search">搜尋</string>
     <string name="search_history_title">最近搜尋</string>
+    <string name="search_results_title">「%1$s」的搜尋結果</string>
+    <plurals name="search_results_count">
+        <item quantity="other">%1$d 個結果</item>
+    </plurals>
     <string name="cd_clear_history">清空搜尋記錄</string>
 
     <!-- 开屏页标语 -->
@@ -51,8 +55,8 @@
     <string name="list_no_more">沒有更多了</string>
 
     <!-- 播放详情页 / 弹框 -->
-    <string name="ep_current">EP.%1$02d</string>
-    <string name="ep_total">/EP.%1$02d</string>
+    <string name="player_episode_heading">EP. %1$s</string>
+    <string name="player_episode_progress">%1$d / %2$d</string>
     <string name="episodes_title">劇集</string>
     <string name="more_title">更多</string>
     <string name="more_playback_speed">播放速度</string>
@@ -113,15 +117,17 @@
     <string name="day7_promo_message_line2_highlight">100% 必中</string>
     <string name="day7_promo_message_line2_suffix">\u0020大獎</string>
     <!-- 抽奖弹框（第二天签到触发） -->
-    <string name="lottery_title">簽到解鎖專屬提現檔位</string>
-    <string name="lottery_subtitle">抽取最高 %1$s 提現檔位，0 門檻提現。</string>
-    <string name="lottery_cell_no_price">未中獎</string>
+    <string name="lottery_milestone">簽到 · 第 2 天和第 7 天</string>
+    <string name="lottery_title">提領資格抽獎</string>
+    <string name="lottery_subtitle">參加抽獎，有機會獲得 %1$s 提領資格。</string>
+    <string name="lottery_cell_no_price">再接再厲</string>
     <string name="lottery_cell_tier">%1$s 檔</string>
     <string name="lottery_start">開始</string>
     <string name="lottery_drawing">抽獎中…</string>
-    <string name="lottery_win_title">恭喜！解鎖全新提現檔位！</string>
-    <string name="lottery_lose_title">很遺憾，本次未中獎</string>
-    <string name="lottery_lose_subtitle">下次再接再厲！</string>
+    <string name="lottery_win_title">已解鎖提領資格</string>
+    <string name="lottery_win_subtitle">你現在可以申請從餘額中提領 %1$s。</string>
+    <string name="lottery_lose_title">這次未中獎</string>
+    <string name="lottery_lose_subtitle">本次簽到仍然有效，下個獎勵日可以再試一次。</string>
     <string name="tasks_box_reward_toast">開箱成功 · +%1$s</string>
     <string name="tasks_watch_reward_toast">看劇獎勵 · +%1$s</string>
     <string name="reward_new_user_title">恭喜獲得新人獎勵</string>
@@ -306,4 +312,5 @@
     <string name="withdraw_watch_requirement_met">已滿足觀看條件</string>
     <string name="withdraw_tap_to_withdraw">點擊提領</string>
     <string name="withdraw_withdrawable">可提領</string>
+    <string name="home_watch_now">立即觀看</string>
 </resources>

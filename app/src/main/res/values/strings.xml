@@ -5,7 +5,7 @@
     <string name="app_name" translatable="false">DramaPluse</string>
     <string name="brand_prefix" translatable="false">Drama</string>
     <string name="brand_suffix" translatable="false">Pluse</string>
-    <string name="home_trending" translatable="false">Trending🔥</string>
+    <string name="home_trending" translatable="false">Trending</string>
 
     <!-- 底部 Tab -->
     <string name="tab_discover">Home</string>
@@ -14,7 +14,7 @@
     <string name="tab_profile">Profile</string>
 
     <!-- 首页 -->
-    <string name="search_hint">Search……</string>
+    <string name="search_hint">Search dramas</string>
     <string name="withdraw">Withdraw</string>
     <string name="treasure_draws_left">%1$d draws left</string>
     <string name="treasure_claim">Claim</string>
@@ -24,6 +24,11 @@
     <string name="cd_clear">Clear</string>
     <string name="cd_search">Search</string>
     <string name="search_history_title">Recent searches</string>
+    <string name="search_results_title">Results for “%1$s”</string>
+    <plurals name="search_results_count">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
     <string name="cd_clear_history">Clear search history</string>
 
     <!-- 开屏页标语 -->
@@ -93,8 +98,8 @@
     <string name="list_no_more">No more</string>
 
     <!-- 播放详情页 / 弹框 -->
-    <string name="ep_current">EP.%1$02d</string>
-    <string name="ep_total">/EP.%1$02d</string>
+    <string name="player_episode_heading">EP. %1$s</string>
+    <string name="player_episode_progress">%1$d / %2$d</string>
     <string name="episodes_title">Episodes</string>
     <string name="more_title">More</string>
     <string name="more_playback_speed">Playback Speed</string>
@@ -160,15 +165,17 @@
     <string name="day7_promo_message_line2_highlight">100% GUARANTEED</string>
     <string name="day7_promo_message_line2_suffix">\u0020grand prize</string>
     <!-- 抽奖弹框（第二天签到触发） -->
-    <string name="lottery_title">Sign In &amp; Unlock Exclusive Withdraw Tier</string>
-    <string name="lottery_subtitle">Draw up to %1$s withdraw tier, zero minimum cash-out limit.</string>
-    <string name="lottery_cell_no_price">No price</string>
+    <string name="lottery_milestone">CHECK-IN  ·  DAYS 2 &amp; 7</string>
+    <string name="lottery_title">Cash-Out Draw</string>
+    <string name="lottery_subtitle">Draw for a chance to cash out %1$s.</string>
+    <string name="lottery_cell_no_price">Try Again</string>
     <string name="lottery_cell_tier">Tier %1$s</string>
     <string name="lottery_start">Start</string>
     <string name="lottery_drawing">Drawing…</string>
-    <string name="lottery_win_title">Congratulations! New Withdraw Tier Unlocked!</string>
-    <string name="lottery_lose_title">Sorry, you didn\'t win this time</string>
-    <string name="lottery_lose_subtitle">Try again next time!</string>
+    <string name="lottery_win_title">Cash-Out Pass Unlocked</string>
+    <string name="lottery_win_subtitle">You’re now eligible to request a %1$s cash-out from your balance.</string>
+    <string name="lottery_lose_title">No luck this time</string>
+    <string name="lottery_lose_subtitle">Your check-in still counts. You can try again on your next bonus day.</string>
     <string name="tasks_box_reward_toast">Chest opened · +%1$s</string>
     <string name="tasks_watch_reward_toast">Watch reward · +%1$s</string>
     <string name="reward_new_user_title">New User Reward</string>
@@ -337,4 +344,5 @@
     <string name="saved_undo_countdown" translatable="false">%1$s · %2$ds</string>
     <string name="wallet_name_mismatch">"The recipient name does not match the wallet account. Check the name and wallet number before requesting another withdrawal."</string>
     <string name="withdraw_watch_requirement_met">Watch goal met</string>
+    <string name="home_watch_now">Watch Now</string>
 </resources>

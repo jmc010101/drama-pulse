@@ -9,25 +9,24 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -37,7 +36,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.runtime.collectAsState
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
 import com.kineticafeel.shortdrama.analytics.TrackReelPerksPage
@@ -52,9 +50,9 @@ import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.ui.components.DramaGrid
 import com.kineticafeel.shortdrama.ui.navigation.DramaListKind
 import com.kineticafeel.shortdrama.ui.navigation.LocalAppNavigator
+import com.kineticafeel.shortdrama.ui.theme.BackgroundBlack
 import com.kineticafeel.shortdrama.ui.theme.TextPrimary
 import com.kineticafeel.shortdrama.ui.theme.TextSecondary
-import kotlinx.coroutines.flow.flowOf
 
 /**
  * 短剧列表详情页（个人页 History / Saved / Likes 点击进入）：
@@ -91,37 +89,37 @@ fun DramaListScreen(
         listKind = listKind,
     )
 
-    val history by remember(repo, kind) {
-        if (kind == DramaListKind.History) repo.observeWatchedWithProgress() else flowOf(emptyList())
-    }.collectAsState(initial = emptyList())
-    val savedSnapshot by remember(repo, isSaved) {
-        if (isSaved) repo.observeSavedWithPendingRemovals() else flowOf(emptyList())
-    }.collectAsState(initial = null)
-    val saved = savedSnapshot.orEmpty()
-    val likes by remember(repo, isLikes) {
-        if (isLikes) repo.observeLiked() else flowOf(emptyList())
-    }.collectAsState(initial = emptyList())
+    // 只订阅当前列表。null 表示 Room 尚未返回首个查询结果。
+    val history = if (kind == DramaListKind.History) {
+        remember(repo) { repo.observeWatchedWithProgress() }.collectAsState(initial = null).value
+    } else null
+    val saved = if (isSaved) {
+        remember(repo) { repo.observeSavedWithPendingRemovals() }.collectAsState(initial = null).value
+    } else null
+    val likes = if (isLikes) {
+        remember(repo) { repo.observeLiked() }.collectAsState(initial = null).value
+    } else null
     val states = remember(kind, history, saved, likes) {
         when (kind) {
-            DramaListKind.History -> history.map { it.drama }
-            DramaListKind.Favorites -> saved.map { it.drama }
+            DramaListKind.History -> history?.map { it.drama }
+            DramaListKind.Favorites -> saved?.map { it.drama }
             DramaListKind.Likes -> likes
         }
     }
     val pendingRemovals = remember(saved) {
-        saved.mapNotNull { entry ->
+        saved.orEmpty().mapNotNull { entry ->
             val drama = entry.drama
             entry.removalDeadline?.let { PendingFavoriteRemoval(drama.dramaId, drama.title, drama.cover, drama.totalEpisodes, it) }
         }.sortedWith(compareBy({ it.deadline }, { it.dramaId }))
     }
     val pendingIds = remember(pendingRemovals) { pendingRemovals.mapTo(mutableSetOf()) { it.dramaId } }
     val playbackProgress = remember(history) {
-        history.associate { it.drama.dramaId to EpisodePlaybackProgress(it.positionMs, it.durationMs) }
+        history.orEmpty().associate { it.drama.dramaId to EpisodePlaybackProgress(it.positionMs, it.durationMs) }
     }
-    val progressEpisodes = remember(history) { history.associate { it.drama.dramaId to it.drama.lastEpisodeIndex } }
+    val progressEpisodes = remember(history) { history.orEmpty().associate { it.drama.dramaId to it.drama.lastEpisodeIndex } }
     // 把 Room 行（含展示快照）映射回 Drama（保持 Room 的倒序）
     val dramas = remember(states, appLanguageTag, textCatalog) {
-        states.map {
+        states.orEmpty().map {
             val drama = Drama(
                 id = it.dramaId,
                 title = it.title,
@@ -133,7 +131,6 @@ fun DramaListScreen(
             textCatalog.localize(drama, appLanguageTag)
         }
     }
-    val isEmpty = dramas.isEmpty()
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
     val onOpen: (Drama) -> Unit = { drama ->
@@ -164,20 +161,20 @@ fun DramaListScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .background(Color(0xFF060606))
+                .background(BackgroundBlack)
                 .statusBarsPadding(),
         ) {
             // 顶栏：返回箭头（左）+ 居中标题
             Box(
                 Modifier
                     .fillMaxWidth()
-                    .height(44.dp),
+                    .height(56.dp),
             ) {
                 val interaction = remember { MutableInteractionSource() }
                 Icon(
-                    painter = painterResource(R.drawable.ic_arrow_back),
+                    painter = painterResource(R.drawable.sunset_back),
                     contentDescription = stringResource(R.string.cd_back),
-                    tint = TextPrimary,
+                    tint = Color.Unspecified,
                     modifier = Modifier
                         .align(Alignment.CenterStart)
                         .padding(start = 8.dp)
@@ -187,31 +184,30 @@ fun DramaListScreen(
                             indication = null,
                             onClick = onBack,
                         )
-                        .padding(8.dp),
+                        .padding(2.dp),
                 )
                 Text(
                     text = stringResource(
                         if (isSaved) R.string.profile_saved else kind.titleRes,
                     ),
                     color = TextPrimary,
-                    fontSize = 16.sp,
+                    fontSize = 18.sp,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.align(Alignment.Center),
                 )
             }
 
+            if (states == null) return@Column
             if (engagement != null) {
-                if (savedSnapshot != null) {
-                    SavedDramaGrid(
-                        dramas = dramas,
-                        pendingIds = pendingIds,
-                        onRemove = { engagement.launchQueueFavoriteRemoval(it) },
-                        onOpen = onOpen,
-                        onImpression = onImpression,
-                        emptyContent = emptyContent,
-                    )
-                }
-            } else if (isEmpty) {
+                SavedDramaGrid(
+                    dramas = dramas,
+                    pendingIds = pendingIds,
+                    onRemove = { engagement.launchQueueFavoriteRemoval(it) },
+                    onOpen = onOpen,
+                    onImpression = onImpression,
+                    emptyContent = emptyContent,
+                )
+            } else if (dramas.isEmpty()) {
                 emptyContent()
             } else {
                 Column(
@@ -247,7 +243,7 @@ fun DramaListScreen(
 @Composable
 private fun EmptyDramaList(contentModifier: Modifier) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        // Figma 7067:2074 positions the group relative to the full screen, above its center.
+        // Position the group relative to the full screen, above its center.
         Column(
             modifier = contentModifier.padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -256,7 +252,7 @@ private fun EmptyDramaList(contentModifier: Modifier) {
                 painter = painterResource(R.drawable.profile_empty_video),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(160.dp).alpha(0.6f),
+                modifier = Modifier.size(152.dp),
             )
             Spacer(Modifier.height(12.dp))
             Text(

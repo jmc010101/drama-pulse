@@ -2,14 +2,16 @@
 <resources>
     <string name="cash_pool_title">Prispott</string>
     <string name="cash_pool_participants">%1$s deltagare</string>
-    <string name="cash_pool_countdown">Nedräkning: %1$s</string>
+    <string name="cash_pool_countdown">Nedräkning:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="one">%1$s dag %2$s</item>
         <item quantity="other">%1$s dagar %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">Belöningar för denna period</string>
     <string name="cash_pool_unlock">Lås upp prispotten med pengar</string>
-    <string name="cash_pool_more_episodes">Avsnitt kvar för att kvalificera dig: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">Avsnitt kvar för att kvalificera dig: %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">Klar att gå med</string>
     <string name="cash_pool_join_now">Lås upp prispotten nu!</string>
     <string name="cash_pool_join_success_title">Prispotten är upplåst!</string>
@@ -27,6 +29,8 @@
     <string name="cash_pool_claim_cash">Hämta kontantbelöning</string>
     <string name="cash_pool_task_watch_minutes">Titta i %1$s min</string>
     <string name="cash_pool_task_watch_seconds">Titta i %1$s sek</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$smin</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$ssek</string>
     <string name="cash_pool_task_watch_episodes">Titta på %1$s avsnitt</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="one">Se färdigt %1$s serie</item>

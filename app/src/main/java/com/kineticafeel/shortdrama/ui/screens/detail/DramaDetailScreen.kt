@@ -3,27 +3,35 @@ package com.kineticafeel.shortdrama.ui.screens.detail
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,14 +44,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kineticafeel.shortdrama.R
@@ -53,38 +66,39 @@ import com.kineticafeel.shortdrama.data.Drama
 import com.kineticafeel.shortdrama.data.DramaContentChannelController
 import com.kineticafeel.shortdrama.data.DramaRepository
 import com.kineticafeel.shortdrama.data.PlaybackRepository
-import com.kineticafeel.shortdrama.i18n.dramaLocale
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
+import com.kineticafeel.shortdrama.i18n.dramaLocale
 import com.kineticafeel.shortdrama.ui.components.DramaCover
 import com.kineticafeel.shortdrama.ui.components.DramaGrid
-import com.kineticafeel.shortdrama.ui.components.NowPlayingEqualizer
-import com.kineticafeel.shortdrama.ui.components.formatEpisodeNumber
-import com.kineticafeel.shortdrama.ui.components.formatEpisodeRange
 import com.kineticafeel.shortdrama.ui.navigation.LocalAppNavigator
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
-import com.kineticafeel.shortdrama.ui.theme.PlayerControlPurple
 import com.kineticafeel.shortdrama.ui.theme.BackgroundBlack
-import com.kineticafeel.shortdrama.ui.theme.EpisodeLockedText
-import com.kineticafeel.shortdrama.ui.theme.ScrimBlack50
-import com.kineticafeel.shortdrama.ui.theme.ScrimBlack70
-import com.kineticafeel.shortdrama.ui.theme.SearchHint
-import com.kineticafeel.shortdrama.ui.theme.SheetRangeInactive
 import com.kineticafeel.shortdrama.ui.theme.SheetRowBg
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
 import com.kineticafeel.shortdrama.ui.theme.TextPrimary
-import com.kineticafeel.shortdrama.ui.theme.WhiteAlpha10
+import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 
 private const val RANGE_SIZE = 30
-private val TagText = Color(0xFFD9D9D9)
+private const val PREVIEW_COUNT = 6
 
-/**
- * 短剧详情页（复刻设计稿 1119-339）：由播放页/推荐流点标题进入。
- *
- * 结构：顶部背景封面 + 返回；头部（封面缩略图 + 标题 + 播放量）；题材标签；简介；
- * 「Episodes」分段 + 横向集数格；「More Like This」3 列网格（复用 [DramaGrid]）。
- *
- * 集数格 / 推荐卡点击进入播放页（[com.kineticafeel.shortdrama.ui.navigation.AppNavigator.openPlayer]，
- * 起始集仍由播放缓存决定）。
- */
+internal fun detailEpisodeRange(rangeIndex: Int, totalEpisodes: Int): IntRange {
+    val first = rangeIndex * RANGE_SIZE + 1
+    val last = minOf((rangeIndex + 1L) * RANGE_SIZE, totalEpisodes.toLong()).toInt()
+    return first..last
+}
+
+internal fun reportDetailEpisodeImpressions(
+    episodes: IntRange,
+    impressedContent: MutableSet<String>,
+    report: (Int) -> Unit,
+) {
+    for (ep in episodes) {
+        if (impressedContent.add("episode:$ep")) report(ep)
+    }
+}
+
+/** Sunset 剧集详情（2100:3464）。 */
 @Composable
 fun DramaDetailScreen(
     dramaId: String,
@@ -97,12 +111,13 @@ fun DramaDetailScreen(
     val contentChannel by DramaContentChannelController.channel.collectAsState()
     val playbackRepo = remember { PlaybackRepository.create(context) }
     val scrollState = rememberScrollState()
-    val impressedContent = remember { mutableSetOf<String>() }
+    val impressedContent = remember(dramaId) { mutableSetOf<String>() }
 
     TrackReelPerksPage(ReelPerksAnalytics.Page.DRAMA_DETAIL)
 
-    // 已解锁集数（与播放器剧集弹框同源），用于把未解锁集置灰。
-    val playbackState by playbackRepo.observeDrama(dramaId).collectAsState(initial = null)
+    val playbackState by remember(playbackRepo, dramaId) {
+        playbackRepo.observeDrama(dramaId)
+    }.collectAsState(initial = null)
     val maxUnlocked = playbackState?.maxUnlockedIndex ?: 1
     // 正在看的集（返回详情时据此刷新「正在播放」高亮）；无记录默认第 1 集
     val currentEpisode = playbackState?.lastEpisodeIndex ?: 1
@@ -110,7 +125,7 @@ fun DramaDetailScreen(
     var dramaState by remember(dramaId, appLanguageTag) {
         mutableStateOf(repo.cachedDrama(dramaId, locale = appLanguageTag))
     }
-    var others by remember(appLanguageTag, contentChannel) { mutableStateOf<List<Drama>>(emptyList()) }
+    var others by remember(dramaId, appLanguageTag, contentChannel) { mutableStateOf<List<Drama>>(emptyList()) }
     var loadFailed by remember(dramaId, appLanguageTag) { mutableStateOf(false) }
 
     LaunchedEffect(dramaId, appLanguageTag) {
@@ -138,8 +153,9 @@ fun DramaDetailScreen(
                 .background(BackgroundBlack),
             contentAlignment = Alignment.Center,
         ) {
-            if (!loadFailed) CircularProgressIndicator(color = Color.White)
-            else Text(text = stringResource(R.string.drama_load_failed), color = SearchHint, fontSize = 14.sp)
+            DetailBackButton(onBack, Modifier.align(Alignment.TopStart).statusBarsPadding().padding(start = 16.dp))
+            if (!loadFailed) CircularProgressIndicator(color = TextPrimary)
+            else Text(text = stringResource(R.string.drama_load_failed), color = TextSecondary, fontSize = 14.sp)
         }
         return
     }
@@ -157,15 +173,12 @@ fun DramaDetailScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .verticalScroll(scrollState),
+                .statusBarsPadding()
+                .verticalScroll(scrollState)
+                .padding(horizontal = 16.dp),
         ) {
-            HeaderSection(
-                drama = drama,
-                onBack = onBack,
-                modifier = Modifier.cascadeIn(enter.value, index = 0),
-            )
-
-            Spacer(Modifier.height(8.dp))
+            DetailBackButton(onBack)
+            HeaderSection(drama, Modifier.cascadeIn(enter.value, index = 0))
 
             EpisodesSection(
                 drama = drama,
@@ -190,9 +203,8 @@ fun DramaDetailScreen(
                         source = ReelPerksAnalytics.PlaySource.DETAIL,
                     )
                 },
-                onEpisodeImpression = { ep ->
-                    val key = "episode:$ep"
-                    if (impressedContent.add(key)) {
+                onRangeImpression = { episodes ->
+                    reportDetailEpisodeImpressions(episodes, impressedContent) { ep ->
                         ReelPerksAnalytics.contentImpression(
                             dramaId = dramaId,
                             contentType = ReelPerksAnalytics.ContentType.DETAIL_EPISODE,
@@ -201,27 +213,25 @@ fun DramaDetailScreen(
                         )
                     }
                 },
-                modifier = Modifier
-                    .cascadeIn(enter.value, index = 1)
-                    .padding(horizontal = 16.dp),
+                modifier = Modifier.cascadeIn(enter.value, index = 1),
             )
 
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(17.dp))
 
-            Column(
-                modifier = Modifier
-                    .cascadeIn(enter.value, index = 2)
-                    .padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
+            if (others.isNotEmpty()) Column(
+                modifier = Modifier.cascadeIn(enter.value, index = 2),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
                     text = stringResource(R.string.more_like_this),
-                    color = Color.White,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    color = TextPrimary,
+                    fontSize = 18.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.Bold,
                 )
                 DramaGrid(
                     dramas = others,
+                    detailStyle = true,
                     onOpen = { item ->
                         val position = others.indexOfFirst { it.id == item.id }.coerceAtLeast(0)
                         ReelPerksAnalytics.contentClick(
@@ -249,7 +259,7 @@ fun DramaDetailScreen(
                 )
             }
 
-            Spacer(Modifier.height(32.dp).navigationBarsPadding())
+            Spacer(Modifier.navigationBarsPadding().height(19.dp))
         }
     }
 }
@@ -273,139 +283,111 @@ private fun Modifier.cascadeIn(
     translationY = (1f - eased) * riseDp.dp.toPx()
 }
 
-/* ---------------------------- 头部（背景封面 + 信息） ---------------------------- */
-
 @Composable
-private fun HeaderSection(drama: Drama, onBack: () -> Unit, modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth()) {
-        // 背景封面
-        DramaCover(
-            url = drama.cover,
-            contentDescription = null,
+private fun DetailBackButton(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .padding(top = 9.dp, bottom = 16.dp)
+            .size(36.dp)
+            .background(Color(0x6E180A0D), CircleShape)
+            .border(0.85.dp, Color(0x30FFE3D8), CircleShape)
+            .noRippleClickable(onBack),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(painterResource(R.drawable.detail_back), stringResource(R.string.cd_back), Modifier.size(26.dp))
+    }
+}
+
+// 把右下角投影到渐变轴上，卡片随内容伸缩时仍保持设计稿的渐变角度。
+private fun Modifier.panelGradient(start: Color, end: Color, slope: Float) = drawWithCache {
+    val axis = Offset(1f, slope)
+    val extent = (size.width + size.height * slope) / axis.getDistanceSquared()
+    val brush = Brush.linearGradient(listOf(start, end), end = axis * extent)
+    onDrawBehind { drawRect(brush) }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HeaderSection(drama: Drama, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(17.dp)
+    Column(modifier.fillMaxWidth()) {
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(360.dp),
-        )
-        // 整体均匀压暗：封面纹理较亮时，保证标题 / 浏览量 / 标签在其上清晰可读（对齐设计稿）
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(360.dp)
-                .background(ScrimBlack50),
-        )
-        // 底部渐隐到背景色，使封面与下方内容自然衔接
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(360.dp)
-                .background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to BackgroundBlack)),
-        )
-        // 顶部压暗（状态栏 + 返回区）：实压一段再渐隐，保证状态栏文字/返回键在亮封面上清晰（对齐设计稿）
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(140.dp)
-                .background(
-                    Brush.verticalGradient(
-                        0f to ScrimBlack70,
-                        0.5f to ScrimBlack50,
-                        1f to Color.Transparent,
-                    )
-                ),
-        )
-
-        Column(
-            Modifier
-                .statusBarsPadding()
-                .padding(horizontal = 16.dp),
+                .clip(shape)
+                .panelGradient(Color(0xFF42211B), Color(0xFF21181B), slope = 0.693f)
+                .border(1.dp, Color(0x85FFC386), shape)
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // 返回
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(44.dp),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_arrow_back),
-                    contentDescription = stringResource(R.string.cd_back),
-                    tint = Color.White,
-                    modifier = Modifier
-                        .size(24.dp)
-                        .noRippleClickable(onClick = onBack),
+            DramaCover(
+                url = drama.cover,
+                contentDescription = null,
+                modifier = Modifier.size(109.dp, 150.dp).clip(RoundedCornerShape(11.dp)),
+            )
+            Column(Modifier.weight(1f).padding(top = 6.dp)) {
+                Text(
+                    text = drama.title,
+                    modifier = Modifier.heightIn(min = 59.dp).padding(bottom = 8.dp),
+                    color = TextPrimary,
+                    fontSize = 17.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    lineHeight = 19.8.sp,
                 )
-            }
-
-            Spacer(Modifier.height(20.dp))
-
-            // 封面缩略图 + 标题 + 播放量
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                DramaCover(
-                    url = drama.cover,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(width = 87.dp, height = 119.dp)
-                        .clip(RoundedCornerShape(8.dp)),
+                Text(
+                    text = stringResource(R.string.detail_views, drama.views),
+                    color = Color(0xFFFFCA5A),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    lineHeight = 16.sp,
                 )
-                Column(
-                    modifier = Modifier.height(119.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = drama.title,
-                        color = TextPrimary,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Medium,
-                        lineHeight = 26.sp,
-                    )
-                    Text(
-                        text = stringResource(R.string.detail_views, drama.views),
-                        color = SearchHint,
-                        fontSize = 12.sp,
-                    )
+                if (drama.genres.isNotEmpty()) {
+                    Spacer(Modifier.height(11.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalArrangement = Arrangement.spacedBy(5.dp),
+                        maxItemsInEachRow = 2,
+                    ) {
+                        drama.genres.forEach { genre ->
+                            DetailChip(label = genre, modifier = Modifier.widthIn(min = 80.dp).heightIn(min = 22.dp))
+                        }
+                    }
                 }
             }
-
-            if (drama.genres.isNotEmpty()) {
-                Spacer(Modifier.height(20.dp))
-
-                // 题材标签
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    drama.genres.forEach { TagChip(it) }
-                }
-
-                Spacer(Modifier.height(16.dp))
-            } else {
-                Spacer(Modifier.height(16.dp))
-            }
-
-            // 简介
+        }
+        Spacer(Modifier.height(17.dp))
+        if (drama.description.isNotBlank()) {
             Text(
                 text = drama.description,
-                color = TagText,
-                fontSize = 14.sp,
-                lineHeight = 20.sp,
+                color = TextSecondary,
+                fontSize = 13.sp,
+                lineHeight = 16.77.sp,
             )
-
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(38.dp))
         }
     }
 }
 
 @Composable
-private fun TagChip(label: String) {
+private fun DetailChip(label: String, modifier: Modifier, selected: Boolean = false) {
     Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(4.dp))
-            .background(WhiteAlpha10)
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+        modifier = modifier
+            .clip(CircleShape)
+            .background(if (selected) SunsetAction else SolidColor(SheetRowBg))
+            .border(0.7.dp, if (selected) Color(0xFFE84827) else SunsetOutline, CircleShape)
+            .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = label, color = TagText, fontSize = 14.sp)
+        Text(
+            text = label,
+            color = if (selected) TextPrimary else TextSecondary,
+            fontSize = 12.sp,
+            lineHeight = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center,
+        )
     }
 }
-
-/* -------------------------------- Episodes 区 -------------------------------- */
 
 @Composable
 private fun EpisodesSection(
@@ -414,143 +396,104 @@ private fun EpisodesSection(
     currentEpisode: Int,
     onOpenPlayer: () -> Unit,
     onOpenEpisode: (Int) -> Unit,
-    onEpisodeImpression: (Int) -> Unit,
+    onRangeImpression: (IntRange) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val rangeCount = (drama.episodes + RANGE_SIZE - 1) / RANGE_SIZE
-    // 初始定位到「正在看的集」所在分段，保证返回时高亮项可见
-    var selectedRange by remember(drama.id, currentEpisode) {
-        mutableIntStateOf(((currentEpisode - 1) / RANGE_SIZE).coerceIn(0, rangeCount - 1))
-    }
-
+    if (drama.episodes <= 0) return
+    val rangeCount = (drama.episodes - 1) / RANGE_SIZE + 1
+    val current = currentEpisode.coerceIn(1, drama.episodes)
+    val currentRange = (current - 1) / RANGE_SIZE
+    var selectedRange by remember(drama.id, current, rangeCount) { mutableIntStateOf(currentRange) }
+    val shape = RoundedCornerShape(15.dp)
     Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .panelGradient(Color(0xFF2B2021), Color(0xFF211B1E), slope = 1.159f)
+            .border(0.86.dp, Color(0xB3664842), shape)
+            .padding(start = 11.dp, end = 11.dp, top = 9.dp, bottom = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        // 标题 + 总集数
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 text = stringResource(R.string.episodes_title),
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.Bold,
             )
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
-                modifier = Modifier.noRippleClickable(onClick = onOpenPlayer),
-            ) {
-                Text(
-                    text = stringResource(R.string.detail_episodes_total, drama.episodes),
-                    color = Color(0xFFBBBBBB),
-                    fontSize = 14.sp,
-                )
-                Icon(
-                    painter = painterResource(R.drawable.ic_chevron_right),
-                    contentDescription = null,
-                    tint = Color(0xFFBBBBBB),
-                    modifier = Modifier.size(18.dp),
+            Text(
+                text = stringResource(R.string.detail_episodes_total, drama.episodes),
+                modifier = Modifier.weight(1f).wrapContentWidth(Alignment.End).noRippleClickable(onOpenPlayer),
+                textAlign = TextAlign.End,
+                color = TextSecondary,
+                fontSize = 12.sp,
+                lineHeight = 15.sp,
+                fontWeight = FontWeight.Medium,
+            )
+        }
+
+        val ranges = rememberLazyListState(initialFirstVisibleItemIndex = currentRange)
+        LaunchedEffect(currentRange) { ranges.scrollToItem(currentRange) }
+        LazyRow(state = ranges, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            items(rangeCount) { index ->
+                val range = detailEpisodeRange(index, drama.episodes)
+                DetailChip(
+                    label = "${range.first}-${range.last}",
+                    selected = selectedRange == index,
+                    modifier = Modifier
+                        .widthIn(min = if (index == 0) 76.dp else 86.dp)
+                        .heightIn(min = 25.dp)
+                        .semantics { selected = selectedRange == index }
+                        .noRippleClickable { selectedRange = index },
                 )
             }
         }
 
-        // 分段（1-30 | 31-60 …）
-        if (rangeCount > 1) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                (0 until rangeCount).forEach { r ->
-                    val start = r * RANGE_SIZE + 1
-                    val end = minOf((r + 1) * RANGE_SIZE, drama.episodes)
-                    val selected = r == selectedRange
-                    Text(
-                        text = formatEpisodeRange(start, end),
-                        color = if (selected) PlayerControlPurple else SheetRangeInactive,
-                        fontSize = 14.sp,
-                        modifier = Modifier.noRippleClickable { selectedRange = r },
-                    )
-                    if (r < rangeCount - 1) {
-                        Box(
-                            Modifier
-                                .height(12.dp)
-                                .width(1.dp)
-                                .background(SheetRangeInactive),
+        val episodes = detailEpisodeRange(selectedRange, drama.episodes)
+        // 沿用整段曝光口径，由页面按集去重，不依赖 LazyRow 的可见范围或预取。
+        LaunchedEffect(drama.id, episodes) {
+            onRangeImpression(episodes)
+        }
+        val first = episodes.first
+        val targetIndex = if (selectedRange == currentRange) current - first else 0
+        val cells = rememberLazyListState(initialFirstVisibleItemIndex = targetIndex)
+        LaunchedEffect(first, targetIndex) { cells.scrollToItem(targetIndex) }
+
+        // 整行用于横滑选集。375dp 画板下，每格约 49×30dp。
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val gap = 5.dp
+            val cellWidth = ((maxWidth - gap * (PREVIEW_COUNT - 1)) / PREVIEW_COUNT).coerceAtLeast(38.dp)
+            LazyRow(state = cells, horizontalArrangement = Arrangement.spacedBy(gap)) {
+                items(episodes.last - first + 1, key = { first + it }) { offset ->
+                    val ep = first + offset
+                    Box(
+                        modifier = Modifier
+                            .size(cellWidth, 30.dp)
+                            .clip(RoundedCornerShape(7.dp))
+                            .background(if (ep == current) SunsetAction else SolidColor(SheetRowBg))
+                            .semantics { selected = ep == current }
+                            .clickable(
+                                enabled = ep <= maxUnlockedIndex,
+                                interactionSource = null,
+                                indication = null,
+                            ) { onOpenEpisode(ep) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = ep.toString(),
+                            color = TextPrimary,
+                            fontSize = 12.sp,
+                            lineHeight = 15.sp,
+                            fontWeight = FontWeight.Bold,
                         )
                     }
                 }
             }
-        }
-
-        // 横向集数格
-        val from = selectedRange * RANGE_SIZE + 1
-        val to = minOf((selectedRange + 1) * RANGE_SIZE, drama.episodes)
-        val cellScroll = rememberScrollState()
-        val density = LocalDensity.current
-        // 返回 / 切到当前集所在分段时，横向滚动到「正在播放」的格子（每格 62dp + 间距 8dp）
-        LaunchedEffect(currentEpisode, selectedRange, from, to) {
-            if (currentEpisode in from..to) {
-                val stepPx = with(density) { (62.dp + 8.dp).toPx() }
-                val target = ((currentEpisode - from) * stepPx).toInt()
-                cellScroll.animateScrollTo(target.coerceIn(0, cellScroll.maxValue))
-            }
-        }
-        Row(
-            modifier = Modifier.horizontalScroll(cellScroll),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            (from..to).forEach { ep ->
-                LaunchedEffect(ep) { onEpisodeImpression(ep) }
-                // 门控与播放器剧集弹框一致：只能点已解锁集；当前集播完后才开放下一集。
-                EpisodeCell(
-                    number = ep,
-                    isCurrent = ep == currentEpisode,
-                    locked = ep > maxUnlockedIndex,
-                    onClick = { onOpenEpisode(ep) },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun EpisodeCell(
-    number: Int,
-    isCurrent: Boolean,
-    locked: Boolean,
-    onClick: () -> Unit,
-) {
-    val shape = RoundedCornerShape(12.dp)
-    Box(
-        modifier = Modifier
-            .size(width = 62.dp, height = 54.dp)
-            .clip(shape)
-            .background(if (isCurrent) PlayerControlPurple.copy(alpha = 0.16f) else SheetRowBg)
-            .then(if (isCurrent) Modifier.border(1.dp, PlayerControlPurple, shape) else Modifier)
-            .then(if (locked) Modifier else Modifier.noRippleClickable(onClick = onClick)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = formatEpisodeNumber(number),
-            color = when {
-                isCurrent -> PlayerControlPurple
-                locked -> EpisodeLockedText
-                else -> TextPrimary
-            },
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
-        if (isCurrent) {
-            NowPlayingEqualizer(
-                color = PlayerControlPurple,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 6.dp),
-            )
         }
     }
 }

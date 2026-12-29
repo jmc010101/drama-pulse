@@ -33,6 +33,11 @@
   <string name="cd_clear">"Chiaro"</string>
   <string name="cd_search">"Cerca"</string>
   <string name="search_history_title">"Ricerche recenti"</string>
+  <string name="search_results_title">Risultati per “%1$s”</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d risultato</item>
+    <item quantity="other">%1$d risultati</item>
+  </plurals>
   <string name="cd_clear_history">"Cancella la cronologia delle ricerche"</string>
   <string name="splash_watch">"Guarda"</string>
   <string name="splash_earn">"Guadagna"</string>
@@ -88,8 +93,8 @@
   <string name="drama_load_failed">"Caricamento non riuscito. Per favore riprova."</string>
   <string name="retry">"Riprova"</string>
   <string name="list_no_more">"Non di più"</string>
-  <string name="ep_current">"PE.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Episodi"</string>
   <string name="more_title">"Di più"</string>
   <string name="more_playback_speed">"Velocità di riproduzione"</string>
@@ -143,15 +148,17 @@
   <string name="day7_promo_message_line2_prefix">"Il giorno 7 è "</string>
   <string name="day7_promo_message_line2_highlight">"GARANTITO AL 100%."</string>
   <string name="day7_promo_message_line2_suffix">" gran premio"</string>
-  <string name="lottery_title">"Accedi e sblocca il livello di prelievo esclusivo"</string>
-  <string name="lottery_subtitle">"Preleva fino a %1$s livello di prelievo, limite minimo di prelievo pari a zero."</string>
-  <string name="lottery_cell_no_price">"Nessun prezzo"</string>
+  <string name="lottery_milestone">CHECK-IN · GIORNI 2 E 7</string>
+  <string name="lottery_title">Estrazione per il prelievo</string>
+  <string name="lottery_subtitle">Partecipa per avere la possibilità di prelevare %1$s.</string>
+  <string name="lottery_cell_no_price">Riprova</string>
   <string name="lottery_cell_tier">"Livello %1$s"</string>
   <string name="lottery_start">"Inizia"</string>
   <string name="lottery_drawing">"Disegno…"</string>
-  <string name="lottery_win_title">"Congratulazioni! Nuovo livello di prelievo sbloccato!"</string>
-  <string name="lottery_lose_title">"Mi dispiace, non hai vinto questa volta"</string>
-  <string name="lottery_lose_subtitle">"Riprova la prossima volta!"</string>
+  <string name="lottery_win_title">Prelievo sbloccato</string>
+  <string name="lottery_win_subtitle">Ora puoi richiedere un prelievo di %1$s dal tuo saldo.</string>
+  <string name="lottery_lose_title">Stavolta non hai vinto</string>
+  <string name="lottery_lose_subtitle">Il check-in è valido. Riprova il prossimo giorno bonus.</string>
   <string name="tasks_box_reward_toast">"Forziere aperto · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Guarda il premio · +%1$s"</string>
   <string name="reward_new_user_title">"Premio per il nuovo utente"</string>
@@ -293,4 +300,5 @@
     <string name="withdraw_watch_requirement_met">Requisito di visione soddisfatto</string>
     <string name="withdraw_tap_to_withdraw">Tocca per prelevare</string>
     <string name="withdraw_withdrawable">Prelevabile</string>
+    <string name="home_watch_now">Guarda ora</string>
 </resources>

@@ -2,14 +2,16 @@
 <resources>
     <string name="cash_pool_title">Cagnotte</string>
     <string name="cash_pool_participants">%1$s participants</string>
-    <string name="cash_pool_countdown">Compte à rebours : %1$s</string>
+    <string name="cash_pool_countdown">Compte à rebours :</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="one">%1$s jour %2$s</item>
         <item quantity="other">%1$s jours %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">Récompenses de cette période</string>
     <string name="cash_pool_unlock">Débloquez la cagnotte en espèces</string>
-    <string name="cash_pool_more_episodes">Épisodes restants pour se qualifier : %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">Épisodes restants pour se qualifier : %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">Prêt à participer</string>
     <string name="cash_pool_join_now">Débloquez la cagnotte maintenant !</string>
     <string name="cash_pool_join_success_title">Cagnotte débloquée !</string>
@@ -27,6 +29,8 @@
     <string name="cash_pool_claim_cash">Récupérer le gain en espèces</string>
     <string name="cash_pool_task_watch_minutes">Regardez %1$s min</string>
     <string name="cash_pool_task_watch_seconds">Regardez %1$s s</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$smin</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$ss</string>
     <string name="cash_pool_task_watch_episodes">Regardez %1$s épisodes</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="one">Terminez %1$s série</item>

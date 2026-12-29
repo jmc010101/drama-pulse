@@ -34,10 +34,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardCardTint
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardPurple
-import com.kineticafeel.shortdrama.ui.theme.SheetBg
 import com.kineticafeel.shortdrama.ui.theme.ScrimBlack70
+import com.kineticafeel.shortdrama.ui.theme.SheetBg
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
 
 private val OfflineTextSecondary = Color(0xFFB7B7B7)
 private val DialogLift = (-72).dp
@@ -83,7 +82,7 @@ fun OfflineNetworkDialog(
                     modifier = Modifier
                         .size(64.dp)
                         .clip(CircleShape)
-                        .background(ReelPerksRewardPurple),
+                        .background(SunsetAction),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -113,7 +112,7 @@ fun OfflineNetworkDialog(
                 if (retryMessage != null) {
                     Text(
                         text = retryMessage,
-                        color = ReelPerksRewardCardTint,
+                        color = Color.White,
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
                         fontWeight = FontWeight.Medium,
@@ -155,7 +154,7 @@ private fun OfflineConfirmButton(
                 .width(buttonWidth.value)
                 .height(ButtonHeight)
                 .clip(RoundedCornerShape(100))
-                .background(ReelPerksRewardPurple)
+                .background(SunsetAction)
                 .then(if (checking) Modifier else Modifier.noRippleClickable(onClick = onClick)),
             contentAlignment = Alignment.Center,
         ) {

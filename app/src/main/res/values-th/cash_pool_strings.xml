@@ -2,13 +2,15 @@
 <resources>
     <string name="cash_pool_title">กองรางวัล</string>
     <string name="cash_pool_participants">ผู้เข้าร่วม %1$s คน</string>
-    <string name="cash_pool_countdown">นับถอยหลัง: %1$s</string>
+    <string name="cash_pool_countdown">นับถอยหลัง:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="other">%1$s วัน %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">รางวัลรอบนี้</string>
     <string name="cash_pool_unlock">ปลดล็อกกองรางวัลเงินสด</string>
-    <string name="cash_pool_more_episodes">เหลืออีก %1$s ตอนจึงจะมีสิทธิ์</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">เหลืออีก %1$s ตอนจึงจะมีสิทธิ์</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">พร้อมเข้าร่วม</string>
     <string name="cash_pool_join_now">ปลดล็อกกองรางวัลเงินสดเลย!</string>
     <string name="cash_pool_join_success_title">ปลดล็อกกองรางวัลแล้ว!</string>
@@ -26,6 +28,8 @@
     <string name="cash_pool_claim_cash">รับรางวัลเงินสด</string>
     <string name="cash_pool_task_watch_minutes">ดู %1$s นาที</string>
     <string name="cash_pool_task_watch_seconds">ดู %1$s วินาที</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$sนาที</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$sวิ</string>
     <string name="cash_pool_task_watch_episodes">ดู %1$s ตอน</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="other">ดูละครจบ %1$s เรื่อง</item>

@@ -66,9 +66,8 @@ object TabRegistry {
         TabDestination(TAB_KEY_FOR_YOU, R.string.tab_for_you, null, R.drawable.tab_video_unselected,
             unselectedIcon = R.drawable.tab_video_unselected, selectedIcon = R.drawable.tab_video_selected,
             tintable = false) { ForYouScreen() },
-        // ReelPerks V1.0.1 的首页和任务画板底栏都显示同一枚金币。
-        TabDestination(TAB_KEY_TASKS, R.string.tab_tasks, null, R.drawable.reward_receipt_coin,
-            unselectedIcon = R.drawable.reward_receipt_coin, selectedIcon = R.drawable.reward_receipt_coin,
+        TabDestination(TAB_KEY_TASKS, R.string.tab_tasks, null, R.drawable.tab_tasks_unselected,
+            unselectedIcon = R.drawable.tab_tasks_unselected, selectedIcon = R.drawable.tab_tasks_selected,
             tintable = false, animateOnSelect = true) { TasksScreen() },
         TabDestination("profile", R.string.tab_profile, null, R.drawable.tab_profile_unselected,
             unselectedIcon = R.drawable.tab_profile_unselected, selectedIcon = R.drawable.tab_profile_selected,

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <group android:name="folded-banknote" android:translateX="6" android:translateY="3.26">
+        <path
+            android:pathData="M0 5.94L1.3 0.64C1.43333 0.106667 1.76667 -0.0933333 2.3 0.04L11.5 2.14L13.8 6.44L12.6 9.04L0 7.44V5.94ZM9.6 2.44L11.3 6.04L12.5 6.34L10.8 2.74L9.6 2.44Z"
+            android:fillType="evenOdd">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="4" android:startY="-0.26"
+                    android:endX="7" android:endY="7.74"
+                    android:startColor="#FFD16A"
+                    android:endColor="#E99A24" />
+            </aapt:attr>
+        </path>
+    </group>
+    <group android:name="wallet-back" android:translateX="3" android:translateY="7.15263">
+        <path
+            android:pathData="M0 1.34737C0 0.280702 0.6 -0.152632 1.8 0.0473684L17.3 2.54737C18.6333 2.74737 19.3 3.51404 19.3 4.84737V13.6474C19.3 14.8474 18.7 15.5807 17.5 15.8474L3.4 14.1474L0.8 11.9474C0.266667 11.5474 0 10.914 0 10.0474V1.34737Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="1" android:startY="0.847369"
+                    android:endX="17" android:endY="15.8474"
+                    android:startColor="#FF765B"
+                    android:endColor="#E94741" />
+            </aapt:attr>
+        </path>
+    </group>
+    <group android:name="wallet-front" android:translateX="5.8" android:translateY="9.555">
+        <path
+            android:pathData="M0 1.445C0 0.311666 0.566666 -0.155 1.7 0.045L15.2 1.945C16.5333 2.145 17.2 2.845 17.2 4.045V11.445C17.2 12.645 16.6 13.1783 15.4 13.045L1.7 11.245C0.566666 11.1117 0 10.4783 0 9.345V1.445Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:startX="1.2" android:startY="0.445"
+                    android:endX="13.2" android:endY="12.445"
+                    android:startColor="#FFAB36"
+                    android:endColor="#FF722F" />
+            </aapt:attr>
+        </path>
+    </group>
+    <group android:name="gold-clasp" android:translateX="17.7" android:translateY="14.07895">
+        <path
+            android:pathData="M1.4 0.0210526L5.6 0.521053C6.06667 0.587719 6.3 0.854385 6.3 1.32105V3.92105C6.3 4.45439 6.03333 4.68772 5.5 4.62105L1.4 4.12105C0.466666 3.98772 0 3.42105 0 2.42105V1.52105C0 0.387719 0.466666 -0.112281 1.4 0.0210526ZM3.3 2.32105C3.3 2.09562 3.21045 1.87942 3.05104 1.72001C2.89163 1.56061 2.67543 1.47105 2.45 1.47105C2.22456 1.47105 2.00836 1.56061 1.84896 1.72001C1.68955 1.87942 1.6 2.09562 1.6 2.32105C1.6 2.54649 1.68955 2.76269 1.84896 2.92209C2.00836 3.0815 2.22456 3.17105 2.45 3.17105C2.67543 3.17105 2.89163 3.0815 3.05104 2.92209C3.21045 2.76269 3.3 2.54649 3.3 2.32105Z"
+            android:fillType="evenOdd"
+            android:fillColor="#FFD16A" />
+    </group>
+</vector>

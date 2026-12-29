@@ -33,6 +33,11 @@
   <string name="cd_clear">"Klar"</string>
   <string name="cd_search">"Suchen"</string>
   <string name="search_history_title">"Aktuelle Suchanfragen"</string>
+  <string name="search_results_title">Ergebnisse für „%1$s“</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d Ergebnis</item>
+    <item quantity="other">%1$d Ergebnisse</item>
+  </plurals>
   <string name="cd_clear_history">"Suchverlauf löschen"</string>
   <string name="splash_watch">"Beobachten Sie"</string>
   <string name="splash_earn">"Verdienen"</string>
@@ -88,8 +93,8 @@
   <string name="drama_load_failed">"Das Laden ist fehlgeschlagen. Bitte versuchen Sie es erneut."</string>
   <string name="retry">"Versuchen Sie es noch einmal"</string>
   <string name="list_no_more">"Nicht mehr"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Episoden"</string>
   <string name="more_title">"Mehr"</string>
   <string name="more_playback_speed">"Wiedergabegeschwindigkeit"</string>
@@ -143,15 +148,17 @@
   <string name="day7_promo_message_line2_prefix">"Tag 7 ist "</string>
   <string name="day7_promo_message_line2_highlight">"100 % GARANTIERT"</string>
   <string name="day7_promo_message_line2_suffix">" Hauptpreis"</string>
-  <string name="lottery_title">"Melden Sie sich an und schalten Sie die exklusive Auszahlungsstufe frei"</string>
-  <string name="lottery_subtitle">"Bis zu %1$s Auszahlungsstufe abheben, kein Mindestauszahlungslimit."</string>
-  <string name="lottery_cell_no_price">"Kein Preis"</string>
+  <string name="lottery_milestone">CHECK-IN · TAG 2 UND 7</string>
+  <string name="lottery_title">Auszahlungsverlosung</string>
+  <string name="lottery_subtitle">Nutze die Chance auf eine Auszahlung von %1$s.</string>
+  <string name="lottery_cell_no_price">Erneut versuchen</string>
   <string name="lottery_cell_tier">"Stufe %1$s"</string>
   <string name="lottery_start">"Starten"</string>
   <string name="lottery_drawing">"Zeichnen…"</string>
-  <string name="lottery_win_title">"Herzlichen Glückwunsch! Neue Auszahlungsstufe freigeschaltet!"</string>
-  <string name="lottery_lose_title">"Leider hast du dieses Mal nicht gewonnen"</string>
-  <string name="lottery_lose_subtitle">"Versuchen Sie es nächstes Mal noch einmal!"</string>
+  <string name="lottery_win_title">Auszahlung freigeschaltet</string>
+  <string name="lottery_win_subtitle">Du kannst jetzt eine Auszahlung von %1$s aus deinem Guthaben beantragen.</string>
+  <string name="lottery_lose_title">Diesmal kein Glück</string>
+  <string name="lottery_lose_subtitle">Dein Check-in zählt trotzdem. Versuche es am nächsten Bonustag erneut.</string>
   <string name="tasks_box_reward_toast">"Truhe geöffnet · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Belohnung ansehen · +%1$s"</string>
   <string name="reward_new_user_title">"Belohnung für neue Benutzer"</string>
@@ -293,4 +300,5 @@
     <string name="withdraw_watch_requirement_met">Sehanforderung erfüllt</string>
     <string name="withdraw_tap_to_withdraw">Zum Auszahlen tippen</string>
     <string name="withdraw_withdrawable">Auszahlbar</string>
+    <string name="home_watch_now">Jetzt ansehen</string>
 </resources>

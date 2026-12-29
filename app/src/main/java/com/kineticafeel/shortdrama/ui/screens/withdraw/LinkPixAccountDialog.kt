@@ -1,5 +1,6 @@
 package com.kineticafeel.shortdrama.ui.screens.withdraw
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -7,12 +8,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -37,13 +40,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,21 +55,21 @@ import androidx.compose.ui.window.Dialog
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.i18n.appLocalizedContext
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksTabActive
-import com.kineticafeel.shortdrama.ui.theme.PlayerProgressPurple
 import com.kineticafeel.shortdrama.ui.theme.BadgePink
+import com.kineticafeel.shortdrama.ui.theme.SunsetAccent
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
 
 /* ----------------------------- 弹框配色（设计稿 2175-979 专属） ----------------------------- */
 
-private val DialogSurface = Color(0xFF1E1E20)       // 弹框底
-private val FieldBg = Color(0xFF272729)             // 输入框底
-private val FieldBorder = Color(0xFF2E2E33)         // 输入框描边
-private val FieldHint = Color(0xFFA1A1A1)           // 占位文字
-private val NoteGray = Color(0xFF808080)            // 底部说明
-private val CancelBg = Color(0xFF39393B)            // 取消按钮底
+private val DialogSurface = Color(0xFF221E21)       // 弹框底
+private val FieldBg = Color(0xFF110F12)             // 输入框底
+private val FieldBorder = Color(0xFF513A37)         // 输入框描边
+private val FieldHint = Color(0xFFBAAEAE)           // 占位文字
+private val NoteGray = Color(0xFFBAAEAE)            // 底部说明
+private val CancelBg = Color(0xFF402C29)            // 取消按钮底
 private val CancelText = Color(0xFFFFF5F5)          // 取消按钮文字
-private val WalletLinkEnabledBg = Color(0xFF604DF6)
-private val WalletLinkDisabledBg = Color(0xFF3A2F93)
+private val WalletLinkDisabledBg = Color(0xFF402C29)
 
 /**
  * 「绑定收款账户」弹框 —— 复刻设计稿 2175-979。
@@ -118,6 +122,13 @@ fun LinkPixAccountDialog(
 }
 
 @Composable
+internal fun PaymentAccountIcon() {
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Image(painterResource(R.drawable.sunset_wallet), null, Modifier.size(58.dp))
+    }
+}
+
+@Composable
 private fun DialogContent(
     initial: PaymentAccount?,
     nameMismatch: Boolean,
@@ -151,15 +162,16 @@ private fun DialogContent(
 
     Column(
         modifier = Modifier
-            .width(315.dp)
+            .width(343.dp)
             .heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.85f).dp)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-            .background(DialogSurface)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+            .background(DialogSurface).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
             .verticalScroll(rememberScrollState())
             .padding(start = 16.dp, top = 20.dp, end = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        PaymentAccountIcon()
         Text(
             text = stringResource(R.string.pix_link_title),
             color = Color.White,
@@ -204,10 +216,10 @@ private fun DialogContent(
             },
         )
         Text(stringResource(R.string.pix_name_note), color = NoteGray, fontSize = 12.sp)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             DialogButton(stringResource(R.string.pix_link_cancel), CancelText, SolidColor(CancelBg), true, onDismiss)
             DialogButton(stringResource(R.string.pix_link_confirm), Color.White,
-                Brush.horizontalGradient(listOf(ReelPerksTabActive, PlayerProgressPurple)), true, ::submit)
+                SunsetAction, true, ::submit)
         }
     }
 }
@@ -245,12 +257,13 @@ private fun IndonesiaAccountDialogContent(
         ))
     }
     Column(
-        Modifier.width(315.dp)
+        Modifier.width(343.dp)
             .heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.85f).dp)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-            .background(DialogSurface).verticalScroll(rememberScrollState()).padding(16.dp),
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+            .background(DialogSurface).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp)).verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        PaymentAccountIcon()
         Text(
             stringResource(R.string.wallet_link_title),
             modifier = Modifier.fillMaxWidth(),
@@ -294,16 +307,16 @@ private fun IndonesiaAccountDialogContent(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             DialogButton(
                 stringResource(R.string.pix_link_cancel), CancelText, SolidColor(CancelBg), true, onDismiss,
-                modifier = Modifier.weight(1f), buttonCorners = 8.dp,
+                modifier = Modifier.weight(1f), buttonCorners = 32.dp,
             )
             DialogButton(
                 text = stringResource(R.string.pix_link_confirm),
                 textColor = Color.White,
-                background = SolidColor(WalletLinkEnabledBg),
+                background = SunsetAction,
                 enabled = canSubmit,
                 onClick = ::submit,
                 modifier = Modifier.weight(1f),
-                buttonCorners = 8.dp,
+                buttonCorners = 32.dp,
                 disabledBackground = SolidColor(WalletLinkDisabledBg),
             )
         }
@@ -336,7 +349,7 @@ internal fun PixField(
                 .background(FieldBg)
                 .border(
                     if (isError) 2.dp else 1.dp,
-                    if (isError) BadgePink else FieldBorder,
+                    if (isError) BadgePink else if (value.isNotBlank()) SunsetAccent else FieldBorder,
                     androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
                 )
                 .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -368,13 +381,13 @@ internal fun PixField(
 }
 
 @Composable
-internal fun DialogButton(
+internal fun RowScope.DialogButton(
     text: String,
     textColor: Color,
     background: Brush,
     enabled: Boolean,
     onClick: () -> Unit,
-) = DialogButton(text, textColor, background, enabled, onClick, Modifier.width(135.dp), 32.dp)
+) = DialogButton(text, textColor, background, enabled, onClick, Modifier.weight(1f), 32.dp)
 
 @Composable
 private fun DialogButton(
@@ -389,7 +402,7 @@ private fun DialogButton(
 ) {
     Box(
         modifier = modifier
-            .height(42.dp)
+            .heightIn(min = 44.dp)
             .clip(androidx.compose.foundation.shape.RoundedCornerShape(buttonCorners))
             .background(if (enabled) background else disabledBackground ?: background)
             .graphicsLayer { this.alpha = if (enabled) 1f else 0.5f }
@@ -398,6 +411,6 @@ private fun DialogButton(
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = text, color = textColor, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        Text(text, Modifier.padding(6.dp), color = textColor, fontSize = 14.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
     }
 }

@@ -33,6 +33,13 @@
   <string name="cd_clear">"Очистить"</string>
   <string name="cd_search">"Поиск"</string>
   <string name="search_history_title">"Недавние поиски"</string>
+  <string name="search_results_title">Результаты по запросу «%1$s»</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d результат</item>
+    <item quantity="few">%1$d результата</item>
+    <item quantity="many">%1$d результатов</item>
+    <item quantity="other">%1$d результата</item>
+  </plurals>
   <string name="cd_clear_history">"Очистить историю поиска"</string>
   <string name="splash_watch">"Смотреть"</string>
   <string name="splash_earn">"Заработать"</string>
@@ -88,8 +95,8 @@
   <string name="drama_load_failed">"Загрузка не удалась. Пожалуйста, попробуйте еще раз."</string>
   <string name="retry">"Повторить попытку"</string>
   <string name="list_no_more">"Нет больше"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Эпизоды"</string>
   <string name="more_title">"Подробнее"</string>
   <string name="more_playback_speed">"Скорость воспроизведения"</string>
@@ -143,15 +150,17 @@
   <string name="day7_promo_message_line2_prefix">"День 7 "</string>
   <string name="day7_promo_message_line2_highlight">"100% ГАРАНТИЯ"</string>
   <string name="day7_promo_message_line2_suffix">" главный приз"</string>
-  <string name="lottery_title">"Войдите и разблокируйте эксклюзивный уровень вывода средств"</string>
-  <string name="lottery_subtitle">"Уровень вывода средств до %1$s, нулевой минимальный лимит вывода средств."</string>
-  <string name="lottery_cell_no_price">"Нет цены"</string>
+  <string name="lottery_milestone">ОТМЕТКИ · ДНИ 2 И 7</string>
+  <string name="lottery_title">Розыгрыш права на вывод</string>
+  <string name="lottery_subtitle">Участвуйте, чтобы получить шанс вывести %1$s.</string>
+  <string name="lottery_cell_no_price">Ещё раз</string>
   <string name="lottery_cell_tier">"Уровень %1$s"</string>
   <string name="lottery_start">"Старт"</string>
   <string name="lottery_drawing">"Рисование…"</string>
-  <string name="lottery_win_title">"Поздравляем! Новый уровень вывода средств разблокирован!"</string>
-  <string name="lottery_lose_title">"Извините, в этот раз вы не выиграли"</string>
-  <string name="lottery_lose_subtitle">"Попробуйте еще раз в следующий раз!"</string>
+  <string name="lottery_win_title">Вывод доступен</string>
+  <string name="lottery_win_subtitle">Теперь вы можете запросить вывод %1$s с вашего баланса.</string>
+  <string name="lottery_lose_title">В этот раз не повезло</string>
+  <string name="lottery_lose_subtitle">Ваша отметка засчитана. Попробуйте снова в следующий бонусный день.</string>
   <string name="tasks_box_reward_toast">"Сундук открыт · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Награда за просмотр · +%1$s"</string>
   <string name="reward_new_user_title">"Награда для нового пользователя"</string>
@@ -293,4 +302,5 @@
     <string name="withdraw_watch_requirement_met">Условие просмотра выполнено</string>
     <string name="withdraw_tap_to_withdraw">Нажмите для вывода</string>
     <string name="withdraw_withdrawable">Доступно для вывода</string>
+    <string name="home_watch_now">Смотреть</string>
 </resources>

@@ -8,8 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -38,14 +35,16 @@ import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.config.AppMarket
 import com.kineticafeel.shortdrama.data.economy.RewardEntryEntity
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
-import com.kineticafeel.shortdrama.ui.components.RewardCoinIcon
+import com.kineticafeel.shortdrama.ui.components.FittedAmountText
 import com.kineticafeel.shortdrama.ui.components.RewardInlineCoin
 import com.kineticafeel.shortdrama.ui.components.WalletAdMark
 import com.kineticafeel.shortdrama.ui.components.formatWalletCash
 import com.kineticafeel.shortdrama.ui.components.rewardInlineCoin
 import com.kineticafeel.shortdrama.ui.components.rewardInlineCoinContent
 import com.kineticafeel.shortdrama.ui.components.walletCoinNumber
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardPurple
+import com.kineticafeel.shortdrama.ui.theme.CoinGold
+import com.kineticafeel.shortdrama.ui.theme.RewardAccent
+import com.kineticafeel.shortdrama.ui.theme.SunsetAccent
 import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 import java.math.BigDecimal
 import java.time.Instant
@@ -103,11 +102,8 @@ internal fun RewardHistoryList(
                         lineHeight = 18.sp,
                         fontWeight = FontWeight.Medium,
                     )
-                    Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                            .background(HistoryCardSurface).padding(horizontal = 16.dp, vertical = 7.dp),
-                    ) {
-                        records.forEachIndexed { index, record ->
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        records.forEach { record ->
                             RewardRecordRow(
                                 row = record,
                                 time = Instant.ofEpochMilli(record.entry.createdAtMillis).atZone(zone).format(HistoryTimeFormatter),
@@ -115,7 +111,6 @@ internal fun RewardHistoryList(
                                     { onDouble(record.entry) }
                                 } else null,
                             )
-                            if (index < records.lastIndex) HorizontalDivider(color = HistoryRowDivider)
                         }
                     }
                 }
@@ -131,7 +126,6 @@ internal fun HistoryEmptyState(@StringRes message: Int) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RewardRecordRow(
     row: RewardHistoryRow,
@@ -142,47 +136,45 @@ private fun RewardRecordRow(
     val isCoin = entry.asset == "COIN"
     val displayed = if (isCoin) walletCoinNumber(row.totalAmount) else formatOriginalRewardCash(entry)
     val sign = if (row.totalAmount > 0) "+" else ""
+    val icon = when (entry.source) {
+        "check_in" -> R.drawable.tasks_checkin_calendar
+        "withdrawal", "withdrawal_debit", "withdrawal_refund" -> R.drawable.sunset_wallet
+        "drama_ring" -> R.drawable.tasks_watch
+        "treasure_chest" -> R.drawable.reward_coin_chest
+        "new_user" -> R.drawable.tasks_gift
+        "lottery" -> R.drawable.sunset_wheel
+        "interactive_ad" -> R.drawable.sunset_game
+        "cash_prize_pool" -> R.drawable.sunset_trophy
+        else -> if (isCoin) R.drawable.sunset_coin else R.drawable.reward_wallet_cash
+    }
     Row(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 70.dp).padding(vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().background(HistoryCardSurface, RoundedCornerShape(14.dp))
+            .heightIn(min = 70.dp).padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Row(
-                    modifier = Modifier.align(Alignment.CenterVertically),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    if (isCoin) {
-                        RewardCoinIcon(Modifier.size(20.dp))
-                    } else {
-                        Image(painterResource(R.drawable.ic_reelperks_dollar), null, Modifier.size(24.dp))
-                    }
-                    Text(sign + displayed, color = Color.White, fontSize = 18.sp, lineHeight = 22.sp,
-                        fontWeight = FontWeight.SemiBold)
-                }
-                if (onDouble != null) {
-                    RewardRecordDoubleAction(
-                        text = stringResource(R.string.reward_double_extra, "$RewardInlineCoin${walletCoinNumber(entry.amount)}"),
-                        onClick = onDouble,
-                        modifier = Modifier.align(Alignment.CenterVertically),
-                    )
-                }
-            }
-            Text(time, color = TextSecondary, fontSize = 14.sp, lineHeight = 16.sp)
-        }
-        Box(Modifier.weight(0.44f), contentAlignment = Alignment.CenterEnd) {
+        Image(painterResource(icon), null, Modifier.size(36.dp))
+        Column(Modifier.weight(1.5f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(
                 stringResource(entry.source.rewardSourceLabel(entry.asset)),
-                color = Color.White,
-                fontSize = 14.sp,
-                lineHeight = 16.sp,
+                color = Color.White, fontWeight = FontWeight.Medium, fontSize = 14.sp,
+            )
+            Text(time, color = TextSecondary, fontSize = 11.sp)
+        }
+        Column(
+            Modifier.weight(1f), horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            FittedAmountText(
+                sign + displayed, if (isCoin) CoinGold else SunsetAccent, 17.sp, FontWeight.SemiBold,
                 textAlign = TextAlign.End,
             )
+            if (onDouble != null) {
+                RewardRecordDoubleAction(
+                    text = stringResource(R.string.reward_double_extra, "$RewardInlineCoin${walletCoinNumber(entry.amount)}"),
+                    onClick = onDouble,
+                )
+            }
         }
     }
 }
@@ -196,8 +188,8 @@ private fun RewardRecordDoubleAction(
     val shape = RoundedCornerShape(50)
     Row(
         modifier = modifier.heightIn(min = 28.dp).clip(shape)
-            .background(Color(0xFF2E246E))
-            .border(1.dp, ReelPerksRewardPurple, shape)
+            .background(Color(0xFF532C1D))
+            .border(1.dp, RewardAccent, shape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 9.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),

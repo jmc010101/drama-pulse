@@ -39,7 +39,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -60,7 +59,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -70,16 +68,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.floor
-import kotlin.math.roundToInt
-import kotlin.math.sin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -92,7 +86,9 @@ import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -103,6 +99,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.withResumed
+import androidx.media3.common.AudioAttributes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.text.CueGroup
@@ -126,39 +124,40 @@ import com.kineticafeel.shortdrama.data.DramaRepository
 import com.kineticafeel.shortdrama.data.DramaTextCatalog
 import com.kineticafeel.shortdrama.data.Episode
 import com.kineticafeel.shortdrama.data.PlaybackRepository
-import com.kineticafeel.shortdrama.i18n.dramaLocale
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
+import com.kineticafeel.shortdrama.i18n.dramaLocale
+import com.kineticafeel.shortdrama.pushintegration.ResidentAction
+import com.kineticafeel.shortdrama.pushintegration.ResidentNotificationRouting
+import com.kineticafeel.shortdrama.pushintegration.rememberResidentPlaybackBinding
+import com.kineticafeel.shortdrama.pushintegration.residentEpisodeTarget
 import com.kineticafeel.shortdrama.ui.components.DramaCover
 import com.kineticafeel.shortdrama.ui.components.NativeAdBar
 import com.kineticafeel.shortdrama.ui.navigation.LocalFullscreenAdShowing
 import com.kineticafeel.shortdrama.ui.pip.LocalPipEnabledState
 import com.kineticafeel.shortdrama.ui.pip.PipPlaybackLifecycle
 import com.kineticafeel.shortdrama.ui.pip.ensurePipAvailable
-import com.kineticafeel.shortdrama.ui.pip.findActivity
 import com.kineticafeel.shortdrama.ui.pip.enterPip
+import com.kineticafeel.shortdrama.ui.pip.findActivity
 import com.kineticafeel.shortdrama.ui.pip.isInPip
 import com.kineticafeel.shortdrama.ui.pip.launchPipFromSwitch
 import com.kineticafeel.shortdrama.ui.pip.rememberIsInPipMode
 import com.kineticafeel.shortdrama.ui.pip.setPipAutoEnterEnabled
-import com.kineticafeel.shortdrama.ui.theme.PlayerControlPurple
-import com.kineticafeel.shortdrama.ui.theme.PlayerProgressPurple
+import com.kineticafeel.shortdrama.ui.theme.PlayerProgress
 import com.kineticafeel.shortdrama.ui.theme.PlayerScrimBottom
-import com.kineticafeel.shortdrama.ui.theme.SearchHint
+import java.io.EOFException
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.net.ssl.SSLException
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.floor
+import kotlin.math.roundToInt
+import kotlin.math.sin
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.io.EOFException
-import java.util.concurrent.atomic.AtomicBoolean
-import javax.net.ssl.SSLException
-import androidx.lifecycle.withResumed
-import androidx.media3.common.AudioAttributes
-import com.kineticafeel.shortdrama.pushintegration.ResidentAction
-import com.kineticafeel.shortdrama.pushintegration.ResidentNotificationRouting
-import com.kineticafeel.shortdrama.pushintegration.rememberResidentPlaybackBinding
-import com.kineticafeel.shortdrama.pushintegration.residentEpisodeTarget
 import net.corekit.core.log.CoreLogger
 
 /** 当前打开的底部弹框。 */
@@ -175,11 +174,11 @@ private const val PlayerChromeFadeMillis = 220
 private const val PlayerNativeAdRefreshIntervalMillis = 30_000L
 private const val RewardCashTossDurationMillis = 1_150
 private const val RewardCashTossLoopPauseMillis = 900L
-/** Scrim layer height in Figma 7067:1469. */
+/** Scrim layer height. */
 private val PlayerBottomScrimHeight = 92.dp
 private val RailActionGap = 14.dp
 private val RailIconLabelGap = 4.dp
-/** Backing circles in Figma 7067:1502 / 1506 / 1510. */
+/** Backing circles. */
 private val RailIconSize = 32.dp
 private val RewardFlashGold = Color(0xFFFFD54A) // 发奖飘字 "+$X" 金色（暗底高对比，保留备用）
 
@@ -350,6 +349,7 @@ private fun PlayerContent(
 
     val currentIndex = (pagerState.settledPage + 1).coerceIn(1, episodeCount)
     val currentEpisode = episodes[currentIndex - 1]
+    val episodeProgress = stringResource(R.string.player_episode_progress, currentIndex, displayDrama.episodes)
     val engagement = rememberDramaEngagement(
         drama, currentEpisode,
         localFavorite = stateEntity?.favorited ?: init.favorited,
@@ -818,9 +818,11 @@ private fun PlayerContent(
     val chromeVisibleForPointer by rememberUpdatedState(chromeVisible)
     val sheetForPointer by rememberUpdatedState(sheet)
     val inPipForPointer by rememberUpdatedState(inPip)
-    LaunchedEffect(inPip, sheet, chromeInteractionKey) {
+    LaunchedEffect(inPip, sheet, chromeInteractionKey, isPlaying) {
         if (inPip || sheet != PlayerSheet.None) return@LaunchedEffect
         chromeVisible = true
+        // 暂停时保留当前集数和操作入口，恢复播放后再开始计时。
+        if (!isPlaying) return@LaunchedEffect
         delay(PlayerChromeAutoHideDelayMillis)
         chromeVisible = false
     }
@@ -913,7 +915,7 @@ private fun PlayerContent(
                 }
 
                 if (!inPip) {
-                    // Figma 7067:1468 / 7067:1469: one 88dp top mask and one 92dp bottom mask.
+                    // one 88dp top mask and one 92dp bottom mask.
                     // Keep these scoped to the video; the episode strip below stays opaque black.
                     if (chromeAlpha > 0.01f) {
                         Box(
@@ -1009,8 +1011,7 @@ private fun PlayerContent(
             // 剧集入口：位于视频区下方的黑底条
             if (!inPip) {
                 EpisodesEntry(
-                    currentIndex = currentIndex,
-                    totalEpisodes = displayDrama.episodes,
+                    progress = episodeProgress,
                     onOpenEpisodes = { sheet = PlayerSheet.Episodes },
                 )
                 // 剧集入口下方、系统导航栏之上常驻的原生广告条，每 30s 自动换一条。
@@ -1029,8 +1030,7 @@ private fun PlayerContent(
             // 顶栏（覆盖全屏顶部）
             if (chromeAlpha > 0.01f) {
                 TopBar(
-                    episodeText = stringResource(R.string.ep_current, currentIndex) +
-                        stringResource(R.string.ep_total, displayDrama.episodes),
+                    episodeText = stringResource(R.string.player_episode_heading, episodeProgress),
                     // 右侧仅展示巴西提现进度浮窗；非巴西区不再回落展示营销微标。
                     withdrawHint = withdrawHintController.takeIf { moneyEnabled },
                     onBack = onBack,
@@ -1102,7 +1102,7 @@ private fun PlayerContent(
                 if (speedOverride != null) speedDebugSettings.setOverride(it)
                 sheet = PlayerSheet.None
             },
-            onDismiss = { sheet = PlayerSheet.None },
+            onDismiss = { sheet = PlayerSheet.More },
         )
 
         PlayerSheet.None -> Unit
@@ -1165,24 +1165,31 @@ private fun TopBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(44.dp)
-            .padding(horizontal = 16.dp),
+            .height(42.dp)
+            .padding(start = 6.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_arrow_back),
+            painter = painterResource(R.drawable.sunset_player_back),
             contentDescription = stringResource(R.string.cd_back),
-            tint = Color.White,
+            tint = Color.Unspecified,
             modifier = Modifier
-                .size(24.dp)
-                .noRippleClickable(onClick = onBack),
+                .size(40.dp)
+                .noRippleClickable(onClick = onBack)
+                .mirrorPlayerArrow()
+                .padding(4.dp),
         )
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(2.dp))
         Text(
             text = episodeText,
             color = Color.White,
+            style = TextStyle(shadow = with(LocalDensity.current) {
+                Shadow(Color(0x5C000000), Offset(0f, 1.dp.toPx()), 4.dp.toPx())
+            }),
             fontSize = 16.sp,
-            fontWeight = FontWeight.Medium,
+            lineHeight = 19.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
         )
         Spacer(Modifier.weight(1f))
         // 右侧：有提现进度可提醒时（巴西）展示浮窗；非巴西 / 无可提醒档位不展示。
@@ -1211,7 +1218,7 @@ internal fun BoxScope.ActionRail(
     actionsAlpha: Float = 1f,
 ) {
     Column(
-        // Figma 7067:1464 / 7067:1538: axis 33dp from the right edge,
+        // axis 33dp from the right edge,
         // with the More icon centered about 130dp above the progress track.
         modifier = Modifier
             .align(Alignment.BottomEnd)
@@ -1230,16 +1237,6 @@ internal fun BoxScope.ActionRail(
             )
         }
         RailToggle(
-            iconRes = R.drawable.ic_player_favorite_outline,
-            selectedIconRes = R.drawable.ic_player_favorite_selected,
-            label = favorites,
-            contentDesc = stringResource(R.string.cd_favorite),
-            selected = favorited,
-            alpha = actionsAlpha,
-            enabled = actionsAlpha > 0.01f,
-            onToggle = onToggleFavorite,
-        )
-        RailToggle(
             iconRes = R.drawable.ic_player_like_outline,
             selectedIconRes = R.drawable.ic_player_like_selected,
             label = likes,
@@ -1248,6 +1245,16 @@ internal fun BoxScope.ActionRail(
             alpha = actionsAlpha,
             enabled = actionsAlpha > 0.01f,
             onToggle = onToggleLike,
+        )
+        RailToggle(
+            iconRes = R.drawable.ic_player_favorite_outline,
+            selectedIconRes = R.drawable.ic_player_favorite_selected,
+            label = favorites,
+            contentDesc = stringResource(R.string.cd_favorite),
+            selected = favorited,
+            alpha = actionsAlpha,
+            enabled = actionsAlpha > 0.01f,
+            onToggle = onToggleFavorite,
         )
         RailItem(
             iconRes = R.drawable.ic_player_more_custom,
@@ -1445,13 +1452,13 @@ private fun RewardBadge(
                     radius = 26.dp.toPx(),
                 )
                 drawCircle(
-                    color = PlayerProgressPurple.copy(alpha = 0.25f),
+                    color = PlayerProgress.copy(alpha = 0.25f),
                     radius = (52.dp.toPx() - stroke) / 2f,
                 )
                 // Completed progress remains a precise violet arc from 12 o'clock.
                 if (ringProgress > 0f) {
                     drawArc(
-                        color = PlayerProgressPurple,
+                        color = PlayerProgress,
                         startAngle = -90f,
                         sweepAngle = 360f * ringProgress,
                         useCenter = false,
@@ -1474,7 +1481,7 @@ private fun RewardBadge(
             }
             // Figma 的 38dp 金币图层居中放置。
             Image(
-                painter = painterResource(R.drawable.reward_coin_stack),
+                painter = painterResource(R.drawable.sunset_coin),
                 contentDescription = null,
                 modifier = Modifier
                     .size(38.dp)
@@ -1730,62 +1737,43 @@ private fun BottomPanel(
     }
 }
 
-/** 视频区下方的剧集入口条（设计稿 1244-622）。 */
+/** 播放页剧集入口，与顶栏共用同一份集数进度。 */
 @Composable
-private fun EpisodesEntry(
-    currentIndex: Int,
-    totalEpisodes: Int,
-    onOpenEpisodes: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun EpisodesEntry(progress: String, onOpenEpisodes: () -> Unit) {
+    val shape = RoundedCornerShape(12.dp)
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
-            // 12dp from the progress track center to the video edge, plus 3dp to this row.
-            .padding(start = 16.dp, top = 3.dp, end = 16.dp, bottom = 10.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .background(Color(0xFF191919))
+            .padding(horizontal = 16.dp, vertical = 10.dp)
+            .height(44.dp)
+            .clip(shape)
+            .background(Color(0x21FFFFFF))
+            .border(0.8.dp, Color(0x1FFFFFFF), shape)
             .noRippleClickable(onClick = onOpenEpisodes)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = Modifier.weight(1f),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_player_episodes),
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size(18.dp),
-            )
-            Row(
-                modifier = Modifier.wrapContentSize(unbounded = true),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.ep_current, currentIndex),
-                    color = Color.White,
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    softWrap = false,
-                )
-                Text(
-                    text = stringResource(R.string.ep_total, totalEpisodes),
-                    color = SearchHint,
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    softWrap = false,
-                )
-            }
-        }
-        Icon(
-            painter = painterResource(R.drawable.ic_player_pullup),
-            contentDescription = null,
-            tint = Color.White,
-            modifier = Modifier.size(18.dp),
+        Icon(painterResource(R.drawable.sunset_player_episodes), null, Modifier.size(22.dp), tint = Color.Unspecified)
+        Text(
+            text = stringResource(R.string.episodes_title),
+            modifier = Modifier.weight(1f).padding(horizontal = 10.dp),
+            color = Color.White,
+            fontSize = 15.sp,
+            lineHeight = 18.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
+        Text(
+            text = progress,
+            color = Color(0xFFE3DBD8),
+            fontSize = 13.sp,
+            lineHeight = 16.sp,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+        )
+        Spacer(Modifier.width(8.dp))
+        Icon(painterResource(R.drawable.sunset_player_next), null, Modifier.size(22.dp).mirrorPlayerArrow(), tint = Color.Unspecified)
     }
 }
 

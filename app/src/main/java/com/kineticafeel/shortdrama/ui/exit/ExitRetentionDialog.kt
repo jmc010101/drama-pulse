@@ -1,7 +1,6 @@
 package com.kineticafeel.shortdrama.ui.exit
 
 import android.os.Build
-import com.kineticafeel.shortdrama.data.LocalCurrencyController
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
@@ -15,20 +14,20 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -39,7 +38,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -61,18 +59,15 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import com.kineticafeel.shortdrama.R
+import com.kineticafeel.shortdrama.data.LocalCurrencyController
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.i18n.appLocalizedContext
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
-import com.kineticafeel.shortdrama.ui.theme.PlayerProgressPurple
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardPurple
-
-private val SheetSurface = Color(0xFF111426)
-private val SheetBorder = Color(0xFF3D356A)
-private val SecondaryButtonBg = Color(0xFF303244)
-private val PrimaryStart = PlayerProgressPurple
-private val PrimaryEnd = ReelPerksRewardPurple
-private val HighlightPurple = Color(0xFF9B8CFF)
+import com.kineticafeel.shortdrama.ui.theme.RewardSurface
+import com.kineticafeel.shortdrama.ui.theme.SunsetAccent
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
+import com.kineticafeel.shortdrama.ui.theme.SunsetSecondary
 
 @Composable
 fun ExitRetentionDialog(
@@ -114,7 +109,10 @@ fun ExitRetentionDialog(
                 )
                 Box(
                     modifier = Modifier
-                        .align(Alignment.BottomCenter)
+                        .align(Alignment.Center)
+                        .systemBarsPadding()
+                        .padding(16.dp)
+                        .widthIn(max = 343.dp)
                         .fillMaxWidth()
                         .graphicsLayer { translationY = sheetEnter.value.dp.toPx() }
                         .pointerInput(Unit) {
@@ -127,57 +125,43 @@ fun ExitRetentionDialog(
                 ) {
                     Column(
                         modifier = Modifier
-                            .align(Alignment.BottomCenter)
+                            .align(Alignment.Center)
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
-                            .background(SheetSurface)
-                            .border(
-                                width = 1.dp,
-                                color = SheetBorder,
-                                shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
-                            )
-                            .navigationBarsPadding()
-                            .padding(horizontal = 16.dp)
-                            .padding(top = 88.dp, bottom = 72.dp),
+                            .clip(RoundedCornerShape(22.dp))
+                            .background(RewardSurface)
+                            .border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
+                            .verticalScroll(rememberScrollState())
+                            .padding(20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
+                        RetentionBadge(Modifier.size(96.dp))
+                        Spacer(Modifier.height(16.dp))
                         Text(
                             text = prompt.toMessageText(),
                             color = Color.White,
                             fontSize = 20.sp,
                             lineHeight = 24.sp,
                             textAlign = TextAlign.Center,
-                            style = TextStyle(fontWeight = FontWeight.Normal),
+                            style = TextStyle(fontWeight = FontWeight.SemiBold),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 32.dp),
+                                .padding(horizontal = 6.dp),
                         )
-                        Spacer(Modifier.height(32.dp))
-                        Row(
+                        Spacer(Modifier.height(20.dp))
+                        RetentionButton(
+                            text = stringResource(prompt.primaryButton.textRes()),
+                            primary = true,
+                            onClick = onPrimary,
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(13.dp),
-                        ) {
-                            RetentionButton(
-                                text = stringResource(prompt.secondaryButton.textRes()),
-                                primary = false,
-                                onClick = onExitClick,
-                                modifier = Modifier.weight(1f),
-                            )
-                            RetentionButton(
-                                text = stringResource(prompt.primaryButton.textRes()),
-                                primary = true,
-                                onClick = onPrimary,
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        RetentionButton(
+                            text = stringResource(prompt.secondaryButton.textRes()),
+                            primary = false,
+                            onClick = onExitClick,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
-
-                    CryingPlayBadge(
-                        modifier = Modifier
-                            .align(Alignment.TopCenter)
-                            .offset(y = (-49).dp)
-                            .size(width = 134.dp, height = 122.dp),
-                    )
                 }
             }
         }
@@ -207,16 +191,11 @@ private fun RetentionButton(
 ) {
     Box(
         modifier = modifier
-            .height(48.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(32.dp))
-            .background(
-                if (primary) {
-                    Brush.horizontalGradient(listOf(PrimaryStart, PrimaryEnd))
-                } else {
-                    Brush.horizontalGradient(listOf(SecondaryButtonBg, SecondaryButtonBg))
-                }
-            )
-            .noRippleClickable(onClick),
+            .then(if (primary) Modifier.background(SunsetAction) else Modifier.background(SunsetSecondary))
+            .noRippleClickable(onClick)
+            .padding(10.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -226,13 +205,12 @@ private fun RetentionButton(
             lineHeight = 19.sp,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
-            maxLines = 1,
         )
     }
 }
 
 @Composable
-private fun CryingPlayBadge(modifier: Modifier = Modifier) {
+private fun RetentionBadge(modifier: Modifier = Modifier) {
     val loop = rememberInfiniteTransition(label = "exitCryingBadge")
     // Gentle life for the whole badge (drags the baked-in artwork + decorations along).
     val bob by loop.animateFloat(
@@ -263,7 +241,7 @@ private fun CryingPlayBadge(modifier: Modifier = Modifier) {
         },
     ) {
         Image(
-            painter = painterResource(R.drawable.img_exit_retention_badge),
+            painter = painterResource(R.drawable.sunset_heart),
             contentDescription = null,
             contentScale = ContentScale.Fit,
             modifier = Modifier.fillMaxSize(),
@@ -314,7 +292,7 @@ private fun highlightedText(text: String, highlights: List<String>) = buildAnnot
         .sortedBy { it.first }
         .forEach { (start, token) ->
             if (start > cursor) append(text.substring(cursor, start))
-            withStyle(SpanStyle(color = HighlightPurple, fontWeight = FontWeight.SemiBold)) {
+            withStyle(SpanStyle(color = SunsetAccent, fontWeight = FontWeight.SemiBold)) {
                 append(token)
             }
             cursor = start + token.length

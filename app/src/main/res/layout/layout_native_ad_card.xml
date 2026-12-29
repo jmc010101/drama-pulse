@@ -64,7 +64,7 @@
                         android:layout_marginStart="10dp"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:textColor="#333333"
+                        android:textColor="#FFF9F6"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -76,7 +76,7 @@
                     android:layout_marginTop="12dp"
                     android:ellipsize="end"
                     android:maxLines="2"
-                    android:textColor="#777777"
+                    android:textColor="#BAAEAE"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>

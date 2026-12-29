@@ -33,6 +33,10 @@
   <string name="cd_clear">"Rensa"</string>
   <string name="cd_search">"Sök"</string>
   <string name="search_history_title">"Senaste sökningar"</string>
+  <string name="search_results_title">Resultat för ”%1$s”</string>
+  <plurals name="search_results_count">
+    <item quantity="other">%1$d resultat</item>
+  </plurals>
   <string name="cd_clear_history">"Rensa sökhistorik"</string>
   <string name="splash_watch">"Titta"</string>
   <string name="splash_earn">"Tjäna"</string>
@@ -88,8 +92,8 @@
   <string name="drama_load_failed">"Laddningen misslyckades. Försök igen."</string>
   <string name="retry">"Försök igen"</string>
   <string name="list_no_more">"Inte mer"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Avsnitt"</string>
   <string name="more_title">"Mer"</string>
   <string name="more_playback_speed">"Uppspelningshastighet"</string>
@@ -143,15 +147,17 @@
   <string name="day7_promo_message_line2_prefix">"Dag 7 är "</string>
   <string name="day7_promo_message_line2_highlight">"100 % GARANTERAT"</string>
   <string name="day7_promo_message_line2_suffix">" stora priset"</string>
-  <string name="lottery_title">"Logga in och lås upp exklusiv uttagsnivå"</string>
-  <string name="lottery_subtitle">"Dra upp till %1$s uttagsnivå, noll minimigräns för uttag."</string>
-  <string name="lottery_cell_no_price">"Inget pris"</string>
+  <string name="lottery_milestone">INCHECKNING · DAG 2 OCH 7</string>
+  <string name="lottery_title">Utlottning av uttag</string>
+  <string name="lottery_subtitle">Delta för en chans att ta ut %1$s.</string>
+  <string name="lottery_cell_no_price">Försök igen</string>
   <string name="lottery_cell_tier">"Nivå %1$s"</string>
   <string name="lottery_start">"Starta"</string>
   <string name="lottery_drawing">"Ritar..."</string>
-  <string name="lottery_win_title">"Grattis! Ny uttagsnivå upplåst!"</string>
-  <string name="lottery_lose_title">"Förlåt, du vann inte den här gången"</string>
-  <string name="lottery_lose_subtitle">"Försök igen nästa gång!"</string>
+  <string name="lottery_win_title">Uttag upplåst</string>
+  <string name="lottery_win_subtitle">Nu kan du begära ett uttag på %1$s från ditt saldo.</string>
+  <string name="lottery_lose_title">Ingen tur den här gången</string>
+  <string name="lottery_lose_subtitle">Din incheckning räknas ändå. Försök igen nästa bonusdag.</string>
   <string name="tasks_box_reward_toast">"Kistan öppnad · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Titta belöning · +%1$s"</string>
   <string name="reward_new_user_title">"Belöning för ny användare"</string>
@@ -293,4 +299,5 @@
     <string name="withdraw_watch_requirement_met">Visningskravet uppfyllt</string>
     <string name="withdraw_tap_to_withdraw">Tryck för att ta ut</string>
     <string name="withdraw_withdrawable">Kan tas ut</string>
+    <string name="home_watch_now">Titta nu</string>
 </resources>

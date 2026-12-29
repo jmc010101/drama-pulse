@@ -3,15 +3,6 @@ package com.kineticafeel.shortdrama.ui.screens.tasks
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.StartOffset
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.keyframes
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,14 +23,13 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -49,14 +39,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInWindow
@@ -64,13 +55,9 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -78,10 +65,10 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.kineticafeel.push.PushPermission
 import com.kineticafeel.push.PushPermissionAction
-import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
-import com.kineticafeel.shortdrama.analytics.TrackReelPerksPage
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.ad.AdPositions
+import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
+import com.kineticafeel.shortdrama.analytics.TrackReelPerksPage
 import com.kineticafeel.shortdrama.config.CheckInType
 import com.kineticafeel.shortdrama.config.CoinEconomyConfigManager
 import com.kineticafeel.shortdrama.config.DailyTaskKind
@@ -93,31 +80,34 @@ import com.kineticafeel.shortdrama.data.economy.LotteryStore
 import com.kineticafeel.shortdrama.data.economy.RewardWallet
 import com.kineticafeel.shortdrama.data.economy.TaskProgressRepository
 import com.kineticafeel.shortdrama.data.economy.rewardBusinessDay
-import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
-import com.kineticafeel.shortdrama.ui.components.LocalWalletActions
-import com.kineticafeel.shortdrama.ui.components.WalletBalanceSection
-import com.kineticafeel.shortdrama.ui.components.FittedAmountText
-import com.kineticafeel.shortdrama.ui.components.coinCount
-import com.kineticafeel.shortdrama.ui.components.formatActivityCash
-import com.kineticafeel.shortdrama.ui.components.rememberRewardNow
-import com.kineticafeel.shortdrama.ui.navigation.LocalOverlayVisible
 import com.kineticafeel.shortdrama.floating.LocalFloatingPermissionController
+import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.pushintegration.NotificationPermissionTaskStore
 import com.kineticafeel.shortdrama.pushintegration.PushTrackingController
-import com.kineticafeel.shortdrama.ui.components.LocalHomeTreasureChestController
+import com.kineticafeel.shortdrama.ui.components.FittedAmountText
 import com.kineticafeel.shortdrama.ui.components.HomeTreasureChestButton
 import com.kineticafeel.shortdrama.ui.components.LiveEventCard
+import com.kineticafeel.shortdrama.ui.components.LocalHomeTreasureChestController
 import com.kineticafeel.shortdrama.ui.components.LocalRewardClaimFlow
+import com.kineticafeel.shortdrama.ui.components.LocalWalletActions
 import com.kineticafeel.shortdrama.ui.components.RewardCoinIcon
+import com.kineticafeel.shortdrama.ui.components.WalletBalanceSection
+import com.kineticafeel.shortdrama.ui.components.coinCount
+import com.kineticafeel.shortdrama.ui.components.formatActivityCash
 import com.kineticafeel.shortdrama.ui.components.rememberChestClaim
-import com.kineticafeel.shortdrama.ui.navigation.LocalAppNavigator
-import com.kineticafeel.shortdrama.ui.navigation.LocalTabVisible
-import com.kineticafeel.shortdrama.ui.screens.PlaceholderScreen
+import com.kineticafeel.shortdrama.ui.components.rememberRewardNow
 import com.kineticafeel.shortdrama.ui.modifier.enterOnVisible
 import com.kineticafeel.shortdrama.ui.modifier.wiggleLoop
+import com.kineticafeel.shortdrama.ui.navigation.LocalAppNavigator
+import com.kineticafeel.shortdrama.ui.navigation.LocalOverlayVisible
+import com.kineticafeel.shortdrama.ui.navigation.LocalTabVisible
 import com.kineticafeel.shortdrama.ui.network.LocalRewardTimeGate
+import com.kineticafeel.shortdrama.ui.screens.PlaceholderScreen
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
-import com.kineticafeel.shortdrama.ui.theme.TextPrimary
+import com.kineticafeel.shortdrama.ui.theme.BackgroundBlack
+import com.kineticafeel.shortdrama.ui.theme.RewardSurface
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
 import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 import com.kineticafeel.shortdrama.ui.theme.WhiteAlpha10
 import kotlinx.coroutines.CancellationException
@@ -126,22 +116,17 @@ import net.corekit.core.log.CoreLogger
 
 /* ----------------------------- 设计稿配色（Tasks 页专属） ----------------------------- */
 
-private val TasksBackground = Color(0xFF060606)
-private val TaskCardSurface = Color(0xFF25212C)
-private val CheckInCardSurface = Color(0xFF2F2A38)
-private val TasksAccent = Color(0xFF8F7CFF)
-private val CheckInCashBrush = Brush.verticalGradient(listOf(Color(0xFF362F61), Color(0xFF3B3450)))
-private val CheckInUnlockBrush = Brush.verticalGradient(listOf(Color(0xFF6A1AAF), Color(0xFF39144C)))
-private val CheckInUnlockBorder = Brush.verticalGradient(listOf(Color(0xFFA16BBA), Color(0xFF5C1890)))
-private val CheckInUnlockLabel = Color(0xFFBF30EF)
-private val TaskActionBg = Color(0xFF3D3568)
+private val CheckInActiveBrush = Brush.verticalGradient(listOf(Color(0xFF682D1E), Color(0xFF48211D)))
+private val CheckInDayBrush = SolidColor(Color(0xFF342C31))
+private val CheckInGiftBrush = SolidColor(Color(0xFF50222D))
+private val TaskActionBg = Color(0xFF532B20)
 private val ProgressTrackWhite = Color(0x33FFFFFF)
 
 /** 任务页中卡片左右各留 16dp。 */
 private val HorizontalMargin = 16.dp
 
 /**
- * 「Tasks」Tab，对齐 Figma 任务页（998:1504）。
+ * 「Tasks」任务页。
  *
  * 结构：顶部双资产余额 + 看广告和活动入口 + 每日签到卡 +
  *      每日任务卡（累计型里程碑任务）+ 右下角宝箱（与 Discover 共用）。
@@ -406,17 +391,8 @@ fun TasksScreen() {
     Box(
         Modifier
             .fillMaxSize()
-            .background(TasksBackground),
+            .background(BackgroundBlack),
     ) {
-        Image(
-            painter = painterResource(R.drawable.tasks_background),
-            contentDescription = null,
-            contentScale = ContentScale.FillBounds,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(384.dp),
-        )
-
         Column(
             Modifier
                 .fillMaxSize()
@@ -638,8 +614,8 @@ private fun DailyCheckInCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(CheckInCardSurface)
-            .padding(horizontal = 16.dp)
+            .background(RewardSurface).border(1.dp, SunsetOutline, RoundedCornerShape(12.dp))
+            .padding(horizontal = 12.dp)
             .padding(top = 18.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -657,24 +633,13 @@ private fun DailyCheckInCard(
                 lineHeight = 19.sp,
                 fontWeight = FontWeight.Medium,
             )
-            val streak = controller.streak
-            val streakText = stringResource(R.string.tasks_day_streak, streak)
-            val numberStr = stringResource(R.string.tasks_streak_count, streak)
-            val numberAt = streakText.indexOf(numberStr)
             Text(
                 modifier = Modifier.align(Alignment.CenterVertically),
-                text = buildAnnotatedString {
-                    if (numberAt >= 0) {
-                        append(streakText.substring(0, numberAt))
-                        withStyle(SpanStyle(color = TasksAccent, fontSize = 16.sp)) { append(numberStr) }
-                        append(streakText.substring(numberAt + numberStr.length))
-                    } else {
-                        append(streakText)
-                    }
-                },
-                color = Color.White,
-                fontSize = 14.sp,
-                lineHeight = 19.sp,
+                text = stringResource(R.string.tasks_day_streak, controller.streak),
+                color = Color(0xFFFF9A60),
+                fontSize = 13.sp,
+                lineHeight = 16.sp,
+                fontWeight = FontWeight.SemiBold,
             )
         }
 
@@ -703,10 +668,8 @@ private fun DailyCheckInCard(
                     state = day,
                     onClick = itemClick,
                     colIndex = index,
-                    // 可签那格、或抽奖日未抽那格，都晃动吸引点击。
-                    wiggle = day.day == claimableDay || isPendingDraw,
-                    // 抽奖日未真正抽过：即便已签，也不打钩（真正抽过才覆盖打钩）。
-                    suppressSigned = isPendingDraw,
+                    // 已签到但未抽奖时，保留高亮和抽奖入口，抽完再打钩。
+                    isActive = day.day == claimableDay || isPendingDraw,
                 )
             }
         }
@@ -714,8 +677,8 @@ private fun DailyCheckInCard(
         Box(
             modifier = Modifier.fillMaxWidth()
                 .heightIn(min = 44.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(if (canCheckIn) Color(0xFF7059FA) else TaskActionBg)
+                .clip(CircleShape)
+                .background(if (canCheckIn) SunsetAction else SolidColor(TaskActionBg))
                 .then(if (canCheckIn) Modifier.noRippleClickable(onClick = onClaimableClick) else Modifier)
                 .padding(horizontal = 10.dp, vertical = 6.dp),
             contentAlignment = Alignment.Center,
@@ -730,101 +693,82 @@ private fun DailyCheckInCard(
 @Composable
 private fun CheckInDayItem(
     state: CheckInDayUiState,
+    isActive: Boolean,
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     colIndex: Int = 0,
-    wiggle: Boolean = false,
-    // true 时即便已签也不叠打钩遮罩（抽奖日「已签到但未真正抽过」）。
-    suppressSigned: Boolean = false,
 ) {
     val language = LocalAppLanguage.current.contentTag
     val isUnlock = state.type == CheckInType.UNLOCK
-    val isSigned = state.status == CheckInStatus.SIGNED && !suppressSigned
-    val coinContentAlpha = if (isSigned && !isUnlock) 0.5f else 1f
-
-    val bg = if (isUnlock) CheckInUnlockBrush else CheckInCashBrush
-    val labelColor = when {
-        isUnlock -> CheckInUnlockLabel
-        isSigned -> Color(0xFF828282)
-        else -> TextPrimary
+    val isSigned = state.status == CheckInStatus.SIGNED && !isActive
+    val background = when {
+        isActive -> CheckInActiveBrush
+        isUnlock && !isSigned -> CheckInGiftBrush
+        else -> CheckInDayBrush
     }
-    val amountColor = when {
-        isUnlock -> CheckInUnlockLabel
-        isSigned -> Color(0xFFECC958)
-        else -> Color(0xFFC1B02F)
+    val dayColor = when {
+        isSigned -> Color(0xFF887C83)
+        isActive -> Color(0xFFFFAB70)
+        else -> Color(0xFFDDD3D5)
     }
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(9.dp)
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(5.dp),
-        // 进入页面时按列号自左而右逐个「淡入 + 上浮」入场（复用通用 enterOnVisible）。
+        verticalArrangement = Arrangement.spacedBy(3.dp),
         modifier = modifier.enterOnVisible(colIndex = colIndex),
     ) {
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                // 已签的礼盒格整体变淡，金币格只淡化内容，保留原有渐变。
-                .alpha(if (isSigned && isUnlock) 0.5f else 1f)
+                .alpha(if (isSigned) 0.48f else 1f)
                 .clip(shape)
-                .background(bg)
-                .then(if (isUnlock) Modifier.border(1.dp, CheckInUnlockBorder, shape) else Modifier)
-                .then(if (onClick != null) Modifier.noRippleClickable(onClick = onClick) else Modifier),
-            contentAlignment = Alignment.Center,
+                .background(background)
+                .then(if (isActive) Modifier.border(1.1.dp, Color(0xFFFF8A44), shape) else Modifier)
+                .then(if (onClick != null) Modifier.noRippleClickable(onClick = onClick) else Modifier)
+                .padding(top = 5.dp, bottom = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(3.dp),
-                modifier = Modifier.padding(vertical = 9.dp).alpha(coinContentAlpha),
-            ) {
-                // 当前可签那一格（wiggle）图标持续「铃铛式」晃动，吸引用户点开签到弹框。
-                Box(
-                    modifier = Modifier.size(24.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
+            Box(Modifier.size(31.dp), contentAlignment = Alignment.Center) {
+                Image(
+                    painter = painterResource(if (isUnlock) R.drawable.tasks_gift else R.drawable.sunset_coin),
+                    contentDescription = null,
+                    modifier = Modifier.size(27.dp).wiggleLoop(active = isActive),
+                )
+                if (isSigned) {
                     Image(
-                        painter = painterResource(if (isUnlock) R.drawable.tasks_gift else R.drawable.reward_coin_stack),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp).scale(if (isUnlock) 1.12f else 1f).wiggleLoop(active = wiggle),
-                        // 已签金币在完成勾下方再淡一层。
-                        alpha = coinContentAlpha,
-                        contentScale = ContentScale.Fit,
-                    )
-                    if (isSigned) {
-                        Image(painterResource(R.drawable.tasks_complete), null, Modifier.size(16.dp))
-                    }
-                }
-                CompositionLocalProvider(
-                    LocalTextStyle provides TextStyle(
-                        lineHeight = 14.sp,
-                        platformStyle = PlatformTextStyle(includeFontPadding = false),
-                    ),
-                ) {
-                    FittedAmountText(
-                        text = stringResource(if (isUnlock) R.string.tasks_check_in_unlock else R.string.reward_coin_label),
-                        color = labelColor,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Normal,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
-                        textAlign = TextAlign.Center,
-                    )
-                    FittedAmountText(
-                        text = coinCount(state.amount, language),
-                        color = amountColor,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
-                        textAlign = TextAlign.Center,
+                        painterResource(R.drawable.ic_tasks_checkin_signed), null,
+                        Modifier.align(AbsoluteAlignment.BottomRight).size(14.dp),
                     )
                 }
             }
+            ProvideTextStyle(TextStyle(lineHeight = 14.sp)) {
+                FittedAmountText(
+                    text = stringResource(if (isUnlock) R.string.tasks_check_in_unlock else R.string.reward_coin_label),
+                    color = Color(0xFFE8DCD9),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+            }
+            ProvideTextStyle(TextStyle(lineHeight = 18.sp)) {
+                FittedAmountText(
+                    text = coinCount(state.amount, language),
+                    color = Color(0xFFFFCD77),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
-        ProvideTextStyle(TextStyle(lineHeight = 16.sp)) {
+        ProvideTextStyle(TextStyle(lineHeight = 18.sp)) {
             FittedAmountText(
                 text = stringResource(R.string.tasks_check_in_day, state.day),
-                color = Color.White.copy(alpha = if (isSigned) 0.5f else 1f),
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Normal,
+                color = dayColor,
+                fontSize = 10.5.sp,
+                fontWeight = FontWeight.Medium,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
             )
@@ -848,7 +792,7 @@ private fun DailyTasksCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(TaskCardSurface)
+            .background(RewardSurface).border(1.dp, SunsetOutline, RoundedCornerShape(12.dp))
             .padding(horizontal = 16.dp)
             .padding(top = 18.dp, bottom = 20.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp),
@@ -947,7 +891,7 @@ private fun TaskProgressBar(progress: Float) {
                 .fillMaxWidth(progress)
                 .height(3.dp)
                 .clip(RoundedCornerShape(100))
-                .background(Color.White),
+                .background(SunsetAction),
         )
     }
 }
@@ -964,8 +908,8 @@ private fun TaskActionButton(
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(TaskActionBg)
+            .clip(CircleShape)
+            .background(if (clickable) SunsetAction else SolidColor(TaskActionBg))
             .then(if (clickable) Modifier.noRippleClickable(onClick = onClick) else Modifier)
             .heightIn(min = 31.dp)
             .padding(horizontal = 8.dp, vertical = 5.dp),
@@ -984,10 +928,10 @@ private fun TaskActionButton(
 }
 
 private fun taskIconRes(taskId: String): Int = when (taskId) {
-    "notification_permission" -> R.drawable.tasks_notification
+    "notification_permission" -> R.drawable.task_notification_permission
     "floating_permission" -> R.drawable.task_floating_permission
     "total_drama" -> R.drawable.tasks_watch
     "unlock_drama" -> R.drawable.tasks_watch
-    "box_reward" -> R.drawable.tasks_chest
+    "box_reward" -> R.drawable.reward_coin_chest
     else -> R.drawable.tasks_watch
 }

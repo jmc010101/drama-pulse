@@ -14,6 +14,10 @@
     <string name="cd_clear">Hapus</string>
     <string name="cd_search">Cari</string>
     <string name="search_history_title">Pencarian terbaru</string>
+    <string name="search_results_title">Hasil untuk “%1$s”</string>
+    <plurals name="search_results_count">
+        <item quantity="other">%1$d hasil</item>
+    </plurals>
     <string name="cd_clear_history">Hapus riwayat pencarian</string>
     <string name="splash_watch">Tonton</string>
     <string name="splash_earn">Dapatkan</string>
@@ -69,8 +73,8 @@
     <string name="drama_load_failed">Gagal memuat. Silakan coba lagi.</string>
     <string name="retry">Coba lagi</string>
     <string name="list_no_more">Tidak ada lagi</string>
-    <string name="ep_current">EP.%1$02d</string>
-    <string name="ep_total">/EP.%1$02d</string>
+    <string name="player_episode_heading">EP. %1$s</string>
+    <string name="player_episode_progress">%1$d / %2$d</string>
     <string name="episodes_title">Episode</string>
     <string name="more_title">Lainnya</string>
     <string name="more_playback_speed">Kecepatan pemutaran</string>
@@ -124,15 +128,17 @@
     <string name="day7_promo_message_line2_prefix">Hari ke-7\u0020</string>
     <string name="day7_promo_message_line2_highlight">DIJAMIN 100%</string>
     <string name="day7_promo_message_line2_suffix">\u0020hadiah utama</string>
-    <string name="lottery_title">Check-in &amp; Buka Pilihan Penarikan Eksklusif</string>
-    <string name="lottery_subtitle">Undi pilihan penarikan hingga %1$s, tanpa batas minimum penarikan.</string>
-    <string name="lottery_cell_no_price">Tanpa hadiah</string>
+    <string name="lottery_milestone">CHECK-IN · HARI KE-2 DAN KE-7</string>
+    <string name="lottery_title">Undian penarikan</string>
+    <string name="lottery_subtitle">Ikuti undian untuk berkesempatan menarik %1$s.</string>
+    <string name="lottery_cell_no_price">Coba lagi</string>
     <string name="lottery_cell_tier">Pilihan %1$s</string>
     <string name="lottery_start">Mulai</string>
     <string name="lottery_drawing">Mengundi…</string>
-    <string name="lottery_win_title">Selamat! Pilihan Penarikan Baru Terbuka!</string>
-    <string name="lottery_lose_title">Maaf, kali ini Anda belum menang</string>
-    <string name="lottery_lose_subtitle">Coba lagi lain kali!</string>
+    <string name="lottery_win_title">Akses penarikan terbuka</string>
+    <string name="lottery_win_subtitle">Sekarang kamu bisa mengajukan penarikan %1$s dari saldomu.</string>
+    <string name="lottery_lose_title">Belum beruntung</string>
+    <string name="lottery_lose_subtitle">Check-in kamu tetap dihitung. Coba lagi pada hari bonus berikutnya.</string>
     <string name="tasks_box_reward_toast">Peti dibuka · +%1$s</string>
     <string name="tasks_watch_reward_toast">Hadiah menonton · +%1$s</string>
     <string name="reward_new_user_title">Hadiah pengguna baru</string>
@@ -279,4 +285,5 @@
     <string name="withdraw_watch_requirement_met">Target tercapai</string>
     <string name="withdraw_tap_to_withdraw">Ketuk untuk menarik</string>
     <string name="withdraw_withdrawable">Bisa ditarik</string>
+    <string name="home_watch_now">Tonton</string>
 </resources>

@@ -33,6 +33,11 @@
   <string name="cd_clear">"Wazi"</string>
   <string name="cd_search">"Tafuta"</string>
   <string name="search_history_title">"Utafutaji wa hivi majuzi"</string>
+  <string name="search_results_title">Matokeo ya “%1$s”</string>
+  <plurals name="search_results_count">
+    <item quantity="one">Tokeo %1$d</item>
+    <item quantity="other">Matokeo %1$d</item>
+  </plurals>
   <string name="cd_clear_history">"Futa historia ya utafutaji"</string>
   <string name="splash_watch">"Tazama"</string>
   <string name="splash_earn">"Pata"</string>
@@ -88,8 +93,8 @@
   <string name="drama_load_failed">"Imeshindwa kupakia. Tafadhali jaribu tena."</string>
   <string name="retry">"Jaribu tena"</string>
   <string name="list_no_more">"Hakuna zaidi"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Vipindi"</string>
   <string name="more_title">"Zaidi"</string>
   <string name="more_playback_speed">"Kasi ya Uchezaji"</string>
@@ -143,15 +148,17 @@
   <string name="day7_promo_message_line2_prefix">"Siku ya 7 ni "</string>
   <string name="day7_promo_message_line2_highlight">"100%."</string>
   <string name="day7_promo_message_line2_suffix">" tuzo kubwa"</string>
-  <string name="lottery_title">"Ingia na Ufungue Kiwango cha Pekee cha Kutoa"</string>
-  <string name="lottery_subtitle">"Chora hadi kiwango cha %1$s cha kutoa, kikomo cha chini cha sifuri cha kutoa pesa."</string>
-  <string name="lottery_cell_no_price">"Hakuna bei"</string>
+  <string name="lottery_milestone">KUINGIA · SIKU YA 2 NA YA 7</string>
+  <string name="lottery_title">Droo ya kutoa pesa</string>
+  <string name="lottery_subtitle">Shiriki ili upate nafasi ya kutoa %1$s.</string>
+  <string name="lottery_cell_no_price">Jaribu tena</string>
   <string name="lottery_cell_tier">"Kiwango cha %1$s"</string>
   <string name="lottery_start">"Anza"</string>
   <string name="lottery_drawing">"Inachora..."</string>
-  <string name="lottery_win_title">"Hongera! Kiwango Kipya cha Kutoa Kimefunguliwa!"</string>
-  <string name="lottery_lose_title">"Samahani, hukushinda wakati huu"</string>
-  <string name="lottery_lose_subtitle">"Jaribu tena wakati ujao!"</string>
+  <string name="lottery_win_title">Umefungua nafasi ya kutoa pesa</string>
+  <string name="lottery_win_subtitle">Sasa unaweza kuomba kutoa %1$s kwenye salio lako.</string>
+  <string name="lottery_lose_title">Hukubahatika safari hii</string>
+  <string name="lottery_lose_subtitle">Kuingia kwako bado kunahesabiwa. Unaweza kujaribu tena siku inayofuata ya bonasi.</string>
   <string name="tasks_box_reward_toast">"Kifua kimefunguliwa · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Tazama zawadi · +%1$s"</string>
   <string name="reward_new_user_title">"Zawadi Mpya ya Mtumiaji"</string>
@@ -293,4 +300,5 @@
     <string name="withdraw_watch_requirement_met">Sharti la kutazama limetimizwa</string>
     <string name="withdraw_tap_to_withdraw">Gusa ili kutoa pesa</string>
     <string name="withdraw_withdrawable">Inapatikana kwa kutolewa</string>
+    <string name="home_watch_now">Tazama</string>
 </resources>

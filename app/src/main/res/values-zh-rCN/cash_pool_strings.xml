@@ -2,13 +2,15 @@
 <resources>
     <string name="cash_pool_title">现金奖池</string>
     <string name="cash_pool_participants">%1$s 人参与</string>
-    <string name="cash_pool_countdown">倒计时：%1$s</string>
+    <string name="cash_pool_countdown">倒计时：</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="other">%1$s天%2$s</item>
     </plurals>
     <string name="cash_pool_settlement">本期奖励</string>
     <string name="cash_pool_unlock">解锁现金奖池</string>
-    <string name="cash_pool_more_episodes">还需观看 %1$s 集即可参与</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">还需观看 %1$s 集即可参与</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">已达标，可以加入</string>
     <string name="cash_pool_join_now">立即解锁现金奖池！</string>
     <string name="cash_pool_join_success_title">现金奖池已解锁！</string>
@@ -26,6 +28,8 @@
     <string name="cash_pool_claim_cash">领取现金奖励</string>
     <string name="cash_pool_task_watch_minutes">观看 %1$s 分钟</string>
     <string name="cash_pool_task_watch_seconds">观看 %1$s 秒</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$s分钟</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$s秒</string>
     <string name="cash_pool_task_watch_episodes">观看 %1$s 集</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="other">看完 %1$s 部短剧</item>

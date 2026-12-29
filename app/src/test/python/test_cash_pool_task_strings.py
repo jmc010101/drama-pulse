@@ -1,4 +1,4 @@
-"""Check the localized labels for the cash pool's drama and check-in tasks."""
+"""Check the cash pool's localized countdown, progress and task labels."""
 import unittest
 import re
 import xml.etree.ElementTree as ET
@@ -8,6 +8,19 @@ RESOURCES = Path(__file__).resolve().parents[2] / "main" / "res"
 
 
 class CashPoolTaskStringsTest(unittest.TestCase):
+    def test_countdown_and_progress_arguments(self):
+        for path in sorted(RESOURCES.glob("values*/cash_pool_strings.xml")):
+            with self.subTest(locale=path.parent.name):
+                strings = ET.parse(path)
+                label = strings.findtext("string[@name='cash_pool_countdown']")
+                self.assertTrue(label)
+                self.assertNotIn("%", label)
+                remaining = strings.findtext("plurals[@name='cash_pool_more_episodes']/item[@quantity='other']")
+                self.assertIn("%1$s", remaining or "")
+                for name in ("cash_pool_progress_minutes", "cash_pool_progress_seconds", "cash_pool_episodes"):
+                    value = strings.findtext(f"string[@name='{name}']")
+                    self.assertEqual(["%1$s", "%2$s"], re.findall(r"%\d+\$[a-z]", value or ""))
+
     def test_join_strings_are_translated_and_preserve_the_amount_argument(self):
         joins = {
             "cash_pool_ready_to_join", "cash_pool_join_now", "cash_pool_join_success_title",

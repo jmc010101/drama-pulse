@@ -3,8 +3,8 @@
     <color name="resident_title_color">#222222</color>
     <color name="resident_secondary">#666666</color>
     <color name="resident_playback_track">#33000000</color>
-    <color name="resident_playback_fill">#666666</color>
+    <color name="resident_playback_fill">#FF642D</color>
     <color name="resident_progress_track">#FFEDDB</color>
-    <color name="resident_progress_start">#FF3D68</color>
-    <color name="resident_progress_end">#FF873F</color>
+    <color name="resident_progress_start">#FF8C27</color>
+    <color name="resident_progress_end">#F5293B</color>
 </resources>

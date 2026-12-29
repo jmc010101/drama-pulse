@@ -2,13 +2,15 @@
 <resources>
     <string name="cash_pool_title">Pondo ng Premyo</string>
     <string name="cash_pool_participants">%1$s kalahok</string>
-    <string name="cash_pool_countdown">Pagbilang nang paatras: %1$s</string>
+    <string name="cash_pool_countdown">Pagbilang nang paatras:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="other">%1$s araw %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">Mga gantimpala sa panahong ito</string>
     <string name="cash_pool_unlock">I-unlock ang Pondo ng Premyong Cash</string>
-    <string name="cash_pool_more_episodes">Mga episode na kailangan pa: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">Mga episode na kailangan pa: %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">Handa nang sumali</string>
     <string name="cash_pool_join_now">I-unlock na ang cash prize pool!</string>
     <string name="cash_pool_join_success_title">Na-unlock na ang cash pool!</string>
@@ -26,6 +28,8 @@
     <string name="cash_pool_claim_cash">Kunin ang Premyong Cash</string>
     <string name="cash_pool_task_watch_minutes">Manood nang %1$s min</string>
     <string name="cash_pool_task_watch_seconds">Manood nang %1$s seg</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$smin</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$sseg</string>
     <string name="cash_pool_task_watch_episodes">Manood ng %1$s episode</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="other">Tapusin ang %1$s serye</item>

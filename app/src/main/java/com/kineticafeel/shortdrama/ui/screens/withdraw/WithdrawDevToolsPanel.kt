@@ -54,14 +54,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.android.common.bill.ads.bidding.AdSourceController
+import com.kineticafeel.push.PushDebugSettings
 import com.kineticafeel.shortdrama.BuildConfig
 import com.kineticafeel.shortdrama.R
-import com.kineticafeel.push.PushDebugSettings
 import com.kineticafeel.shortdrama.ad.AdPositions
 import com.kineticafeel.shortdrama.ad.InterstitialAdDebugSwitches
 import com.kineticafeel.shortdrama.config.EpisodeAdDebugSettings
 import com.kineticafeel.shortdrama.config.EpisodeAdType
 import com.kineticafeel.shortdrama.config.PlaybackSpeedDebugSettings
+import com.kineticafeel.shortdrama.config.ResidentNotificationConfig
+import com.kineticafeel.shortdrama.config.ResidentNotificationMode
 import com.kineticafeel.shortdrama.data.DramaContentChannelController
 import com.kineticafeel.shortdrama.data.LocalCurrencyController
 import com.kineticafeel.shortdrama.data.UserChannelDebugController
@@ -69,8 +71,8 @@ import com.kineticafeel.shortdrama.data.economy.AdRevenueStore
 import com.kineticafeel.shortdrama.data.economy.BalanceStore
 import com.kineticafeel.shortdrama.data.economy.DevWithdrawalRefundResult
 import com.kineticafeel.shortdrama.data.economy.RewardWallet
-import com.kineticafeel.shortdrama.data.economy.WithdrawalRepository
 import com.kineticafeel.shortdrama.data.economy.TaskProgressRepository
+import com.kineticafeel.shortdrama.data.economy.WithdrawalRepository
 import com.kineticafeel.shortdrama.floating.FloatingPermissionController
 import com.kineticafeel.shortdrama.pushintegration.RetentionAlarmDebugController
 import com.kineticafeel.shortdrama.ui.components.AppSwitch
@@ -80,12 +82,10 @@ import com.kineticafeel.shortdrama.ui.network.NetworkDebugSwitches
 import com.kineticafeel.shortdrama.ui.network.RewardTimeDebugSwitches
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
 import com.kineticafeel.shortdrama.ui.screens.player.speedLabel
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.CancellationException
 import java.util.Locale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import net.corekit.core.controller.ChannelUserController
-import com.kineticafeel.shortdrama.config.ResidentNotificationConfig
-import com.kineticafeel.shortdrama.config.ResidentNotificationMode
 
 /* ----------------------------- 开发工具（仅 dev 渠道，由 Profile 页入口唤出） ----------------------------- */
 
@@ -95,8 +95,8 @@ private const val DEV_BALANCE_STEP = 50.0
 private const val DEV_COIN_STEP = 5_000L
 private const val DEV_PANEL_ENTER_DURATION_MILLIS = 320
 
-private val DevPanelBg = Color(0xFF15151C)         // 面板底（比卡片更深，凸显「浮层」）
-private val DevRowBg = Color(0xFF24242E)           // 单行底
+private val DevPanelBg = Color(0xFF1C1618)         // 面板底（比卡片更深，凸显「浮层」）
+private val DevRowBg = Color(0xFF332627)           // 单行底
 private val DevAccent = Color(0xFF35D6A4)          // dev 专属强调色（薄荷绿，刻意区别于线上配色）
 private val DevAccentText = Color(0xFF06241B)      // 强调按钮上的文字（深绿近黑）
 private val DevDecBg = Color(0xFF3A3A46)           // 减号按钮底（中性灰，与加号区分：加=增、减=改回）

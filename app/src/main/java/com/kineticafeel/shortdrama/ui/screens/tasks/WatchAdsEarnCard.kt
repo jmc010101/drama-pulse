@@ -16,10 +16,10 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -29,6 +29,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -41,16 +42,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -59,6 +58,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -183,10 +183,10 @@ internal fun WatchAdsEarnCard(
     Column(
         Modifier.fillMaxWidth().onGloballyPositioned { visible = !it.boundsInWindow().isEmpty }
             .watchAdsBackground()
-            .padding(start = 9.dp, end = 7.5.dp, top = 4.dp, bottom = 18.5.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(top = 2.dp, bottom = 11.dp),
+        verticalArrangement = Arrangement.spacedBy(1.dp),
     ) {
-        Row(Modifier.fillMaxWidth().padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(start = 13.dp, end = 5.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(top = 2.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     stringResource(R.string.watch_ads_title), color = Color(0xFFFEFEFE),
@@ -196,13 +196,19 @@ internal fun WatchAdsEarnCard(
                     ),
                 )
                 Text(stringResource(if (doublingEnabled) R.string.watch_ads_subtitle_double else R.string.watch_ads_subtitle),
-                    color = Color(0xFFB6A9C5), fontSize = 12.sp, lineHeight = 14.sp)
+                    color = Color(0xFFCFBBB6), fontSize = 12.sp, lineHeight = 14.sp)
             }
-            Image(painterResource(R.drawable.watch_ads_clapper), null, Modifier.size(89.dp, 61.dp))
+            Image(
+                painterResource(R.drawable.watch_ads_clapper), null,
+                Modifier.align(Alignment.Top).size(91.dp, 61.dp),
+            )
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 12.dp, end = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             BoxWithConstraints(Modifier.weight(1f)) {
-                val gap = 7.5.dp
+                val gap = 6.dp
                 val slotWidth = ((maxWidth - gap * 4) / 5).coerceAtLeast(29.dp)
                 LazyRow(state = list, horizontalArrangement = Arrangement.spacedBy(gap)) {
                     itemsIndexed(rewards) { index, amount ->
@@ -218,58 +224,30 @@ internal fun WatchAdsEarnCard(
             if (rewards.size > 5) {
                 Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(18.dp), tint = Color.White)
             }
-            Spacer(Modifier.width(1.dp).height(54.dp).background(Color.White.copy(alpha = 0.1f)))
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(5.dp))
+            Spacer(Modifier.width(1.dp).height(72.dp).background(Color.White.copy(alpha = 0.12f)))
+            Spacer(Modifier.width(3.dp))
             val finished = (count ?: 0) >= rewards.size
             WalletDialogAction(
                 text = stringResource(if (finished) R.string.watch_ads_completed else R.string.tasks_claim),
                 onClick = { claim(null) },
                 busy = false,
                 enabled = available,
-                disabledBackground = if (claiming && !finished) Color(0xFF695ABA) else null,
-                minHeight = 34.dp,
+                disabledBackground = if (claiming && !finished) Color(0xFF9E533A) else null,
+                minHeight = 40.dp,
                 horizontalPadding = 5.dp,
-                labelFontSize = if (finished) 12.sp else 14.sp,
-                modifier = Modifier.width(if (finished) 87.dp else 72.dp)
+                labelFontSize = if (finished) 12.sp else 13.sp,
+                modifier = Modifier.width(82.dp)
                     .watchAdsClaimPulse(enabled = available && visible),
             )
         }
     }
 }
 
-private fun Modifier.watchAdsBackground(): Modifier = drawWithCache {
-    val border = 2.dp.toPx()
-    val corner = CornerRadius(14.dp.toPx())
-    val outer = Size(size.width + 2 * border, size.height + 2 * border)
-    val origin = Offset(-border, -border)
-    val rim = Brush.linearGradient(listOf(Color(0xFF962FBF), Color(0xFF55137A)))
-    val gleam = listOf(Color.Transparent, Color(0xFFE393FF), Color.Transparent)
-    val top = Brush.horizontalGradient(gleam, size.width * .13f, size.width * .49f)
-    val bottom = Brush.horizontalGradient(gleam, size.width * .52f, size.width * .83f)
-    onDrawBehind {
-        drawRoundRect(rim, origin, outer, corner)
-        drawRoundRect(Color(0xE6B851FE), origin, outer, corner)
-        drawRect(top, Offset(0f, -border), Size(size.width, border))
-        drawRect(bottom, Offset(0f, size.height), Size(size.width, border))
-    }
-}.clip(RoundedCornerShape(12.dp)).background(Color(0xFF310E47)).drawWithCache {
-    // 四边保持固定的内发光宽度，文案换行时不拉伸光晕。
-    val glowWidth = 20.dp.toPx()
-    fun stops(length: Float): Array<Pair<Float, Color>> {
-        val edge = (glowWidth / length).coerceAtMost(.5f)
-        val glow = Color(0xFFB851FE)
-        return arrayOf(
-            0f to glow.copy(alpha = .42f), edge * .4f to glow.copy(alpha = .15f),
-            edge to glow.copy(alpha = 0f), 1f - edge to glow.copy(alpha = 0f),
-            1f - edge * .4f to glow.copy(alpha = .15f), 1f to glow.copy(alpha = .42f),
-        )
-    }
-    val horizontal = Brush.horizontalGradient(*stops(size.width))
-    val vertical = Brush.verticalGradient(*stops(size.height))
-    onDrawBehind {
-        drawRect(horizontal)
-        drawRect(vertical)
-    }
+private fun Modifier.watchAdsBackground(): Modifier {
+    val shape = RoundedCornerShape(16.dp)
+    return clip(shape).background(Brush.linearGradient(listOf(Color(0xFF542318), Color(0xFF29191A))))
+        .border(1.dp, Color(0xFF984426), shape)
 }
 
 @Composable
@@ -320,53 +298,44 @@ private fun WatchAdsCoinSlot(
     onClick: () -> Unit,
     modifier: Modifier,
 ) {
-    val shape = RoundedCornerShape(7.5.dp)
+    val shape = RoundedCornerShape(10.dp)
     val highlighted = next && !pending
-    val background = when {
-        highlighted -> Brush.verticalGradient(listOf(Color(0xFF7B3D3D), Color(0xFF48274C)))
-        else -> Brush.verticalGradient(listOf(Color(0xFF2C103E), Color(0xFF29103F)))
-    }
-    val border = when {
-        claimed -> Brush.verticalGradient(listOf(Color(0xFF5C5161), Color(0xFF423647)))
-        highlighted -> Brush.linearGradient(listOf(Color(0xFFFFE57C), Color(0xFFFFBE4F), Color(0xFFFFE57C)))
-        else -> Brush.verticalGradient(listOf(Color(0xFF73388E), Color(0xFF54236B)))
+    val background = if (highlighted) {
+        Brush.verticalGradient(listOf(Color(0xFF84401B), Color(0xFF4F221A)))
+    } else {
+        SolidColor(Color(0x82100B0C))
     }
     Column(
-        modifier.heightIn(min = 58.5.dp).clip(shape)
-            .background(background, alpha = if (claimed) .5f else 1f)
-            .border(if (highlighted) .75.dp else 1.dp, border, shape)
+        modifier.heightIn(min = 62.dp).alpha(if (claimed) 0.46f else 1f).clip(shape)
+            .background(background)
+            .border(1.dp, if (highlighted) Color(0xF0FFB44C) else Color(0x26FFFFFF), shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(start = 2.dp, end = 2.dp, top = 4.dp),
+            .padding(start = 2.dp, end = 2.dp, top = 7.dp, bottom = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        when {
-            claimed -> Box(contentAlignment = Alignment.Center) {
-                Image(painterResource(R.drawable.watch_ads_claimed_coin), null, Modifier.size(24.dp))
-                Image(
-                    painterResource(R.drawable.watch_ads_claimed_mark),
-                    contentDescription = stringResource(R.string.watch_ads_completed),
-                    modifier = Modifier.offset(x = 8.dp, y = 7.dp).size(11.dp),
-                )
-            }
-            pending -> {
+        Box(Modifier.size(25.dp), contentAlignment = Alignment.Center) {
+            if (pending) {
                 val grayscale = remember { ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }) }
-                Image(painterResource(R.drawable.reward_receipt_coin), null, Modifier.size(24.dp), colorFilter = grayscale)
+                Image(painterResource(R.drawable.sunset_coin), null, Modifier.size(25.dp), colorFilter = grayscale)
+            } else {
+                RewardCoinIcon(Modifier.size(25.dp))
             }
-            else -> RewardCoinIcon(Modifier.size(24.dp).drawWithCache {
-                val radius = 17.dp.toPx()
-                val glow = Brush.radialGradient(
-                    0.5f to Color(0xCCFFAE00), 0.7f to Color(0x66FFAE00), 1f to Color(0x00FFAE00),
-                    radius = radius,
+            if (claimed) {
+                Image(
+                    painterResource(R.drawable.ic_watch_ads_claimed),
+                    contentDescription = stringResource(R.string.watch_ads_completed),
+                    modifier = Modifier.absoluteOffset(x = 8.dp, y = 9.dp).size(13.dp),
                 )
-                onDrawBehind { drawCircle(glow, radius) }
-            })
+            }
         }
         val labelColor = when {
-            claimed -> Color(0xFF848381)
+            claimed -> Color(0xFFD9CDD0)
             pending -> Color(0xFFAB9CAD)
-            else -> Color(0xFFFFC118)
+            else -> Color(0xFFFFCB65)
         }
-        FittedAmountText("+$amount", labelColor, 12.sp, FontWeight.Medium, textAlign = TextAlign.Center)
+        ProvideTextStyle(TextStyle(lineHeight = 18.sp)) {
+            FittedAmountText("+$amount", labelColor, 11.5.sp, FontWeight.Bold, textAlign = TextAlign.Center)
+        }
     }
 }

@@ -14,14 +14,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import com.kineticafeel.shortdrama.ui.theme.BadgeOrange
-import com.kineticafeel.shortdrama.ui.theme.BadgePink
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
 import kotlinx.coroutines.delay
 
 /** 引导层展示后多少毫秒内不响应关闭点击（吞掉第三方注入的穿透点击）。 */
@@ -62,7 +60,7 @@ private val TailBreadth = 16.dp  // 尾巴底边宽度
 private val TailInset = 28.dp    // 尾巴中心距气泡起始边的距离
 
 /**
- * 首页首次引导的营销气泡：粉→橙横向渐变圆角矩形 + 指向高亮目标的三角尾巴（Figma 2575-9 的
+ * 首页首次引导的营销气泡：橙→红横向渐变圆角矩形 + 指向高亮目标的三角尾巴（Figma 2575-9 的
  * bg 素材用代码复刻，文案随多语言自适应宽高）。[content] 排进已留好尾巴避让的内边距中。
  */
 @Composable
@@ -78,7 +76,7 @@ fun GuideBubble(
                 val breadth = TailBreadth.toPx()
                 val inset = TailInset.toPx()
                 val corner = CornerRadius(BubbleCorner.toPx())
-                val brush = Brush.horizontalGradient(listOf(BadgePink, BadgeOrange))
+                val brush = SunsetAction
                 when (tail) {
                     GuideBubbleTail.BottomStart -> {
                         val rectH = size.height - depth

@@ -8,9 +8,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,13 +25,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,25 +47,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,6 +69,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
+import com.kineticafeel.shortdrama.config.AppMarket
 import com.kineticafeel.shortdrama.config.CoinEconomyConfigManager
 import com.kineticafeel.shortdrama.config.LocalMoneyEnabled
 import com.kineticafeel.shortdrama.data.LocalCurrencyController
@@ -81,6 +81,14 @@ import com.kineticafeel.shortdrama.ui.components.FittedAmountText
 import com.kineticafeel.shortdrama.ui.components.RewardCoinIcon
 import com.kineticafeel.shortdrama.ui.components.formatActivityCash
 import com.kineticafeel.shortdrama.ui.components.formatWalletCash
+import com.kineticafeel.shortdrama.ui.theme.BackgroundBlack
+import com.kineticafeel.shortdrama.ui.theme.CoinGold
+import com.kineticafeel.shortdrama.ui.theme.RewardSurface
+import com.kineticafeel.shortdrama.ui.theme.SheetRowBg
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetSecondary
+import com.kineticafeel.shortdrama.ui.theme.TextPrimary
+import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -90,14 +98,16 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import net.corekit.core.log.CoreLogger
 
-private val PoolGold = Color(0xFFFFD34D)
-private val PoolPurple = Color(0xFF6547F7)
-private val PoolSurface = Color(0xFF060606)
-private val TaskPanel = Color(0xFF211B31)
-private val DimText = Color(0xFFCBC3D6)
-private val PanelShape = RoundedCornerShape(12.dp)
-private val PoolActionGradient = Brush.verticalGradient(listOf(Color(0xFF8B49FB), Color(0xFF6333F5)))
-private val PoolJoinGradient = Brush.verticalGradient(0.14f to Color(0xFFF6BB4D), 1f to Color(0xFFF16603))
+private val PoolGold = Brush.verticalGradient(
+    0f to Color(0xFFFFE39B), 0.55f to CoinGold, 1f to Color(0xFFFF9D24),
+)
+private val MultiplierBrush = Brush.horizontalGradient(listOf(Color(0xFFFFA54F), Color(0xFFFF5138)))
+private val PoolPanelBrush = Brush.linearGradient(listOf(Color(0xFF42211B), Color(0xFF21181B)))
+private val TaskBrush = Brush.linearGradient(listOf(Color(0xFF2B2021), Color(0xFF211B1E)))
+private val ClaimBrush = Brush.horizontalGradient(listOf(Color(0xFFFF8627), Color(0xFFF73238)))
+private val JoinBrush = SolidColor(Color(0xFFF62D3A))
+private val PoolPanelShape = RoundedCornerShape(18.dp)
+private val TaskShape = RoundedCornerShape(14.dp)
 private const val MILLIS_PER_SECOND = 1_000L
 private const val MILLIS_PER_MINUTE = 60_000L
 private const val SECONDS_PER_HOUR = 3_600L
@@ -139,7 +149,6 @@ internal fun CashPoolScreen(
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var reported by remember(market.key) { mutableStateOf(false) }
     val locale = Locale.forLanguageTag(currency.language.tag)
-    val formatter = remember(locale) { NumberFormat.getIntegerInstance(locale) }
     LaunchedEffect(available, lifecycle, market.key) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             try {
@@ -172,29 +181,95 @@ internal fun CashPoolScreen(
             }
         }
     }
-    val visible = status?.takeIf { available }
-
-    Box(Modifier.fillMaxSize().background(PoolSurface)) {
-        Box(
-            Modifier.fillMaxWidth().height(500.dp)
-                .background(Brush.horizontalGradient(listOf(Color(0xFF221548), Color(0xFF291D6E), Color(0xFF442869))))
-                .background(Brush.verticalGradient(listOf(PoolSurface.copy(alpha = 0f), PoolSurface))),
+    CashPoolContent(
+        visible = status?.takeIf { available },
+        market = market,
+        locale = locale,
+        now = now,
+        scroll = scroll,
+        onTasksPositioned = { tasksOffset = it },
+        onBack = onBack,
+        onClaimTask = onClaimTask,
+        actionEnabled = !deferPeriodRefresh && !joining && joinDialog == null,
+        onAction = { visible ->
+            // 弹窗窗口生效前，底部操作已经切换到继续观看。也要挡住这时的连点。
+            if (joining || joinDialog != null) return@CashPoolContent
+            when {
+                visible.finalPrize != null -> onClaimPrize(visible.periodId)
+                visible.canJoin -> {
+                    joining = true
+                    scope.launch {
+                        try {
+                            val joined = repository.join(market, visible.periodId)
+                            if (market.key == currentMarket) {
+                                status = joined ?: repository.status(market)
+                                if (joined != null) joinDialog = joined
+                                else Toast.makeText(context, R.string.reward_activity_unavailable, Toast.LENGTH_SHORT).show()
+                            }
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (error: Exception) {
+                            CoreLogger.w("CashPool: join failed period=${visible.periodId} market=${market.key}", error)
+                            if (market.key == currentMarket) {
+                                Toast.makeText(context, R.string.reward_claim_error, Toast.LENGTH_SHORT).show()
+                            }
+                        } finally {
+                            joining = false
+                        }
+                    }
+                }
+                else -> onContinueWatching()
+            }
+        },
+    )
+    joinDialog?.takeIf { available }?.let { joined ->
+        CashPoolJoinDialog(
+            poolAmount = formatActivityCash(joined.poolAmount, market, 10_000),
+            expectedPrize = formatWalletCash(joined.expectedPrize, market),
+            onDismiss = { joinDialog = null },
+            onViewTasks = {
+                joinDialog = null
+                scope.launch { scroll.animateScrollTo(tasksOffset) }
+            },
         )
-        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-            Box(Modifier.fillMaxWidth().height(44.dp), contentAlignment = Alignment.Center) {
-                IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
+    }
+}
+
+@Composable
+private fun CashPoolContent(
+    visible: CashPoolStatus?,
+    market: AppMarket,
+    locale: Locale,
+    now: Long,
+    scroll: ScrollState,
+    onTasksPositioned: (Int) -> Unit,
+    onBack: () -> Unit,
+    onClaimTask: (CashPoolTask) -> Unit,
+    actionEnabled: Boolean,
+    onAction: (CashPoolStatus) -> Unit,
+) {
+    val formatter = remember(locale) { NumberFormat.getIntegerInstance(locale) }
+    BoxWithConstraints(Modifier.fillMaxSize().background(BackgroundBlack).statusBarsPadding().navigationBarsPadding()) {
+        // 三键导航或较短的屏幕优先收紧留白，正文过长时仍可滚动。
+        val compact = maxHeight < 818.dp
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxWidth().heightIn(min = 55.dp), contentAlignment = Alignment.Center) {
+                IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart).padding(start = 10.dp)) {
                     Icon(
-                        painterResource(R.drawable.ic_arrow_back),
+                        painterResource(R.drawable.detail_back),
                         stringResource(R.string.cd_back),
-                        tint = Color.White,
-                        modifier = Modifier.size(24.dp),
+                        tint = TextPrimary,
+                        modifier = Modifier.size(36.dp)
+                            .background(Color(0x6E180A0D), CircleShape)
+                            .border(0.85.dp, Color(0x30FFE3D8), CircleShape)
+                            .padding(5.dp),
                     )
                 }
                 Text(
                     stringResource(R.string.cash_pool_title),
-                    color = Color.White,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium,
+                    color = TextPrimary, fontSize = 19.sp, lineHeight = 23.sp,
+                    fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 60.dp),
                 )
             }
             if (visible == null) return@Column
@@ -212,7 +287,7 @@ internal fun CashPoolScreen(
                 Modifier.weight(1f)
                     .fillMaxWidth()
                     .verticalScroll(scroll)
-                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                    .padding(start = 16.dp, top = if (compact) 8.dp else 11.dp, end = 16.dp, bottom = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 val countdown = cashPoolCountdown(visible.endsAtMillis - now, locale)
@@ -232,60 +307,26 @@ internal fun CashPoolScreen(
                     duration = duration,
                 )
 
-                Spacer(Modifier.height(if (visible.joined) 26.dp else 4.dp))
+                Spacer(Modifier.height(15.dp))
                 when {
-                    finalPrize != null -> {
-                        Column(
-                            poolPanel().heightIn(min = 122.dp).padding(horizontal = 12.dp, vertical = 16.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
-                        ) {
-                            Text(
-                                stringResource(R.string.cash_pool_settlement),
-                                color = Color.White,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                textAlign = TextAlign.Center,
-                            )
-                            PrizeAmount(formatWalletCash(finalPrize, market), 30, 62.dp)
-                        }
-                    }
+                    finalPrize != null -> CashPoolSettlement(formatWalletCash(finalPrize, market))
                     !visible.joined -> CashPoolEligibility(visible, formatter)
-                    else -> {
-                        Row(
-                            poolPanel().heightIn(min = 80.dp).padding(horizontal = 6.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                                PoolValueLabel(stringResource(R.string.cash_pool_multiplier))
-                                FittedAmountText(
-                                    "×${multiplierFormatter.format(visible.multiplier)}",
-                                    PoolGold, 22.sp, FontWeight.Bold, textAlign = TextAlign.Center,
-                                )
-                            }
-                            Box(Modifier.width(1.dp).height(64.dp).background(Color.White.copy(alpha = .10f)))
-                            Column(Modifier.weight(1f).padding(horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                PoolValueLabel(stringResource(R.string.cash_pool_estimate))
-                                PrizeAmount(formatActivityCash(visible.expectedPrize, market, 10_000), 22, 23.dp)
-                            }
-                        }
-                    }
+                    else -> CashPoolEstimate(
+                        multiplier = "×${multiplierFormatter.format(visible.multiplier)}",
+                        amount = formatActivityCash(visible.expectedPrize, market, 10_000),
+                    )
                 }
 
                 Text(
                     stringResource(R.string.cash_pool_tasks),
-                    color = Color.White,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    color = TextPrimary, fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.align(Alignment.Start)
-                        .onPlaced { tasksOffset = it.positionInParent().y.roundToInt() }
-                        .padding(start = 3.dp, top = 14.dp, bottom = 11.dp),
+                        .onPlaced { onTasksPositioned(it.positionInParent().y.roundToInt()) }
+                        .padding(start = 2.dp, top = if (compact) 12.dp else 16.dp, bottom = if (compact) 8.dp else 10.dp),
                 )
                 CashPoolTaskPanel(
-                    tasks = visible.tasks,
-                    joined = visible.joined,
-                    canJoin = canJoin,
-                    settled = settled,
+                    status = visible,
+                    compact = compact,
                     formatter = formatter,
                     multiplierFormatter = multiplierFormatter,
                     onClaimTask = onClaimTask,
@@ -293,51 +334,18 @@ internal fun CashPoolScreen(
             }
             Row(
                 modifier = Modifier
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-                    .fillMaxWidth().heightIn(min = 44.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(if (canJoin) PoolJoinGradient else PoolActionGradient)
-                    .clickable(enabled = !deferPeriodRefresh && !joining && joinDialog == null, role = Role.Button) {
-                        // 弹窗窗口生效前，底部操作已经切换到继续观看。也要挡住这时的连点。
-                        if (joining || joinDialog != null) return@clickable
-                        when {
-                            settled -> onClaimPrize(visible.periodId)
-                            canJoin -> {
-                                joining = true
-                                scope.launch {
-                                    try {
-                                        val joined = repository.join(market, visible.periodId)
-                                        if (market.key == currentMarket) {
-                                            status = joined ?: repository.status(market)
-                                            if (joined != null) joinDialog = joined
-                                            else Toast.makeText(context, R.string.reward_activity_unavailable, Toast.LENGTH_SHORT).show()
-                                        }
-                                    } catch (cancelled: CancellationException) {
-                                        throw cancelled
-                                    } catch (error: Exception) {
-                                        CoreLogger.w("CashPool: join failed period=${visible.periodId} market=${market.key}", error)
-                                        if (market.key == currentMarket) {
-                                            Toast.makeText(context, R.string.reward_claim_error, Toast.LENGTH_SHORT).show()
-                                        }
-                                    } finally {
-                                        joining = false
-                                    }
-                                }
-                            }
-                            else -> onContinueWatching()
-                        }
-                    }
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                    .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = if (compact) 12.dp else 24.dp)
+                    .fillMaxWidth().heightIn(min = 46.dp)
+                    .shadow(6.dp, CircleShape, ambientColor = Color(0xFFCA2E11), spotColor = Color(0xFFCA2E11))
+                    .background(if (canJoin) JoinBrush else SunsetAction)
+                    .border(0.8.dp, Color(0x42FFD5A4), CircleShape)
+                    .clickable(enabled = actionEnabled, role = Role.Button) { onAction(visible) }
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (!settled && !canJoin) {
-                    Image(
-                        painterResource(R.drawable.ic_withdraw_continue_play),
-                        contentDescription = null,
-                        colorFilter = ColorFilter.tint(Color.White),
-                        modifier = Modifier.size(18.dp),
-                    )
+                if (visible.joined && !settled) {
+                    Image(painterResource(R.drawable.sunset_play), null, Modifier.size(20.dp).padding(2.dp))
                 }
                 Text(
                     stringResource(when {
@@ -345,194 +353,219 @@ internal fun CashPoolScreen(
                         canJoin -> R.string.cash_pool_join_now
                         else -> R.string.withdraw_success_continue_watching
                     }),
-                    fontSize = 14.sp,
-                    color = Color.White,
-                    fontWeight = FontWeight.Medium,
-                    textAlign = TextAlign.Center,
+                    color = TextPrimary, fontSize = 15.sp, lineHeight = 18.5.sp,
+                    fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
                 )
             }
         }
-    }
-    joinDialog?.takeIf { available }?.let { joined ->
-        CashPoolJoinDialog(
-            poolAmount = formatActivityCash(joined.poolAmount, market, 10_000),
-            expectedPrize = formatWalletCash(joined.expectedPrize, market),
-            onDismiss = { joinDialog = null },
-            onViewTasks = {
-                joinDialog = null
-                scope.launch { scroll.animateScrollTo(tasksOffset) }
-            },
-        )
     }
 }
 
 @Composable
 private fun CashPoolHero(amount: String, participants: String, duration: String) {
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-            Image(
-                painterResource(R.drawable.reward_cash_pool_hero),
-                contentDescription = null,
-                modifier = Modifier.padding(top = 40.dp).widthIn(max = 258.dp).fillMaxWidth().height(155.dp),
-            )
-            FittedAmountText(
-                amount, PoolGold, 47.sp, FontWeight.Black,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-            )
-        }
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        Modifier.fillMaxWidth().background(RewardSurface, shape)
+            .border(0.8.dp, Color(0xF2493D40), shape),
+    ) {
         Row(
-            Modifier.padding(top = 7.dp)
-                .background(
-                    Brush.horizontalGradient(listOf(Color.Transparent, Color(0x804218D7), Color.Transparent)),
-                )
-                .padding(horizontal = 16.dp),
+            Modifier.fillMaxWidth().heightIn(min = 120.dp).padding(start = 18.dp, end = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Image(
-                painterResource(R.drawable.reward_cash_pool_participants),
-                contentDescription = null,
-                modifier = Modifier.size(20.dp),
-            )
-            Text(stringResource(R.string.cash_pool_participants, participants), color = DimText, fontSize = 13.sp)
+            Column(Modifier.weight(1f).padding(vertical = 12.dp)) {
+                Text(
+                    stringResource(R.string.cash_pool_title),
+                    color = TextPrimary, fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold,
+                )
+                Spacer(Modifier.height(7.dp))
+                FittedAmountText(amount, CoinGold, 36.sp, FontWeight.ExtraBold, brush = PoolGold)
+                Text(
+                    stringResource(R.string.cash_pool_participants, participants),
+                    color = TextSecondary, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold,
+                )
+            }
+            Image(painterResource(R.drawable.sunset_trophy), null, Modifier.size(113.dp))
         }
-        val countdown = stringResource(R.string.cash_pool_countdown, duration)
-        val timeStart = countdown.indexOf(duration)
-        Text(
-            text = buildAnnotatedString {
-                if (timeStart < 0) {
-                    append(countdown)
-                } else {
-                    append(countdown.substring(0, timeStart))
-                    withStyle(SpanStyle(color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)) {
-                        append(duration)
-                    }
-                    append(countdown.substring(timeStart + duration.length))
-                }
-            },
-            color = DimText,
-            fontSize = 12.sp,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 8.dp),
-        )
+        HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Color(0x99513735))
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 50.dp)
+                .padding(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                stringResource(R.string.cash_pool_countdown),
+                color = TextSecondary, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                duration, color = TextPrimary, fontSize = 19.sp, lineHeight = 23.sp,
+                fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.End,
+                modifier = Modifier.weight(1.35f),
+            )
+        }
+    }
+}
+
+private fun poolPanel() = Modifier.fillMaxWidth()
+    .background(PoolPanelBrush, PoolPanelShape)
+    .border(1.dp, Color(0x85FFC386), PoolPanelShape)
+
+@Composable
+private fun CashPoolEligibility(status: CashPoolStatus, formatter: NumberFormat) {
+    val goal = status.qualifyingEpisodes
+    val completed = minOf(status.qualifiedEpisodes, goal)
+    val remaining = goal - completed
+    Column(poolPanel().heightIn(min = 145.dp).padding(top = 14.dp, bottom = 16.dp)) {
+        Row(Modifier.padding(start = 14.dp, end = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Image(
+                painterResource(if (status.canJoin) R.drawable.withdraw_success else R.drawable.sunset_lock),
+                null, Modifier.padding(top = 2.dp).size(56.dp, 60.dp),
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    stringResource(R.string.cash_pool_unlock),
+                    color = TextPrimary, fontSize = 19.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    if (status.canJoin) stringResource(R.string.cash_pool_ready_to_join)
+                    else pluralStringResource(R.plurals.cash_pool_more_episodes, remaining, formatter.format(remaining)),
+                    color = TextSecondary, fontSize = 13.sp, lineHeight = 16.sp,
+                )
+            }
+        }
+        Column(Modifier.padding(horizontal = 16.dp).padding(top = 8.dp)) {
+            PoolProgress(completed.toLong(), goal.toLong(), 12.dp, SheetRowBg)
+            Text(
+                stringResource(R.string.cash_pool_episodes, formatter.format(completed), formatter.format(goal)),
+                color = if (status.canJoin) Color(0xFFFF9056) else TextSecondary,
+                fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 7.dp),
+            )
+        }
     }
 }
 
 @Composable
-private fun CashPoolEligibility(status: CashPoolStatus, formatter: NumberFormat) {
-    val completedEpisodes = minOf(status.qualifiedEpisodes, status.qualifyingEpisodes)
-    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-        Column(
-            Modifier.padding(top = 34.dp).then(poolPanel())
-                .padding(start = 42.dp, end = 42.dp, top = 36.dp, bottom = 12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                stringResource(R.string.cash_pool_unlock),
-                color = Color.White,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center,
-            )
-            Text(
-                if (status.canJoin) stringResource(R.string.cash_pool_ready_to_join) else stringResource(
-                    R.string.cash_pool_more_episodes, formatter.format(status.qualifyingEpisodes - completedEpisodes),
-                ),
-                color = DimText,
-                fontSize = 12.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 3.dp),
-            )
-            Spacer(Modifier.height(14.dp))
-            PoolProgress(completedEpisodes.toLong(), status.qualifyingEpisodes.toLong(), 12.dp)
-            val completed = formatter.format(completedEpisodes)
-            val goal = formatter.format(status.qualifyingEpisodes)
-            val progress = stringResource(R.string.cash_pool_episodes, completed, goal)
-            Text(
-                buildAnnotatedString {
-                    val index = progress.indexOf(completed)
-                    if (index >= 0) {
-                        append(progress.substring(0, index))
-                        withStyle(SpanStyle(color = Color(0xFF9E7AFF))) { append(completed) }
-                        append(progress.substring(index + completed.length))
-                    } else {
-                        append(progress)
-                    }
-                },
-                color = Color.White,
-                fontSize = 12.sp,
-                modifier = Modifier.padding(top = 6.dp),
+private fun CashPoolEstimate(multiplier: String, amount: String) {
+    Row(
+        poolPanel().heightIn(min = 94.dp).padding(vertical = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            PoolValueLabel(stringResource(R.string.cash_pool_multiplier))
+            FittedAmountText(
+                multiplier, CoinGold, 28.sp, FontWeight.ExtraBold,
+                textAlign = TextAlign.Center, fillWidth = false, brush = MultiplierBrush,
             )
         }
-        if (status.canJoin) {
-            CashPoolOpenLockBadge(R.drawable.reward_cash_pool_ready_halo, Modifier.size(73.dp))
-        } else {
-            Image(painterResource(R.drawable.reward_cash_pool_lock_badge), null, Modifier.size(73.dp))
+        Box(Modifier.width(1.dp).height(72.dp).background(Color(0x1FFFFFFF)))
+        Column(Modifier.weight(1f).padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            PoolValueLabel(stringResource(R.string.cash_pool_estimate))
+            FittedAmountText(
+                amount, CoinGold, 30.sp, FontWeight.ExtraBold, textAlign = TextAlign.Center, brush = PoolGold,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PoolValueLabel(label: String) {
+    Text(
+        label, color = TextSecondary, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold,
+        textAlign = TextAlign.Center, modifier = Modifier.padding(bottom = 8.dp),
+    )
+}
+
+@Composable
+private fun CashPoolSettlement(amount: String) {
+    Column(
+        poolPanel().heightIn(min = 123.dp).padding(horizontal = 12.dp, vertical = 18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+    ) {
+        Text(
+            stringResource(R.string.cash_pool_settlement),
+            color = TextSecondary, fontSize = 15.sp, lineHeight = 18.5.sp,
+            fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
+        )
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        ) {
+            Image(painterResource(R.drawable.reward_wallet_cash), null, Modifier.size(66.dp, 64.dp))
+            FittedAmountText(amount, CoinGold, 32.sp, FontWeight.ExtraBold, fillWidth = false, brush = PoolGold)
         }
     }
 }
 
 @Composable
 private fun CashPoolTaskPanel(
-    tasks: List<CashPoolTaskStatus>,
-    joined: Boolean,
-    canJoin: Boolean,
-    settled: Boolean,
+    status: CashPoolStatus,
+    compact: Boolean,
     formatter: NumberFormat,
     multiplierFormatter: NumberFormat,
     onClaimTask: (CashPoolTask) -> Unit,
 ) {
-    val blocked = settled || !joined
+    val settled = status.finalPrize != null
+    val blocked = settled || !status.joined
     // 锁定和结算态用三行任务作遮罩背景。参与期间只隐藏已领取的当日签到任务。
-    val rows = if (blocked) tasks.take(3) else tasks.filterNot { it.hideCheckIn }
+    val rows = if (blocked) status.tasks.take(3) else status.tasks.filterNot { it.hideCheckIn }
     if (rows.isEmpty() && !blocked) return
+    val rowHeight = when {
+        !compact || !blocked -> 85.dp
+        settled -> 75.dp
+        else -> 68.dp
+    }
 
-    Box(Modifier.fillMaxWidth().clip(PanelShape).background(TaskPanel)) {
+    Box(Modifier.fillMaxWidth()) {
         Column(
-            Modifier.fillMaxWidth()
-                .then(if (blocked) Modifier.blur(4.dp).clearAndSetSemantics {} else Modifier)
-                .padding(horizontal = 10.dp, vertical = 4.dp),
+            modifier = if (blocked) Modifier.blur(3.dp).clearAndSetSemantics {} else Modifier,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            rows.forEachIndexed { index, task ->
-                if (index > 0) HorizontalDivider(color = Color.White.copy(alpha = .08f))
-                CashPoolTaskRow(task, formatter, multiplierFormatter, blocked) { onClaimTask(task.task) }
+            rows.forEach { task ->
+                CashPoolTaskRow(task, formatter, multiplierFormatter, status.joined, settled, rowHeight) {
+                    onClaimTask(task.task)
+                }
             }
         }
         if (blocked) {
+            Box(Modifier.matchParentSize().background(RewardSurface.copy(alpha = 0.5f), RoundedCornerShape(12.dp)))
             Column(
-                modifier = Modifier.matchParentSize().background(Color(0x382D243C)),
-                verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 110.dp)
+                    .align(Alignment.Center).padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Image(
-                    painterResource(if (settled) R.drawable.reward_cash_pool_expired else R.drawable.reward_cash_pool_lock),
+                    painterResource(if (settled) R.drawable.withdraw_success else R.drawable.sunset_lock),
                     contentDescription = null,
-                    modifier = Modifier.size(if (settled) 100.dp else 36.dp),
+                    modifier = Modifier.size(56.dp, 60.dp),
                 )
                 Text(
                     stringResource(when {
                         settled -> R.string.cash_pool_ended
-                        canJoin -> R.string.cash_pool_tasks_locked_until_join
+                        status.canJoin -> R.string.cash_pool_tasks_locked_until_join
                         else -> R.string.cash_pool_locked
                     }),
-                    color = Color.White,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 12.dp),
+                    color = Color.White, fontSize = 15.sp, lineHeight = 18.sp,
+                    fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
                 )
             }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CashPoolTaskRow(
     task: CashPoolTaskStatus,
     formatter: NumberFormat,
     multiplierFormatter: NumberFormat,
-    blocked: Boolean,
+    joined: Boolean,
+    settled: Boolean,
+    rowHeight: Dp,
     onClaim: () -> Unit,
 ) {
     val inMinutes = task.task == CashPoolTask.WATCH_TIME && task.goal % MILLIS_PER_MINUTE == 0L
@@ -558,126 +591,108 @@ private fun CashPoolTaskRow(
         CashPoolTask.BOX -> stringResource(R.string.cash_pool_task_box, goalText)
     }
     val icon = when (task.task) {
-        CashPoolTask.WATCH_TIME -> R.drawable.reward_cash_pool_watch
-        CashPoolTask.WATCH_EPISODES -> R.drawable.reward_cash_pool_episodes
-        CashPoolTask.FULL_DRAMA -> R.drawable.reward_cash_pool_drama
-        CashPoolTask.CHECK_IN -> R.drawable.tasks_checkin_calendar
-        CashPoolTask.RING -> R.drawable.tasks_checkin_floating_coin
-        CashPoolTask.BOX -> R.drawable.tasks_chest
+        CashPoolTask.WATCH_TIME, CashPoolTask.CHECK_IN -> R.drawable.tasks_checkin_calendar
+        CashPoolTask.WATCH_EPISODES -> R.drawable.sunset_rocket
+        CashPoolTask.FULL_DRAMA -> R.drawable.tasks_watch
+        CashPoolTask.RING -> R.drawable.sunset_coin
+        CashPoolTask.BOX -> R.drawable.reward_coin_chest
     }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        Modifier.fillMaxWidth().heightIn(min = rowHeight)
+            .background(TaskBrush, TaskShape).border(0.86.dp, Color(0xB3664842), TaskShape)
+            .padding(start = 10.dp, end = 15.dp, top = 4.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        when (task.task) {
-            CashPoolTask.WATCH_TIME, CashPoolTask.WATCH_EPISODES, CashPoolTask.FULL_DRAMA -> {
-                Image(painterResource(icon), contentDescription = null, modifier = Modifier.size(44.dp))
-            }
-            else -> {
-                Box(Modifier.size(44.dp).clip(CircleShape).background(Color(0xFF302546)), contentAlignment = Alignment.Center) {
-                    Image(painterResource(icon), contentDescription = null, modifier = Modifier.size(23.dp))
+        Image(painterResource(icon), null, Modifier.padding(bottom = 9.dp).size(43.dp))
+        Column(Modifier.weight(1f).padding(start = 9.dp, end = 24.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    label, color = TextPrimary, fontSize = 15.sp, lineHeight = 18.5.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.align(Alignment.CenterVertically),
+                )
+                if (joined) {
+                    val current = formatter.format(task.progress / unit)
+                    val progress = when {
+                        inMinutes -> stringResource(R.string.cash_pool_progress_minutes, current, goalText)
+                        task.task == CashPoolTask.WATCH_TIME -> stringResource(R.string.cash_pool_progress_seconds, current, goalText)
+                        else -> "$current/$goalText"
+                    }
+                    Text(
+                        progress, color = TextSecondary, fontSize = 11.sp, lineHeight = 14.sp,
+                        fontWeight = FontWeight.Medium, modifier = Modifier.align(Alignment.CenterVertically),
+                    )
                 }
             }
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    label,
-                    color = Color.White,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                Text(
-                    "${formatter.format(task.progress / unit)}/$goalText",
-                    color = Color(0xFF9F97AB),
-                    fontSize = 10.sp,
-                )
+            if (joined) {
+                Spacer(Modifier.height(8.dp))
+                PoolProgress(task.progress, task.goal, 6.dp, Color(0x33FFFFFF))
+                Spacer(Modifier.height(11.dp))
+            } else {
+                Spacer(Modifier.height(10.dp))
             }
-            PoolProgress(task.progress, task.goal, 6.dp)
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-            ) {
-                Text(
-                    "+" + multiplierFormatter.format(task.multiplier),
-                    color = Color(0xFF362360),
-                    fontSize = 11.sp,
-                    modifier = Modifier.clip(CircleShape)
-                        .background(Brush.verticalGradient(listOf(Color(0xFFE3D3FF), Color(0xFFBEA1F8))))
-                        .padding(horizontal = 7.dp, vertical = 1.dp),
-                )
+            FlowRow {
+                Row(Modifier.widthIn(min = 77.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Image(painterResource(R.drawable.reward_wallet_cash), null, Modifier.size(17.dp))
+                    Text(
+                        "+" + multiplierFormatter.format(task.multiplier),
+                        color = TextPrimary, fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(start = 3.dp),
+                    )
+                }
                 task.baseCoins?.let { coins ->
-                    Box(Modifier.width(1.dp).height(14.dp).background(Color.White.copy(alpha = .20f)))
-                    RewardCoinIcon(Modifier.size(16.dp))
-                    Text("+" + formatter.format(coins), color = PoolGold, fontSize = 12.sp)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RewardCoinIcon(Modifier.size(18.dp))
+                        Text(
+                            "+" + formatter.format(coins),
+                            color = Color(0xFFFFCA5A), fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(start = 5.dp),
+                        )
+                    }
                 }
             }
         }
-        val claimable = task.claimable && !blocked
-        Box(
-            Modifier.widthIn(min = 76.dp, max = 112.dp).heightIn(min = 32.dp)
-                .clip(RoundedCornerShape(5.dp))
-                .background(if (claimable) PoolPurple else Color(0xFF3C3359))
-                .clickable(enabled = claimable, role = Role.Button, onClick = onClaim)
-                .padding(horizontal = 9.dp, vertical = 5.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(stringResource(R.string.tasks_claim), color = Color.White, fontSize = 12.sp, textAlign = TextAlign.Center)
-        }
+        val claimable = joined && !settled && task.claimable
+        TaskClaimButton(
+            claimable = claimable,
+            finished = settled || (joined && !claimable && task.progress >= task.goal),
+            onClaim = onClaim,
+        )
     }
 }
 
 @Composable
-private fun PoolProgress(value: Long, goal: Long, height: Dp) {
-    LinearProgressIndicator(
-        progress = { (value.toDouble() / goal).toFloat().coerceIn(0f, 1f) },
-        modifier = Modifier.fillMaxWidth().height(height),
-        color = PoolPurple,
-        trackColor = Color(0xFF493F57),
-        gapSize = 0.dp,
-        drawStopIndicator = {},
-    )
-}
-
-private fun poolPanel(): Modifier = Modifier.fillMaxWidth().clip(PanelShape)
-    .background(Color(0xFF190E2E))
-    .background(
-        Brush.verticalGradient(
-            0f to Color(0x58634499), .25f to Color.Transparent,
-            .75f to Color.Transparent, 1f to Color(0x58634499),
-        ),
-    )
-    .background(
-        Brush.horizontalGradient(
-            0f to Color(0x58634499), .08f to Color.Transparent,
-            .92f to Color.Transparent, 1f to Color(0x58634499),
-        ),
-    )
-    .border(1.dp, Color(0xFF603D96), PanelShape)
-
-@Composable
-private fun PoolValueLabel(label: String) {
-    Text(label, color = Color.White, fontSize = 13.sp, textAlign = TextAlign.Center)
-}
-
-@Composable
-private fun PrizeAmount(amount: String, size: Int, iconSize: Dp) {
-    val amountSize = size.sp
-    val measured = rememberTextMeasurer().measure(
-        amount, TextStyle(fontSize = amountSize, fontWeight = FontWeight.Bold), softWrap = false,
-    )
-    val labelWidth = with(LocalDensity.current) { measured.size.width.toDp() }
-    Row(
-        Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+private fun TaskClaimButton(claimable: Boolean, finished: Boolean, onClaim: () -> Unit) {
+    val style = when {
+        finished -> Modifier.background(Color(0xFF77351E)).border(0.75.dp, Color(0x73E97838), CircleShape)
+        claimable -> Modifier.background(ClaimBrush)
+        else -> Modifier.background(SunsetSecondary).border(0.9.dp, Color(0xA68B5846), CircleShape)
+    }
+    Box(
+        Modifier.widthIn(min = if (finished) 78.dp else 76.dp, max = 106.dp)
+            .heightIn(min = if (finished) 31.dp else 34.dp)
+            .clip(CircleShape).then(style)
+            .clickable(enabled = claimable, role = Role.Button, onClick = onClaim)
+            .padding(horizontal = 6.dp, vertical = 5.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        Image(painterResource(R.drawable.ic_reelperks_dollar), contentDescription = null, modifier = Modifier.size(iconSize))
-        FittedAmountText(
-            amount, PoolGold, amountSize, FontWeight.Bold,
-            modifier = Modifier.width(labelWidth),
+        Text(
+            stringResource(if (finished) R.string.cash_pool_finished else R.string.tasks_claim),
+            color = if (finished) Color(0xFFAE6540) else TextPrimary,
+            fontSize = if (finished) 12.sp else 15.sp,
+            lineHeight = if (finished) 15.sp else 18.5.sp,
+            fontWeight = if (finished) FontWeight.SemiBold else FontWeight.Bold,
+            textAlign = TextAlign.Center,
         )
+    }
+}
+
+@Composable
+private fun PoolProgress(value: Long, goal: Long, height: Dp, trackColor: Color) {
+    val fraction = if (goal > 0) (value.toFloat() / goal).coerceIn(0f, 1f) else 0f
+    Box(
+        Modifier.fillMaxWidth().height(height).progressSemantics(fraction)
+            .background(trackColor, CircleShape),
+    ) {
+        Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(SunsetAction, CircleShape))
     }
 }

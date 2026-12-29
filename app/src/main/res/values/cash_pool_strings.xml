@@ -2,14 +2,17 @@
 <resources>
     <string name="cash_pool_title">Prize Pool</string>
     <string name="cash_pool_participants">%1$s Participants</string>
-    <string name="cash_pool_countdown">Count Down: %1$s</string>
+    <string name="cash_pool_countdown">Count Down:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="one">%1$s day %2$s</item>
         <item quantity="other">%1$s days %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">Rewards for this period</string>
     <string name="cash_pool_unlock">Unlock the Cash Prize Pool</string>
-    <string name="cash_pool_more_episodes">Episodes left to qualify: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="one">%1$s more episode to qualify</item>
+        <item quantity="other">%1$s more episodes to qualify</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">Ready to join</string>
     <string name="cash_pool_join_now">Unlock the Cash Prize Pool Now!</string>
     <string name="cash_pool_join_success_title">Cash Pool Unlocked!</string>
@@ -27,6 +30,8 @@
     <string name="cash_pool_claim_cash">Claim Cash Reward</string>
     <string name="cash_pool_task_watch_minutes">Watch %1$s min</string>
     <string name="cash_pool_task_watch_seconds">Watch %1$s sec</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$smin</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$ssec</string>
     <string name="cash_pool_task_watch_episodes">Watch %1$s episodes</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="one">Finish a drama</item>

@@ -94,6 +94,20 @@ class DramaRepositoryDiskCacheTest {
         assertEquals(1, server.requestCount)
     }
 
+    @Test fun detailGenresSurviveListRefreshAndCacheRestoreWithoutBecomingBadges() = runBlocking {
+        val repository = repo()
+        val item = drama("same").put("tags", JSONArray("""[" Family ", "", null, {}, "Family", "Life"]"""))
+        server.enqueue(MockResponse().setBody(JSONObject().put("code", 0).put("result", item).toString()))
+        val detail = repository.detail("same", locale = "en-US").first
+        assertEquals(listOf("Family", "Life"), detail.genres)
+        assertEquals("", detail.tag)
+
+        list("same")
+        repository.homeFeed(locale = "en-US")
+        assertEquals(detail.genres, repository.cachedDetail("same", locale = "en-US")?.first?.genres)
+        assertEquals(detail.genres, repo().cachedDetail("same", locale = "en-US")?.first?.genres)
+    }
+
     @Test fun everyContentSnapshotSurvivesRepositoryRecreationWithoutNetwork() = runBlocking {
         val first = repo()
         list("home"); val home = first.homePage(0, locale = "en-US")

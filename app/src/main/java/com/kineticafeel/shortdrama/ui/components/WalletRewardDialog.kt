@@ -2,6 +2,7 @@ package com.kineticafeel.shortdrama.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,9 +10,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -30,7 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -56,10 +55,14 @@ import androidx.compose.ui.window.DialogProperties
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.i18n.appLocalizedContext
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardCardTint
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardPurple
+import com.kineticafeel.shortdrama.ui.theme.CoinGold
+import com.kineticafeel.shortdrama.ui.theme.RewardSurface
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
+import com.kineticafeel.shortdrama.ui.theme.SunsetSecondary
+import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 
-/** Figma 2:3239 的现金到账样式。金额和余额均来自已提交的现金流水。 */
+/** 现金到账样式。金额和余额均来自已提交的现金流水。 */
 @Composable
 internal fun CashReceiptDialog(amount: String, balance: String, onDismiss: () -> Unit) {
     WalletDialog(
@@ -67,21 +70,21 @@ internal fun CashReceiptDialog(amount: String, balance: String, onDismiss: () ->
         properties = DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false),
     ) {
         Box(
-            Modifier.padding(start = 24.dp, end = 24.dp, bottom = 148.dp)
-                .widthIn(max = 315.dp).fillMaxWidth(),
+            Modifier.padding(start = 24.dp, end = 24.dp, bottom = 0.dp)
+                .widthIn(max = 343.dp).fillMaxWidth(),
             contentAlignment = Alignment.TopCenter,
         ) {
             Column(
-                modifier = Modifier.padding(top = 57.dp).fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Brush.verticalGradient(0f to ReelPerksRewardCardTint, 0.52f to Color.White))
-                    .padding(start = 20.dp, top = 85.dp, end = 20.dp, bottom = 18.dp),
+                modifier = Modifier.fillMaxWidth()
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(RewardSurface).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
+                    .padding(start = 20.dp, top = 140.dp, end = 20.dp, bottom = 18.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 ProvideTextStyle(TextStyle(lineHeight = 38.sp, letterSpacing = 0.sp)) {
                     FittedAmountText(
                         text = "+$amount",
-                        color = ReelPerksRewardPurple,
+                        color = CoinGold,
                         fontSize = 32.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.fillMaxWidth(),
@@ -90,7 +93,7 @@ internal fun CashReceiptDialog(amount: String, balance: String, onDismiss: () ->
                 }
                 Text(
                     text = stringResource(R.string.reward_balance, balance),
-                    color = Color(0xFF333333),
+                    color = TextSecondary,
                     fontSize = 14.sp,
                     lineHeight = 16.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -105,19 +108,7 @@ internal fun CashReceiptDialog(amount: String, balance: String, onDismiss: () ->
                     minHeight = 42.dp,
                 )
             }
-            Image(
-                painter = painterResource(R.drawable.reward_exchange_cash_chest),
-                contentDescription = null,
-                contentScale = ContentScale.FillBounds,
-                modifier = Modifier.size(129.dp, 127.dp),
-            )
-            Image(
-                painter = painterResource(R.drawable.reward_exchange_floating_bills),
-                contentDescription = null,
-                contentScale = ContentScale.FillBounds,
-                modifier = Modifier.offset(y = 17.dp).padding(horizontal = 19.dp)
-                    .widthIn(max = 276.dp).fillMaxWidth().height(84.dp),
-            )
+            Image(painterResource(R.drawable.reward_wallet_cash), null, Modifier.padding(top = 24.dp).size(100.dp))
         }
     }
 }
@@ -142,17 +133,14 @@ internal fun CoinReceiptDialog(
         ),
     ) {
         Box(
-            Modifier.padding(start = 24.dp, end = 24.dp, bottom = 124.dp).widthIn(max = 315.dp).fillMaxWidth(),
+            Modifier.padding(start = 24.dp, end = 24.dp, bottom = 0.dp).widthIn(max = 343.dp).fillMaxWidth(),
             contentAlignment = Alignment.TopCenter,
         ) {
             Column(
-                modifier = Modifier.padding(top = 58.dp).fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Brush.verticalGradient(
-                        0f to ReelPerksRewardCardTint,
-                        .58f to Color.White,
-                    ))
-                    .padding(start = 20.dp, top = 84.dp, end = 20.dp, bottom = if (hasDouble) 0.dp else 16.dp),
+                modifier = Modifier.fillMaxWidth()
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(RewardSurface).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
+                    .padding(start = 20.dp, top = 140.dp, end = 20.dp, bottom = if (hasDouble) 0.dp else 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -167,7 +155,7 @@ internal fun CoinReceiptDialog(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         RewardCoinIcon(Modifier.size(22.dp))
-                        Text(text, color = Color(0xFFFF3763), style = style.copy(fontSize = 32.sp * scale),
+                        Text(text, color = CoinGold, style = style.copy(fontSize = 32.sp * scale),
                             lineHeight = 38.sp, maxLines = 1, softWrap = false)
                     }
                 }
@@ -177,7 +165,7 @@ internal fun CoinReceiptDialog(
                     Text(
                         text = rewardInlineCoin(label),
                         inlineContent = rewardInlineCoinContent(14),
-                        color = Color(0xFF333333),
+                        color = TextSecondary,
                         fontSize = 14.sp,
                         lineHeight = 16.sp,
                         fontWeight = FontWeight.Medium,
@@ -191,7 +179,7 @@ internal fun CoinReceiptDialog(
                         onClick = requireNotNull(onDouble),
                         busy = busy,
                         modifier = Modifier.padding(top = 30.dp),
-                        showAd = true,
+                        leadingIcon = { WalletAdMark(Modifier.size(16.dp)) },
                         minHeight = 42.dp,
                     )
                     Box(
@@ -225,19 +213,7 @@ internal fun CoinReceiptDialog(
                     )
                 }
             }
-            Image(
-                painter = painterResource(R.drawable.reward_receipt_floating_coins),
-                contentDescription = null,
-                contentScale = ContentScale.FillBounds,
-                modifier = Modifier.padding(horizontal = 19.dp).offset(y = 18.dp)
-                    .fillMaxWidth().height(84.dp),
-            )
-            Image(
-                painter = painterResource(R.drawable.reward_receipt_chest),
-                contentDescription = null,
-                contentScale = ContentScale.FillBounds,
-                modifier = Modifier.size(136.dp, 128.dp),
-            )
+            Image(painterResource(R.drawable.reward_coin_chest), null, Modifier.padding(top = 24.dp).size(100.dp))
         }
     }
 }
@@ -266,7 +242,7 @@ internal fun WalletDialogAction(
     onClick: () -> Unit,
     busy: Boolean,
     modifier: Modifier = Modifier,
-    showAd: Boolean = false,
+    leadingIcon: (@Composable () -> Unit)? = null,
     enabled: Boolean = true,
     minHeight: Dp = 44.dp,
     background: Brush? = null,
@@ -277,13 +253,13 @@ internal fun WalletDialogAction(
     val fill = if (!enabled && disabledBackground != null) {
         Modifier.background(disabledBackground)
     } else if (background == null) {
-        Modifier.background(ReelPerksRewardPurple.copy(alpha = if (enabled) 1f else 0.55f))
+        Modifier.background(if (enabled) SunsetAction else SolidColor(SunsetSecondary))
     } else {
         Modifier.background(background, alpha = if (enabled) 1f else 0.55f)
     }
     Row(
         modifier = modifier.fillMaxWidth().heightIn(min = minHeight)
-            .clip(RoundedCornerShape(if (background == null) 10.dp else 50.dp))
+            .clip(RoundedCornerShape(50.dp))
             .then(fill)
             .clickable(enabled = enabled && !busy, role = Role.Button, onClick = onClick)
             .padding(horizontal = horizontalPadding, vertical = 7.dp),
@@ -292,8 +268,8 @@ internal fun WalletDialogAction(
     ) {
         if (busy) {
             CircularProgressIndicator(Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
-        } else if (showAd) {
-            WalletAdMark()
+        } else {
+            leadingIcon?.invoke()
         }
         Text(rewardInlineCoin(text), inlineContent = rewardInlineCoinContent(16),
             color = Color.White, fontSize = labelFontSize, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
@@ -311,7 +287,7 @@ internal fun WalletAdMark(modifier: Modifier = Modifier.size(18.dp)) {
 
 @Composable
 internal fun RewardCoinIcon(modifier: Modifier = Modifier) {
-    Image(painterResource(R.drawable.reward_receipt_coin), contentDescription = null, modifier = modifier)
+    Image(painterResource(R.drawable.sunset_coin), contentDescription = null, modifier = modifier)
 }
 
 internal const val RewardInlineCoin = "\uFFFC"

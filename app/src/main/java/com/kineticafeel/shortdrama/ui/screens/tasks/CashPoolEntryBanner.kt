@@ -8,13 +8,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.LocalTextStyle
@@ -22,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.sp
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.ui.components.FittedAmountText
+import com.kineticafeel.shortdrama.ui.components.RewardCoinIcon
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.ceil
@@ -84,20 +85,25 @@ internal fun CashPoolEntryBanner(
     }
     val gold = Brush.verticalGradient(listOf(Color(0xFFFFE69C), Color(0xFFFBB831)))
     val pill = RoundedCornerShape(50)
-    val buttonTextColor = Color(0xFF330C44)
+    val buttonTextColor = Color(0xFFB32817)
     BoxWithConstraints(
-        modifier.fillMaxWidth().heightIn(min = 144.dp).clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF190527)).clickable(role = Role.Button, onClick = onClick),
+        modifier.fillMaxWidth().heightIn(min = 143.dp).clip(RoundedCornerShape(12.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFF882B12), Color(0xFF351516)))).clickable(role = Role.Button, onClick = onClick),
     ) {
-        val artWidth = (maxWidth * (338.47f / 343f)).coerceAtMost(392.dp)
-        Image(
-            painterResource(R.drawable.reward_tasks_pool_art),
-            contentDescription = null,
-            modifier = Modifier.matchParentSize()
-                .wrapContentSize(Alignment.TopEnd, unbounded = true)
-                .offset(x = artWidth * (36.09f / 338.47f))
-                .size(width = artWidth, height = artWidth * (217f / 455f)),
-        )
+        // 以 343dp 宽的设计稿为基准，窄屏上奖杯和金币一起缩放。
+        val artScale = minOf(1f, maxWidth / 343.dp)
+        Box(
+            Modifier.align(Alignment.CenterEnd).size(144.dp * artScale, 143.dp * artScale),
+            contentAlignment = AbsoluteAlignment.TopLeft,
+        ) {
+            Image(
+                painterResource(R.drawable.sunset_trophy), null,
+                Modifier.absoluteOffset(15.dp * artScale, 9.dp * artScale)
+                    .size(121.dp * artScale, 122.dp * artScale),
+            )
+            RewardCoinIcon(Modifier.absoluteOffset(y = 84.dp * artScale).size(30.dp * artScale))
+            RewardCoinIcon(Modifier.absoluteOffset(104.dp * artScale, 100.dp * artScale).size(26.dp * artScale))
+        }
         CompositionLocalProvider(LocalTextStyle provides TextStyle(
             fontStyle = FontStyle.Italic,
             platformStyle = PlatformTextStyle(includeFontPadding = false),
@@ -159,10 +165,10 @@ internal fun CashPoolEntryBanner(
                 }
                 Box(
                     Modifier.padding(top = 8.dp).widthIn(max = 161.dp).fillMaxWidth()
-                        .background(Color(0xFFF49C1C), pill).padding(bottom = 2.dp),
+                        .background(Color(0xFFFFF4E7), pill).padding(bottom = 2.dp),
                 ) {
                     Box(
-                        Modifier.fillMaxWidth().heightIn(min = 28.dp).background(gold, pill)
+                        Modifier.fillMaxWidth().heightIn(min = 30.dp).background(Color(0xFFFFF4E7), pill)
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                         contentAlignment = Alignment.Center,
                     ) {

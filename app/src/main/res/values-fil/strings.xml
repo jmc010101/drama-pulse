@@ -33,6 +33,10 @@
   <string name="cd_clear">"Maaliwalas"</string>
   <string name="cd_search">"Maghanap"</string>
   <string name="search_history_title">"Mga kamakailang paghahanap"</string>
+  <string name="search_results_title">Mga resulta para sa “%1$s”</string>
+  <plurals name="search_results_count">
+    <item quantity="other">%1$d resulta</item>
+  </plurals>
   <string name="cd_clear_history">"I-clear ang kasaysayan ng paghahanap"</string>
   <string name="splash_watch">"Panoorin"</string>
   <string name="splash_earn">"Kumita"</string>
@@ -88,8 +92,8 @@
   <string name="drama_load_failed">"Nabigo ang pag-load. Pakisubukang muli."</string>
   <string name="retry">"Subukan muli"</string>
   <string name="list_no_more">"Wala na"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Mga episode"</string>
   <string name="more_title">"Higit pa"</string>
   <string name="more_playback_speed">"Bilis ng Playback"</string>
@@ -143,15 +147,17 @@
   <string name="day7_promo_message_line2_prefix">"Ang ika-pitong araw ay "</string>
   <string name="day7_promo_message_line2_highlight">"100% GARANTISADO"</string>
   <string name="day7_promo_message_line2_suffix">" malaking premyo"</string>
-  <string name="lottery_title">"Mag-sign In at I-unlock ang Exclusive Withdraw Tier"</string>
-  <string name="lottery_subtitle">"Gumuhit ng hanggang %1$s withdraw tier, zero minimum cash-out na limitasyon."</string>
-  <string name="lottery_cell_no_price">"Walang presyo"</string>
+  <string name="lottery_milestone">CHECK-IN · ARAW 2 AT 7</string>
+  <string name="lottery_title">Bunutan para sa pag-cash out</string>
+  <string name="lottery_subtitle">Sumali para sa pagkakataong makapag-cash out ng %1$s.</string>
+  <string name="lottery_cell_no_price">Subukan ulit</string>
   <string name="lottery_cell_tier">"Tier %1$s"</string>
   <string name="lottery_start">"Magsimula"</string>
   <string name="lottery_drawing">"Drawing…"</string>
-  <string name="lottery_win_title">"Binabati kita! Bagong Withdraw Tier Na-unlock!"</string>
-  <string name="lottery_lose_title">"Paumanhin, hindi ka nanalo sa pagkakataong ito"</string>
-  <string name="lottery_lose_subtitle">"Subukan muli sa susunod!"</string>
+  <string name="lottery_win_title">Puwede ka nang mag-cash out</string>
+  <string name="lottery_win_subtitle">Puwede ka nang humiling na mag-cash out ng %1$s mula sa balanse mo.</string>
+  <string name="lottery_lose_title">Hindi pinalad ngayon</string>
+  <string name="lottery_lose_subtitle">Bilang pa rin ang check-in mo. Subukan ulit sa susunod na araw ng bonus.</string>
   <string name="tasks_box_reward_toast">"Binuksan ang dibdib · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Panoorin ang reward · +%1$s"</string>
   <string name="reward_new_user_title">"Bagong Gantimpala ng Gumagamit"</string>
@@ -293,4 +299,5 @@
     <string name="withdraw_watch_requirement_met">Natugunan na ang kinakailangang panonood</string>
     <string name="withdraw_tap_to_withdraw">I-tap para mag-withdraw</string>
     <string name="withdraw_withdrawable">Puwedeng i-withdraw</string>
+    <string name="home_watch_now">Panoorin</string>
 </resources>

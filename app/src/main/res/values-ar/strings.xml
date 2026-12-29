@@ -33,6 +33,14 @@
   <string name="cd_clear">"واضح"</string>
   <string name="cd_search">"بحث"</string>
   <string name="search_history_title">"عمليات البحث الأخيرة"</string>
+  <string name="search_results_title">نتائج البحث عن «%1$s»</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d نتيجة</item>
+    <item quantity="two">%1$d نتيجتان</item>
+    <item quantity="few">%1$d نتائج</item>
+    <item quantity="many">%1$d نتيجة</item>
+    <item quantity="other">%1$d نتيجة</item>
+  </plurals>
   <string name="cd_clear_history">"مسح سجل البحث"</string>
   <string name="splash_watch">"شاهد"</string>
   <string name="splash_earn">"كسب"</string>
@@ -88,8 +96,8 @@
   <string name="drama_load_failed">"فشل التحميل. يرجى المحاولة مرة أخرى."</string>
   <string name="retry">"أعد المحاولة"</string>
   <string name="list_no_more">"لا أكثر"</string>
-  <string name="ep_current">"الجيش الشعبي.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">الحلقة %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"الحلقات"</string>
   <string name="more_title">"المزيد"</string>
   <string name="more_playback_speed">"سرعة التشغيل"</string>
@@ -143,15 +151,17 @@
   <string name="day7_promo_message_line2_prefix">"اليوم 7 هو "</string>
   <string name="day7_promo_message_line2_highlight">"مضمون بنسبة 100%"</string>
   <string name="day7_promo_message_line2_suffix">" الجائزة الكبرى"</string>
-  <string name="lottery_title">"قم بتسجيل الدخول وافتح مستوى السحب الحصري"</string>
-  <string name="lottery_subtitle">"اسحب ما يصل إلى %1$s من مستوى السحب، بحد أدنى صفر للسحب النقدي."</string>
-  <string name="lottery_cell_no_price">"لا يوجد سعر"</string>
+  <string name="lottery_milestone">تسجيل الحضور · اليومان 2 و7</string>
+  <string name="lottery_title">سحب على أهلية السحب النقدي</string>
+  <string name="lottery_subtitle">شارك لفرصة سحب %1$s من رصيدك.</string>
+  <string name="lottery_cell_no_price">حاول مجددًا</string>
   <string name="lottery_cell_tier">"الطبقة %1$s"</string>
   <string name="lottery_start">"ابدأ"</string>
   <string name="lottery_drawing">"الرسم…"</string>
-  <string name="lottery_win_title">"تهانينا! تم فتح مستوى السحب الجديد!"</string>
-  <string name="lottery_lose_title">"آسف، أنت لم تفز هذه المرة"</string>
-  <string name="lottery_lose_subtitle">"حاول مرة أخرى في المرة القادمة!"</string>
+  <string name="lottery_win_title">تأهلت للسحب النقدي</string>
+  <string name="lottery_win_subtitle">يمكنك الآن طلب سحب %1$s من رصيدك.</string>
+  <string name="lottery_lose_title">لم يحالفك الحظ هذه المرة</string>
+  <string name="lottery_lose_subtitle">تم احتساب حضورك. يمكنك المحاولة في يوم المكافأة التالي.</string>
   <string name="tasks_box_reward_toast">"تم فتح الصندوق · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"شاهد المكافأة · +%1$s"</string>
   <string name="reward_new_user_title">"مكافأة المستخدم الجديد"</string>
@@ -293,4 +303,5 @@
     <string name="withdraw_watch_requirement_met">تم استيفاء شرط المشاهدة</string>
     <string name="withdraw_tap_to_withdraw">انقر للسحب</string>
     <string name="withdraw_withdrawable">متاح للسحب</string>
+    <string name="home_watch_now">شاهد الآن</string>
 </resources>

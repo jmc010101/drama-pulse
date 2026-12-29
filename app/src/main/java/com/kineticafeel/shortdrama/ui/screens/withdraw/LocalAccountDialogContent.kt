@@ -1,28 +1,30 @@
 package com.kineticafeel.shortdrama.ui.screens.withdraw
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.config.AppMarket
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
 
 /** Ordinary markets bind locally. No name input, verification request, or payout service call. */
 @Composable
@@ -59,11 +61,12 @@ private fun LocalAccountForm(market: AppMarket, initial: PaymentAccount?, onConf
     val appName = remember(context) { context.applicationInfo.loadLabel(context.packageManager).toString() }
     val canSave = localAccountFieldsValid(profile, value, bank)
     Column(
-        Modifier.width(315.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF1A1A24))
+        Modifier.width(343.dp).clip(RoundedCornerShape(22.dp)).background(Color(0xFF221E21)).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
             .verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        PaymentAccountIcon()
         Text(profile.channel, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         profile.fields.forEachIndexed { index, field ->
             val isBank = field == LocalAccountField.BANK_NAME
@@ -81,10 +84,10 @@ private fun LocalAccountForm(market: AppMarket, initial: PaymentAccount?, onConf
             )
         }
         Text(stringResource(R.string.local_account_note), color = Color(0xFFA7A7AD), fontSize = 12.sp)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            DialogButton(stringResource(R.string.local_account_cancel), Color(0xFFCCCCCC), SolidColor(Color(0xFF383840)), true, onDismiss)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            DialogButton(stringResource(R.string.local_account_cancel), Color(0xFFCCCCCC), SolidColor(Color(0xFF402C29)), true, onDismiss)
             DialogButton(stringResource(R.string.local_account_save), Color.White,
-                Brush.horizontalGradient(listOf(Color(0xFFFF2868), Color(0xFFFF8837))), canSave,
+                SunsetAction, canSave,
                 onClick = {
                     if (canSave) onConfirm(PaymentAccount(
                         cpf = value.trim(), keyType = if (profile.fields.first() == LocalAccountField.EMAIL) PixKeyType.EMAIL else PixKeyType.PHONE,

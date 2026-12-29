@@ -14,6 +14,10 @@
     <string name="cd_clear">지우기</string>
     <string name="cd_search">검색</string>
     <string name="search_history_title">최근 검색</string>
+    <string name="search_results_title">“%1$s” 검색 결과</string>
+    <plurals name="search_results_count">
+        <item quantity="other">%1$d개</item>
+    </plurals>
     <string name="cd_clear_history">검색 기록 지우기</string>
 
     <!-- 开屏页标语 -->
@@ -50,8 +54,8 @@
     <string name="list_no_more">더 이상 없습니다</string>
 
     <!-- 播放详情页 / 弹框 -->
-    <string name="ep_current">EP.%1$02d</string>
-    <string name="ep_total">/EP.%1$02d</string>
+    <string name="player_episode_heading">EP. %1$s</string>
+    <string name="player_episode_progress">%1$d / %2$d</string>
     <string name="episodes_title">에피소드</string>
     <string name="more_title">더보기</string>
     <string name="more_playback_speed">재생 속도</string>
@@ -112,15 +116,17 @@
     <string name="day7_promo_message_line2_highlight">100% 보장</string>
     <string name="day7_promo_message_line2_suffix">\u0020최고 보상</string>
     <!-- 抽奖弹框（第二天签到触发） -->
-    <string name="lottery_title">로그인하고 전용 출금 등급 잠금 해제</string>
-    <string name="lottery_subtitle">최대 %1$s 출금 등급 추첨, 최소 출금 한도 없음.</string>
-    <string name="lottery_cell_no_price">꽝</string>
+    <string name="lottery_milestone">출석 체크 · 2일차 및 7일차</string>
+    <string name="lottery_title">출금 자격 추첨</string>
+    <string name="lottery_subtitle">추첨으로 %1$s 출금 기회를 잡으세요.</string>
+    <string name="lottery_cell_no_price">다시 도전</string>
     <string name="lottery_cell_tier">%1$s 등급</string>
     <string name="lottery_start">시작</string>
     <string name="lottery_drawing">추첨 중…</string>
-    <string name="lottery_win_title">축하합니다! 새 출금 등급 잠금 해제!</string>
-    <string name="lottery_lose_title">아쉽지만 이번엔 꽝이에요</string>
-    <string name="lottery_lose_subtitle">다음 기회에 도전하세요!</string>
+    <string name="lottery_win_title">출금 자격 획득</string>
+    <string name="lottery_win_subtitle">이제 잔액에서 %1$s 출금을 신청할 수 있어요.</string>
+    <string name="lottery_lose_title">이번에는 아쉽게도 꽝이에요</string>
+    <string name="lottery_lose_subtitle">출석은 정상적으로 인정돼요. 다음 보너스 날에 다시 도전하세요.</string>
     <string name="tasks_box_reward_toast">상자 획득 · +%1$s</string>
     <string name="tasks_watch_reward_toast">시청 보상 · +%1$s</string>
     <string name="reward_new_user_title">신규 유저 보상 획득</string>
@@ -300,4 +306,5 @@
     <string name="withdraw_watch_requirement_met">시청 조건 충족</string>
     <string name="withdraw_tap_to_withdraw">탭하여 출금</string>
     <string name="withdraw_withdrawable">출금 가능</string>
+    <string name="home_watch_now">바로 보기</string>
 </resources>

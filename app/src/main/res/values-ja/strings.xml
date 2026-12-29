@@ -14,6 +14,10 @@
     <string name="cd_clear">クリア</string>
     <string name="cd_search">検索</string>
     <string name="search_history_title">最近の検索</string>
+    <string name="search_results_title">「%1$s」の検索結果</string>
+    <plurals name="search_results_count">
+        <item quantity="other">%1$d件</item>
+    </plurals>
     <string name="cd_clear_history">検索履歴を削除</string>
 
     <!-- 开屏页标语 -->
@@ -50,8 +54,8 @@
     <string name="list_no_more">これ以上ありません</string>
 
     <!-- 播放详情页 / 弹框 -->
-    <string name="ep_current">EP.%1$02d</string>
-    <string name="ep_total">/EP.%1$02d</string>
+    <string name="player_episode_heading">EP. %1$s</string>
+    <string name="player_episode_progress">%1$d / %2$d</string>
     <string name="episodes_title">エピソード</string>
     <string name="more_title">その他</string>
     <string name="more_playback_speed">再生速度</string>
@@ -112,15 +116,17 @@
     <string name="day7_promo_message_line2_highlight">100%保証</string>
     <string name="day7_promo_message_line2_suffix">の大賞</string>
     <!-- 抽奖弹框（第二天签到触发） -->
-    <string name="lottery_title">サインインして限定出金枠を解放</string>
-    <string name="lottery_subtitle">最大 %1$s の出金枠を抽選、出金下限なし。</string>
-    <string name="lottery_cell_no_price">ハズレ</string>
+    <string name="lottery_milestone">チェックイン · 2日目と7日目</string>
+    <string name="lottery_title">出金資格抽選</string>
+    <string name="lottery_subtitle">抽選で %1$s の出金資格を獲得するチャンス！</string>
+    <string name="lottery_cell_no_price">再挑戦</string>
     <string name="lottery_cell_tier">%1$s 枠</string>
     <string name="lottery_start">スタート</string>
     <string name="lottery_drawing">抽選中…</string>
-    <string name="lottery_win_title">おめでとう！新しい出金枠を解放！</string>
-    <string name="lottery_lose_title">残念、今回はハズレです</string>
-    <string name="lottery_lose_subtitle">また次回挑戦してね！</string>
+    <string name="lottery_win_title">出金資格を獲得しました</string>
+    <string name="lottery_win_subtitle">残高から %1$s の出金を申請できるようになりました。</string>
+    <string name="lottery_lose_title">今回は残念でした</string>
+    <string name="lottery_lose_subtitle">チェックインは記録されています。次のボーナス日にもう一度挑戦できます。</string>
     <string name="tasks_box_reward_toast">宝箱獲得 · +%1$s</string>
     <string name="tasks_watch_reward_toast">視聴報酬 · +%1$s</string>
     <string name="reward_new_user_title">新規ユーザー特典を獲得</string>
@@ -300,4 +306,5 @@
     <string name="withdraw_watch_requirement_met">視聴条件を達成しました</string>
     <string name="withdraw_tap_to_withdraw">タップして出金</string>
     <string name="withdraw_withdrawable">出金可能</string>
+    <string name="home_watch_now">今すぐ見る</string>
 </resources>

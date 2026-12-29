@@ -17,7 +17,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.kineticafeel.shortdrama.ui.theme.PlayerControlPurple
+import com.kineticafeel.shortdrama.ui.theme.PlayerControl
 import com.kineticafeel.shortdrama.ui.theme.SwitchThumbOff
 import com.kineticafeel.shortdrama.ui.theme.SwitchTrackOff
 
@@ -34,7 +34,7 @@ fun AppSwitch(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
-    checkedTrackColor: Color = PlayerControlPurple,
+    checkedTrackColor: Color = PlayerControl,
 ) {
     val trackColor by animateColorAsState(
         targetValue = if (checked) checkedTrackColor else SwitchTrackOff,

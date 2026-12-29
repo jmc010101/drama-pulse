@@ -2,14 +2,16 @@
 <resources>
     <string name="cash_pool_title">מאגר פרסים</string>
     <string name="cash_pool_participants">%1$s משתתפים</string>
-    <string name="cash_pool_countdown">ספירה לאחור: %1$s</string>
+    <string name="cash_pool_countdown">ספירה לאחור:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="one">%1$s יום %2$s</item>
         <item quantity="other">%1$s ימים %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">פרסים לתקופה זו</string>
     <string name="cash_pool_unlock">פתחו את מאגר הפרסים הכספיים</string>
-    <string name="cash_pool_more_episodes">פרקים שנותרו לקבלת זכאות: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">פרקים שנותרו לקבלת זכאות: %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">אפשר להצטרף</string>
     <string name="cash_pool_join_now">פתחו עכשיו את קופת הפרסים!</string>
     <string name="cash_pool_join_success_title">קופת הפרסים נפתחה!</string>
@@ -27,6 +29,8 @@
     <string name="cash_pool_claim_cash">קבלת פרס כספי</string>
     <string name="cash_pool_task_watch_minutes">צפו במשך %1$s דקות</string>
     <string name="cash_pool_task_watch_seconds">צפו במשך %1$s שניות</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$sדק׳</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$sשנ׳</string>
     <string name="cash_pool_task_watch_episodes">צפו ב-%1$s פרקים</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="one">סיימו סדרה אחת</item>

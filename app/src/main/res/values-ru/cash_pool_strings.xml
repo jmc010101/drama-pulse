@@ -2,7 +2,7 @@
 <resources>
     <string name="cash_pool_title">Призовой фонд</string>
     <string name="cash_pool_participants">Участников: %1$s</string>
-    <string name="cash_pool_countdown">Обратный отсчёт: %1$s</string>
+    <string name="cash_pool_countdown">Обратный отсчёт:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="one">%1$s день %2$s</item>
         <item quantity="few">%1$s дня %2$s</item>
@@ -11,7 +11,9 @@
     </plurals>
     <string name="cash_pool_settlement">Награды за этот период</string>
     <string name="cash_pool_unlock">Откройте денежный призовой фонд</string>
-    <string name="cash_pool_more_episodes">Серий до участия: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">Серий до участия: %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">Можно участвовать</string>
     <string name="cash_pool_join_now">Откройте призовой фонд сейчас!</string>
     <string name="cash_pool_join_success_title">Призовой фонд открыт!</string>
@@ -29,6 +31,8 @@
     <string name="cash_pool_claim_cash">Получить денежную награду</string>
     <string name="cash_pool_task_watch_minutes">Смотрите %1$s мин</string>
     <string name="cash_pool_task_watch_seconds">Смотрите %1$s сек</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$sмин</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$sсек</string>
     <string name="cash_pool_task_watch_episodes">Посмотрите %1$s серий</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="one">Досмотрите %1$s сериал</item>

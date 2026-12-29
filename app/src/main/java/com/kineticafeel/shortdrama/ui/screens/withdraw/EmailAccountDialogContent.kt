@@ -1,6 +1,7 @@
 package com.kineticafeel.shortdrama.ui.screens.withdraw
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
@@ -34,11 +33,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kineticafeel.shortdrama.R
+import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksTabActive
-import com.kineticafeel.shortdrama.ui.theme.PlayerProgressPurple
 import com.kineticafeel.shortdrama.ui.theme.BadgePink
+import com.kineticafeel.shortdrama.ui.theme.SunsetAccent
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -69,14 +70,15 @@ internal fun EmailAccountDialogContent(
     }
     val codeSent = controller.sentEmail != null
     val remaining = (controller.cooldownEndsAt - now).coerceAtLeast(0L)
-    val gradient = Brush.horizontalGradient(listOf(ReelPerksTabActive, PlayerProgressPurple))
+    val gradient = SunsetAction
     Column(
-        Modifier.width(315.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF1E1E20))
+        Modifier.width(343.dp).clip(RoundedCornerShape(22.dp)).background(Color(0xFF221E21)).border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
             .verticalScroll(rememberScrollState())
             .padding(start = 16.dp, top = 20.dp, end = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        PaymentAccountIcon()
         Text(stringResource(R.string.email_link_title), color = Color.White,
             fontSize = 18.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         PixField(
@@ -88,10 +90,10 @@ internal fun EmailAccountDialogContent(
             enabled = editing && !controller.busy,
         )
         if (!editing) {
-            Text(stringResource(R.string.email_link_saved), color = Color(0xFF808080), fontSize = 12.sp)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(stringResource(R.string.email_link_saved), color = Color(0xFFBAAEAE), fontSize = 12.sp)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 DialogButton(stringResource(R.string.email_link_close), Color(0xFFFFF5F5),
-                    SolidColor(Color(0xFF39393B)), true, onDismiss)
+                    SolidColor(Color(0xFF402C29)), true, onDismiss)
                 DialogButton(stringResource(R.string.email_link_change), Color.White, gradient, true) {
                     editing = true
                 }
@@ -108,7 +110,7 @@ internal fun EmailAccountDialogContent(
                     Text(
                         if (remaining > 0) stringResource(R.string.email_link_resend_wait, remaining.toInt())
                         else stringResource(R.string.email_link_resend),
-                        color = if (controller.canSend(now)) ReelPerksTabActive else Color(0xFF808080),
+                        color = if (controller.canSend(now)) SunsetAccent else Color(0xFFBAAEAE),
                         fontSize = 12.sp, textAlign = TextAlign.End,
                         modifier = Modifier.fillMaxWidth().then(
                             if (controller.canSend(now)) Modifier.noRippleClickable { scope.launch { controller.send() } }
@@ -132,12 +134,12 @@ internal fun EmailAccountDialogContent(
                         verified != null -> stringResource(R.string.email_link_change_note)
                         else -> stringResource(R.string.email_link_note)
                     },
-                    color = if (controller.error != null || expired) BadgePink else Color(0xFF808080),
+                    color = if (controller.error != null || expired) BadgePink else Color(0xFFBAAEAE),
                     fontSize = 12.sp,
                 )
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     DialogButton(stringResource(R.string.pix_link_cancel), Color(0xFFFFF5F5),
-                        SolidColor(Color(0xFF39393B)), true, onDismiss)
+                        SolidColor(Color(0xFF402C29)), true, onDismiss)
                     DialogButton(
                         text = when {
                             controller.busy -> stringResource(R.string.email_link_working)

@@ -33,6 +33,12 @@
   <string name="cd_clear">"ברור"</string>
   <string name="cd_search">"חפש"</string>
   <string name="search_history_title">"חיפושים אחרונים"</string>
+  <string name="search_results_title">תוצאות עבור ״%1$s״</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d תוצאה</item>
+    <item quantity="two">%1$d תוצאות</item>
+    <item quantity="other">%1$d תוצאות</item>
+  </plurals>
   <string name="cd_clear_history">"נקה היסטוריית חיפושים"</string>
   <string name="splash_watch">"צפו"</string>
   <string name="splash_earn">"להרוויח"</string>
@@ -88,8 +94,8 @@
   <string name="drama_load_failed">"הטעינה נכשלה. אנא נסה שוב."</string>
   <string name="retry">"נסה שוב"</string>
   <string name="list_no_more">"לא יותר"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">פרק %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"פרקים"</string>
   <string name="more_title">"עוד"</string>
   <string name="more_playback_speed">"מהירות השמעה"</string>
@@ -143,15 +149,17 @@
   <string name="day7_promo_message_line2_prefix">"יום 7 הוא "</string>
   <string name="day7_promo_message_line2_highlight">"100% מובטח"</string>
   <string name="day7_promo_message_line2_suffix">" הפרס הגדול"</string>
-  <string name="lottery_title">"היכנס ופתח את הנעילה של שכבת משיכה בלעדית"</string>
-  <string name="lottery_subtitle">"משך עד %1$s שכבת משיכה, אפס מגבלת מזומנים מינימלית."</string>
-  <string name="lottery_cell_no_price">"אין מחיר"</string>
+  <string name="lottery_milestone">צ׳ק-אין · ימים 2 ו-7</string>
+  <string name="lottery_title">הגרלת זכאות למשיכה</string>
+  <string name="lottery_subtitle">השתתפו בהגרלה להזדמנות למשוך %1$s.</string>
+  <string name="lottery_cell_no_price">נסו שוב</string>
   <string name="lottery_cell_tier">"שכבה %1$s"</string>
   <string name="lottery_start">"התחל"</string>
   <string name="lottery_drawing">"ציור…"</string>
-  <string name="lottery_win_title">"מזל טוב! שכבת משיכה חדשה נפתחה!"</string>
-  <string name="lottery_lose_title">"סליחה, לא זכית הפעם"</string>
-  <string name="lottery_lose_subtitle">"נסה שוב בפעם הבאה!"</string>
+  <string name="lottery_win_title">נפתחה אפשרות המשיכה</string>
+  <string name="lottery_win_subtitle">עכשיו אפשר לבקש למשוך %1$s מהיתרה שלך.</string>
+  <string name="lottery_lose_title">הפעם לא זכית</string>
+  <string name="lottery_lose_subtitle">הצ׳ק-אין עדיין נחשב. אפשר לנסות שוב ביום הבונוס הבא.</string>
   <string name="tasks_box_reward_toast">"החזה נפתח · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"פרס צפייה · +%1$s"</string>
   <string name="reward_new_user_title">"תגמול משתמש חדש"</string>
@@ -293,4 +301,5 @@
     <string name="withdraw_watch_requirement_met">דרישת הצפייה הושלמה</string>
     <string name="withdraw_tap_to_withdraw">יש להקיש כדי למשוך</string>
     <string name="withdraw_withdrawable">זמין למשיכה</string>
+    <string name="home_watch_now">צפייה כעת</string>
 </resources>

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -27,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -36,12 +38,12 @@ import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.ui.components.NowPlayingEqualizer
 import com.kineticafeel.shortdrama.ui.components.formatEpisodeNumber
 import com.kineticafeel.shortdrama.ui.components.formatEpisodeRange
-import com.kineticafeel.shortdrama.ui.theme.PlayerProgressPurple
 import com.kineticafeel.shortdrama.ui.theme.EpisodeLockedText
 import com.kineticafeel.shortdrama.ui.theme.SheetBg
 import com.kineticafeel.shortdrama.ui.theme.SheetRangeInactive
 import com.kineticafeel.shortdrama.ui.theme.SheetRowBg
-import com.kineticafeel.shortdrama.ui.theme.SheetRowSelectedBg
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
 import com.kineticafeel.shortdrama.ui.theme.TextPrimary
 
 private const val RANGE_SIZE = 30
@@ -114,10 +116,12 @@ fun EpisodesSheet(
                         val selected = r == selectedRange
                         Text(
                             text = formatEpisodeRange(start, end),
-                            color = if (selected) PlayerProgressPurple else SheetRangeInactive,
+                            color = if (selected) Color.White else SheetRangeInactive,
                             fontSize = 14.sp,
                             fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
-                            modifier = Modifier.noRippleClickable { selectedRange = r },
+                            modifier = Modifier.clip(CircleShape)
+                                .background(if (selected) SunsetAction else SolidColor(SheetRowBg))
+                                .noRippleClickable { selectedRange = r }.padding(horizontal = 14.dp, vertical = 7.dp),
                         )
                     }
                 }
@@ -164,15 +168,15 @@ private fun EpisodeCell(
         modifier = modifier
             .height(52.dp)
             .clip(shape)
-            .background(if (isCurrent) SheetRowSelectedBg else SheetRowBg)
-            .then(if (isCurrent) Modifier.border(1.dp, PlayerProgressPurple, shape) else Modifier)
+            .background(if (isCurrent) SunsetAction else SolidColor(SheetRowBg))
+            .border(1.dp, SunsetOutline, shape)
             .then(if (locked) Modifier else Modifier.noRippleClickable(onClick = onClick)),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = formatEpisodeNumber(number),
             color = when {
-                isCurrent -> PlayerProgressPurple
+                isCurrent -> Color.White
                 locked -> EpisodeLockedText
                 else -> Color.White
             },
@@ -181,7 +185,7 @@ private fun EpisodeCell(
         )
         if (isCurrent) {
             NowPlayingEqualizer(
-                color = PlayerProgressPurple,
+                color = Color.White,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(end = 7.dp, bottom = 7.dp),

@@ -51,14 +51,14 @@ fun LiveEventCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(Brush.horizontalGradient(if (tasksStyle) listOf(Color(0xFF221D27), Color(0xFF221D27)) else listOf(Color(0xFF221F33), Color(0xFF221F33))))
-            .border(1.dp, if (tasksStyle) Color(0xFF313131) else Color(0xFF7D69FF), RoundedCornerShape(12.dp))
+            .background(Brush.horizontalGradient(if (tasksStyle) listOf(Color(0xFF241D1E), Color(0xFF241D1E)) else listOf(Color(0xFF332627), Color(0xFF332627))))
+            .border(1.dp, if (tasksStyle) Color(0xFF313131) else Color(0xFFFF853F), RoundedCornerShape(12.dp))
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Image(
-            painter = painterResource(if (tasksStyle) R.drawable.tasks_live else R.drawable.withdraw_event_calendar),
+            painter = painterResource(R.drawable.tasks_checkin_calendar),
             contentDescription = null,
             modifier = Modifier.size(52.dp),
             contentScale = ContentScale.Fit,
@@ -69,7 +69,7 @@ fun LiveEventCard(
         ) {
             Text(
                 text = stringResource(R.string.tasks_live_event_title),
-                color = if (tasksStyle) Color(0xFF8F7CFF) else Color(0xFF7059FA),
+                color = if (tasksStyle) Color(0xFFFF853F) else Color(0xFFFF853F),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -78,7 +78,7 @@ fun LiveEventCard(
                 highlight = stringResource(R.string.tasks_live_event_highlight),
                 suffix = stringResource(R.string.tasks_live_event_suffix),
                 playing = playing,
-                highlightColor = if (tasksStyle) Color(0xFF8F7CFF) else LiveEventGold,
+                highlightColor = if (tasksStyle) Color(0xFFFF853F) else LiveEventGold,
             )
         }
     }

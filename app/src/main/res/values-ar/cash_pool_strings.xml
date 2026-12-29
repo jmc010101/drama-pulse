@@ -2,7 +2,7 @@
 <resources>
     <string name="cash_pool_title">صندوق الجوائز</string>
     <string name="cash_pool_participants">%1$s مشارك</string>
-    <string name="cash_pool_countdown">العد التنازلي: %1$s</string>
+    <string name="cash_pool_countdown">العد التنازلي:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="one">%1$s يوم %2$s</item>
         <item quantity="few">%1$s أيام %2$s</item>
@@ -10,7 +10,9 @@
     </plurals>
     <string name="cash_pool_settlement">مكافآت هذه الفترة</string>
     <string name="cash_pool_unlock">افتح صندوق الجوائز النقدية</string>
-    <string name="cash_pool_more_episodes">الحلقات المتبقية للتأهل: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">الحلقات المتبقية للتأهل: %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">جاهز للانضمام</string>
     <string name="cash_pool_join_now">افتح مجموعة الجوائز النقدية الآن!</string>
     <string name="cash_pool_join_success_title">تم فتح مجموعة الجوائز!</string>
@@ -28,6 +30,8 @@
     <string name="cash_pool_claim_cash">استلم المكافأة النقدية</string>
     <string name="cash_pool_task_watch_minutes">شاهد %1$s دقيقة</string>
     <string name="cash_pool_task_watch_seconds">شاهد %1$s ثانية</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$sد</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$sث</string>
     <string name="cash_pool_task_watch_episodes">شاهد %1$s حلقة</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="one">أكمل مسلسلًا واحدًا</item>

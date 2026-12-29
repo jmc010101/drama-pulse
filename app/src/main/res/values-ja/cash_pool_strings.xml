@@ -2,13 +2,15 @@
 <resources>
     <string name="cash_pool_title">賞金プール</string>
     <string name="cash_pool_participants">参加者 %1$s人</string>
-    <string name="cash_pool_countdown">カウントダウン：%1$s</string>
+    <string name="cash_pool_countdown">カウントダウン：</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="other">%1$s日%2$s</item>
     </plurals>
     <string name="cash_pool_settlement">今回の報酬</string>
     <string name="cash_pool_unlock">賞金プールを解放</string>
-    <string name="cash_pool_more_episodes">参加資格まで残り%1$s話</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">参加資格まで残り%1$s話</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">参加できます</string>
     <string name="cash_pool_join_now">今すぐ賞金プールを解放！</string>
     <string name="cash_pool_join_success_title">賞金プール解放！</string>
@@ -26,6 +28,8 @@
     <string name="cash_pool_claim_cash">賞金を受け取る</string>
     <string name="cash_pool_task_watch_minutes">%1$s分視聴する</string>
     <string name="cash_pool_task_watch_seconds">%1$s秒視聴する</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$s分</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$s秒</string>
     <string name="cash_pool_task_watch_episodes">%1$s話視聴する</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="other">ドラマを%1$s本見終える</item>

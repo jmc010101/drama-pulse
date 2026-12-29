@@ -1,8 +1,6 @@
 package com.kineticafeel.shortdrama.ui.screens.withdraw
 
 import android.widget.Toast
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -36,8 +34,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -58,7 +56,6 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -72,17 +69,16 @@ import androidx.compose.ui.unit.sp
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
 import com.kineticafeel.shortdrama.analytics.TrackReelPerksPage
+import com.kineticafeel.shortdrama.config.AppMarket
 import com.kineticafeel.shortdrama.config.WithdrawNoticeConfig
 import com.kineticafeel.shortdrama.config.WithdrawProof
 import com.kineticafeel.shortdrama.config.WithdrawProofReceiptLabels
 import com.kineticafeel.shortdrama.config.WithdrawProofsConfigLoader
 import com.kineticafeel.shortdrama.config.WithdrawTier
-import kotlinx.coroutines.launch
 import com.kineticafeel.shortdrama.data.LocalCurrencyController
 import com.kineticafeel.shortdrama.data.economy.BalanceStore
-import com.kineticafeel.shortdrama.i18n.AppLanguage
-import com.kineticafeel.shortdrama.config.AppMarket
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
+import com.kineticafeel.shortdrama.ui.components.FittedAmountText
 import com.kineticafeel.shortdrama.ui.components.LiveEventCard
 import com.kineticafeel.shortdrama.ui.components.formatCashBalance
 import com.kineticafeel.shortdrama.ui.modifier.enterCascade
@@ -90,37 +86,43 @@ import com.kineticafeel.shortdrama.ui.modifier.popIn
 import com.kineticafeel.shortdrama.ui.modifier.rememberEnterPlay
 import com.kineticafeel.shortdrama.ui.modifier.shimmerLoop
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
-import com.kineticafeel.shortdrama.ui.theme.BadgeOrange
+import com.kineticafeel.shortdrama.ui.theme.BackgroundBlack
 import com.kineticafeel.shortdrama.ui.theme.BadgePink
+import com.kineticafeel.shortdrama.ui.theme.SheetBg
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
+import com.kineticafeel.shortdrama.ui.theme.SunsetPanel
+import com.kineticafeel.shortdrama.ui.theme.TextPrimary
 import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 import kotlin.math.PI
 import kotlin.math.floor
 import kotlin.math.sin
+import kotlinx.coroutines.launch
 
 /* ----------------------------- 设计稿配色（提现页专属） ----------------------------- */
 
-private val CardSurface = Color(0xFF1A1A24)        // 档位 / 卡片底色
-private val SelectedCardBg = Color(0xFF221F33)     // 选中档位底
-private val SelectedCardBorder = Color(0xFF7D69FF)
-private val SpecialCardBg = Color(0xFF221D27)      // 特殊档未选中底
-private val SpecialCardBorder = Color(0xFF514575)  // 特殊档未选中描边
+private val CardSurface = Color(0xFF241D1E)        // 档位 / 卡片底色
+private val SelectedCardBg = Color(0xFF542C20)     // 选中档位底
+private val SelectedCardBorder = Color(0xFFFF853F)
+private val SpecialCardBg = Color(0xFF241D1E)      // 特殊档未选中底
+private val SpecialCardBorder = Color(0xFF634436)  // 特殊档未选中描边
 private val LockedCardBg = Color(0xFF3F2B28)       // 签到门槛锁定档位底
 private val LockedRing = Color(0xFFFFC400)         // 锁定档位外圈 + 「Day N Unlock」角标底
-private val LockedBadgeText = Color(0xFF060606)    // 「Day N Unlock」角标文字（近黑）
+private val LockedBadgeText = Color(0xFF110F12)    // 「Day N Unlock」角标文字（近黑）
 private val WithdrawGold = Color(0xFFFED001)       // 余额 / 门槛高亮金额
 private val TierProgressTrack = Color(0xFF76767C)  // 特殊档观看进度底轨
 private val TierFlowLight = Color(0xFFFFE9C7)      // 进度条流动掠光（与开屏页同口径）
 private val TierBoltGlow = Color(0xFF9BDBFF)       // 满档雷电外发光（电光蓝）
 private val TierBoltCore = Color(0xFFFFFFFF)       // 满档雷电芯（白）
 private val PaymentLabel = Color(0xFFBFBFBF)       // "Payment Method" 标题
-private val PixSelectedBg = Color(0xFF221F33)      // 选中支付方式底
+private val PixSelectedBg = Color(0xFF542C20)      // 选中支付方式底
 private val RecordGray = Color(0xFF999999)         // 顶栏 "Record"
-private val WithdrawBackground = Color(0xFF060606)
-private val WithdrawAccent = Color(0xFF7059FA)
-private val ContinueWatchingBg = Color(0xFF2A273B)
-private val ContinueWatchingAccent = Color(0xFF604DF6)
-private val DisabledButton = Color(0x807059FA)     // 立即提现置灰底
-private val DisabledButtonText = Color(0x80FFFFFF) // 立即提现置灰文字
+private val WithdrawBackground = Color(0xFF110F12)
+private val WithdrawAccent = Color(0xFFFF853F)
+private val ContinueWatchingBg = Color(0xFF402C29)
+private val ContinueWatchingAccent = Color(0xFFFFAC76)
+private val DisabledButton = Color(0xFF402C29)     // 立即提现置灰底
+private val DisabledButtonText = Color(0xFFCCBFBB) // 立即提现置灰文字
 private val LiveEventBody = Color(0xFFECE5E4)
 
 /** 页面左右统一外边距（与设计稿 16 对齐）。 */
@@ -207,39 +209,12 @@ fun WithdrawScreen(
 
     // 入场动画：打开后整屏自上而下级联浮现（只播一次）。触发与时序见通用的 rememberEnterPlay。
     val play = rememberEnterPlay()
-    // 背景暖色渐隐：在黑底上淡入，给级联一个柔和的舞台。
-    val bgAlpha = remember { Animatable(0f) }
-    LaunchedEffect(play) {
-        if (play) bgAlpha.animateTo(1f, tween(durationMillis = 620, easing = FastOutSlowInEasing))
-    }
 
     Box(
         Modifier
             .fillMaxSize()
             .background(WithdrawBackground),
     ) {
-        // 顶部紫色渐隐背景（延伸到状态栏后面）
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(360.dp)
-                .graphicsLayer { alpha = bgAlpha.value }
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(Color(0xFF05031C), Color(0xFF513675)),
-                        start = Offset.Zero,
-                        end = Offset(1200f, 320f),
-                    ),
-                )
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color.Transparent,
-                        0.6f to WithdrawBackground,
-                        1f to WithdrawBackground,
-                    ),
-                ),
-        )
-
         Column(
             Modifier
                 .fillMaxSize()
@@ -276,6 +251,8 @@ fun WithdrawScreen(
                                 modifier = Modifier.enterCascade(order = TierRevealBase, play = play),
                             )
                         }
+                        Text(stringResource(R.string.withdraw_withdrawable), color = Color.White,
+                            fontWeight = FontWeight.Bold, fontSize = 20.sp)
                         TierGrid(
                             tiers = controller.displayedTiers,
                             selectedIndex = controller.selectedIndex,
@@ -335,9 +312,8 @@ fun WithdrawScreen(
                         .popIn(order = TierRevealBase + 7, play = play, fromScale = 0.85f),
                 )
 
-                // 社会证明：跟随在提现操作区之后，未选档时直接承接档位网格，增强提现可信度。
                 if (proofsConfig.proofs.isNotEmpty()) {
-                    Spacer(Modifier.height(20.dp))
+                    Spacer(Modifier.height(16.dp))
                     PaymentProofsBlock(
                         proofs = proofsConfig.proofs,
                         labels = proofsConfig.labels,
@@ -457,9 +433,9 @@ private fun WithdrawTopBar(
     ) {
         val interaction = remember { MutableInteractionSource() }
         Icon(
-            painter = painterResource(R.drawable.ic_arrow_back),
+            painter = painterResource(R.drawable.sunset_back),
             contentDescription = stringResource(R.string.cd_back),
-            tint = Color.White,
+            tint = Color.Unspecified,
             modifier = Modifier
                 .align(Alignment.CenterStart)
                 .padding(start = 8.dp)
@@ -494,20 +470,22 @@ private fun BalanceBlock(
     play: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        modifier.padding(horizontal = HorizontalMargin).fillMaxWidth().background(SunsetPanel, shape)
+            .border(1.dp, Color(0xFF914326), shape).padding(horizontal = 18.dp, vertical = 18.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = stringResource(R.string.balance_label), color = Color(0xFFFCFBFC), fontSize = 14.sp)
-        Text(
-            text = formatCashBalance(cashMicros, LocalCurrencyController.current.market),
-            color = WithdrawGold,
-            fontSize = 24.sp,
-            fontWeight = FontWeight.SemiBold,
-            // 金色余额是顶部视觉焦点：在级联到达余额区时弹性冒头，比普通淡入更醒目。
-            modifier = Modifier.popIn(order = 1, play = play, fromScale = 0.6f),
-        )
+        Image(painterResource(R.drawable.sunset_wallet), null, Modifier.size(74.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.balance_label), color = TextSecondary, fontSize = 14.sp)
+            FittedAmountText(
+                formatCashBalance(cashMicros, LocalCurrencyController.current.market),
+                Color.White, 32.sp, FontWeight.Bold,
+                Modifier.popIn(order = 1, play = play, fromScale = 0.6f),
+            )
+        }
     }
 }
 
@@ -600,7 +578,7 @@ private fun TierCard(
     val background = when {
         exhausted -> CardSurface
         selected -> SelectedCardBg
-        withdrawable -> Color(0xFF051F36)
+        withdrawable -> Color(0xFF3F241E)
         lockedStyle -> LockedCardBg
         tier.isSpecial -> SpecialCardBg
         else -> CardSurface
@@ -608,14 +586,14 @@ private fun TierCard(
     val borderColor = when {
         exhausted -> null
         selected -> SelectedCardBorder
-        withdrawable -> Color(0xFF7059FA)
+        withdrawable -> Color(0xFFFF853F)
         lockedStyle -> LockedRing
         tier.isSpecial -> SpecialCardBorder
-        else -> null
+        else -> SunsetOutline
     }
     Box(
         modifier = modifier
-            .height(100.dp)
+            .height(88.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(background)
             .then(
@@ -644,7 +622,7 @@ private fun TierCard(
                     } else {
                         currency.formatAbbreviatedTierAmount(tier.prices, tier.amount)
                     },
-                    color = if (exhausted) TextSecondary else if (withdrawable) Color(0xFF7059FA) else if (lockedStyle) WithdrawGold else Color.White,
+                    color = if (exhausted) TextSecondary else if (withdrawable) Color(0xFFFF853F) else if (lockedStyle) WithdrawGold else Color.White,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.Center,
@@ -656,7 +634,7 @@ private fun TierCard(
             ) {
                 com.kineticafeel.shortdrama.ui.components.FittedAmountText(
                     text = subtitle,
-                    color = if (withdrawable) Color(0xFF7059FA) else TextSecondary,
+                    color = if (withdrawable) Color(0xFFFF853F) else TextSecondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Normal,
                     textAlign = TextAlign.Center,
@@ -772,7 +750,7 @@ private fun TierWatchProgressBar(progress: Float, modifier: Modifier = Modifier)
             )
         }
 
-        // 已填充段：品牌粉→橙 + 裁剪在内的流动掠光（满档再叠一层充能高光）。
+        // 已填充段：品牌橙→红 + 裁剪在内的流动掠光（满档再叠一层充能高光）。
         clipPath(fillPath) {
             drawRect(
                 brush = Brush.horizontalGradient(listOf(WithdrawAccent, WithdrawAccent), startX = 0f, endX = progressWidth),
@@ -880,7 +858,7 @@ private fun WatchThresholdNoticeCard(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Image(
-                painter = painterResource(R.drawable.withdraw_event_cash),
+                painter = painterResource(R.drawable.tasks_watch),
                 contentDescription = null,
                 modifier = Modifier.size(36.dp),
                 contentScale = ContentScale.Fit,
@@ -1094,7 +1072,7 @@ private fun WithdrawNowButton(
 ) {
     // 未达可点条件（未选档 / 未绑定收款方式）默认置灰，且不可点击。
     val background = if (enabled) {
-        Brush.horizontalGradient(listOf(Color(0xFF7059FA), Color(0xFF7059FA)))
+        SunsetAction
     } else {
         Brush.horizontalGradient(listOf(DisabledButton, DisabledButton))
     }
@@ -1103,7 +1081,7 @@ private fun WithdrawNowButton(
             .fillMaxWidth()
             .padding(horizontal = 30.dp)
             .height(44.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(background)
             .then(if (enabled) Modifier.noRippleClickable(onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center,
@@ -1124,78 +1102,83 @@ private fun WithdrawNowButton(
 
 /* ----------------------------- 社会证明（Payment Proofs） ----------------------------- */
 
-private val ProofGreen = Color(0xFF1AA251)         // "Pix enviado" 状态绿
-private val ReceiptTitleGray = Color(0xFF333333)   // 回执金额（深灰）
-private val ReceiptLabelGray = Color(0xFF999999)   // 回执左侧字段名
-private val ReceiptValueGray = Color(0xFF666666)   // 回执右侧字段值
-private val ProofQuoteGray = Color(0xFFEAEAEA)     // 用户评价文字
-private val ReceiptDivider = Color(0xFFE5E5E5)     // 回执分隔线
-
-/**
- * 「Payment Proofs」社会证明区块（设计稿 1365-969）：标题 + 若干到账凭证卡。
- * 内容来自静态本地配置 [WithdrawProofsConfigLoader]，纯展示、不可交互。
- */
+/** 到账凭证（设计稿 2100:4268），内容来自本地配置。 */
 @Composable
 private fun PaymentProofsBlock(
     proofs: List<WithdrawProof>,
     labels: WithdrawProofReceiptLabels,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
+    Column(modifier = modifier.fillMaxWidth()) {
         Text(
             text = stringResource(R.string.withdraw_proofs_title),
-            color = Color.White,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Medium,
+            modifier = Modifier.padding(start = 2.dp, bottom = 8.dp),
+            color = TextPrimary,
+            fontSize = 20.sp,
+            lineHeight = 25.sp,
+            fontWeight = FontWeight.Bold,
         )
-        proofs.forEach { proof -> ProofCard(proof, labels) }
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            proofs.forEach { proof -> ProofCard(proof, labels) }
+        }
     }
 }
 
 @Composable
 private fun ProofCard(proof: WithdrawProof, labels: WithdrawProofReceiptLabels) {
+    val shape = RoundedCornerShape(15.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(CardSurface)
-            .padding(horizontal = 16.dp, vertical = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .background(SheetBg, shape)
+            .border(0.8.dp, Color(0xF2493D40), shape)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // 头部：头像 + 用户名 + 星级 + 评价
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.heightIn(min = 40.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            ProofAvatar(
-                name = proof.name,
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            ProofAvatar(proof.name)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = proof.name,
-                        color = Color.White,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.weight(1f, fill = false),
+                        color = TextPrimary,
+                        fontSize = 13.sp,
+                        lineHeight = 16.sp,
+                        fontWeight = FontWeight.Bold,
                     )
                     if (proof.rating > 0) {
                         ProofStars(proof.rating)
                     }
                 }
                 if (proof.quote.isNotBlank()) {
-                    Text(text = proof.quote, color = ProofQuoteGray, fontSize = 11.sp)
+                    Text(text = proof.quote, color = TextSecondary, fontSize = 11.sp, lineHeight = 13.5.sp)
                 }
             }
         }
-        // 白色到账回执卡
         ProofReceipt(proof, labels)
     }
+}
+
+@Composable
+private fun ProofAvatar(name: String) {
+    val avatarRes = if (name.hashCode() and 1 == 0) {
+        R.drawable.withdraw_avatar_two
+    } else {
+        R.drawable.withdraw_avatar_one
+    }
+    Image(
+        painter = painterResource(avatarRes),
+        contentDescription = null,
+        modifier = Modifier.padding(top = 1.dp).size(26.dp).clip(CircleShape),
+        contentScale = ContentScale.Crop,
+    )
 }
 
 @Composable
@@ -1213,92 +1196,76 @@ private fun ProofStars(rating: Int) {
 }
 
 @Composable
-private fun ProofAvatar(name: String) {
-    // Reuse the two avatar illustrations supplied by the receipt design.
-    val avatarRes = if (name.hashCode() and 1 == 0) {
-        R.drawable.withdraw_avatar_two
-    } else {
-        R.drawable.withdraw_avatar_one
-    }
-    Box(
-        modifier = Modifier
-            .size(24.dp)
-            .clip(CircleShape),
-    ) {
-        Image(
-            painter = painterResource(avatarRes),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop,
-        )
-    }
-}
-
-@Composable
 private fun ProofReceipt(proof: WithdrawProof, labels: WithdrawProofReceiptLabels) {
     val amountText = proof.amountText.ifBlank { LocalCurrencyController.current.format(proof.amount) }
-    val recipient = proof.account.ifBlank { proof.name }
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color.White)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .heightIn(min = 104.dp)
+            .background(BackgroundBlack, RoundedCornerShape(10.dp))
+            .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
-        // 到账状态 + 金额
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(18.dp)
-                    .clip(CircleShape)
-                    .background(ProofGreen),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_check),
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(12.dp),
+        // 按设计稿 295dp 的内容宽度分配两列，较长的本地化文案可撑高回执。
+        Row(Modifier.fillMaxWidth().heightIn(min = 43.dp)) {
+            Column(Modifier.weight(129f).padding(end = 8.dp)) {
+                Text(
+                    text = labels.status,
+                    color = TextSecondary,
+                    fontSize = 11.sp,
+                    lineHeight = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                FittedAmountText(
+                    text = amountText,
+                    color = TextPrimary,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 1.dp),
                 )
             }
+            Column(
+                modifier = Modifier.weight(166f).padding(top = 1.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                ProofReceiptRow(stringResource(R.string.withdraw_proof_amount), amountText)
+                if (proof.method.isNotBlank()) {
+                    ProofReceiptRow(stringResource(R.string.withdraw_proof_collection), proof.method)
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth()) {
             Text(
-                text = labels.status,
-                color = ProofGreen,
-                fontSize = 12.sp,
+                text = stringResource(R.string.withdraw_proof_account),
+                modifier = Modifier.weight(61f).padding(end = 4.dp),
+                color = TextSecondary,
+                fontSize = 10.sp,
+                lineHeight = 12.sp,
+            )
+            Text(
+                text = proof.account.ifBlank { proof.name },
+                modifier = Modifier.weight(234f),
+                color = TextPrimary,
+                fontSize = 10.sp,
+                lineHeight = 12.sp,
                 fontWeight = FontWeight.Medium,
             )
         }
-        Text(
-            text = amountText,
-            color = ReceiptTitleGray,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
-        // 回执字段：金额 / 收款对象 / 机构 / 时间
-        ProofReceiptRow(stringResource(R.string.withdraw_proof_amount), amountText)
-        ProofReceiptRow(labels.recipient, recipient)
-        if (proof.method.isNotBlank()) {
-            ProofReceiptRow(labels.method, proof.method)
-        }
-        if (proof.date.isNotBlank()) {
-            ProofReceiptRow(labels.date, proof.date)
-        }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(ReceiptDivider),
-        )
-        if (proof.txnId.isNotBlank()) {
-            Text(
-                text = labeledValue(labels.txn, proof.txnId),
-                color = TextSecondary,
-                fontSize = 12.sp,
-            )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (proof.txnId.isNotBlank()) {
+                Text(
+                    text = labeledValue(labels.txn, proof.txnId),
+                    modifier = Modifier.weight(1f),
+                    color = TextSecondary,
+                    fontSize = 10.sp,
+                    lineHeight = 12.sp,
+                )
+            }
+            if (proof.date.isNotBlank()) {
+                Text(text = proof.date, color = TextSecondary, fontSize = 10.sp, lineHeight = 12.sp)
+            }
         }
     }
 }
@@ -1312,12 +1279,21 @@ private fun labeledValue(label: String, value: String): String =
 
 @Composable
 private fun ProofReceiptRow(label: String, value: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(text = label, color = ReceiptLabelGray, fontSize = 14.sp)
-        Text(text = value, color = ReceiptValueGray, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+    Row(Modifier.fillMaxWidth()) {
+        Text(
+            text = label,
+            modifier = Modifier.weight(77f).padding(end = 4.dp),
+            color = TextSecondary,
+            fontSize = 10.sp,
+            lineHeight = 14.sp,
+        )
+        Text(
+            text = value,
+            modifier = Modifier.weight(89f),
+            color = TextPrimary,
+            fontSize = 11.sp,
+            lineHeight = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
     }
 }

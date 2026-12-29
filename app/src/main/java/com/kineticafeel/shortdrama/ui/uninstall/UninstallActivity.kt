@@ -21,13 +21,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,11 +42,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -65,23 +65,26 @@ import com.kineticafeel.shortdrama.ad.showRewarded
 import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
 import com.kineticafeel.shortdrama.config.PlayerAutoClaimPopupMode
 import com.kineticafeel.shortdrama.config.PlayerAutoClaimPopupOnlineConfig
+import com.kineticafeel.shortdrama.data.LocalCurrencyController
 import com.kineticafeel.shortdrama.i18n.AppLocaleProvider
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.launcher.LauncherShortcuts
 import com.kineticafeel.shortdrama.ui.theme.BackgroundBlack
+import com.kineticafeel.shortdrama.ui.theme.CoinGold
+import com.kineticafeel.shortdrama.ui.theme.RewardSurface
 import com.kineticafeel.shortdrama.ui.theme.ShortDramaTheme
+import com.kineticafeel.shortdrama.ui.theme.SunsetAccent
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetMuted
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.kineticafeel.shortdrama.data.LocalCurrencyController
 
-private val AccentStart = Color(0xFFFF3D68)
-private val AccentEnd = Color(0xFFFF873F)
-private val AccentOrange = Color(0xFFFF873F)
-private val MutedText = Color(0xFF999999)
-private val DimText = Color(0xFF666666)
-private val CardBackground = Color(0xFF242424)
-private val AccentBrush = Brush.horizontalGradient(listOf(AccentStart, AccentEnd))
+private val AccentOrange = SunsetAccent
+private val MutedText = SunsetMuted
+private val CardBackground = BackgroundBlack
+private val AccentBrush = SunsetAction
 
 class UninstallActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -184,7 +187,7 @@ private fun UninstallRoute(
         UninstallPage.OFFER -> {
             if (offer == null) {
                 Box(Modifier.fillMaxSize().background(BackgroundBlack), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = AccentStart)
+                    CircularProgressIndicator(color = SunsetAccent)
                 }
             } else {
                 UninstallOfferScreen(
@@ -276,136 +279,57 @@ private fun UninstallOfferScreen(
     val balanceText = currency.format(offer.currentBalance)
     val targetText = currency.format(offer.withdrawalAmount)
 
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(BackgroundBlack),
+    UninstallCard(
+        title = stringResource(R.string.uninstall_before_title),
+        icon = if (isPrivilege) R.drawable.sunset_trophy else R.drawable.sunset_wallet,
+        onBack = onBack,
     ) {
-        Image(
-            painter = painterResource(R.drawable.img_uninstall_background),
-            contentDescription = null,
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .height(384.dp),
-            contentScale = ContentScale.FillBounds,
+        WarningPill(stringResource(if (isPrivilege) R.string.uninstall_privilege_badge else R.string.uninstall_progress_badge))
+        Spacer(Modifier.height(12.dp))
+        if (isPrivilege) {
+            val headline = stringResource(R.string.uninstall_privilege_headline, targetText)
+            Text(
+                text = highlightValue(headline, targetText, 19.sp),
+                color = Color.White, fontSize = 16.sp, lineHeight = 21.sp,
+                fontWeight = FontWeight.Medium, textAlign = TextAlign.Center,
+            )
+        } else {
+            Text(
+                stringResource(R.string.uninstall_progress_headline, offer.remainingEpisodes),
+                color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center,
+            )
+            Text(targetText, color = CoinGold, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = if (isPrivilege) {
+                stringResource(R.string.uninstall_privilege_description, currency.format(offer.grantedAmount.toDouble()), targetText)
+            } else {
+                stringResource(R.string.uninstall_progress_description)
+            },
+            color = MutedText, fontSize = 13.sp, lineHeight = 16.sp, textAlign = TextAlign.Center,
         )
-        UninstallTopBar(title = stringResource(R.string.uninstall_before_title), onBack = onBack)
-
+        Spacer(Modifier.height(18.dp))
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(top = 84.dp, start = 16.dp, end = 16.dp),
+            Modifier.fillMaxWidth().background(CardBackground, RoundedCornerShape(14.dp)).padding(12.dp),
         ) {
-            Box(Modifier.fillMaxWidth().height(174.dp)) {
-                Column(Modifier.fillMaxWidth(0.67f)) {
-                    WarningPill(
-                        text = stringResource(
-                            if (isPrivilege) R.string.uninstall_privilege_badge
-                            else R.string.uninstall_progress_badge
-                        )
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    if (isPrivilege) {
-                        val fullHeadline = stringResource(
-                            R.string.uninstall_privilege_headline,
-                            targetText,
-                        )
-                        Text(
-                            text = highlightValue(fullHeadline, targetText, 24.sp),
-                            color = Color.White,
-                            fontSize = 16.sp,
-                            lineHeight = 26.sp,
-                            fontWeight = FontWeight.Medium,
-                        )
-                    } else {
-                        Text(
-                            text = stringResource(
-                                R.string.uninstall_progress_headline,
-                                offer.remainingEpisodes,
-                            ),
-                            color = Color.White,
-                            fontSize = 16.sp,
-                            lineHeight = 21.sp,
-                            fontWeight = FontWeight.Medium,
-                        )
-                        Spacer(Modifier.height(10.dp))
-                        Text(
-                            text = targetText,
-                            style = androidx.compose.ui.text.TextStyle(
-                                brush = AccentBrush,
-                                fontSize = 42.sp,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                        )
-                    }
-                }
-                Image(
-                    painter = painterResource(R.drawable.ic_uninstall_star_large),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .offset(x = 15.dp, y = (-4).dp)
-                        .size(16.dp),
-                )
-                Image(
-                    painter = painterResource(R.drawable.ic_uninstall_star_small),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .offset(x = (-102).dp, y = 66.dp)
-                        .size(10.dp),
-                )
-                Image(
-                    painter = painterResource(R.drawable.img_uninstall_cash),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .offset(x = 16.dp, y = 2.dp)
-                        .size(width = 138.dp, height = 131.dp),
-                    contentScale = ContentScale.Fit,
-                )
-                Text(
-                    text = if (isPrivilege) {
-                        stringResource(R.string.uninstall_privilege_description, currency.format(offer.grantedAmount.toDouble()), targetText)
-                    } else {
-                        stringResource(R.string.uninstall_progress_description)
-                    },
-                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth(),
-                    color = DimText,
-                    fontSize = 11.sp,
-                    lineHeight = 13.sp,
-                )
-            }
-
-            Spacer(Modifier.height(18.dp))
             ProgressSummary(offer = offer, balanceText = balanceText)
-            Spacer(Modifier.height(30.dp))
+            Spacer(Modifier.height(14.dp))
             OfferStatsCard(offer = offer, balanceText = balanceText, targetText = targetText)
         }
-
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(start = 30.dp, end = 30.dp, bottom = 132.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            GradientButton(
-                text = stringResource(R.string.uninstall_withdraw_now),
-                busy = busy,
-                onClick = onWithdrawNow,
-            )
-            Spacer(Modifier.height(14.dp))
-            Text(
-                text = stringResource(R.string.uninstall_anyway),
-                color = DimText,
-                fontSize = 16.sp,
-                modifier = Modifier.clickable(enabled = !busy, onClick = onUninstall).padding(4.dp),
-            )
-        }
+        Spacer(Modifier.height(20.dp))
+        GradientButton(
+            text = stringResource(R.string.uninstall_withdraw_now),
+            busy = busy,
+            onClick = onWithdrawNow,
+        )
+        Spacer(Modifier.height(14.dp))
+        Text(
+            text = stringResource(R.string.uninstall_anyway),
+            color = MutedText,
+            fontSize = 16.sp,
+            modifier = Modifier.clickable(enabled = !busy, onClick = onUninstall).padding(4.dp),
+        )
     }
 }
 
@@ -514,10 +438,7 @@ private fun OfferStatsCard(offer: UninstallOffer, balanceText: String, targetTex
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(90.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(CardBackground)
-            .padding(horizontal = 20.dp),
+            .heightIn(min = 52.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Stat(
@@ -570,71 +491,55 @@ private fun UninstallReasonsScreen(
     onKeep: () -> Unit,
 ) {
     BackHandler(enabled = !busy, onBack = onBack)
-    Box(Modifier.fillMaxSize().background(BackgroundBlack)) {
-        Image(
-            painter = painterResource(R.drawable.img_uninstall_reasons_background),
-            contentDescription = null,
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .height(384.dp),
-            contentScale = ContentScale.FillBounds,
+    UninstallCard(
+        title = stringResource(R.string.uninstall_help_title),
+        icon = R.drawable.tasks_watch,
+        onBack = onBack,
+    ) {
+        Text(
+            stringResource(R.string.uninstall_reason_question),
+            color = Color.White,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
         )
-        UninstallTopBar(title = stringResource(R.string.uninstall_help_title), onBack = onBack)
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(top = 84.dp, start = 16.dp, end = 16.dp),
-        ) {
-            Text(
-                stringResource(R.string.uninstall_reason_question),
-                color = Color.White,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(stringResource(R.string.uninstall_reason_subtitle), color = MutedText, fontSize = 14.sp)
-            Spacer(Modifier.height(18.dp))
-            reasonRows().forEach { (reason, labelRes) ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(43.dp)
-                        .clickable(enabled = !busy) { onSelect(reason) },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        stringResource(labelRes),
-                        color = Color.White,
-                        fontSize = 16.sp,
-                        modifier = Modifier.weight(1f),
-                    )
-                    RadioMark(selected = selected == reason)
-                }
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(R.string.uninstall_reason_subtitle), color = MutedText, fontSize = 14.sp)
+        Spacer(Modifier.height(18.dp))
+        reasonRows().forEach { (reason, labelRes) ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 6.dp)
+                    .heightIn(min = 46.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(CardBackground)
+                    .clickable(enabled = !busy) { onSelect(reason) }
+                    .padding(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioMark(selected = selected == reason)
+                Spacer(Modifier.size(10.dp))
+                Text(
+                    stringResource(labelRes),
+                    color = Color.White,
+                    fontSize = 13.sp,
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(start = 30.dp, end = 30.dp, bottom = 132.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            GradientButton(
-                text = stringResource(R.string.uninstall_continue),
-                busy = busy,
-                onClick = onContinue,
-            )
-            Spacer(Modifier.height(14.dp))
-            Text(
-                text = stringResource(R.string.uninstall_keep_app),
-                color = DimText,
-                fontSize = 16.sp,
-                modifier = Modifier.clickable(enabled = !busy, onClick = onKeep).padding(4.dp),
-            )
-        }
+        Spacer(Modifier.height(14.dp))
+        GradientButton(
+            text = stringResource(R.string.uninstall_continue),
+            busy = busy,
+            onClick = onContinue,
+        )
+        Spacer(Modifier.height(14.dp))
+        Text(
+            text = stringResource(R.string.uninstall_keep_app),
+            color = SunsetAccent,
+            fontSize = 16.sp,
+            modifier = Modifier.clickable(enabled = !busy, onClick = onKeep).padding(4.dp),
+        )
     }
 }
 
@@ -669,34 +574,29 @@ private fun RadioMark(selected: Boolean) {
 }
 
 @Composable
-private fun UninstallTopBar(title: String, onBack: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .statusBarsPadding()
-            .height(44.dp)
-            .padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun UninstallCard(title: String, icon: Int, onBack: () -> Unit, content: @Composable () -> Unit) {
+    Box(
+        Modifier.fillMaxSize().background(BackgroundBlack).systemBarsPadding().padding(16.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        Box(
-            Modifier.size(40.dp).clickable(onClick = onBack),
-            contentAlignment = Alignment.Center,
+        Column(
+            modifier = Modifier.widthIn(max = 343.dp).fillMaxWidth()
+                .clip(RoundedCornerShape(22.dp)).background(RewardSurface)
+                .border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
+                .verticalScroll(rememberScrollState()).padding(18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Image(
-                painter = painterResource(R.drawable.ic_arrow_back),
-                contentDescription = null,
-                modifier = Modifier.size(24.dp),
-            )
+            Box(Modifier.fillMaxWidth()) {
+                Image(painterResource(icon), null, Modifier.align(Alignment.Center).size(86.dp))
+                Box(Modifier.size(44.dp).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
+                    Image(painterResource(R.drawable.ic_arrow_back), null, Modifier.size(24.dp))
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Text(title, color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(16.dp))
+            content()
         }
-        Text(
-            text = title,
-            color = Color.White,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Medium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(Modifier.size(40.dp))
     }
 }
 
@@ -705,7 +605,7 @@ private fun GradientButton(text: String, busy: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(44.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(100.dp))
             .background(AccentBrush)
             .clickable(enabled = !busy, onClick = onClick),

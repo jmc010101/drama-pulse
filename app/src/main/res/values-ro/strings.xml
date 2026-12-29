@@ -33,6 +33,12 @@
   <string name="cd_clear">"Clar"</string>
   <string name="cd_search">"Caută"</string>
   <string name="search_history_title">"Căutări recente"</string>
+  <string name="search_results_title">Rezultate pentru „%1$s”</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d rezultat</item>
+    <item quantity="few">%1$d rezultate</item>
+    <item quantity="other">%1$d de rezultate</item>
+  </plurals>
   <string name="cd_clear_history">"Ștergeți istoricul căutărilor"</string>
   <string name="splash_watch">"Privește"</string>
   <string name="splash_earn">"Câștigă"</string>
@@ -88,8 +94,8 @@
   <string name="drama_load_failed">"Încărcarea a eșuat. Vă rugăm să încercați din nou."</string>
   <string name="retry">"Reîncercați"</string>
   <string name="list_no_more">"Nu mai mult"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Episoade"</string>
   <string name="more_title">"Mai mult"</string>
   <string name="more_playback_speed">"Viteza de redare"</string>
@@ -143,15 +149,17 @@
   <string name="day7_promo_message_line2_prefix">"Ziua 7 este "</string>
   <string name="day7_promo_message_line2_highlight">"100% GARANTAT"</string>
   <string name="day7_promo_message_line2_suffix">" marele premiu"</string>
-  <string name="lottery_title">"Conectați-vă și deblocați nivelul exclusiv de retragere"</string>
-  <string name="lottery_subtitle">"Trage până la %1$s nivel de retragere, limită minimă de încasare zero."</string>
-  <string name="lottery_cell_no_price">"Fara pret"</string>
+  <string name="lottery_milestone">PREZENȚĂ · ZILELE 2 ȘI 7</string>
+  <string name="lottery_title">Tragere la sorți</string>
+  <string name="lottery_subtitle">Participă pentru șansa de a retrage %1$s.</string>
+  <string name="lottery_cell_no_price">Încearcă din nou</string>
   <string name="lottery_cell_tier">"Nivelul %1$s"</string>
   <string name="lottery_start">"Începeți"</string>
   <string name="lottery_drawing">"Desen…"</string>
-  <string name="lottery_win_title">"Felicitări! Noul nivel de retragere deblocat!"</string>
-  <string name="lottery_lose_title">"Scuze, nu ai câștigat de data asta"</string>
-  <string name="lottery_lose_subtitle">"Încercați din nou data viitoare!"</string>
+  <string name="lottery_win_title">Retragere deblocată</string>
+  <string name="lottery_win_subtitle">Acum poți solicita retragerea sumei de %1$s din sold.</string>
+  <string name="lottery_lose_title">De data asta nu ai câștigat</string>
+  <string name="lottery_lose_subtitle">Prezența ta se ia în calcul. Încearcă din nou în următoarea zi de bonus.</string>
   <string name="tasks_box_reward_toast">"Cufă deschisă · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Vizionează recompensa · +%1$s"</string>
   <string name="reward_new_user_title">"Recompensa pentru utilizator nou"</string>
@@ -293,4 +301,5 @@
     <string name="withdraw_watch_requirement_met">Condiția de vizionare este îndeplinită</string>
     <string name="withdraw_tap_to_withdraw">Atinge pentru a retrage</string>
     <string name="withdraw_withdrawable">Disponibil pentru retragere</string>
+    <string name="home_watch_now">Vezi acum</string>
 </resources>

@@ -2,13 +2,15 @@
 <resources>
     <string name="cash_pool_title">Ödül Havuzu</string>
     <string name="cash_pool_participants">%1$s katılımcı</string>
-    <string name="cash_pool_countdown">Geri sayım: %1$s</string>
+    <string name="cash_pool_countdown">Geri sayım:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="other">%1$s gün %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">Bu dönemin ödülleri</string>
     <string name="cash_pool_unlock">Nakit Ödül Havuzunun kilidini aç</string>
-    <string name="cash_pool_more_episodes">Katılım için kalan bölüm: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">Katılım için kalan bölüm: %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">Katılmaya hazırsın</string>
     <string name="cash_pool_join_now">Nakit ödül havuzunu şimdi aç!</string>
     <string name="cash_pool_join_success_title">Nakit ödül havuzu açıldı!</string>
@@ -26,6 +28,8 @@
     <string name="cash_pool_claim_cash">Nakit Ödülü Al</string>
     <string name="cash_pool_task_watch_minutes">%1$s dk izle</string>
     <string name="cash_pool_task_watch_seconds">%1$s sn izle</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$sdk</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$ssn</string>
     <string name="cash_pool_task_watch_episodes">%1$s bölüm izle</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="other">%1$s dizi bitir</item>

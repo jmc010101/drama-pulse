@@ -6,6 +6,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -21,15 +22,20 @@ fun FittedAmountText(
     fontWeight: FontWeight,
     modifier: Modifier = Modifier,
     textAlign: TextAlign = TextAlign.Start,
+    fillWidth: Boolean = true,
+    brush: Brush? = null,
 ) {
     val measurer = rememberTextMeasurer()
     val style = LocalTextStyle.current.copy(fontSize = fontSize, fontWeight = fontWeight)
     BoxWithConstraints(modifier) {
         val width = measurer.measure(text, style, softWrap = false).size.width
         val scale = if (width > 0) (constraints.maxWidth.toFloat() / width).coerceAtMost(1f) else 1f
+        val fittedStyle = style.copy(fontSize = fontSize * scale)
         Text(
-            text = text, color = color, style = style.copy(fontSize = fontSize * scale),
-            modifier = Modifier.fillMaxWidth(), maxLines = 1, softWrap = false, textAlign = textAlign,
+            text = text, color = color,
+            style = if (brush == null) fittedStyle else fittedStyle.copy(brush = brush),
+            modifier = if (fillWidth) Modifier.fillMaxWidth() else Modifier,
+            maxLines = 1, softWrap = false, textAlign = textAlign,
         )
     }
 }

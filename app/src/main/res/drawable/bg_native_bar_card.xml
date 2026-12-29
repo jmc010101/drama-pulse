@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 底部原生广告条卡面：深色卡面 + 描边 + 圆角，贴合 app 深色主题。
-     专用于 STANDARD 小原生（layout_native_ads / layout_native_ads_content），
-     不复用 SDK 默认白底 bg_native_ad_card，以免影响 LARGE / 全屏原生。 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="#211C1B" />
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#241D1E" />
     <corners android:radius="12dp" />
-    <stroke
-        android:width="1dp"
-        android:color="#464140" />
+    <stroke android:width="1dp" android:color="#513A37" />
 </shape>

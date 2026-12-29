@@ -27,34 +27,38 @@ fun DramaGrid(
     likesStyle: Boolean = false,
     progressEpisodes: Map<String, Int> = emptyMap(),
     playbackProgress: Map<String, EpisodePlaybackProgress> = emptyMap(),
+    detailStyle: Boolean = false,
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(if (detailStyle) 8.dp else 14.dp),
     ) {
-        dramas.chunked(3).forEachIndexed { rowIndex, row ->
+        val columns = if (likesStyle || playbackProgress.isNotEmpty()) 1 else 3
+        dramas.chunked(columns).forEachIndexed { rowIndex, row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.5.dp),
+                horizontalArrangement = Arrangement.spacedBy(if (detailStyle) 9.5.dp else 6.5.dp),
             ) {
                 row.forEachIndexed { colIndex, drama ->
-                    val position = rowIndex * 3 + colIndex
+                    val position = rowIndex * columns + colIndex
                     LaunchedEffect(drama.id, position) {
                         onImpression(drama, position)
                     }
                     DramaCard(
                         drama = drama,
+                        detailStyle = detailStyle,
                         likesStyle = likesStyle,
                         progressEpisode = progressEpisodes[drama.id],
                         playbackProgress = playbackProgress[drama.id],
                         onClick = { onOpen(drama) },
-                        modifier = Modifier
-                            .weight(1f)
-                            .enterOnVisible(colIndex = colIndex),
+                        // 详情页已有整组入场动画，避免首屏底部的下一行一直透明。
+                        modifier = Modifier.weight(1f).then(
+                            if (detailStyle) Modifier else Modifier.enterOnVisible(colIndex = colIndex),
+                        ),
                     )
                 }
-                // 补齐不足 3 个的行，保持卡片宽度一致
-                repeat(3 - row.size) {
+                // 补齐末行，保持卡片宽度一致
+                repeat(columns - row.size) {
                     Spacer(Modifier.weight(1f))
                 }
             }

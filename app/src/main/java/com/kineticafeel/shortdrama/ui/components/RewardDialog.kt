@@ -30,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -44,19 +43,21 @@ import androidx.compose.ui.window.DialogProperties
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.data.MoneyDisplay
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardPurple
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardCardTint
-import kotlinx.coroutines.launch
+import com.kineticafeel.shortdrama.ui.theme.CoinGold
+import com.kineticafeel.shortdrama.ui.theme.RewardSurface
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 import kotlin.math.PI
 import kotlin.math.sin
+import kotlinx.coroutines.launch
 
-private val BalanceGray = Color.Black
+private val BalanceGray = TextSecondary
 private val RewardScrim = Color(0xB3000000)
 
 private val DialogWidth = 315.dp
 private val DialogLift = (-70).dp
 private val CardHeight = 239.dp
-private val CardRadius = 12.dp
+private val CardRadius = 22.dp
 private val ChestTopOverhang = 54.dp
 private val ChestWidth = 129.dp
 private val ChestHeight = 127.dp
@@ -87,7 +88,7 @@ private val BurstBills = listOf(
 
 /**
  * 通用「获得奖励」弹框：淡紫→白渐变卡片 + 探出顶部的宝箱（开箱迸钱动画）+ 大号 +金额（数字滚动）
- * + 余额行 + 紫色确认按钮。设计见 Figma「奖励到账弹窗」。
+ * + 余额行 + 渐变确认按钮。
  *
  * 全 App 现金奖励提示统一用它（新人奖励 / 自动签到 / 手动领取），仅金额、余额不同，样式一致。
  * 金额从 0 滚动到 [amount]，给到账一个「累加」的反馈。
@@ -181,14 +182,14 @@ fun RewardDialog(
                             .fillMaxWidth()
                             .height(CardHeight)
                             .clip(RoundedCornerShape(CardRadius))
-                            .background(Brush.verticalGradient(0f to ReelPerksRewardCardTint, 0.53f to Color.White))
+                            .background(RewardSurface)
                             .padding(horizontal = 20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Spacer(Modifier.height(88.dp))
                         Text(
                             text = "+" + formatAmount(rollingValue),
-                            color = ReelPerksRewardPurple,
+                            color = CoinGold,
                             fontSize = 32.sp,
                             lineHeight = 38.sp,
                             fontWeight = FontWeight.Bold,
@@ -215,8 +216,8 @@ fun RewardDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(ButtonHeight)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(ReelPerksRewardPurple)
+                                .clip(RoundedCornerShape(22.dp))
+                                .background(SunsetAction)
                                 .noRippleClickable(onClick = onDismiss),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -253,7 +254,7 @@ fun RewardDialog(
                         )
                     }
                     Image(
-                        painter = painterResource(R.drawable.reward_chest_purple),
+                        painter = painterResource(R.drawable.reward_coin_chest),
                         contentDescription = null,
                         contentScale = ContentScale.Fit,
                         modifier = Modifier

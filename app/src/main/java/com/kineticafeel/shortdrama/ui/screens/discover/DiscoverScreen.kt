@@ -1,7 +1,9 @@
 package com.kineticafeel.shortdrama.ui.screens.discover
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,18 +14,18 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -41,21 +43,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,22 +70,21 @@ import com.kineticafeel.shortdrama.config.LocalMoneyEnabled
 import com.kineticafeel.shortdrama.data.Drama
 import com.kineticafeel.shortdrama.data.DramaContentChannelController
 import com.kineticafeel.shortdrama.data.DramaRepository
-import com.kineticafeel.shortdrama.i18n.dramaLocale
+import com.kineticafeel.shortdrama.data.LocalCurrencyController
+import com.kineticafeel.shortdrama.data.economy.RewardWallet
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
+import com.kineticafeel.shortdrama.i18n.dramaLocale
 import com.kineticafeel.shortdrama.ui.components.BalanceTipBubble
 import com.kineticafeel.shortdrama.ui.components.BalanceTipController
 import com.kineticafeel.shortdrama.ui.components.BannerCarousel
 import com.kineticafeel.shortdrama.ui.components.BrandWordmark
+import com.kineticafeel.shortdrama.ui.components.DramaCard
+import com.kineticafeel.shortdrama.ui.components.FittedAmountText
+import com.kineticafeel.shortdrama.ui.components.HomeTreasureChestButton
+import com.kineticafeel.shortdrama.ui.components.LocalHomeTreasureChestController
 import com.kineticafeel.shortdrama.ui.components.WalletBadge
 import com.kineticafeel.shortdrama.ui.components.coinCount
 import com.kineticafeel.shortdrama.ui.components.formatCashBalance
-import com.kineticafeel.shortdrama.data.economy.RewardWallet
-import com.kineticafeel.shortdrama.data.LocalCurrencyController
-import com.kineticafeel.shortdrama.ui.navigation.LocalSelectTab
-import com.kineticafeel.shortdrama.ui.navigation.TAB_KEY_TASKS
-import com.kineticafeel.shortdrama.ui.components.DramaCard
-import com.kineticafeel.shortdrama.ui.components.HomeTreasureChestButton
-import com.kineticafeel.shortdrama.ui.components.LocalHomeTreasureChestController
 import com.kineticafeel.shortdrama.ui.components.rememberBalanceTipController
 import com.kineticafeel.shortdrama.ui.guide.HighlightInset
 import com.kineticafeel.shortdrama.ui.guide.HomeGuideRequest
@@ -92,12 +94,13 @@ import com.kineticafeel.shortdrama.ui.guide.homeGuideScrollDistance
 import com.kineticafeel.shortdrama.ui.modifier.enterOnVisible
 import com.kineticafeel.shortdrama.ui.navigation.LocalAppNavigator
 import com.kineticafeel.shortdrama.ui.navigation.LocalHomeRefreshTick
+import com.kineticafeel.shortdrama.ui.navigation.LocalSelectTab
 import com.kineticafeel.shortdrama.ui.navigation.LocalTabVisible
+import com.kineticafeel.shortdrama.ui.navigation.TAB_KEY_TASKS
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
 import com.kineticafeel.shortdrama.ui.theme.BackgroundBlack
-import com.kineticafeel.shortdrama.ui.theme.ScrimBlack50
-import com.kineticafeel.shortdrama.ui.theme.ScrimBlack70
-import com.kineticafeel.shortdrama.ui.theme.SearchHint
+import com.kineticafeel.shortdrama.ui.theme.CardSurface
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
 import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 import com.kineticafeel.shortdrama.ui.theme.WhiteAlpha10
 import kotlinx.coroutines.async
@@ -107,41 +110,45 @@ import kotlinx.coroutines.launch
 /** 首页列表每页条数。 */
 private const val PAGE_SIZE = 20
 
-/** 首页卡片与顶栏左右外边距，对应 Figma 首页节点 7067:107。 */
+// 375dp 画板：两侧各 16dp，三列封面之间 9.5dp。
 private val HORIZONTAL_MARGIN = 16.dp
-
-/** 卡片行间距，对应 Figma 首页 7067:145 的 12dp。 */
 private val ROW_SPACING = 12.dp
+private val CARD_COLUMN_GAP = 9.5.dp
 
-/** Banner 底到首行卡片的间距（设计稿 16，按需求收窄到 8）。 */
-private val BANNER_BOTTOM_GAP = 8.dp
-
-/** Figma 首页 7067:145：三列卡片宽 116dp，列间 12dp。 */
-private val CARD_COLUMN_GAP = 12.dp
-
-/**
- * 让内容无视所在格子的左右内边距，满铺到屏幕两侧边缘。
- *
- * LazyVerticalGrid 的跨列项仍被夹在 contentPadding 之内，单纯 requiredWidth(屏宽) 会在右侧差一个
- * 边距。这里故意把宽度撑到「屏宽 + 左右各一个边距」再左移一个边距，让 Banner 两侧都溢出屏幕、
- * 由网格裁掉多出的部分，从而严丝合缝贴边。Banner 封面是 ZOOM 裁剪，多出的 [horizontal] 不可见。
- */
-private fun Modifier.fullBleed(horizontal: Dp): Modifier = composed {
-    val screenWidth = LocalConfiguration.current.screenWidthDp.dp
-    requiredWidth(screenWidth + horizontal * 2).offset(x = -horizontal)
+// Figma 线性渐变的第一行变换给出色标位置 t = a·x/width + b·y/height + c。
+// 将它换算成 Compose 需要的渐变起止点，避免固定像素坐标导致不同屏宽和密度下光影偏移。
+private fun Size.homeGradient(a: Float, b: Float, c: Float, vararg stops: Pair<Float, Color>): Brush {
+    val normal = Offset(a / width, b / height)
+    val axis = normal / normal.getDistanceSquared()
+    return Brush.linearGradient(*stops, start = axis * -c, end = axis * (1f - c))
 }
 
-/**
- * 让节点在布局里少占 [amount] 高度（不裁剪内容，只压缩它与下个元素之间的间距）。
- *
- * 用于把 Banner→首行的间距压到比网格 verticalArrangement（[ROW_SPACING]）更小：
- * 网格在两行之间固定塞 [ROW_SPACING]，无法用正向 Spacer 减到它以下，于是让 Banner
- * 少占这点高度、首行上移补偿。Banner 底部是渐隐到背景色的过渡区，少占几 dp 不可见。
- */
-private fun Modifier.consumeBottom(amount: Dp): Modifier = layout { measurable, constraints ->
-    val placeable = measurable.measure(constraints)
-    val reduce = amount.roundToPx().coerceIn(0, placeable.height)
-    layout(placeable.width, placeable.height - reduce) { placeable.place(0, 0) }
+private fun Modifier.homeBackground() = background(BackgroundBlack).drawWithCache {
+    val baseSize = Size(size.width, 594.dp.toPx())
+    val lightSize = Size(size.width, 504.dp.toPx())
+    val shadeSize = Size(size.width, 366.dp.toPx())
+    val base = Brush.verticalGradient(
+        0f to Color(0xFF8D291C), 0.24f to Color(0xFF602018), 0.6f to Color(0xFF321518),
+        0.92f to Color(0xFF150F12), 1f to BackgroundBlack,
+        endY = baseSize.height,
+    )
+    // Android 部分渲染路径会先预乘透明度。补上原稿色标间的四等分采样，
+    // 保留渐隐段的色相，尤其是暗部从深褐色过渡到透明红色的部分。
+    val light = lightSize.homeGradient(
+        -0.62f, 0.88f, 0.6f,
+        0f to Color(0xABFF651E), 0.1325f to Color(0x8DFE5C1F), 0.265f to Color(0x6FFD5221),
+        0.3975f to Color(0x51FB4922), 0.53f to Color(0x33FA3F23), 1f to Color(0x00FF432B),
+    )
+    val shade = shadeSize.homeGradient(
+        0.85f, 0.15f, 0f,
+        0f to Color(0xBA160D12), 0.175f to Color(0x8C220E14), 0.35f to Color(0x5D2E0F16),
+        0.525f to Color(0x2F3A0F17), 0.7f to Color(0x00461019), 1f to Color(0x00451211),
+    )
+    onDrawBehind {
+        drawRect(base, size = baseSize)
+        drawRect(light, size = lightSize)
+        drawRect(shade, size = shadeSize)
+    }
 }
 
 /**
@@ -264,16 +271,14 @@ fun DiscoverScreen() {
     // 推荐位为空时，退回用列表前几条当轮播
     val bannerDramas = banners.ifEmpty { feed.take(5) }
 
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(BackgroundBlack),
-    ) {
+    Box(Modifier.fillMaxSize().homeBackground()) {
         LazyVerticalGrid(
             state = gridState,
             columns = GridCells.Fixed(3),
             modifier = Modifier
                 .fillMaxSize()
+                .statusBarsPadding()
+                .padding(top = if (moneyEnabled) 119.dp else 55.dp)
                 .then(homeGuideModifier(gridState, feed.firstOrNull(), balanceTipController)),
             // ReelPerks 首页：左右 16dp、列间 12dp、行间 12dp。
             contentPadding = PaddingValues(
@@ -284,10 +289,7 @@ fun DiscoverScreen() {
             horizontalArrangement = Arrangement.spacedBy(CARD_COLUMN_GAP),
             verticalArrangement = Arrangement.spacedBy(ROW_SPACING),
         ) {
-            // Banner：整行跨列，且抵消 contentPadding 的左右边距做到沉浸式满铺
             item(span = { GridItemSpan(maxLineSpan) }, key = "banner") {
-                // 网格在 Banner 与首行间固定塞了一个 ROW_SPACING；这里让 Banner 少占
-                // (ROW_SPACING - BANNER_BOTTOM_GAP)，把实际间距收到设定的 BANNER_BOTTOM_GAP。
                 HeroBanner(
                     bannerDramas = bannerDramas,
                     onOpen = { drama, position ->
@@ -313,20 +315,21 @@ fun DiscoverScreen() {
                             )
                         }
                     },
-                    modifier = Modifier
-                        .fullBleed(HORIZONTAL_MARGIN)
-                        .consumeBottom(ROW_SPACING - BANNER_BOTTOM_GAP),
+                    modifier = Modifier.layout { measurable, constraints ->
+                        val width = constraints.maxWidth + (HORIZONTAL_MARGIN * 2).roundToPx()
+                        val content = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
+                        layout(constraints.maxWidth, content.height) { content.place(-HORIZONTAL_MARGIN.roundToPx(), 0) }
+                    },
                 )
             }
 
             if (feed.isNotEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }, key = "trending") {
-                    Text(
-                        text = stringResource(R.string.home_trending),
-                        color = Color.White,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                        Image(painterResource(R.drawable.sunset_trending), null, Modifier.size(18.dp, 21.dp))
+                        Text(stringResource(R.string.home_trending), color = Color.White, fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold)
+                    }
                 }
             }
 
@@ -394,6 +397,7 @@ fun DiscoverScreen() {
             if (treasureChestState.isVisible) {
                 HomeTreasureChestButton(
                     state = treasureChestState,
+                    homeStyle = true,
                     scrollState = gridState,
                     onClaim = com.kineticafeel.shortdrama.ui.components.rememberChestClaim(treasureChestController),
                     modifier = Modifier
@@ -403,8 +407,7 @@ fun DiscoverScreen() {
             }
         }
 
-        // 顶栏（搜索框 + 余额）：作为根布局顶部 overlay，脱离 Banner 的 fullBleed 坐标，
-        // 边距与卡片网格同用 HORIZONTAL_MARGIN，保证左右对齐。
+        // 提示气泡盖在轮播上方，关闭时不挤动列表。
         TopBar(
             balanceTipController = balanceTipController,
             onSearch = { origin -> navigator.openSearch(origin) },
@@ -460,7 +463,7 @@ private fun homeGuideModifier(
             controller.request = if (card != null && distance == 0) {
                 // 网格 item 的 offset 不含左右 contentPadding。
                 val bounds = card.toRect().translate(origin + Offset(margin.toFloat(), 0f))
-                HomeGuideRequest(drama, bounds, hint)
+                HomeGuideRequest(drama, bounds, hint, contentBottom = origin.y + layout.viewportHeight)
             } else null
 
             if (layout == null || !gridState.canScrollForward) return@collect
@@ -489,103 +492,72 @@ private fun HeroBanner(
             modifier = modifier,
             onClick = { idx -> bannerDramas.getOrNull(idx)?.let { onOpen(it, idx) } },
             onImpression = { idx -> bannerDramas.getOrNull(idx)?.let { onImpression(it, idx) } },
-        ) {
-            BannerOverlay()
-        }
+        )
     } else {
-        Box(
-            modifier
-                .fillMaxWidth()
-                .height(422.dp)
-                .background(Color(0xFF1A1A1A)),
-        ) {
-            BannerOverlay()
+        Box(modifier.fillMaxWidth().height(355.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(252.dp, 336.dp).clip(RoundedCornerShape(18.dp)).background(CardSurface))
         }
     }
 }
 
-/** Banner 叠加层：仅压暗遮罩（顶栏由 DiscoverScreen 根布局统一对齐，不放这里以免被 fullBleed 偏移污染）。 */
-@Composable
-private fun BannerOverlay() {
-    // 顶部黑色遮罩：压暗状态栏 + 搜索框区域
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .height(220.dp)
-            .background(
-                Brush.verticalGradient(
-                    0.0f to ScrimBlack70,
-                    0.6f to ScrimBlack50,
-                    1.0f to Color.Transparent,
-                )
-            )
-    )
-    // 底部渐隐到背景色
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    0.55f to Color.Transparent,
-                    1.0f to BackgroundBlack,
-                )
-            )
-    )
-}
-
-/** Discover 顶栏把搜索与两种余额入口放在两侧，现金余额下方保留提现提示。 */
 @Composable
 private fun TopBar(
     balanceTipController: BalanceTipController?,
     onSearch: (Offset) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val showCoinEntry = balanceTipController != null
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(32.dp),
+            modifier = Modifier.fillMaxWidth().height(36.dp),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            if (showCoinEntry) {
-                DiscoverSearchButton(onSearch)
-            } else {
-                Box(Modifier.width(118.dp).height(29.dp), contentAlignment = Alignment.Center) {
-                    BrandWordmark(fontSize = with(LocalDensity.current) { 20.dp.toSp() })
-                }
-            }
-
+            Image(painterResource(R.drawable.sunset_mark), null, Modifier.size(34.dp))
+            BrandWordmark(fontSize = 21.sp)
             Spacer(Modifier.weight(1f))
-
-            if (showCoinEntry) {
-                val navigator = LocalAppNavigator.current
-                val context = LocalContext.current
-                val selectTab = LocalSelectTab.current
-                val market = LocalCurrencyController.current.market
-                val language = LocalAppLanguage.current.contentTag
-                val wallet = remember(context) { RewardWallet.get(context) }
-                val coins by wallet.coins.collectAsState(0L)
-                val cashMicros by wallet.cashMicros.collectAsState(0L)
-                WalletBadge(coinCount(coins, language), isCoin = true, onClick = { selectTab(TAB_KEY_TASKS) })
-                Spacer(Modifier.width(4.dp))
-                WalletBadge(formatCashBalance(cashMicros, market),
-                    isCoin = false, onClick = navigator::openWithdraw)
-            } else {
-                DiscoverSearchButton(onSearch)
-            }
+            DiscoverSearchButton(onSearch)
         }
-
-        // 余额提示气泡：挂在余额胶囊正下方、右对齐。仅金钱功能开启时随余额胶囊一同出现；
-        // 冷启动展示、可关闭。点气泡与点余额胶囊同入口（进提现页）。
         if (balanceTipController != null) {
             val navigator = LocalAppNavigator.current
+            val context = LocalContext.current
+            val selectTab = LocalSelectTab.current
+            val market = LocalCurrencyController.current.market
+            val language = LocalAppLanguage.current.contentTag
+            val wallet = remember(context) { RewardWallet.get(context) }
+            val coins by wallet.coins.collectAsState(0L)
+            val cashMicros by wallet.cashMicros.collectAsState(0L)
+            val shape = RoundedCornerShape(16.dp)
+            Row(
+                Modifier.padding(top = 7.dp).fillMaxWidth().height(55.dp)
+                    .background(Brush.horizontalGradient(listOf(Color(0xB8170E10), Color(0x8F35110D))), shape)
+                    .border(1.dp, Color(0x2EFFE7C8), shape).padding(horizontal = 9.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                // 三列等宽，分隔线放在第一列内，让现金列与下方气泡始终共用中轴。
+                Box(Modifier.weight(1f)) {
+                    WalletBadge(coinCount(coins, language), isCoin = true, onClick = { selectTab(TAB_KEY_TASKS) },
+                        modifier = Modifier.fillMaxWidth().padding(end = 6.dp))
+                    Spacer(Modifier.align(Alignment.CenterEnd).width(1.dp).height(24.dp).background(WhiteAlpha10))
+                }
+                WalletBadge(formatCashBalance(cashMicros, market), isCoin = false, onClick = navigator::openWithdraw,
+                    modifier = Modifier.weight(1f))
+                Row(
+                    modifier = Modifier.weight(1f).height(33.dp).clip(CircleShape)
+                        .background(SunsetAction).border(0.8.dp, Color(0x52FFE0B2), CircleShape)
+                        .clickable { navigator.openWithdraw() }.padding(start = 10.dp, end = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
+                    FittedAmountText(stringResource(R.string.withdraw), Color.White, 13.sp, FontWeight.Bold,
+                        Modifier.weight(1f), TextAlign.Center)
+                    Icon(painterResource(R.drawable.sunset_withdraw_chevron), null, tint = Color.White)
+                }
+            }
             BalanceTipBubble(
                 controller = balanceTipController,
                 onClick = { navigator.openWithdraw() },
-                modifier = Modifier
-                    .align(Alignment.End)
-                    .padding(top = 4.dp),
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp),
             )
         }
     }
@@ -594,14 +566,18 @@ private fun TopBar(
 @Composable
 private fun DiscoverSearchButton(onSearch: (Offset) -> Unit) {
     var rootPosition by remember { mutableStateOf(Offset.Zero) }
-    Image(
-        painter = painterResource(R.drawable.ic_reelperks_search),
-        contentDescription = stringResource(R.string.search_hint),
-        modifier = Modifier
-            .size(30.dp)
+    Row(
+        modifier = Modifier.widthIn(max = 146.dp).height(34.dp)
+            .background(Color(0x4D190A0B), CircleShape).border(1.dp, Color(0x42FFDBBF), CircleShape)
             .onGloballyPositioned { rootPosition = it.positionInRoot() }
-            .noRippleClickable { onSearch(rootPosition) },
-    )
+            .noRippleClickable { onSearch(rootPosition) }.padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        Icon(painterResource(R.drawable.sunset_search), null, tint = Color.White, modifier = Modifier.size(16.dp))
+        Text(stringResource(R.string.search_hint), color = Color.White, fontSize = 13.sp, maxLines = 1,
+            overflow = TextOverflow.Ellipsis)
+    }
 }
 
 /** 加载失败时的重试块。 */

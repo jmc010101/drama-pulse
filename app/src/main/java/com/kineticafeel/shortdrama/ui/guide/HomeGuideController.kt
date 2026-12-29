@@ -15,6 +15,8 @@ data class HomeGuideRequest(
     val drama: Drama,
     val cardBounds: Rect,
     val hintText: String,
+    /** 列表可视区域的底边（根坐标），遮罩止于底部导航栏上方。 */
+    val contentBottom: Float,
 )
 
 /**

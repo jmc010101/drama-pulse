@@ -1,11 +1,10 @@
 package com.kineticafeel.shortdrama.ui.components
 
+import android.os.Build
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.WindowManager
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,19 +13,27 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,7 +43,9 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -44,21 +53,23 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 import com.kineticafeel.shortdrama.R
+import com.kineticafeel.shortdrama.config.AppMarket
 import com.kineticafeel.shortdrama.i18n.AppLanguage
 import com.kineticafeel.shortdrama.i18n.languageMenuOptions
-import com.kineticafeel.shortdrama.i18n.menuLanguageKey
 import com.kineticafeel.shortdrama.i18n.menuCountryName
-import com.kineticafeel.shortdrama.config.AppMarket
-import java.util.Locale
-import com.kineticafeel.shortdrama.ui.theme.PlayerControlPurple
+import com.kineticafeel.shortdrama.i18n.menuLanguageKey
+import com.kineticafeel.shortdrama.ui.theme.SheetBg
 import com.kineticafeel.shortdrama.ui.theme.SheetRowBg
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
 import com.kineticafeel.shortdrama.ui.theme.TextPrimary
+import java.util.Locale
 
-private val LanguageSheetBackground = Color(0xFF130F1C)
+private val LanguageRowHeight = 44.dp
+private val LanguageRowSpacing = 5.dp
 
 /**
  * 固定在底部的语言选择弹框：标题 + 右上角关闭 + 可滚动的语言列表。
- * 选中行为紫框紫字 + 紫色对勾，其余为深灰行，与个人页紫色主题一致。
+ * 选中行使用暖色高亮和渐变单选标记。
  * 点击外部空白、系统返回或关闭按钮时关闭；选中语言由调用方关闭，滑动不会关闭。
  *
  * @param current  当前选中的语言
@@ -79,7 +90,6 @@ fun LanguageBottomSheet(
     }
     fun isSelected(option: AppLanguage) = option.menuLanguageKey == current.menuLanguageKey &&
         AppMarket.resolve(deviceLocale, option) == AppMarket.current(current)
-    val listState = rememberLazyListState()
     // A fixed dialog keeps list drags and flings independent of dismissal.
     Dialog(
         onDismissRequest = onDismiss,
@@ -96,11 +106,13 @@ fun LanguageBottomSheet(
             // which can exceed the actual window after system bars are excluded.
             // Use the window's real measure constraints with an explicitly full-size window.
             window.setLayout(MATCH_PARENT, MATCH_PARENT)
+            window.setDimAmount(0.53f)
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+            if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
             @Suppress("DEPRECATION")
             window.statusBarColor = Color.Transparent.toArgb()
             @Suppress("DEPRECATION")
-            window.navigationBarColor = LanguageSheetBackground.toArgb()
+            window.navigationBarColor = SheetBg.toArgb()
             WindowCompat.getInsetsController(window, window.decorView).apply {
                 isAppearanceLightStatusBars = false
                 isAppearanceLightNavigationBars = false
@@ -121,47 +133,58 @@ fun LanguageBottomSheet(
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .statusBarsPadding(),
-                color = LanguageSheetBackground,
-                shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
+                color = SheetBg,
+                shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                border = BorderStroke(0.8.dp, Color(0xF2493D40)),
+                shadowElevation = 12.dp,
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .navigationBarsPadding()
-                        .padding(horizontal = 16.dp)
-                        .padding(top = 24.dp, bottom = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                        .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets(bottom = 38.dp)))
+                        .padding(horizontal = 16.dp),
                 ) {
-                    // 标题 + 关闭
-                    Box(Modifier.fillMaxWidth()) {
+                    Box(Modifier.fillMaxWidth().heightIn(min = 68.dp)) {
+                        Box(
+                            Modifier.align(Alignment.TopCenter)
+                                .padding(top = 9.dp)
+                                .size(53.dp, 4.dp)
+                                .background(Color(0xFF99665A), CircleShape),
+                        )
                         Text(
                             text = title,
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 18.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.align(Alignment.Center),
+                            lineHeight = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.align(Alignment.Center)
+                                .padding(start = 36.dp, end = 36.dp, top = 19.dp, bottom = 11.dp),
                         )
                         val closeInteraction = remember { MutableInteractionSource() }
                         Icon(
-                            painter = painterResource(R.drawable.ic_close),
+                            painter = painterResource(R.drawable.sunset_player_close),
                             contentDescription = closeContentDescription,
-                            tint = TextPrimary,
+                            tint = Color.Unspecified,
                             modifier = Modifier
                                 .align(Alignment.CenterEnd)
-                                .size(24.dp)
+                                .padding(top = 7.dp)
+                                .size(48.dp)
                                 .clickable(
                                     interactionSource = closeInteraction,
                                     indication = null,
                                     onClick = onDismiss,
-                                ),
+                                )
+                                .padding(start = 17.5.dp, end = 8.5.dp, top = 13.dp, bottom = 13.dp),
                         )
                     }
 
-                    // 语言行
+                    // 设计稿首屏展示九行，较矮的窗口由列表滚动适配。
                     LazyColumn(
-                        state = listState,
-                        modifier = Modifier.heightIn(max = 480.dp),
-                        verticalArrangement = Arrangement.spacedBy(20.dp),
+                        modifier = Modifier
+                            .heightIn(max = LanguageRowHeight * 9 + LanguageRowSpacing * 8)
+                            .selectableGroup(),
+                        verticalArrangement = Arrangement.spacedBy(LanguageRowSpacing),
                     ) {
                         items(options, key = { it.tag }) { lang ->
                             LanguageRow(
@@ -186,45 +209,42 @@ private fun LanguageRow(
     onClick: () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(11.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 55.dp)
+            .heightIn(min = LanguageRowHeight)
             .clip(shape)
-            .background(if (selected) PlayerControlPurple.copy(alpha = 0.16f) else SheetRowBg)
-            .then(if (selected) Modifier.border(1.dp, PlayerControlPurple, shape) else Modifier)
-            .clickable(
+            .background(if (selected) Color(0xFF51281C) else SheetRowBg)
+            .border(
+                width = if (selected) 1.dp else 0.75.dp,
+                color = if (selected) Color(0xF2FF793C) else SunsetOutline,
+                shape = shape,
+            )
+            .selectable(
+                selected = selected,
+                role = Role.RadioButton,
                 interactionSource = interaction,
                 indication = null,
                 onClick = onClick,
             )
-            .padding(start = 16.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
+            .padding(start = 13.dp, end = 11.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = "${language.languageName} ($countryName)",
-            modifier = Modifier.weight(1f).padding(end = 12.dp),
-            color = if (selected) PlayerControlPurple else TextPrimary,
-            fontSize = 16.sp,
-            fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
+            modifier = Modifier.weight(1f).padding(end = 12.dp, bottom = 3.dp),
+            color = TextPrimary,
+            fontSize = 15.sp,
+            lineHeight = 18.45.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
         )
-        if (selected) {
-            Box(
-                modifier = Modifier
-                    .size(18.dp)
-                    .clip(CircleShape)
-                    .background(PlayerControlPurple),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_check),
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(12.dp),
-                )
-            }
-        }
+        Image(
+            painter = painterResource(
+                if (selected) R.drawable.sunset_language_radio_on else R.drawable.sunset_language_radio,
+            ),
+            contentDescription = null,
+            modifier = Modifier.size(22.dp),
+        )
     }
 }

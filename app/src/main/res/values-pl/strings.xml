@@ -33,6 +33,13 @@
   <string name="cd_clear">"Jasne"</string>
   <string name="cd_search">"Szukaj"</string>
   <string name="search_history_title">"Ostatnie wyszukiwania"</string>
+  <string name="search_results_title">Wyniki dla „%1$s”</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d wynik</item>
+    <item quantity="few">%1$d wyniki</item>
+    <item quantity="many">%1$d wyników</item>
+    <item quantity="other">%1$d wyników</item>
+  </plurals>
   <string name="cd_clear_history">"Wyczyść historię wyszukiwania"</string>
   <string name="splash_watch">"Oglądaj"</string>
   <string name="splash_earn">"Zarabiaj"</string>
@@ -88,8 +95,8 @@
   <string name="drama_load_failed">"Ładowanie nie powiodło się. Spróbuj ponownie."</string>
   <string name="retry">"Spróbuj ponownie"</string>
   <string name="list_no_more">"Nigdy więcej"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Odcinki"</string>
   <string name="more_title">"Więcej"</string>
   <string name="more_playback_speed">"Szybkość odtwarzania"</string>
@@ -143,15 +150,17 @@
   <string name="day7_promo_message_line2_prefix">"Dzień 7 jest "</string>
   <string name="day7_promo_message_line2_highlight">"100% GWARANCJI"</string>
   <string name="day7_promo_message_line2_suffix">" wielka nagroda"</string>
-  <string name="lottery_title">"Zaloguj się i odblokuj ekskluzywny poziom wypłaty"</string>
-  <string name="lottery_subtitle">"Pobierz do poziomu wypłat %1$s, minimalny limit wypłat wynosi zero."</string>
-  <string name="lottery_cell_no_price">"Brak ceny"</string>
+  <string name="lottery_milestone">MELDUNEK · DZIEŃ 2 I 7</string>
+  <string name="lottery_title">Losowanie wypłaty</string>
+  <string name="lottery_subtitle">Weź udział w losowaniu, aby móc wypłacić %1$s.</string>
+  <string name="lottery_cell_no_price">Spróbuj ponownie</string>
   <string name="lottery_cell_tier">"Poziom %1$s"</string>
   <string name="lottery_start">"Zacznij"</string>
   <string name="lottery_drawing">"Rysowanie…"</string>
-  <string name="lottery_win_title">"Gratulacje! Nowy poziom wypłaty odblokowany!"</string>
-  <string name="lottery_lose_title">"Przykro mi, tym razem nie wygrałeś"</string>
-  <string name="lottery_lose_subtitle">"Spróbuj ponownie następnym razem!"</string>
+  <string name="lottery_win_title">Wypłata odblokowana</string>
+  <string name="lottery_win_subtitle">Możesz już złożyć wniosek o wypłatę %1$s ze swojego salda.</string>
+  <string name="lottery_lose_title">Tym razem bez wygranej</string>
+  <string name="lottery_lose_subtitle">Meldunek się liczy. Spróbuj ponownie w kolejnym dniu bonusowym.</string>
   <string name="tasks_box_reward_toast">"Skrzynia otwarta · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Obejrzyj nagrodę · +%1$s"</string>
   <string name="reward_new_user_title">"Nagroda dla nowego użytkownika"</string>
@@ -293,4 +302,5 @@
     <string name="withdraw_watch_requirement_met">Warunek oglądania spełniony</string>
     <string name="withdraw_tap_to_withdraw">Dotknij, aby wypłacić</string>
     <string name="withdraw_withdrawable">Do wypłaty</string>
+    <string name="home_watch_now">Oglądaj</string>
 </resources>

@@ -423,6 +423,7 @@ class DramaRepository internal constructor(
                     firstEpisode = incoming.firstEpisode ?: old?.firstEpisode,
                     firstEpisodeUrl = incoming.firstEpisodeUrl ?: old?.firstEpisodeUrl,
                     firstEpisodeCaptions = incoming.firstEpisodeCaptions.ifEmpty { old?.firstEpisodeCaptions.orEmpty() },
+                    genres = incoming.genres.ifEmpty { old?.genres.orEmpty() },
                     favoriteCount = incoming.favoriteCount ?: old?.favoriteCount,
                     isFavorited = incoming.isFavorited ?: old?.isFavorited,
                 )

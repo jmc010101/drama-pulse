@@ -2,14 +2,16 @@
 <resources>
     <string name="cash_pool_title">Prêmios</string>
     <string name="cash_pool_participants">%1$s participantes</string>
-    <string name="cash_pool_countdown">Contagem regressiva: %1$s</string>
+    <string name="cash_pool_countdown">Contagem regressiva:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="one">%1$s dia %2$s</item>
         <item quantity="other">%1$s dias %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">Recompensas deste período</string>
     <string name="cash_pool_unlock">Desbloqueie o prêmio em dinheiro</string>
-    <string name="cash_pool_more_episodes">Episódios restantes para participar: %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">Episódios restantes para participar: %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">Você já pode participar</string>
     <string name="cash_pool_join_now">Desbloqueie o prêmio em dinheiro agora!</string>
     <string name="cash_pool_join_success_title">Prêmio em dinheiro desbloqueado!</string>
@@ -27,6 +29,8 @@
     <string name="cash_pool_claim_cash">Resgatar prêmio em dinheiro</string>
     <string name="cash_pool_task_watch_minutes">Assista por %1$s min</string>
     <string name="cash_pool_task_watch_seconds">Assista por %1$s s</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$smin</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$ss</string>
     <string name="cash_pool_task_watch_episodes">Assista a %1$s episódios</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="one">Termine %1$s série</item>

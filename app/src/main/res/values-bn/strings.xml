@@ -33,6 +33,10 @@
   <string name="cd_clear">"পরিষ্কার"</string>
   <string name="cd_search">"অনুসন্ধান করুন"</string>
   <string name="search_history_title">"সাম্প্রতিক অনুসন্ধান"</string>
+  <string name="search_results_title">“%1$s” এর ফলাফল</string>
+  <plurals name="search_results_count">
+    <item quantity="other">%1$dটি ফলাফল</item>
+  </plurals>
   <string name="cd_clear_history">"অনুসন্ধান ইতিহাস সাফ করুন"</string>
   <string name="splash_watch">"ঘড়ি"</string>
   <string name="splash_earn">"আয় করুন"</string>
@@ -88,8 +92,8 @@
   <string name="drama_load_failed">"লোড ব্যর্থ হয়েছে. আবার চেষ্টা করুন."</string>
   <string name="retry">"আবার চেষ্টা করুন"</string>
   <string name="list_no_more">"আর নেই"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"পর্বগুলি"</string>
   <string name="more_title">"আরও"</string>
   <string name="more_playback_speed">"প্লেব্যাক গতি"</string>
@@ -143,15 +147,17 @@
   <string name="day7_promo_message_line2_prefix">"৭ম দিন "</string>
   <string name="day7_promo_message_line2_highlight">"100% গ্যারান্টিযুক্ত"</string>
   <string name="day7_promo_message_line2_suffix">" গ্র্যান্ড পুরস্কার"</string>
-  <string name="lottery_title">"সাইন ইন করুন এবং এক্সক্লুসিভ উইথড্র টিয়ার আনলক করুন"</string>
-  <string name="lottery_subtitle">"%1$s পর্যন্ত প্রত্যাহার স্তর আঁকুন, ন্যূনতম ক্যাশ-আউট সীমা শূন্য।"</string>
-  <string name="lottery_cell_no_price">"দাম নেই"</string>
+  <string name="lottery_milestone">চেক-ইন · দিন ২ ও ৭</string>
+  <string name="lottery_title">টাকা তোলার ড্র</string>
+  <string name="lottery_subtitle">ড্রয়ে অংশ নিয়ে %1$s তোলার সুযোগ পান।</string>
+  <string name="lottery_cell_no_price">আবার চেষ্টা করুন</string>
   <string name="lottery_cell_tier">"স্তর %1$s"</string>
   <string name="lottery_start">"শুরু করুন"</string>
   <string name="lottery_drawing">"অঙ্কন..."</string>
-  <string name="lottery_win_title">"অভিনন্দন! নতুন প্রত্যাহার টায়ার আনলক করা হয়েছে!"</string>
-  <string name="lottery_lose_title">"দুঃখিত, আপনি এবার জিততে পারেননি"</string>
-  <string name="lottery_lose_subtitle">"পরের বার আবার চেষ্টা করুন!"</string>
+  <string name="lottery_win_title">টাকা তোলার সুযোগ পেয়েছেন</string>
+  <string name="lottery_win_subtitle">এখন আপনি ব্যালেন্স থেকে %1$s তোলার অনুরোধ করতে পারেন।</string>
+  <string name="lottery_lose_title">এবার জিততে পারেননি</string>
+  <string name="lottery_lose_subtitle">আপনার চেক-ইন গণনা করা হয়েছে। পরের বোনাসের দিনে আবার চেষ্টা করতে পারবেন।</string>
   <string name="tasks_box_reward_toast">"বুক খোলা · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"পুরস্কার দেখুন · +%1$s"</string>
   <string name="reward_new_user_title">"নতুন ব্যবহারকারী পুরস্কার"</string>
@@ -293,4 +299,5 @@
     <string name="withdraw_watch_requirement_met">দেখার শর্ত পূরণ হয়েছে</string>
     <string name="withdraw_tap_to_withdraw">উত্তোলন করতে ট্যাপ করুন</string>
     <string name="withdraw_withdrawable">উত্তোলনযোগ্য</string>
+    <string name="home_watch_now">এখন দেখুন</string>
 </resources>

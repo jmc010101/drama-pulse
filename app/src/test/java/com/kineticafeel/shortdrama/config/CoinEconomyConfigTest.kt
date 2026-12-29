@@ -34,13 +34,12 @@ class CoinEconomyConfigTest {
         assertNull(config.spin.prizes("mx"))
         assertDecimal("25000", config.cashPool.poolAmount("br"))
         assertNull(config.cashPool.poolAmount("mx"))
-        assertEquals(JSONObject(settings.readText()).getString("interactive_ad_url_us"), config.interactiveAd.url("us"))
-        assertDecimal("5", config.interactiveAd.ecpm("us"))
-        for (market in listOf("br", "id")) {
+        val packaged = JSONObject(settings.readText())
+        for (market in listOf("us", "br", "id")) {
+            assertEquals("", packaged.getString("interactive_ad_url_$market"))
             assertNull(config.interactiveAd.url(market))
             assertNull(config.interactiveAd.ecpm(market))
-        }
-        for (market in listOf("us", "br", "id")) {
+
             val link = "https://okspin.example/$market?did={gaid}"
             val enabled = resolver().resolve(remote = mapOf("interactive_ad_url_$market" to link)).config
             assertEquals(link, enabled.interactiveAd.url(market))

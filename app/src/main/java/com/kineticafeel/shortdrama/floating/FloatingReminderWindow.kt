@@ -10,8 +10,8 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.view.Gravity
-import android.view.WindowManager
 import android.view.ViewTreeObserver
+import android.view.WindowManager
 import android.view.animation.PathInterpolator
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -20,8 +20,8 @@ import coil.load
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.data.db.DramaStateEntity
 import com.kineticafeel.shortdrama.i18n.appLocalizedContext
-import net.corekit.core.log.CoreLogger
 import kotlin.math.roundToInt
+import net.corekit.core.log.CoreLogger
 
 /** Small, non-modal system overlay: touches outside the card continue to the underlying app. */
 internal class FloatingReminderWindow(
@@ -40,7 +40,7 @@ internal class FloatingReminderWindow(
     private val card = FloatingReminderDragCard(this.context).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(16), dp(16), dp(16), dp(16))
-        background = rounded(Color.WHITE, 16)
+        background = rounded(0xFF221E21.toInt(), 16).apply { setStroke(dp(1), 0xFF513A37.toInt()) }
         foreground = RippleDrawable(ColorStateList.valueOf(0x14000000), null, rounded(Color.WHITE, 16))
         clipToOutline = true
         elevation = dp(6).toFloat()
@@ -119,10 +119,11 @@ internal class FloatingReminderWindow(
             setImageDrawable(context.packageManager.getApplicationIcon(context.packageName))
             background = rounded(Color.TRANSPARENT, 4); clipToOutline = true
         }, LinearLayout.LayoutParams(dp(24), dp(24)))
-        header.addView(text(context.getString(R.string.app_name), 14f, Color.rgb(51,51,51), 500),
+        header.addView(text(context.getString(R.string.app_name), 14f, Color.WHITE, 500),
             LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(8) })
         val close = ImageView(this.context).apply {
             setImageResource(R.drawable.floating_reminder_close)
+            setColorFilter(Color.WHITE)
             contentDescription = context.getString(R.string.cd_close)
             setPadding(dp(3), dp(3), dp(3), dp(3))
             background = RippleDrawable(ColorStateList.valueOf(0x22000000), null, rounded(Color.WHITE, 12))
@@ -140,8 +141,8 @@ internal class FloatingReminderWindow(
             contentDescription = drama.title
         }, LinearLayout.LayoutParams(dp(110), dp(135)))
         val labels = LinearLayout(this.context).apply { orientation = LinearLayout.VERTICAL }
-        labels.addView(text(context.getString(R.string.floating_reminder_title), 18f, Color.rgb(51,51,51), 600))
-        labels.addView(text(drama.title, 16f, Color.rgb(85,85,85), 500).apply {
+        labels.addView(text(context.getString(R.string.floating_reminder_title), 18f, Color.WHITE, 600))
+        labels.addView(text(drama.title, 16f, 0xFFE7DADB.toInt(), 500).apply {
             maxLines = 5; ellipsize = android.text.TextUtils.TruncateAt.END
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         body.addView(labels, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(18); marginEnd = dp(15) })
@@ -151,7 +152,12 @@ internal class FloatingReminderWindow(
             minimumHeight = dp(44)
             setPadding(dp(12), dp(8), dp(12), dp(8))
             background = RippleDrawable(
-                ColorStateList.valueOf(0x33000000), rounded(0xFF644CFF.toInt(), 10), rounded(Color.WHITE, 10),
+                ColorStateList.valueOf(0x33000000),
+                GradientDrawable(
+                    GradientDrawable.Orientation.LEFT_RIGHT,
+                    intArrayOf(0xFFFF8C27.toInt(), 0xFFFF592B.toInt(), 0xFFF5293B.toInt()),
+                ).apply { cornerRadius = dp(28).toFloat() },
+                rounded(Color.WHITE, 28),
             )
             contentDescription = context.getString(R.string.withdraw_success_continue_watching)
             isFocusable = true

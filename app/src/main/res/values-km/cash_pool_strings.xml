@@ -2,13 +2,15 @@
 <resources>
     <string name="cash_pool_title">មូលនិធិរង្វាន់</string>
     <string name="cash_pool_participants">អ្នកចូលរួម %1$s នាក់</string>
-    <string name="cash_pool_countdown">ការរាប់ថយក្រោយ៖ %1$s</string>
+    <string name="cash_pool_countdown">ការរាប់ថយក្រោយ៖</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="other">%1$s ថ្ងៃ %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">រង្វាន់សម្រាប់រយៈពេលនេះ</string>
     <string name="cash_pool_unlock">ដោះសោមូលនិធិរង្វាន់ជាសាច់ប្រាក់</string>
-    <string name="cash_pool_more_episodes">ភាគនៅសល់ដើម្បីមានសិទ្ធិ៖ %1$s</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">ភាគនៅសល់ដើម្បីមានសិទ្ធិ៖ %1$s</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">អាចចូលរួមបាន</string>
     <string name="cash_pool_join_now">ដោះសោមូលនិធិរង្វាន់ជាសាច់ប្រាក់ឥឡូវនេះ!</string>
     <string name="cash_pool_join_success_title">បានដោះសោមូលនិធិរង្វាន់!</string>
@@ -26,6 +28,8 @@
     <string name="cash_pool_claim_cash">ទទួលរង្វាន់ជាសាច់ប្រាក់</string>
     <string name="cash_pool_task_watch_minutes">មើល %1$s នាទី</string>
     <string name="cash_pool_task_watch_seconds">មើល %1$s វិនាទី</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$sនាទី</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$sវិ.</string>
     <string name="cash_pool_task_watch_episodes">មើល %1$s ភាគ</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="other">មើលរឿងចប់ %1$s រឿង</item>

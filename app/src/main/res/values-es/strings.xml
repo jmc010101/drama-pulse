@@ -33,6 +33,11 @@
   <string name="cd_clear">"Borrar"</string>
   <string name="cd_search">"Buscar"</string>
   <string name="search_history_title">"Búsquedas recientes"</string>
+  <string name="search_results_title">Resultados para «%1$s»</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d resultado</item>
+    <item quantity="other">%1$d resultados</item>
+  </plurals>
   <string name="cd_clear_history">"Borrar historial de búsqueda"</string>
   <string name="splash_watch">"ver"</string>
   <string name="splash_earn">"ganar"</string>
@@ -88,8 +93,8 @@
   <string name="drama_load_failed">"La carga falló. Por favor inténtalo de nuevo."</string>
   <string name="retry">"Reintentar"</string>
   <string name="list_no_more">"No más"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Episodios"</string>
   <string name="more_title">"Más"</string>
   <string name="more_playback_speed">"Velocidad de reproducción"</string>
@@ -143,15 +148,17 @@
   <string name="day7_promo_message_line2_prefix">"El día 7 es "</string>
   <string name="day7_promo_message_line2_highlight">"100% GARANTIZADO"</string>
   <string name="day7_promo_message_line2_suffix">" gran premio"</string>
-  <string name="lottery_title">"Iniciar sesión y desbloquear el nivel de retiro exclusivo"</string>
-  <string name="lottery_subtitle">"Gire hasta %1$s nivel de retiro, límite mínimo de retiro cero."</string>
-  <string name="lottery_cell_no_price">"Sin precio"</string>
+  <string name="lottery_milestone">REGISTRO · DÍAS 2 Y 7</string>
+  <string name="lottery_title">Sorteo de retiros</string>
+  <string name="lottery_subtitle">Participa para tener la oportunidad de retirar %1$s.</string>
+  <string name="lottery_cell_no_price">Otra vez</string>
   <string name="lottery_cell_tier">"Nivel %1$s"</string>
   <string name="lottery_start">"Empezar"</string>
   <string name="lottery_drawing">"Dibujando…"</string>
-  <string name="lottery_win_title">"¡Felicitaciones! ¡Nuevo nivel de retiro desbloqueado!"</string>
-  <string name="lottery_lose_title">"Lo siento, no ganaste esta vez."</string>
-  <string name="lottery_lose_subtitle">"¡Inténtalo de nuevo la próxima vez!"</string>
+  <string name="lottery_win_title">Retiro desbloqueado</string>
+  <string name="lottery_win_subtitle">Ya puedes solicitar un retiro de %1$s de tu saldo.</string>
+  <string name="lottery_lose_title">Esta vez no hubo suerte</string>
+  <string name="lottery_lose_subtitle">Tu registro sigue contando. Puedes volver a intentarlo el próximo día de bonificación.</string>
   <string name="tasks_box_reward_toast">"Cofre abierto · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Ver recompensa · +%1$s"</string>
   <string name="reward_new_user_title">"Recompensa para nuevos usuarios"</string>
@@ -293,4 +300,5 @@
     <string name="withdraw_watch_requirement_met">Requisito de visualización cumplido</string>
     <string name="withdraw_tap_to_withdraw">Toca para retirar</string>
     <string name="withdraw_withdrawable">Disponible para retirar</string>
+    <string name="home_watch_now">Ver ahora</string>
 </resources>

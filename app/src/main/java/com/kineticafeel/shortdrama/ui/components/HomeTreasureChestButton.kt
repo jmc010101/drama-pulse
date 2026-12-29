@@ -15,54 +15,35 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.PlatformTextStyle
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kineticafeel.shortdrama.R
-
-private val TreasureChestSize = 78.dp
-
-private val TreasureButtonStart = Color(0xFFBB93FF)
-private val TreasureButtonEnd = Color(0xFF8A6BFD)
-private val TreasureDrawsText = Color.White
-private val TreasureDrawsShadow = Color(0xFF5B34A9)
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
 
 @Composable
 fun HomeTreasureChestButton(
@@ -70,13 +51,15 @@ fun HomeTreasureChestButton(
     scrollState: ScrollableState,
     onClaim: () -> Unit,
     modifier: Modifier = Modifier,
+    homeStyle: Boolean = false,
 ) {
     if (!state.isVisible) return
 
     val density = LocalDensity.current
+    val chestWidth = if (homeStyle) 78.dp else 79.dp
     val hidden = scrollState.isScrollInProgress
     val hideOffset by animateDpAsState(
-        targetValue = if (hidden) TreasureChestSize else 0.dp,
+        targetValue = if (hidden) chestWidth else 0.dp,
         animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
         label = "treasureHideOffset",
     )
@@ -89,8 +72,7 @@ fun HomeTreasureChestButton(
 
     Box(
         modifier = modifier
-            .width(TreasureChestSize)
-            .heightIn(min = TreasureChestSize)
+            .width(chestWidth)
             .graphicsLayer {
                 translationX = with(density) { hideOffset.toPx() }
                 alpha = hideAlpha
@@ -103,53 +85,87 @@ fun HomeTreasureChestButton(
         ),
         contentAlignment = Alignment.Center,
     ) {
-        CountdownTreasureChestContent(
-            drawsLeft = state.remainingDraws,
-            label = if (state.isReady) stringResource(R.string.treasure_claim) else "${state.remainingSeconds}s",
-        )
+        val label = if (state.isReady) stringResource(R.string.treasure_claim) else "${state.remainingSeconds}s"
+        if (homeStyle) {
+            HomeChestContent(state.remainingDraws, label)
+        } else {
+            TasksChestContent(state.remainingDraws, label)
+        }
     }
 }
 
+/** 首页用右上次数角标，任务页保留独立的剩余次数文案。 */
 @Composable
-private fun CountdownTreasureChestContent(
-    drawsLeft: Int,
-    label: String,
-) {
+private fun HomeChestContent(drawsLeft: Int, label: String) {
     val drawsLabel = stringResource(R.string.treasure_draws_left, drawsLeft)
+    Box(Modifier.size(72.dp, 86.dp)) {
+        AnimatedChestImage(
+            width = 67.dp, height = 67.dp,
+            rotationDegrees = 3f, bobDistance = 1.dp,
+            modifier = Modifier.offset(x = 2.dp, y = 4.dp),
+        )
+        Box(
+            Modifier.offset(x = 8.dp, y = 59.dp).size(56.dp, 22.dp)
+                .shadow(3.dp, CircleShape, spotColor = Color(0x8C3C0603))
+                .background(Brush.verticalGradient(listOf(Color(0xFFFF5B1C), Color(0xFFC61B18))), CircleShape)
+                .border(1.2.dp, Color(0xFFFFCF6D), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            FittedAmountText(label, Color(0xFFFFF6D3), 12.sp, FontWeight.Black,
+                Modifier.padding(horizontal = 4.dp), TextAlign.Center)
+        }
+        Box(
+            Modifier.offset(x = 46.dp).size(25.dp, 19.dp)
+                .shadow(2.dp, CircleShape, spotColor = Color(0x47580A02))
+                .background(Color(0xFFF83428), CircleShape)
+                .border(1.2.dp, Color(0xFFFFF1B3), CircleShape)
+                .semantics { contentDescription = drawsLabel },
+            contentAlignment = Alignment.Center,
+        ) {
+            FittedAmountText(drawsLeft.toString(), Color.White, 11.5.sp, FontWeight.Black,
+                Modifier.padding(horizontal = 3.dp), TextAlign.Center)
+        }
+    }
+}
 
-    Box(Modifier.width(TreasureChestSize)) {
-        Box(Modifier.align(Alignment.TopCenter).size(TreasureChestSize).clip(CircleShape)) {
-            Image(
-                painter = painterResource(R.drawable.reward_treasure_chest_ring),
-                contentDescription = null,
-                modifier = Modifier.matchParentSize(),
-            )
-            AnimatedChestImage(
-                width = 73.dp,
-                height = 69.dp,
-                modifier = Modifier.align(Alignment.TopCenter).offset(y = (-3).dp),
-                rotationDegrees = 3f,
-                bobDistance = 1.dp,
+/** 任务页两条胶囊搭接 2dp，底边由 TasksScreen 的悬浮入口定位。 */
+@Composable
+private fun TasksChestContent(drawsLeft: Int, label: String) {
+    Box(Modifier.size(79.dp, 87.dp)) {
+        AnimatedChestImage(
+            width = 62.dp, height = 60.dp,
+            rotationDegrees = 3f, bobDistance = 1.dp,
+            modifier = Modifier.offset(x = 8.dp),
+        )
+        Box(
+            Modifier.offset(y = 49.dp).size(79.dp, 20.dp)
+                .background(Color(0xFF581D14), CircleShape)
+                .border(0.9.dp, Color(0xE3FFB04B), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            FittedAmountText(
+                text = stringResource(R.string.treasure_draws_left, drawsLeft),
+                color = Color(0xFFFFE2A1),
+                fontSize = 10.5.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 4.dp),
+                textAlign = TextAlign.Center,
             )
         }
-        ProvideTextStyle(TextStyle(lineHeight = 11.sp, platformStyle = PlatformTextStyle(includeFontPadding = false))) {
-            Column(
-                modifier = Modifier.align(Alignment.TopCenter).padding(top = 44.dp, bottom = 1.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                DrawsLeftText(drawsLabel, modifier = Modifier.width(72.dp))
-                TreasurePill(modifier = Modifier.width(62.dp).heightIn(min = 19.dp)) {
-                    FittedAmountText(
-                        text = label,
-                        color = Color.White,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 2.dp),
-                    )
-                }
-            }
+        Box(
+            Modifier.offset(x = 13.dp, y = 67.dp).size(53.dp, 20.dp)
+                .background(SunsetAction, CircleShape)
+                .border(0.8.dp, Color(0xD9FFDA93), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            FittedAmountText(
+                text = label,
+                color = Color.White,
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 4.dp),
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }
@@ -192,112 +208,13 @@ private fun AnimatedChestImage(
     Image(
         painter = painterResource(R.drawable.reward_coin_chest),
         contentDescription = null,
-        contentScale = ContentScale.Crop,
+        contentScale = ContentScale.Fit,
         modifier = modifier
             .size(width = width, height = height)
             .graphicsLayer {
                 translationY = bob * with(density) { bobDistance.toPx() }
                 rotationZ = wiggle * rotationDegrees
                 transformOrigin = TransformOrigin(0.5f, 0.85f)
-                compositingStrategy = CompositingStrategy.Offscreen
-            }
-            .drawWithContent {
-                drawContent()
-                // Keep the label legible where it overlaps the bottom of the chest.
-                drawRect(
-                    brush = Brush.verticalGradient(
-                        colorStops = arrayOf(
-                            0f to Color.White,
-                            0.72f to Color.White,
-                            0.96f to Color.Transparent,
-                        ),
-                    ),
-                    blendMode = BlendMode.DstIn,
-                )
             },
     )
-}
-
-@Composable
-private fun DrawsLeftText(
-    text: String,
-    modifier: Modifier = Modifier,
-) {
-    ProvideTextStyle(
-        LocalTextStyle.current.copy(
-            shadow = Shadow(
-                color = TreasureDrawsShadow,
-                offset = Offset(0.3f, 0.6f),
-                blurRadius = 0.8f,
-            ),
-        ),
-    ) {
-        FittedAmountText(
-            text = text,
-            color = TreasureDrawsText,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center,
-            modifier = modifier,
-        )
-    }
-}
-
-@Composable
-private fun TreasurePill(
-    modifier: Modifier = Modifier,
-    borderWidth: Dp = 1.dp,
-    content: @Composable () -> Unit,
-) {
-    val loop = rememberInfiniteTransition(label = "treasurePillLoop")
-    val shine by loop.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            keyframes {
-                durationMillis = 2800
-                0f at 0
-                0f at 1200
-                1f at 2200
-                1f at 2800
-            },
-        ),
-        label = "treasurePillShine",
-    )
-
-    Box(
-        modifier = modifier
-            .shadow(
-                elevation = 7.dp,
-                shape = RoundedCornerShape(100),
-                ambientColor = TreasureButtonStart,
-                spotColor = TreasureButtonStart,
-            )
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-            .drawWithContent {
-                drawContent()
-                val band = size.width * 0.55f
-                val x = -band + shine * (size.width + band)
-                drawRect(
-                    brush = Brush.linearGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            Color.White.copy(alpha = 0.62f),
-                            Color.Transparent,
-                        ),
-                        start = Offset(x, 0f),
-                        end = Offset(x + band, size.height),
-                    ),
-                    blendMode = BlendMode.SrcAtop,
-                )
-            }
-            .background(
-                Brush.horizontalGradient(listOf(TreasureButtonStart, TreasureButtonEnd)),
-                RoundedCornerShape(100),
-            )
-            .border(borderWidth, Color.White, RoundedCornerShape(100)),
-        contentAlignment = Alignment.Center,
-    ) {
-        content()
-    }
 }

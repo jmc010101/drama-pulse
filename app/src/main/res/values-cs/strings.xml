@@ -33,6 +33,12 @@
   <string name="cd_clear">"Jasný"</string>
   <string name="cd_search">"Hledat"</string>
   <string name="search_history_title">"Nedávná vyhledávání"</string>
+  <string name="search_results_title">Výsledky pro „%1$s“</string>
+  <plurals name="search_results_count">
+    <item quantity="one">%1$d výsledek</item>
+    <item quantity="few">%1$d výsledky</item>
+    <item quantity="other">%1$d výsledků</item>
+  </plurals>
   <string name="cd_clear_history">"Vymazat historii vyhledávání"</string>
   <string name="splash_watch">"Sledujte"</string>
   <string name="splash_earn">"Vydělávejte"</string>
@@ -88,8 +94,8 @@
   <string name="drama_load_failed">"Načtení se nezdařilo. Zkuste to prosím znovu."</string>
   <string name="retry">"Zkuste to znovu"</string>
   <string name="list_no_more">"Už ne"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"Epizody"</string>
   <string name="more_title">"více"</string>
   <string name="more_playback_speed">"Rychlost přehrávání"</string>
@@ -143,15 +149,17 @@
   <string name="day7_promo_message_line2_prefix">"Den 7 je "</string>
   <string name="day7_promo_message_line2_highlight">"100% ZÁRUKA"</string>
   <string name="day7_promo_message_line2_suffix">" hlavní cena"</string>
-  <string name="lottery_title">"Přihlaste se a odemkněte exkluzivní úroveň výběru"</string>
-  <string name="lottery_subtitle">"Vytáhněte až %1$s úroveň výběru, nulový minimální limit pro výběr."</string>
-  <string name="lottery_cell_no_price">"Žádná cena"</string>
+  <string name="lottery_milestone">PŘIHLÁŠENÍ · 2. A 7. DEN</string>
+  <string name="lottery_title">Losování o výběr</string>
+  <string name="lottery_subtitle">Losujte o možnost vybrat si %1$s.</string>
+  <string name="lottery_cell_no_price">Zkusit znovu</string>
   <string name="lottery_cell_tier">"Úroveň %1$s"</string>
   <string name="lottery_start">"Začněte"</string>
   <string name="lottery_drawing">"Kreslení…"</string>
-  <string name="lottery_win_title">"Gratulujeme! Nová úroveň výběru odemčena!"</string>
-  <string name="lottery_lose_title">"Je nám líto, tentokrát jste nevyhráli"</string>
-  <string name="lottery_lose_subtitle">"Zkuste to příště!"</string>
+  <string name="lottery_win_title">Výběr odemčen</string>
+  <string name="lottery_win_subtitle">Nyní můžete požádat o výběr %1$s ze svého zůstatku.</string>
+  <string name="lottery_lose_title">Tentokrát bez výhry</string>
+  <string name="lottery_lose_subtitle">Přihlášení se počítá. Zkuste to znovu v další bonusový den.</string>
   <string name="tasks_box_reward_toast">"Truhla otevřena · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"Odměna za sledování · +%1$s"</string>
   <string name="reward_new_user_title">"Odměna pro nového uživatele"</string>
@@ -293,4 +301,5 @@
     <string name="withdraw_watch_requirement_met">Podmínka sledování splněna</string>
     <string name="withdraw_tap_to_withdraw">Klepnutím vyberete</string>
     <string name="withdraw_withdrawable">K výběru</string>
+    <string name="home_watch_now">Přehrát</string>
 </resources>

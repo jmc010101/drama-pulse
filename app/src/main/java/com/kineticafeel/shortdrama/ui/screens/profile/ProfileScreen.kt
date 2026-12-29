@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,16 +22,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,46 +44,38 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.graphicsLayer
 import com.kineticafeel.shortdrama.BuildConfig
-import com.kineticafeel.shortdrama.i18n.menuDisplayName
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
 import com.kineticafeel.shortdrama.analytics.TrackReelPerksPage
 import com.kineticafeel.shortdrama.config.LocalMoneyEnabled
 import com.kineticafeel.shortdrama.data.PlaybackRepository
-import com.kineticafeel.shortdrama.ui.components.WalletBalanceSection
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.i18n.LocalSetAppLanguage
+import com.kineticafeel.shortdrama.i18n.menuDisplayName
 import com.kineticafeel.shortdrama.ui.components.LanguageBottomSheet
+import com.kineticafeel.shortdrama.ui.components.WalletBalanceSection
 import com.kineticafeel.shortdrama.ui.navigation.DramaListKind
 import com.kineticafeel.shortdrama.ui.navigation.LocalAppNavigator
 import com.kineticafeel.shortdrama.ui.navigation.LocalTabVisible
-import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
 import com.kineticafeel.shortdrama.ui.screens.withdraw.WithdrawDevToolsPanel
 import com.kineticafeel.shortdrama.ui.screens.withdraw.rememberWithdrawController
 import com.kineticafeel.shortdrama.ui.theme.BackgroundBlack
+import com.kineticafeel.shortdrama.ui.theme.CardSurface
+import com.kineticafeel.shortdrama.ui.theme.RewardSurface
 import com.kineticafeel.shortdrama.ui.theme.SearchHint
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
+import com.kineticafeel.shortdrama.ui.theme.SunsetSelection
 import com.kineticafeel.shortdrama.ui.theme.TextPrimary
 import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 import kotlin.math.floor
-
-private val ProfileBackground = Color(0xFF060606)
-private val ProfileTopStart = Color(0xFF1B0E27)
-private val ProfileTopMiddle = Color(0xFF312441)
-private val ProfileTopEnd = Color(0xFF1F1A3A)
-private val ProfileStatsSurface = Color(0x8F322E37)
-private val ProfileMenuSurface = Color(0xFF130F1C)
-private val ProfileMenuBorder = Color(0xFF212121)
 
 /**
  * 「Profile」个人中心页 —— 复刻设计稿。
@@ -109,38 +101,8 @@ fun ProfileScreen() {
     Box(
         Modifier
             .fillMaxSize()
-            .background(ProfileBackground),
+            .background(BackgroundBlack),
     ) {
-        // 顶部暖色渐隐背景（对齐设计稿的 bg）
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(360.dp)
-                .background(
-                    Brush.linearGradient(listOf(ProfileTopStart, ProfileTopMiddle, ProfileTopEnd))
-                ),
-        ) {
-            Image(
-                painter = painterResource(com.kineticafeel.shortdrama.R.drawable.profile_bg_texture),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 0.06f },
-            )
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            colorStops = arrayOf(
-                                0f to Color.Transparent,
-                                0.78f to ProfileBackground,
-                                1f to ProfileBackground,
-                            ),
-                        )
-                    )
-            )
-        }
-
         Column(
             Modifier
                 .fillMaxSize()
@@ -152,16 +114,12 @@ fun ProfileScreen() {
                 color = TextPrimary,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(
-                    start = 16.dp,
-                    top = if (moneyEnabled) 20.dp else 34.dp,
-                    bottom = if (moneyEnabled) 35.dp else 30.dp,
-                ),
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(vertical = 20.dp),
             )
 
             Column(
                 modifier = Modifier.padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(if (moneyEnabled) 12.dp else 16.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
                 if (moneyEnabled) WalletBalanceSection("profile")
                 StatsCard(onOpenList = navigator::openDramaList)
@@ -213,13 +171,8 @@ private fun StatsCard(
     val likes by repo.observeLiked().collectAsState(initial = null)
 
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(ProfileStatsSurface)
-            .height(72.dp)
-            .padding(vertical = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         StatItem(
             value = history?.size,
@@ -228,7 +181,6 @@ private fun StatsCard(
             modifier = Modifier.weight(1f),
             animationDelayMillis = 0,
         ) { onOpenList(DramaListKind.History) }
-        StatDivider()
         StatItem(
             value = likes?.size,
             labelRes = R.string.profile_likes,
@@ -236,7 +188,6 @@ private fun StatsCard(
             modifier = Modifier.weight(1f),
             animationDelayMillis = 60,
         ) { onOpenList(DramaListKind.Likes) }
-        StatDivider()
         StatItem(
             value = favorites?.size,
             labelRes = R.string.profile_saved,
@@ -245,16 +196,6 @@ private fun StatsCard(
             animationDelayMillis = 120,
         ) { onOpenList(DramaListKind.Favorites) }
     }
-}
-
-@Composable
-private fun StatDivider() {
-    Box(
-        Modifier
-            .width(1.dp)
-            .height(38.dp)
-            .background(Color(0xFF514B58)),
-    )
 }
 
 @Composable
@@ -267,16 +208,15 @@ private fun StatItem(
     onClick: () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    Row(
-        modifier = modifier.clickable(
-            interactionSource = interaction,
-            indication = null,
-            onClick = onClick,
-        ),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        modifier = modifier.clip(shape).background(CardSurface).border(1.dp, SunsetOutline, shape)
+            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .padding(vertical = 7.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Image(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(24.dp))
+        Image(painterResource(icon), null, Modifier.size(21.dp))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             AnimatedStatNumber(value = value, delayMillis = animationDelayMillis)
             Text(text = stringResource(labelRes), color = TextSecondary, fontSize = 12.sp)
@@ -360,47 +300,33 @@ private fun MenuCard(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(ProfileMenuSurface)
-            .border(1.dp, ProfileMenuBorder, RoundedCornerShape(12.dp))
-            .height(if (showDevTools) 230.dp else 176.dp)
-            .padding(horizontal = 16.dp, vertical = 20.dp),
-    ) {
-        // 136dp content box: three 24dp rows with 30dp between them, matching Figma exactly.
-        Column(Modifier.fillMaxSize()) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        MenuRow(
+            icon = R.drawable.profile_language,
+            labelRes = R.string.menu_language,
+            trailingText = currentLanguage,
+            onClick = onLanguageClick,
+            modifier = Modifier.heightIn(min = 56.dp),
+        )
+        MenuRow(
+            icon = R.drawable.profile_feedback,
+            labelRes = R.string.menu_feedback,
+            onClick = { openFeedbackEmail(context) },
+            modifier = Modifier.heightIn(min = 56.dp),
+        )
+        MenuRow(
+            icon = R.drawable.profile_privacy,
+            labelRes = R.string.menu_privacy,
+            onClick = { openPrivacyPolicy(context) },
+            modifier = Modifier.heightIn(min = 56.dp),
+        )
+        if (showDevTools) {
             MenuRow(
-                icon = R.drawable.profile_language,
-                labelRes = R.string.menu_language,
-                trailingText = currentLanguage,
-                onClick = onLanguageClick,
-                modifier = Modifier.height(24.dp),
+                icon = R.drawable.ic_dev_tools,
+                labelRes = R.string.menu_dev_tools,
+                onClick = onDevToolsClick,
+                modifier = Modifier.heightIn(min = 56.dp),
             )
-            Spacer(Modifier.height(30.dp))
-            MenuRow(
-                icon = R.drawable.profile_feedback,
-                labelRes = R.string.menu_feedback,
-                onClick = { openFeedbackEmail(context) },
-                modifier = Modifier.height(24.dp),
-            )
-            Spacer(Modifier.height(30.dp))
-            MenuRow(
-                icon = R.drawable.profile_privacy,
-                labelRes = R.string.menu_privacy,
-                onClick = { openPrivacyPolicy(context) },
-                modifier = Modifier.height(24.dp),
-            )
-            if (showDevTools) {
-                Spacer(Modifier.height(30.dp))
-                MenuRow(
-                    icon = R.drawable.ic_dev_tools,
-                    labelRes = R.string.menu_dev_tools,
-                    onClick = onDevToolsClick,
-                    modifier = Modifier.height(24.dp),
-                )
-            }
         }
     }
 }
@@ -417,7 +343,8 @@ private fun MenuRow(
     Row(
         modifier = Modifier
             .then(modifier)
-            .fillMaxWidth()
+            .fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(RewardSurface)
+            .border(1.dp, SunsetOutline, RoundedCornerShape(14.dp))
             .clickable(
                 interactionSource = interaction,
                 indication = null,
@@ -426,7 +353,7 @@ private fun MenuRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Row(
+        Row(Modifier.padding(start = 9.dp).weight(1f),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -434,7 +361,7 @@ private fun MenuRow(
                 painter = painterResource(icon),
                 contentDescription = null,
                 tint = Color.Unspecified,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(36.dp).background(SunsetSelection, RoundedCornerShape(11.dp)).padding(8.dp),
             )
             Text(text = stringResource(labelRes), color = Color.White, fontSize = 16.sp)
         }
@@ -443,13 +370,13 @@ private fun MenuRow(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (trailingText != null) {
-                Text(text = trailingText, color = SearchHint, fontSize = 14.sp)
+                Text(text = trailingText, color = SearchHint, fontSize = 13.sp, maxLines = 2, modifier = Modifier.widthIn(max = 132.dp))
             }
             Icon(
                 painter = painterResource(R.drawable.menu_chevron),
                 contentDescription = null,
                 tint = Color.Unspecified,
-                modifier = Modifier.size(16.dp),
+                modifier = Modifier.padding(end = 12.dp).size(16.dp),
             )
         }
     }

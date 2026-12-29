@@ -4,8 +4,9 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,9 +23,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.CircularProgressIndicator
@@ -51,10 +55,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
@@ -67,33 +72,32 @@ import androidx.compose.ui.unit.sp
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
 import com.kineticafeel.shortdrama.analytics.TrackReelPerksPage
-import com.kineticafeel.shortdrama.data.Drama
 import com.kineticafeel.shortdrama.data.DramaContentChannelController
 import com.kineticafeel.shortdrama.data.DramaRepository
 import com.kineticafeel.shortdrama.data.SearchHistoryRepository
-import com.kineticafeel.shortdrama.i18n.dramaLocale
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
-import com.kineticafeel.shortdrama.ui.components.DramaCover
+import com.kineticafeel.shortdrama.i18n.dramaLocale
+import com.kineticafeel.shortdrama.ui.components.DramaCard
 import com.kineticafeel.shortdrama.ui.navigation.LocalAppNavigator
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
 import com.kineticafeel.shortdrama.ui.theme.BackgroundBlack
 import com.kineticafeel.shortdrama.ui.theme.SearchHint
+import com.kineticafeel.shortdrama.ui.theme.SunsetMuted
 import com.kineticafeel.shortdrama.ui.theme.TextPrimary
-import com.kineticafeel.shortdrama.ui.theme.TextSecondary
 import com.kineticafeel.shortdrama.ui.theme.WhiteAlpha10
+import kotlin.math.hypot
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.hypot
 
 private val TagText = Color(0xFFD9D9D9)
 private const val DEBOUNCE_MS = 300L
 
 /**
- * 搜索页（复刻设计稿 1494-38 / 1494-188）：复用列表接口的 `name` 参数做标题模糊搜索。
+ * 搜索页（设计稿 2100-3033）：复用列表接口的 `name` 参数做标题模糊搜索。
  *
  * - 顶部：返回箭头 + 圆角搜索框（自动聚焦、输入非空显清除按钮）。
  * - 输入防抖 [DEBOUNCE_MS] 后查询；空查询不请求、不展示。
- * - 结果：行式条目（封面 84×112 + 标题/简介/标签），点击进播放页。
+ * - 结果：关键词和数量下方显示双列剧卡，点击进播放页。
  * - 查询非空且结果为空 → 居中「No videos yet」缺省态。
  */
 @Composable
@@ -118,6 +122,8 @@ fun SearchScreen(
     // 点结果进播放页、返回时保持搜索现场；真正关闭搜索页时由 close() 统一清空。
     var query by rememberSaveable { mutableStateOf("") }
     var resultIds by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    // 缓存可先用于标题和高亮，提交埋点仍以搜索请求完成后的关键词为准。
+    var displayedQuery by rememberSaveable { mutableStateOf("") }
     var lastSearchedQuery by rememberSaveable { mutableStateOf("") }
     var pendingSubmitKeyword by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingKeywordSource by rememberSaveable { mutableStateOf<String?>(null) }
@@ -128,7 +134,7 @@ fun SearchScreen(
     var initialFocusHandled by rememberSaveable { mutableStateOf(false) }
     var revealOpened by rememberSaveable { mutableStateOf(false) }
     var closing by remember { mutableStateOf(false) }
-    val listState = rememberLazyListState()
+    val listState = rememberLazyGridState()
     val impressedContent = remember { mutableSetOf<String>() }
 
     TrackReelPerksPage(ReelPerksAnalytics.Page.SEARCH, source = source)
@@ -151,6 +157,7 @@ fun SearchScreen(
             reveal.animateTo(0f, tween(280, easing = FastOutSlowInEasing))
             query = ""
             resultIds = emptyList()
+            displayedQuery = ""
             lastSearchedQuery = ""
             loading = false
             searched = false
@@ -174,6 +181,7 @@ fun SearchScreen(
         val q = query.trim()
         if (q.isEmpty()) {
             resultIds = emptyList()
+            displayedQuery = ""
             lastSearchedQuery = ""
             loading = false
             searched = false
@@ -182,6 +190,9 @@ fun SearchScreen(
         loading = true
         delay(DEBOUNCE_MS)
         val cached = repo.cachedSearch(q, locale = appLanguageTag)
+        // 防抖期间仍展示上一批结果，切换列表时再同步标题和高亮词。
+        if (q != displayedQuery) listState.requestScrollToItem(0)
+        displayedQuery = q
         resultIds = cached.orEmpty().map { it.id }
         searched = cached != null
         val r = runCatching { repo.search(q, locale = appLanguageTag) }
@@ -256,12 +267,17 @@ fun SearchScreen(
                 searched && results.isEmpty() -> EmptyState(
                     modifier = Modifier.align(Alignment.Center),
                 )
-                else -> LazyColumn(
+                results.isNotEmpty() -> LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    horizontalArrangement = Arrangement.spacedBy(13.dp),
                     state = listState,
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        SearchResultsHeader(displayedQuery, results.size)
+                    }
                     itemsIndexed(results, key = { _, item -> item.id }) { index, drama ->
                         LaunchedEffect(drama.id, index) {
                             val key = "${drama.id}:$index"
@@ -274,8 +290,9 @@ fun SearchScreen(
                                 )
                             }
                         }
-                        SearchResultRow(
+                        DramaCard(
                             drama = drama,
+                            searchQuery = displayedQuery,
                             onClick = {
                                 commitSearch(query, "input")
                                 ReelPerksAnalytics.contentClick(
@@ -296,6 +313,35 @@ fun SearchScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SearchResultsHeader(query: String, count: Int) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.search_results_title, query),
+            modifier = Modifier.weight(1f),
+            color = Color.White,
+            fontSize = 19.sp,
+            lineHeight = 23.sp,
+            letterSpacing = (-0.35).sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            text = pluralStringResource(R.plurals.search_results_count, count, count),
+            color = SunsetMuted,
+            fontSize = 13.sp,
+            lineHeight = 16.sp,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+        )
     }
 }
 
@@ -332,30 +378,30 @@ private fun SearchHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(44.dp)
+            .height(60.dp)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_arrow_back),
+            painter = painterResource(R.drawable.sunset_back),
             contentDescription = stringResource(R.string.cd_back),
-            tint = TextPrimary,
+            tint = Color.Unspecified,
             modifier = Modifier
-                .size(24.dp)
+                .size(36.dp)
                 .noRippleClickable(onClick = onBack),
         )
         Spacer(Modifier.width(4.dp))
         Row(
             modifier = Modifier
                 .weight(1f)
-                .height(38.dp)
+                .height(46.dp)
                 .clip(RoundedCornerShape(100))
-                .background(WhiteAlpha10)
+                .background(Color(0xFF272328)).border(1.dp, WhiteAlpha10, CircleShape)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_search),
+                painter = painterResource(R.drawable.sunset_search),
                 contentDescription = stringResource(R.string.cd_search),
                 tint = SearchHint,
                 modifier = Modifier.size(20.dp),
@@ -402,74 +448,6 @@ private fun SearchHeader(
                 )
             }
         }
-    }
-}
-
-/* ------------------------------- 结果条目 ------------------------------- */
-
-@Composable
-private fun SearchResultRow(
-    drama: Drama,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(112.dp)
-            .noRippleClickable(onClick = onClick),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        DramaCover(
-            url = drama.cover,
-            contentDescription = null,
-            modifier = Modifier
-                .size(width = 84.dp, height = 112.dp)
-                .clip(RoundedCornerShape(8.dp)),
-        )
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .height(112.dp),
-        ) {
-            Text(
-                text = drama.title,
-                color = TextPrimary,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
-                lineHeight = 20.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = drama.description,
-                color = TextSecondary,
-                fontSize = 12.sp,
-                lineHeight = 16.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.weight(1f))
-            val visibleGenres = drama.genres.take(2)
-            if (visibleGenres.isNotEmpty()) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    visibleGenres.forEach { TagChip(it) }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun TagChip(label: String) {
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(4.dp))
-            .background(WhiteAlpha10)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text = label, color = TagText, fontSize = 12.sp)
     }
 }
 
@@ -530,7 +508,7 @@ private fun HistoryChip(label: String, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(100))
-            .background(WhiteAlpha10)
+            .background(Color(0xFF272328)).border(1.dp, WhiteAlpha10, CircleShape)
             .noRippleClickable(onClick = onClick)
             .widthIn(max = 220.dp)
             .padding(horizontal = 14.dp, vertical = 8.dp),

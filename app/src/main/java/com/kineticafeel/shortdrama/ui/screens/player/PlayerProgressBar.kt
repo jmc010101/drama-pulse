@@ -38,8 +38,8 @@ import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.kineticafeel.shortdrama.ui.theme.BufferedProgressTrack
-import com.kineticafeel.shortdrama.ui.theme.PlayerProgressPurple
 import com.kineticafeel.shortdrama.ui.theme.ProgressTrack
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
 
 /** 缓冲扫光带宽度（占整条轨道比例）与单次扫过时长。 */
 private const val BufferSweepBandFraction = 0.4f
@@ -119,7 +119,7 @@ fun PlayerProgressBar(
                 .clip(RoundedCornerShape(100))
                 .background(ProgressTrack),
         )
-        // 已缓冲：比未播放底轨更亮，紫色已播层会覆盖其左侧部分。
+        // 已缓冲：比未播放底轨更亮，已播层会覆盖其左侧部分。
         Box(
             Modifier
                 .fillMaxWidth(bufferedFraction)
@@ -133,7 +133,7 @@ fun PlayerProgressBar(
                 .fillMaxWidth(playFraction)
                 .height(3.dp)
                 .clip(RoundedCornerShape(100))
-                .background(PlayerProgressPurple),
+                .background(SunsetAction),
         )
         // 缓冲扫光：白色高光带横扫整条轨道（盖过底轨与已播段），循环提示加载中
         if (bufferHintAlpha > 0.01f) {
@@ -178,7 +178,7 @@ fun PlayerProgressBar(
                 .offset(x = trackWidth * playFraction - 4.dp)
                 .size(8.dp)
                 .clip(CircleShape)
-                .background(PlayerProgressPurple),
+                .background(Color.White),
         )
     }
 }

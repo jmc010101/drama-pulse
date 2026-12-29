@@ -2,13 +2,15 @@
 <resources>
     <string name="cash_pool_title">상금 풀</string>
     <string name="cash_pool_participants">참가자 %1$s명</string>
-    <string name="cash_pool_countdown">카운트다운: %1$s</string>
+    <string name="cash_pool_countdown">카운트다운:</string>
     <plurals name="cash_pool_countdown_days">
         <item quantity="other">%1$s일 %2$s</item>
     </plurals>
     <string name="cash_pool_settlement">이번 기간 보상</string>
     <string name="cash_pool_unlock">현금 상금 풀 잠금 해제</string>
-    <string name="cash_pool_more_episodes">참가 자격까지 %1$s회 남음</string>
+    <plurals name="cash_pool_more_episodes">
+        <item quantity="other">참가 자격까지 %1$s회 남음</item>
+    </plurals>
     <string name="cash_pool_ready_to_join">참여할 수 있어요</string>
     <string name="cash_pool_join_now">지금 상금 풀을 잠금 해제하세요!</string>
     <string name="cash_pool_join_success_title">상금 풀이 열렸어요!</string>
@@ -26,6 +28,8 @@
     <string name="cash_pool_claim_cash">현금 보상 받기</string>
     <string name="cash_pool_task_watch_minutes">%1$s분 시청하기</string>
     <string name="cash_pool_task_watch_seconds">%1$s초 시청하기</string>
+    <string name="cash_pool_progress_minutes">%1$s/%2$s분</string>
+    <string name="cash_pool_progress_seconds">%1$s/%2$s초</string>
     <string name="cash_pool_task_watch_episodes">%1$s회 시청하기</string>
     <plurals name="cash_pool_task_dramas">
         <item quantity="other">드라마 %1$s편 끝까지 보기</item>

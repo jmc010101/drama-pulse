@@ -44,7 +44,6 @@ import com.kineticafeel.shortdrama.data.LocalCurrencyController
 import com.kineticafeel.shortdrama.data.economy.BalanceStore
 import com.kineticafeel.shortdrama.ui.navigation.LocalTabVisible
 import com.kineticafeel.shortdrama.ui.theme.CoinGold
-import com.kineticafeel.shortdrama.ui.theme.WhiteAlpha10
 import kotlinx.coroutines.launch
 
 /**
@@ -121,7 +120,7 @@ fun CoinBalance(modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            painter = painterResource(R.drawable.ic_reelperks_dollar),
+            painter = painterResource(R.drawable.reward_wallet_cash),
             contentDescription = null,
             modifier = Modifier
                 .size(24.dp)

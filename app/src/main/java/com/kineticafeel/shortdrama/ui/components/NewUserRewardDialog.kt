@@ -7,12 +7,12 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,7 +22,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -38,7 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
@@ -54,10 +55,10 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
@@ -73,33 +74,18 @@ import com.kineticafeel.shortdrama.data.CurrencyController
 import com.kineticafeel.shortdrama.data.LocalCurrencyController
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
-import com.kineticafeel.shortdrama.ui.theme.BadgePink
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardCardTint
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardPurple
+import com.kineticafeel.shortdrama.ui.theme.CoinGold
+import com.kineticafeel.shortdrama.ui.theme.RewardSurface
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
+import com.kineticafeel.shortdrama.ui.theme.SunsetOutline
+import com.kineticafeel.shortdrama.ui.theme.TextPrimary
+import com.kineticafeel.shortdrama.ui.theme.TextSecondary
+import kotlin.math.min
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.min
 
-// ReelPerks V1.0.1 新人奖励弹窗（387:1705、387:1741）。
-private val CardWidth = 315.dp
-private val CardHeight = 307.dp
-private val CompactCardHeight = 237.dp
-private val HeaderHeight = 85.dp
-private val LightWidth = 239.dp
-private val LightHeight = 85.dp
-private val RibbonWidth = 162.dp
-private val RibbonHeight = 64.dp
-private val BannerHeight = 137.dp
-private val CouponHeight = 139.dp
-private val MoneyWidth = 50.8.dp
-private val MoneyHeight = 41.55.dp
-private val VipOffsetY = 174.dp
-private val ButtonOffsetY = 241.dp
-private val CompactButtonOffsetY = 171.dp
+private val CardWidth = 343.dp
 private val ButtonHeight = 46.dp
-
-private val VipDark = Color(0xFF333333)
-private val HintGray = Color(0xFF999999)
 
 /** 弹框内文案。Dialog 新建窗口内 stringResource 会回退设备语言，故全部由调用方解析好传入。 */
 @Immutable
@@ -108,14 +94,13 @@ data class NewUserRewardTexts(
     val vipLine: String,        // 「VIP privilege · no limit」
     val showEpisodeHint: Boolean,
     val episodeHint: String,    // 「Every 5 episodes, cash out $0.10」（已带金额的完整句）
-    val episodeAmount: String,  // [episodeHint] 中需要标红的金额子串
+    val episodeAmount: String,  // [episodeHint] 中需要高亮的金额子串
     val claim: String,          // 「Claim now」
     val closeDescription: String, // 关闭按钮无障碍文案
 )
 
 /**
- * 新人奖励弹框：紫色蝴蝶结 + 淡紫渐变卡片 +
- * 优惠券金币横幅、金币插画和领取按钮。特殊提现市场显示生效的权益说明。
+ * 新人奖励弹框。特殊提现市场显示生效的权益说明。
  *
  * 右上角关闭只收起本次弹框，保留待领取金额；领取后回调 [onClaim]，并带出金额文本在屏幕中的
  * bounds，供 [NewUserRewardFlightOverlay] 从原位起飞、飞向首页右上角余额胶囊。
@@ -177,8 +162,6 @@ fun NewUserRewardDialog(
 
     val isWhole = amount % 1.0 == 0.0
     val rollingValue = if (isWhole) count.value.toLong().toDouble() else count.value.toDouble()
-    val cardHeight = if (texts.showEpisodeHint) CardHeight else CompactCardHeight
-    val buttonOffsetY = if (texts.showEpisodeHint) ButtonOffsetY else CompactButtonOffsetY
 
     Dialog(
         // Figma 只提供显式关闭入口；返回键和点外部不关闭。
@@ -200,9 +183,6 @@ fun NewUserRewardDialog(
                 modifier = Modifier
                     .padding(horizontal = 24.dp)
                     .widthIn(max = CardWidth).fillMaxWidth()
-                    .height(HeaderHeight + cardHeight)
-                    .offset(y = (-54).dp)
-                    // Center the complete stack; all child coordinates use its top-left origin.
                     .graphicsLayer {
                         val s = appearScale.value * (0.92f + 0.08f * exit.value)
                         scaleX = s
@@ -211,65 +191,18 @@ fun NewUserRewardDialog(
                     },
                 contentAlignment = Alignment.TopStart,
             ) {
-                // 原始光效图片的透明通道按 Figma 53% 透明度绘制，不改变它的颜色与光束形状。
-                Image(
-                    painter = painterResource(R.drawable.new_user_reward_light),
-                    contentDescription = null,
-                    contentScale = ContentScale.FillBounds,
-                    modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .size(LightWidth, LightHeight)
-                        .graphicsLayer { alpha = 0.53f },
-                )
-
-                // 卡片：淡紫 → 白竖向渐变。
-                Box(
-                    modifier = Modifier
-                        .padding(top = HeaderHeight)
-                        .fillMaxWidth().height(cardHeight)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(
-                            Brush.verticalGradient(
-                                0f to ReelPerksRewardCardTint,
-                                0.526f to Color.White,
-                                1f to Color.White,
-                            ),
-                        ),
-                    contentAlignment = Alignment.TopStart,
+                Column(
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(RewardSurface)
+                        .border(1.dp, SunsetOutline, RoundedCornerShape(22.dp))
+                        .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    Text(
-                        text = texts.title,
-                        color = ReelPerksRewardPurple,
-                        fontSize = 18.sp,
-                        lineHeight = 21.sp,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.align(Alignment.TopCenter).offset(y = 22.dp)
-                            .padding(horizontal = 32.dp).fillMaxWidth(),
-                    )
-
-                    // 紫色优惠券底形来自 Figma 矢量图层，保留原始 275 × 137 尺寸。
-                    Image(
-                        painter = painterResource(R.drawable.new_user_reward_banner),
-                        contentDescription = null,
-                        contentScale = ContentScale.FillBounds,
-                        modifier = Modifier
-                            .offset(y = 57.dp).padding(horizontal = 20.dp)
-                            .fillMaxWidth().height(BannerHeight),
-                    )
-
-                    // 白色票券区域与顶部凹口来自同一份 Figma 矢量资源。
-                    Image(
-                        painter = painterResource(R.drawable.new_user_reward_coupon),
-                        contentDescription = null,
-                        contentScale = ContentScale.FillBounds,
-                        modifier = Modifier
-                            .offset(y = 141.dp)
-                            .fillMaxWidth().height(CouponHeight),
-                    )
-
+                    Image(painterResource(R.drawable.tasks_gift), null, Modifier.size(96.dp))
+                    Text(texts.title, color = TextPrimary, fontSize = 21.sp, fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center)
                     BoxWithConstraints(
-                        modifier = Modifier.offset(y = 82.dp).padding(horizontal = 32.dp).fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth(),
                         contentAlignment = Alignment.Center,
                     ) {
                         val formatted = formatAmount(rollingValue)
@@ -291,10 +224,10 @@ fun NewUserRewardDialog(
                                 },
                         ) {
                             RewardCoinIcon(Modifier.size(22.dp))
-                            Text("+", color = Color.White, fontSize = 18.sp)
+                            Text("+", color = CoinGold, fontSize = 18.sp)
                             Text(
                                 text = formatted,
-                                color = Color.White,
+                                color = CoinGold,
                                 style = style.copy(fontSize = 32.sp * fit),
                                 lineHeight = 38.sp,
                                 maxLines = 1,
@@ -305,39 +238,30 @@ fun NewUserRewardDialog(
 
                     if (texts.showEpisodeHint) {
                         Column(
+                            modifier = Modifier.padding(bottom = 14.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.offset(y = VipOffsetY).padding(horizontal = 20.dp).fillMaxWidth(),
                         ) {
                             Text(
-                                text = texts.vipLine,
-                                color = VipDark,
-                                fontSize = 14.sp,
-                                lineHeight = 16.sp,
-                                fontWeight = FontWeight.Medium,
-                                textAlign = TextAlign.Center,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Spacer(Modifier.height(10.dp))
-                            Text(
-                                text = rememberEpisodeHint(texts),
-                                color = HintGray,
+                                texts.vipLine,
+                                color = Color.White,
                                 fontSize = 13.sp,
-                                lineHeight = 16.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                lineHeight = 17.55.sp,
                                 textAlign = TextAlign.Center,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                rememberEpisodeHint(texts),
+                                color = TextSecondary,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Normal,
+                                lineHeight = 17.55.sp,
+                                textAlign = TextAlign.Center,
                             )
                         }
                     }
-
-                    // 领取按钮：Figma 纯紫 10dp 圆角。
                     Box(
-                        modifier = Modifier
-                            .offset(y = buttonOffsetY)
-                            .padding(horizontal = 20.dp).fillMaxWidth().height(ButtonHeight)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(ReelPerksRewardPurple)
+                        modifier = Modifier.fillMaxWidth().height(ButtonHeight)
+                            .clip(RoundedCornerShape(24.dp)).background(SunsetAction)
                             .noRippleClickable {
                                 if (interactive && resumed && exitAction == null) {
                                     exitAction = ExitAction.CLAIM
@@ -357,46 +281,9 @@ fun NewUserRewardDialog(
                     }
                 }
 
-                Image(
-                    painter = painterResource(R.drawable.new_user_reward_floating_coins),
-                    contentDescription = null,
-                    contentScale = ContentScale.FillBounds,
-                    modifier = Modifier.offset(y = 54.dp).padding(start = 10.dp, end = 19.dp)
-                        .fillMaxWidth().height(68.dp),
-                )
-
-                Image(
-                    painter = painterResource(R.drawable.new_user_reward_ribbon),
-                    contentDescription = null,
-                    contentScale = ContentScale.FillBounds,
-                    modifier = Modifier
-                        .align(Alignment.TopCenter).offset(y = 31.dp)
-                        .size(RibbonWidth, RibbonHeight),
-                )
-
-                Image(
-                    painter = painterResource(R.drawable.new_user_reward_star_large),
-                    contentDescription = null,
-                    contentScale = ContentScale.FillBounds,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .offset(x = 65.dp, y = 31.dp)
-                        .size(15.dp),
-                )
-                Image(
-                    painter = painterResource(R.drawable.new_user_reward_star_small),
-                    contentDescription = null,
-                    contentScale = ContentScale.FillBounds,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .offset(x = (-65).dp, y = 68.dp)
-                        .size(11.dp),
-                )
-
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .offset(x = 12.dp, y = (-5).dp)
                         .size(48.dp)
                         .noRippleClickable {
                             if (interactive && resumed && exitAction == null) {
@@ -406,7 +293,7 @@ fun NewUserRewardDialog(
                     contentAlignment = Alignment.Center,
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.new_user_reward_close),
+                        painter = painterResource(R.drawable.ic_close),
                         contentDescription = texts.closeDescription,
                         contentScale = ContentScale.FillBounds,
                         modifier = Modifier.size(24.dp),
@@ -419,7 +306,7 @@ fun NewUserRewardDialog(
 
 private enum class ExitAction { CLAIM, DISMISS }
 
-/** 「每看 N 集可提现 X」句中金额子串标红。 */
+/** 「每看 N 集可提现 X」中只有金额使用金色，位置随本地化文案变化。 */
 @Composable
 private fun rememberEpisodeHint(texts: NewUserRewardTexts): AnnotatedString =
     remember(texts.episodeHint, texts.episodeAmount) {
@@ -429,7 +316,7 @@ private fun rememberEpisodeHint(texts: NewUserRewardTexts): AnnotatedString =
                 append(texts.episodeHint)
             } else {
                 append(texts.episodeHint.substring(0, i))
-                withStyle(SpanStyle(color = BadgePink)) { append(texts.episodeAmount) }
+                withStyle(SpanStyle(color = Color(0xFFFFCA5A))) { append(texts.episodeAmount) }
                 append(texts.episodeHint.substring(i + texts.episodeAmount.length))
             }
         }
@@ -524,7 +411,7 @@ fun NewUserRewardFlightOverlay(
         // 金币边飞边转，临近落点先行淡出。
         RewardCoinIcon(
             modifier = Modifier
-                .size(MoneyWidth, MoneyHeight)
+                .size(44.dp)
                 .graphicsLayer {
                     val t = ((progress.value - 0.08f) / 0.92f).coerceIn(0f, 1f)
                     val p = pointAt(t)

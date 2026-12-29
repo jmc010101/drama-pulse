@@ -33,6 +33,10 @@
   <string name="cd_clear">"පැහැදිලියි"</string>
   <string name="cd_search">"සොයන්න"</string>
   <string name="search_history_title">"මෑත සෙවීම්"</string>
+  <string name="search_results_title">“%1$s” සඳහා ප්‍රතිඵල</string>
+  <plurals name="search_results_count">
+    <item quantity="other">ප්‍රතිඵල %1$d</item>
+  </plurals>
   <string name="cd_clear_history">"සෙවුම් ඉතිහාසය හිස් කරන්න"</string>
   <string name="splash_watch">"නරඹන්න"</string>
   <string name="splash_earn">"උපයන්න"</string>
@@ -88,8 +92,8 @@
   <string name="drama_load_failed">"පැටවීම අසාර්ථක විය. කරුණාකර නැවත උත්සාහ කරන්න."</string>
   <string name="retry">"නැවත උත්සාහ කරන්න"</string>
   <string name="list_no_more">"තවත් නැත"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"කථාංග"</string>
   <string name="more_title">"තවත්"</string>
   <string name="more_playback_speed">"නැවත ධාවනය වේගය"</string>
@@ -143,15 +147,17 @@
   <string name="day7_promo_message_line2_prefix">"7 වන දිනය "</string>
   <string name="day7_promo_message_line2_highlight">"100% සහතිකයි"</string>
   <string name="day7_promo_message_line2_suffix">" මහා ත්යාගය"</string>
-  <string name="lottery_title">"පුරනය වී සුවිශේෂී ආපසු ගැනීමේ ස්ථරය අගුළු හරින්න"</string>
-  <string name="lottery_subtitle">"%1$s දක්වා ආපසු ගැනීමේ ස්ථරය, ශුන්‍ය අවම මුදල් ලබා ගැනීමේ සීමාව."</string>
-  <string name="lottery_cell_no_price">"මිලක් නැත"</string>
+  <string name="lottery_milestone">පැමිණීම · දින 2 සහ 7</string>
+  <string name="lottery_title">මුදල් ගැනීමේ දිනුම් ඇදීම</string>
+  <string name="lottery_subtitle">%1$s ක් ලබා ගැනීමට අවස්ථාවක් සඳහා සහභාගී වන්න.</string>
+  <string name="lottery_cell_no_price">යළි උත්සාහ කරන්න</string>
   <string name="lottery_cell_tier">"ස්ථරය %1$s"</string>
   <string name="lottery_start">"ආරම්භ කරන්න"</string>
   <string name="lottery_drawing">"ඇඳීම..."</string>
-  <string name="lottery_win_title">"සුභ පැතුම්! නව Withdraw Tier Unlocked!"</string>
-  <string name="lottery_lose_title">"කණගාටුයි, ඔබ මෙවර දිනුවේ නැත"</string>
-  <string name="lottery_lose_subtitle">"ඊළඟ වතාවේ නැවත උත්සාහ කරන්න!"</string>
+  <string name="lottery_win_title">මුදල් ගැනීමට සුදුසුකම් ලැබුවා</string>
+  <string name="lottery_win_subtitle">දැන් ඔබට ශේෂයෙන් %1$s ක් ලබා ගැනීමට ඉල්ලීමක් කළ හැකියි.</string>
+  <string name="lottery_lose_title">මෙවර ජය ලැබුණේ නැහැ</string>
+  <string name="lottery_lose_subtitle">ඔබේ පැමිණීම ගණන් ගෙන තිබෙනවා. ඊළඟ බෝනස් දිනයේදී නැවත උත්සාහ කරන්න.</string>
   <string name="tasks_box_reward_toast">"පපුව විවෘතයි · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"ත්‍යාගය නරඹන්න · +%1$s"</string>
   <string name="reward_new_user_title">"නව පරිශීලක ත්‍යාගය"</string>
@@ -293,4 +299,5 @@
     <string name="withdraw_watch_requirement_met">නැරඹීමේ අවශ්‍යතාව සපුරා ඇත</string>
     <string name="withdraw_tap_to_withdraw">මුදල් ආපසු ගැනීමට තට්ටු කරන්න</string>
     <string name="withdraw_withdrawable">ආපසු ගත හැක</string>
+    <string name="home_watch_now">දැන් බලන්න</string>
 </resources>

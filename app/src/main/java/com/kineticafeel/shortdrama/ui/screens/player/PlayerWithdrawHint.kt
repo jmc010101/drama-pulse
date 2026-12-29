@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -22,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -40,25 +40,24 @@ import com.kineticafeel.shortdrama.config.SpecialWithdrawTierResolution
 import com.kineticafeel.shortdrama.config.SpecialWithdrawUnavailableReason
 import com.kineticafeel.shortdrama.config.WithdrawConfigManager
 import com.kineticafeel.shortdrama.config.WithdrawTier
-import com.kineticafeel.shortdrama.config.specialWithdrawEnabled
 import com.kineticafeel.shortdrama.config.resolveSpecialWithdrawTier
+import com.kineticafeel.shortdrama.config.specialWithdrawEnabled
 import com.kineticafeel.shortdrama.data.LocalCurrencyController
 import com.kineticafeel.shortdrama.data.economy.EconomyDao
 import com.kineticafeel.shortdrama.data.economy.EconomyDatabase
 import com.kineticafeel.shortdrama.data.economy.LotteryState
 import com.kineticafeel.shortdrama.data.economy.LotteryStore
-import com.kineticafeel.shortdrama.data.economy.WithdrawalStatus
 import com.kineticafeel.shortdrama.data.economy.WithdrawalRecordEntity
+import com.kineticafeel.shortdrama.data.economy.WithdrawalStatus
 import com.kineticafeel.shortdrama.data.economy.realPayoutCountsByTierId
 import com.kineticafeel.shortdrama.i18n.currentAppLanguage
-import com.kineticafeel.shortdrama.ui.theme.PlayerControlPurple
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 
 /** 浮窗文字：Reel Perks 播放页使用纯白，保持图标的对比度。 */
-private val HintBaseText = Color.White
+private val HintBaseText = Color(0xFFFFD078)
 
 /** 浮窗文字换行宽度上限（设计稿文本块 124dp，两行展示）。 */
 private val HintTextMaxWidth = 124.dp
@@ -222,7 +221,7 @@ fun rememberPlayerWithdrawHintController(): PlayerWithdrawHintController {
 }
 
 /**
- * 播放器顶栏右侧的提现进度浮窗（设计稿 7067:1464）：Reel Perks 紫色药丸，替换原「Up to $9.99」促销
+ * 播放器顶栏右侧的提现进度浮窗（设计稿 7067:1464）：深色进度胶囊，替换原「Up to $9.99」促销
  * 徽标的位置，随顶栏 chrome 一同淡入淡出。
  *
  * 文案两态（数值纯白高亮）：
@@ -290,7 +289,7 @@ fun PlayerWithdrawHintFloat(
                     transformOrigin = TransformOrigin(1f, 0.5f)
                 }
                 .clip(RoundedCornerShape(100))
-                .background(PlayerControlPurple)
+                .background(Color(0xAB170B08)).border(1.dp, Color(0x9EFFAF56), RoundedCornerShape(50))
                 .padding(horizontal = 8.dp, vertical = 5.dp),
             contentAlignment = Alignment.Center,
         ) {

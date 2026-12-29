@@ -33,6 +33,10 @@
   <string name="cd_clear">"ชัดเจน"</string>
   <string name="cd_search">"ค้นหา"</string>
   <string name="search_history_title">"การค้นหาล่าสุด"</string>
+  <string name="search_results_title">ผลการค้นหา “%1$s”</string>
+  <plurals name="search_results_count">
+    <item quantity="other">%1$d ผลลัพธ์</item>
+  </plurals>
   <string name="cd_clear_history">"ล้างประวัติการค้นหา"</string>
   <string name="splash_watch">"ชม"</string>
   <string name="splash_earn">"รับ"</string>
@@ -88,8 +92,8 @@
   <string name="drama_load_failed">"โหลดล้มเหลว โปรดลองอีกครั้ง"</string>
   <string name="retry">"ลองอีกครั้ง"</string>
   <string name="list_no_more">"ไม่มีอีกแล้ว"</string>
-  <string name="ep_current">"EP.%1$02d"</string>
-  <string name="ep_total">"/EP.%1$02d"</string>
+  <string name="player_episode_heading">EP. %1$s</string>
+  <string name="player_episode_progress">%1$d / %2$d</string>
   <string name="episodes_title">"ตอน"</string>
   <string name="more_title">"เพิ่มเติม"</string>
   <string name="more_playback_speed">"ความเร็วในการเล่น"</string>
@@ -143,15 +147,17 @@
   <string name="day7_promo_message_line2_prefix">"วันที่ 7 คือ "</string>
   <string name="day7_promo_message_line2_highlight">"รับประกัน 100%"</string>
   <string name="day7_promo_message_line2_suffix">" รางวัลใหญ่"</string>
-  <string name="lottery_title">"ลงชื่อเข้าใช้และปลดล็อคระดับการถอนพิเศษ"</string>
-  <string name="lottery_subtitle">"ถอนเงินได้สูงสุด %1$s ระดับการถอนเงิน ไม่มีการจำกัดการถอนเงินขั้นต่ำ"</string>
-  <string name="lottery_cell_no_price">"ไม่มีราคา"</string>
+  <string name="lottery_milestone">เช็กอิน · วันที่ 2 และ 7</string>
+  <string name="lottery_title">สุ่มสิทธิ์ถอนเงิน</string>
+  <string name="lottery_subtitle">ร่วมลุ้นรับสิทธิ์ถอนเงิน %1$s</string>
+  <string name="lottery_cell_no_price">ลองอีกครั้ง</string>
   <string name="lottery_cell_tier">"ระดับ %1$s"</string>
   <string name="lottery_start">"เริ่ม"</string>
   <string name="lottery_drawing">"กำลังวาด..."</string>
-  <string name="lottery_win_title">"ขอแสดงความยินดี! ปลดล็อคระดับการถอนใหม่แล้ว!"</string>
-  <string name="lottery_lose_title">"ขออภัย คุณไม่ชนะในครั้งนี้"</string>
-  <string name="lottery_lose_subtitle">"ลองอีกครั้งในครั้งต่อไป!"</string>
+  <string name="lottery_win_title">ปลดล็อกสิทธิ์ถอนเงินแล้ว</string>
+  <string name="lottery_win_subtitle">ตอนนี้คุณสามารถขอถอนเงิน %1$s จากยอดคงเหลือได้แล้ว</string>
+  <string name="lottery_lose_title">ครั้งนี้ยังไม่โชคดี</string>
+  <string name="lottery_lose_subtitle">การเช็กอินของคุณยังนับอยู่ ลองอีกครั้งได้ในวันโบนัสถัดไป</string>
   <string name="tasks_box_reward_toast">"เปิดหีบแล้ว · +%1$s"</string>
   <string name="tasks_watch_reward_toast">"รางวัลชม · +%1$s"</string>
   <string name="reward_new_user_title">"รางวัลผู้ใช้ใหม่"</string>
@@ -293,4 +299,5 @@
     <string name="withdraw_watch_requirement_met">ดูครบตามเงื่อนไขแล้ว</string>
     <string name="withdraw_tap_to_withdraw">แตะเพื่อถอนเงิน</string>
     <string name="withdraw_withdrawable">ถอนได้</string>
+    <string name="home_watch_now">ดูตอนนี้</string>
 </resources>

@@ -471,7 +471,7 @@ internal fun OkSpinWebScreen(session: OkSpinSession, onReturn: (OkSpinSession) -
             } else if (listHistoryEntry == null && !loaded) {
                 CircularProgressIndicator(
                     Modifier.align(Alignment.Center),
-                    color = Color(0xFF7850FD)
+                    color = Color(0xFFFF853F)
                 )
             }
         }

@@ -8,9 +8,8 @@ import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.StartOffset
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -22,7 +21,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -35,6 +33,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -45,6 +44,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -59,11 +59,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
@@ -87,13 +87,11 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.config.LotteryPrize
 import com.kineticafeel.shortdrama.config.LotteryPrizeType
-import com.kineticafeel.shortdrama.config.RegionPrices
-import com.kineticafeel.shortdrama.data.CurrencyController
 import com.kineticafeel.shortdrama.data.LocalCurrencyController
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
 import com.kineticafeel.shortdrama.i18n.appLocalizedContext
@@ -101,30 +99,26 @@ import com.kineticafeel.shortdrama.ui.components.FittedAmountText
 import com.kineticafeel.shortdrama.ui.components.WalletDialogAction
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
 import com.kineticafeel.shortdrama.ui.theme.CoinGold
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardCardTint
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksRewardPurple
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksTabActive
-import kotlinx.coroutines.delay
+import com.kineticafeel.shortdrama.ui.theme.RewardAccent
+import com.kineticafeel.shortdrama.ui.theme.RewardSurface
+import com.kineticafeel.shortdrama.ui.theme.SunsetAccent
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlinx.coroutines.delay
 
-/* 入场、跑灯和结果沿用签到奖励的浅紫卡，预告沿用任务页的深紫配色。 */
-private val CellBg = Color(0xFFF2F0FF)
-private val CellActiveBg = Color(0xFFE6E0FF)
-private val CellLabel = Color(0xFF56506A)
-private val ResultPrizeText = Color(0xFF27213F)
-private val Day7ChipDone = Color(0xFF302949)
-private val Day7ChipCurrent = Color(0xFF4D3A88)
-private val Day7ChipFuture = Color(0xFF392C5B)
-private val Day7TextMuted = Color(0xFFC9BDE8)
+private val Day7ChipDone = Color(0xFF322221)
+private val Day7ChipCurrent = Color(0xFF6A321C)
+private val Day7ChipFuture = Color(0xFF432B27)
+private val Day7TextMuted = Color(0xFFD4BEBA)
 private const val TwoPi = (PI * 2).toFloat()
 
 /* ---- Day7 宣传框：聚焦卡片面板配色 / 几何 ---- */
-private val PromoPanelTop = Color(0xFF34245A)
-private val PromoPanelBottom = Color(0xFF1D162F)
-private val PromoPanelBorderTop = Color(0xB99D79FF)
-private val PromoPanelBorderBottom = Color(0x403F2B61)
+private val PromoPanelTop = Color(0xFF4E291C)
+private val PromoPanelBottom = Color(0xFF211719)
+private val PromoPanelBorderTop = Color(0xB9FF9A50)
+private val PromoPanelBorderBottom = Color(0x40984921)
 private val PromoPanelMaxWidth = 343.dp             // 面板最大宽（含外边距前）
 private val PromoGiftOverlap = 90.dp                // 礼盒压入面板顶部的偏移
 private val PromoGroupLift = 72.dp                  // 整组上提量：抵消礼盒顶部溢出，让卡片本体居中略偏上
@@ -227,14 +221,7 @@ private val BoardDismissible = DialogProperties(
     usePlatformDefaultWidth = false,
 )
 
-/**
- * 抽奖弹框总入口：按 [controller] 的阶段渲染对应弹框。
- *  - Idle      → 转盘框（入场，可按返回键关闭整条流程，点外部不关闭）；
- *  - Spinning  → 转盘框（跑灯，不可关闭）；
- *  - Result(won) → 中奖框 / 未中奖框（仅「Got it」关闭，回调 [onClose] 收起整条流程）。
- *
- * @param onClose 收起整条抽奖流程（由 Tasks 页收起弹框）：入场态按返回键、或结果框点「Got it」后回调。
- */
+/** 入场关闭可重开。结果页的关闭和确认都结束本次抽奖。 */
 @Composable
 fun LotteryDialogHost(
     controller: LotteryController,
@@ -253,11 +240,7 @@ fun LotteryDialogHost(
                 controller.dismissResult()
                 onResultConfirmed()
             }
-            if (phase.won) {
-                LotteryWinDialog(prize = controller.config.finalPrize, onGotIt = onGotIt)
-            } else {
-                LotteryLoseDialog(onGotIt = onGotIt)
-            }
+            LotteryResultDialog(phase.won, controller.config.finalPrize, onGotIt)
         }
     }
 }
@@ -308,13 +291,13 @@ fun Day7PromoDialog(onGotIt: () -> Unit) {
                         .fillMaxSize()
                         .background(Color.Black.copy(alpha = 0.72f * scrimP))
                 )
-                // 延续任务页的紫色高光。
+                // 延续任务页的暖色高光。
                 Box(
                     Modifier
                         .fillMaxSize()
                         .background(
                             Brush.radialGradient(
-                                colors = listOf(ReelPerksRewardPurple.copy(alpha = 0.22f * scrimP), Color.Transparent),
+                                colors = listOf(RewardAccent.copy(alpha = 0.22f * scrimP), Color.Transparent),
                                 radius = 620f,
                             )
                         )
@@ -453,13 +436,13 @@ private fun Day7PromoPanel(
                 scaleY = s
                 translationY = (1f - entrance) * 24.dp.toPx()
             }
-            .shadow(elevation = 18.dp, shape = shape, clip = false, spotColor = ReelPerksTabActive, ambientColor = Color.Black)
+            .shadow(elevation = 18.dp, shape = shape, clip = false, spotColor = SunsetAccent, ambientColor = Color.Black)
             .clip(shape)
             .background(Brush.verticalGradient(listOf(PromoPanelTop, PromoPanelBottom)))
             .drawBehind {
                 drawRect(
                     brush = Brush.radialGradient(
-                        colors = listOf(ReelPerksTabActive.copy(alpha = 0.20f), Color.Transparent),
+                        colors = listOf(SunsetAccent.copy(alpha = 0.20f), Color.Transparent),
                         center = Offset(size.width / 2f, 0f),
                         radius = size.width * 0.75f,
                     )
@@ -538,7 +521,7 @@ private fun AnimatedMoneyChest(
 ) {
     val openEased = easeOutCubic(openProgress)
     val openAlpha = (openProgress / 0.24f).coerceIn(0f, 1f)
-    val moneyPainter = painterResource(R.mipmap.ic_reward_money)
+    val moneyPainter = painterResource(R.drawable.reward_wallet_cash)
     val openGiftPainter = painterResource(R.mipmap.day7_promo_gift)
     Box(
         modifier = modifier.graphicsLayer {
@@ -656,7 +639,7 @@ private fun Day7PromoDayChip(day: Int, appear: Float, pulse: Float, modifier: Mo
             if (isFinal) {
                 Modifier.border(
                     width = 1.dp,
-                    color = ReelPerksRewardCardTint.copy(alpha = 0.72f + 0.28f * pulse),
+                    color = RewardSurface.copy(alpha = 0.72f + 0.28f * pulse),
                     shape = RoundedCornerShape(8.dp),
                 )
             } else {
@@ -691,7 +674,7 @@ private fun Day7PromoDayChip(day: Int, appear: Float, pulse: Float, modifier: Mo
                 contentScale = ContentScale.Fit,
             )
             else -> Image(
-                painter = painterResource(R.drawable.reward_coin_stack),
+                painter = painterResource(R.drawable.sunset_coin),
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
                 contentScale = ContentScale.Fit,
@@ -818,7 +801,7 @@ private fun PromoHandUnderline(
         measure.getSegment(0f, measure.length * progress.coerceIn(0f, 1f), drawn, true)
         drawPath(
             path = drawn,
-            color = ReelPerksTabActive,
+            color = SunsetAccent,
             style = Stroke(width = stroke, cap = StrokeCap.Round),
         )
     }
@@ -1072,84 +1055,44 @@ private fun EnableDialogBlurBehind(radius: Int) {
     }
 }
 
-/* ----------------------------- 转盘框（入场 / 跑灯） ----------------------------- */
+/* ----------------------------- 签到提现抽奖 ----------------------------- */
 
 @Composable
 private fun LotteryBoardDialog(controller: LotteryController, source: String, onClose: () -> Unit) {
     val spinning = controller.phase == LotteryPhase.Spinning
-    // 入场态（未点 Start）允许返回键关闭整条流程；跑灯进行中锁死，避免中途打断抽奖。
     Dialog(
         onDismissRequest = { if (!spinning) onClose() },
         properties = if (spinning) NonDismissible else BoardDismissible,
     ) {
         LocalizedDialogContent {
             val currency = LocalCurrencyController.current
-            // 副标题「Draw up to $200…」中的金额取奖池里最大现金奖（即 grand $200）。
-            val headline = controller.config.prizes
-                .filter { it.type == LotteryPrizeType.CASH }
+            val headline = controller.config.prizes.filter { it.type == LotteryPrizeType.CASH }
                 .maxByOrNull { it.amount }
-
-            LotteryCard {
-                Text(
-                    text = stringResource(R.string.lottery_title),
-                    color = ReelPerksRewardPurple,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Text(
-                    text = stringResource(
-                        R.string.lottery_subtitle,
-                        headline?.let { currency.formatLotteryAmount(it.prices, it.amount) } ?: "",
-                    ),
-                    color = CellLabel,
-                    fontSize = 14.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 6.dp),
-                )
-                Spacer(Modifier.height(16.dp))
-                LotteryGrid(controller = controller, source = source, spinning = spinning)
+            val amount = headline?.let { currency.formatRegionalAmount(it.prices, it.amount) }.orEmpty()
+            LotteryCard(
+                amount = amount, won = null, onClose = if (spinning) null else onClose,
+                title = stringResource(R.string.lottery_title),
+                message = stringResource(R.string.lottery_subtitle, amount),
+            ) {
+                LotteryGrid(controller, source, spinning)
             }
         }
     }
 }
 
-/**
- * 3x3 转盘：中心是 Start 按钮，外圈 8 格按顺时针顺序（0..7）排布，与 [LotteryController] 的跑灯一致：
- * ```
- * 0 1 2
- * 7 ⊙ 3
- * 6 5 4
- * ```
- */
 @Composable
 private fun LotteryGrid(controller: LotteryController, source: String, spinning: Boolean) {
-    // 每行的外圈下标；-1 = 中心 Start 按钮。
-    val layout = listOf(
-        listOf(0, 1, 2),
-        listOf(7, -1, 3),
-        listOf(6, 5, 4),
-    )
-    Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
-        layout.forEach { rowIndices ->
-            Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
-                rowIndices.forEach { ring ->
+    // 与控制器顺时针跑灯的下标一致，中心 -1 为抽奖按钮。
+    val rows = listOf(listOf(0, 1, 2), listOf(7, -1, 3), listOf(6, 5, 4))
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        rows.forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                row.forEach { ring ->
+                    val cell = Modifier.weight(1f).aspectRatio(95f / 91f)
                     if (ring < 0) {
-                        StartCell(
-                            spinning = spinning,
-                            modifier = Modifier.weight(1f),
-                            onClick = { controller.start(source) },
-                        )
+                        StartCell(spinning, cell) { controller.start(source) }
                     } else {
-                        val prize = controller.board.getOrNull(ring)
-                        PrizeCell(
-                            prize = prize,
-                            highlighted = controller.highlight == ring,
-                            modifier = Modifier.weight(1f),
-                        )
+                        PrizeCell(controller.board.getOrNull(ring), controller.highlight == ring, cell)
                     }
                 }
             }
@@ -1157,448 +1100,193 @@ private fun LotteryGrid(controller: LotteryController, source: String, spinning:
     }
 }
 
+private val CellShape = RoundedCornerShape(16.dp)
+private val CellBackground = Brush.verticalGradient(listOf(Color(0xFF412C29), Color(0xFF352526)))
+private val ActiveBackground = Brush.verticalGradient(listOf(Color(0xFFA95020), Color(0xFF713022)))
+
 @Composable
-private fun PrizeCell(prize: LotteryPrize?, highlighted: Boolean, modifier: Modifier = Modifier) {
-    val currency = LocalCurrencyController.current
-    val isNone = prize?.type == LotteryPrizeType.NONE
+private fun PrizeCell(prize: LotteryPrize?, highlighted: Boolean, modifier: Modifier) {
     Box(
-        modifier = modifier
-            .aspectRatio(1f)
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (highlighted) CellActiveBg else CellBg)
-            .then(
-                // 跑灯高亮使用签到主题的紫色描边，动画位置仍由控制器决定。
-                if (highlighted) Modifier.border(2.dp, ReelPerksRewardPurple, RoundedCornerShape(12.dp)) else Modifier
+        modifier
+            .then(if (highlighted) Modifier.shadow(12.dp, CellShape, spotColor = Color(0xFFFF8520)) else Modifier)
+            .clip(CellShape)
+            .background(if (highlighted) ActiveBackground else CellBackground)
+            .border(
+                if (highlighted) 2.25.dp else 1.dp,
+                if (highlighted) Color(0xFFFFF6C6) else Color(0x24FFBE8F), CellShape,
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Image(
-                painter = painterResource(
-                    if (isNone) R.mipmap.lottery_no_price else R.mipmap.ic_reward_money
-                ),
-                contentDescription = null,
-                modifier = Modifier.size(36.dp),
-                contentScale = ContentScale.Fit,
+        if (prize == null || prize.type == LotteryPrizeType.NONE) {
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 5.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                Image(painterResource(R.drawable.sunset_try), null, Modifier.fillMaxWidth(0.52f).aspectRatio(1f))
+                FittedAmountText(
+                    stringResource(R.string.lottery_cell_no_price), Color(0xFFF3DFD7),
+                    13.sp, FontWeight.Medium, textAlign = TextAlign.Center,
+                )
+            }
+        } else {
+            val currency = LocalCurrencyController.current
+            CashPassArtwork(
+                amount = currency.formatRegionalAmount(prize.prices, prize.amount),
+                modifier = Modifier.fillMaxWidth(if (highlighted) 84.7f / 95f else 77f / 95f),
             )
-            FittedAmountText(
-                text = if (isNone || prize == null) {
-                    stringResource(R.string.lottery_cell_no_price)
-                } else {
-                    stringResource(
-                        R.string.lottery_cell_tier,
-                        currency.formatLotteryAmount(prize.prices, prize.amount),
-                    )
-                },
-                color = if (highlighted) ReelPerksRewardPurple else CellLabel,
-                fontSize = 13.sp,
-                fontWeight = if (highlighted) FontWeight.SemiBold else FontWeight.Medium,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-                textAlign = TextAlign.Center,
-            )
+        }
+        if (highlighted) {
+            Image(painterResource(R.drawable.lottery_highlight), null, Modifier.matchParentSize())
         }
     }
 }
 
 @Composable
-private fun StartCell(spinning: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun StartCell(spinning: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val colors = if (spinning) {
+        listOf(Color(0xFFF97831), Color(0xFFF8422C), Color(0xFFDF263B))
+    } else {
+        listOf(Color(0xFFFF9E33), Color(0xFFFF592A), Color(0xFFF4213E))
+    }
     Box(
-        modifier = modifier
-            .aspectRatio(1f)
-            .clip(RoundedCornerShape(12.dp))
-            .background(ReelPerksRewardPurple.copy(alpha = if (spinning) 0.75f else 1f))
-            // 跑灯进行中拦截点击，避免重复触发（控制器侧也有 running 兜底）。
+        modifier.shadow(10.dp, CellShape, spotColor = Color(0xFFFF411E))
+            .clip(CellShape)
+            .background(Brush.linearGradient(colors))
+            .border(1.25.dp, Color(0xF0FFF1AA), CellShape)
             .then(if (spinning) Modifier else Modifier.noRippleClickable(onClick = onClick)),
         contentAlignment = Alignment.Center,
     ) {
         FittedAmountText(
             text = stringResource(if (spinning) R.string.lottery_drawing else R.string.lottery_start),
             color = Color.White,
-            fontSize = if (spinning) 14.sp else 18.sp,
-            fontWeight = FontWeight.Medium,
+            fontSize = if (spinning) 16.sp else 18.sp,
+            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
         )
     }
 }
 
-/* ----------------------------- 结果框：中奖 ----------------------------- */
-
 @Composable
-private fun LotteryWinDialog(prize: LotteryPrize?, onGotIt: () -> Unit) {
+private fun LotteryResultDialog(
+    won: Boolean,
+    prize: LotteryPrize?,
+    onClose: () -> Unit,
+) {
     Dialog(onDismissRequest = {}, properties = NonDismissible) {
         LocalizedDialogContent {
             val currency = LocalCurrencyController.current
-            LotteryCard {
-                Text(
-                    text = stringResource(R.string.lottery_win_title),
-                    color = ReelPerksRewardPurple,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
+            val amount = prize?.let { currency.formatRegionalAmount(it.prices, it.amount) }.orEmpty()
+            LotteryCard(
+                amount = amount, won = won, onClose = onClose,
+                title = stringResource(if (won) R.string.lottery_win_title else R.string.lottery_lose_title),
+                message = if (won) stringResource(R.string.lottery_win_subtitle, amount)
+                    else stringResource(R.string.lottery_lose_subtitle),
+            ) {
+                WalletDialogAction(
+                    text = stringResource(R.string.tasks_check_in_got_it),
+                    onClick = onClose,
+                    busy = false,
+                    minHeight = 48.dp,
+                    modifier = Modifier.border(0.8.dp, Color(0x42FFD5A4), RoundedCornerShape(24.dp)),
                 )
-                Spacer(Modifier.height(20.dp))
-                // 钞票堆 + 两侧闪光（对齐设计稿 1845-161）。
-                Box(contentAlignment = Alignment.Center) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_money_sparkle),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .align(Alignment.CenterStart)
-                            .padding(start = 24.dp)
-                            .size(16.dp),
-                    )
-                    Image(
-                        painter = painterResource(R.mipmap.ic_reward_money),
-                        contentDescription = null,
-                        modifier = Modifier.size(72.dp),
-                        contentScale = ContentScale.Fit,
-                    )
-                    Image(
-                        painter = painterResource(R.drawable.ic_money_sparkle),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .align(Alignment.CenterEnd)
-                            .padding(end = 24.dp)
-                            .size(20.dp),
+            }
+        }
+    }
+}
+
+/** 九宫格和结果共用同一个面板。未揭晓时 won 为 null，跑灯期间禁用关闭入口。 */
+@Composable
+private fun LotteryCard(
+    amount: String,
+    won: Boolean?,
+    onClose: (() -> Unit)?,
+    title: String,
+    message: String,
+    content: @Composable () -> Unit,
+) {
+    val result = won != null
+    val shape = RoundedCornerShape(24.dp)
+    val panel = Brush.verticalGradient(
+        0f to if (won == false) Color(0xFF392826) else Color(0xFF4C271F),
+        0.23f to if (won == false) Color(0xFF292124) else Color(0xFF302022),
+        0.56f to Color(0xFF241E20), 1f to Color(0xFF221E21),
+    )
+    val rim = Brush.linearGradient(
+        0f to Color(0xFAFFBD66), 0.44f to Color(0x805A3634), 1f to Color(0xFFFF531D),
+    )
+    Column(
+        Modifier.fillMaxSize().padding(horizontal = DialogMargin)
+            .navigationBarsPadding().verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Box(Modifier.widthIn(max = 343.dp).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            Column(
+                Modifier.padding(top = 86.dp).fillMaxWidth()
+                    .shadow(18.dp, shape, spotColor = Color(0xFF080408))
+                    .background(panel, shape).border(1.4.dp, rim, shape)
+                    .padding(top = if (result) 74.dp else 53.dp, bottom = if (result) 25.dp else 21.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                CheckInMilestone()
+                Spacer(Modifier.height(if (result) 7.dp else 3.dp))
+                Text(
+                    title, color = Color(0xFFFFF8F5), textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.Bold, fontSize = if (won == true) 24.sp else 26.sp,
+                    lineHeight = if (result) 35.sp else 33.sp, modifier = Modifier.padding(horizontal = 10.dp),
+                )
+                Spacer(Modifier.height(if (result) 7.dp else 3.dp))
+                Box(
+                    Modifier.padding(horizontal = 12.dp).heightIn(min = if (result) 46.dp else 21.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        buildAnnotatedString {
+                            append(message)
+                            val start = message.indexOf(amount)
+                            if (won == true && start >= 0) {
+                                addStyle(SpanStyle(color = CoinGold, fontWeight = FontWeight.Bold), start, start + amount.length)
+                            }
+                        },
+                        color = Color(0xFFDECBC5), textAlign = TextAlign.Center,
+                        fontSize = if (result) 15.sp else 14.sp, lineHeight = 21.sp,
                     )
                 }
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = prize?.let {
-                        stringResource(
-                            R.string.lottery_cell_tier,
-                            currency.formatLotteryAmount(it.prices, it.amount),
-                        )
-                    } ?: "",
-                    color = ResultPrizeText,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium,
-                    textAlign = TextAlign.Center,
-                )
-                Spacer(Modifier.height(24.dp))
-                GotItButton(onClick = onGotIt)
+                Spacer(Modifier.height(if (result) 26.dp else 19.dp))
+                Box(Modifier.padding(horizontal = 20.dp)) { content() }
+            }
+            LotteryHeader(amount, won)
+            IconButton(
+                onClick = { onClose?.invoke() }, enabled = onClose != null,
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 90.dp, end = 6.dp).size(44.dp),
+            ) {
+                Image(painterResource(R.drawable.lottery_close), stringResource(R.string.cd_close), Modifier.size(22.dp))
             }
         }
+        Spacer(Modifier.height(14.dp))
     }
 }
 
-/* ----------------------------- 结果框：未中奖 ----------------------------- */
-
 @Composable
-private fun LotteryLoseDialog(onGotIt: () -> Unit) {
-    Dialog(onDismissRequest = {}, properties = NonDismissible) {
-        LocalizedDialogContent {
-            LotteryCard {
-                Text(
-                    text = stringResource(R.string.lottery_lose_title),
-                    color = ResultPrizeText,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Spacer(Modifier.height(20.dp))
-                Image(
-                    painter = painterResource(R.mipmap.lottery_no_price),
-                    contentDescription = null,
-                    modifier = Modifier.size(64.dp),
-                    contentScale = ContentScale.Fit,
-                )
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = stringResource(R.string.lottery_lose_subtitle),
-                    color = CellLabel,
-                    fontSize = 14.sp,
-                    textAlign = TextAlign.Center,
-                )
-                Spacer(Modifier.height(24.dp))
-                GotItButton(onClick = onGotIt)
-            }
-        }
-    }
-}
-
-/* ----------------------------- 共用脚手架 ----------------------------- */
-
-/** 入场、跑灯和结果复用签到奖励的浅紫到白渐变卡片，内容超出窗口时可滚动。 */
-@Composable
-private fun LotteryCard(content: @Composable () -> Unit) {
-    DialogScaffold {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = CardTopInset)
-                .clip(RoundedCornerShape(16.dp))
-                .background(Brush.verticalGradient(0f to ReelPerksRewardCardTint, 0.6f to Color.White))
-                .border(1.dp, ReelPerksRewardCardTint, RoundedCornerShape(16.dp))
-                .padding(horizontal = 20.dp)
-                .padding(top = CardContentTopInset, bottom = 22.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            content()
-        }
-        ChestHeader(modifier = Modifier.align(Alignment.TopCenter))
-    }
-}
-
-/**
- * 弹框内统一定位脚手架：占满弹框窗口、内容**靠上**（顶部留 [DialogTopInset]）并水平居中。
- * 因 [NonDismissible] 用了 usePlatformDefaultWidth=false，窗口铺满，这里据此把卡片整体上移。
- */
-@Composable
-private fun DialogScaffold(content: @Composable BoxScope.() -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = DialogMargin)
-            .navigationBarsPadding()
-            .verticalScroll(rememberScrollState()),
+private fun CheckInMilestone() {
+    val fade = listOf(Color(0x00FF8D3E), Color(0xD9FFA750))
+    Row(
+        Modifier.padding(horizontal = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Spacer(Modifier.height(DialogTopInset))
-        Box(
-            modifier = Modifier.widthIn(max = PromoPanelMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally),
-            contentAlignment = Alignment.TopCenter,
-            content = content,
+        Spacer(Modifier.size(25.dp, 1.dp).background(Brush.horizontalGradient(fade)))
+        Text(
+            stringResource(R.string.lottery_milestone), modifier = Modifier.weight(1f, fill = false),
+            color = Color(0xFFFFB466), fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = 1.05.sp,
+            fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.size(25.dp, 1.dp).background(Brush.horizontalGradient(fade.reversed())))
     }
 }
 
-/**
- * 宝箱 + 阳光放射光芒 + 飞舞钞票，整体带动效悬在卡片上沿（对齐设计稿 1902-6）：
- *  - 阳光：放射状光芒图（[lottery_light]）缓慢自转 + 呼吸缩放/透明度起伏（背后「阳光」光影）；
- *  - 钞票：宝箱两侧 / 底部几叠钞票（复用 [ic_reward_money]）轻微上下浮动 + 错相摆动（金钱动效）；
- *  - 闪光：两颗 [ic_money_sparkle] 错相闪烁 + 自转点缀；
- *  - 宝箱：轻微上下浮动 + 呼吸缩放，悬在最上。
- * 卡片以 [CardTopInset] 下沉、内容以 [CardContentTopInset] 让出宝箱下沿。
- */
-@Composable
-private fun ChestHeader(modifier: Modifier = Modifier) {
-    val anim = rememberChestAnim()
-    Box(
-        modifier = modifier.size(GlowSize),
-        contentAlignment = Alignment.Center,
-    ) {
-        // 阳光：放射光芒缓慢自转 + 呼吸，铺在最底、超出方框不裁剪。
-        Image(
-            painter = painterResource(R.mipmap.lottery_light),
-            contentDescription = null,
-            modifier = Modifier
-                .size(LightSize)
-                .graphicsLayer {
-                    rotationZ = anim.lightRotation
-                    scaleX = anim.lightScale
-                    scaleY = anim.lightScale
-                    alpha = anim.lightAlpha
-                },
-            contentScale = ContentScale.Fit,
-        )
-        // 提现档位抽取及结果共用 Figma 2:3239 的现金宝箱，沿用浮动与呼吸动画。
-        Image(
-            painter = painterResource(R.drawable.reward_exchange_cash_chest),
-            contentDescription = null,
-            modifier = Modifier
-                .size(ChestSize)
-                .graphicsLayer {
-                    translationY = anim.chestBobPx
-                    scaleX = anim.chestScale
-                    scaleY = anim.chestScale
-                },
-            contentScale = ContentScale.Fit,
-        )
-        // 飞舞钞票：宝箱左下 / 右下 / 左上各一叠，错相浮动 + 轻微摆动，叠在宝箱前。
-        FloatingMoney(
-            bobPx = anim.moneyBobA,
-            rotation = anim.moneySwayA,
-            modifier = Modifier
-                .align(Alignment.Center)
-                .offset(x = (-56).dp, y = 30.dp)
-                .size(34.dp),
-        )
-        FloatingMoney(
-            bobPx = anim.moneyBobB,
-            rotation = anim.moneySwayB,
-            modifier = Modifier
-                .align(Alignment.Center)
-                .offset(x = 54.dp, y = 26.dp)
-                .size(30.dp),
-        )
-        FloatingMoney(
-            bobPx = anim.moneyBobB,
-            rotation = anim.moneySwayA,
-            modifier = Modifier
-                .align(Alignment.Center)
-                .offset(x = (-52).dp, y = (-24).dp)
-                .size(22.dp),
-        )
-        // 闪光点缀：左下 / 右上各一颗。
-        LotterySparkle(
-            state = anim.leftSparkle,
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .offset(x = 14.dp, y = 22.dp)
-                .size(16.dp),
-        )
-        LotterySparkle(
-            state = anim.rightSparkle,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = (-18).dp, y = 36.dp)
-                .size(20.dp),
-        )
-    }
-}
-
-/** 一叠飞舞的钞票（浮动 + 轻微摆动）。 */
-@Composable
-private fun FloatingMoney(bobPx: Float, rotation: Float, modifier: Modifier) {
-    Image(
-        painter = painterResource(R.mipmap.ic_reward_money),
-        contentDescription = null,
-        modifier = modifier.graphicsLayer {
-            translationY = bobPx
-            rotationZ = rotation
-        },
-        contentScale = ContentScale.Fit,
-    )
-}
-
-/** 单颗钞票闪光（缩放 / 透明度 / 自转）。 */
-@Composable
-private fun LotterySparkle(state: LotterySparkleState, modifier: Modifier) {
-    Image(
-        painter = painterResource(R.drawable.ic_money_sparkle),
-        contentDescription = null,
-        modifier = modifier.graphicsLayer {
-            scaleX = state.scale
-            scaleY = state.scale
-            alpha = state.alpha
-            rotationZ = state.rotation
-        },
-    )
-}
-
-/** 某一帧的闪光变换。 */
-private data class LotterySparkleState(val scale: Float, val alpha: Float, val rotation: Float)
-
-/** 某一帧的宝箱头部整体动效。 */
-private data class ChestAnim(
-    val lightRotation: Float,
-    val lightScale: Float,
-    val lightAlpha: Float,
-    val chestBobPx: Float,
-    val chestScale: Float,
-    val moneyBobA: Float,
-    val moneyBobB: Float,
-    val moneySwayA: Float,
-    val moneySwayB: Float,
-    val leftSparkle: LotterySparkleState,
-    val rightSparkle: LotterySparkleState,
-)
-
-/** 闪烁关键帧：周期内先快速亮起（[flashAt] 达峰）再回落到暗、保持到周期结束，形成「闪一下→歇一拍」。 */
-private fun lotteryTwinkleKeyframes(period: Int, flashAt: Int, dimAt: Int) = keyframes<Float> {
-    durationMillis = period
-    0f at 0
-    1f at flashAt using FastOutSlowInEasing
-    0f at dimAt using FastOutSlowInEasing
-    0f at period
-}
-
-/** 闪烁相位 → 闪光变换（缩放 0.7→1.2、透明度 0.4→1，自转角单独传入）。 */
-private fun lotterySparkleState(twinkle: Float, rotation: Float) = LotterySparkleState(
-    scale = 0.7f + 0.5f * twinkle,
-    alpha = 0.4f + 0.6f * twinkle,
-    rotation = rotation,
-)
-
-/** 驱动宝箱头部循环动效（阳光自转+呼吸、宝箱浮动、钞票错相浮动摆动、两颗闪光错相闪烁+自转）。 */
-@Composable
-private fun rememberChestAnim(): ChestAnim {
-    val transition = rememberInfiniteTransition(label = "lotteryChest")
-    val breathe by transition.animateFloat(
-        initialValue = 0f, targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "breathe",
-    )
-    val bob by transition.animateFloat(
-        initialValue = 1f, targetValue = -1f,
-        animationSpec = infiniteRepeatable(tween(2200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "bob",
-    )
-    // 钞票两组错相浮动（周期 / 相位错开）。
-    val moneyA by transition.animateFloat(
-        initialValue = -1f, targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(1900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "moneyA",
-    )
-    val moneyB by transition.animateFloat(
-        initialValue = -1f, targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(2400, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse,
-            initialStartOffset = StartOffset(600),
-        ),
-        label = "moneyB",
-    )
-    val twinkleLeft by transition.animateFloat(
-        initialValue = 0f, targetValue = 1f,
-        animationSpec = infiniteRepeatable(lotteryTwinkleKeyframes(period = 1700, flashAt = 480, dimAt = 1150)),
-        label = "twinkleLeft",
-    )
-    val twinkleRight by transition.animateFloat(
-        initialValue = 0f, targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = lotteryTwinkleKeyframes(period = 2200, flashAt = 620, dimAt = 1450),
-            initialStartOffset = StartOffset(850),
-        ),
-        label = "twinkleRight",
-    )
-    val spin by transition.animateFloat(
-        initialValue = 0f, targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(8000, easing = LinearEasing), RepeatMode.Restart),
-        label = "spin",
-    )
-    // 阳光缓慢自转（一圈 24s，营造「阳光」流动感）。
-    val sunSpin by transition.animateFloat(
-        initialValue = 0f, targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(24000, easing = LinearEasing), RepeatMode.Restart),
-        label = "sunSpin",
-    )
-    return ChestAnim(
-        lightRotation = sunSpin,
-        lightScale = 0.94f + 0.1f * breathe,
-        lightAlpha = 0.75f + 0.25f * breathe,
-        chestBobPx = bob * 4f,
-        chestScale = 1f + 0.03f * breathe,
-        moneyBobA = moneyA * 5f,
-        moneyBobB = moneyB * 5f,
-        moneySwayA = moneyA * 8f,
-        moneySwayB = -moneyB * 8f,
-        leftSparkle = lotterySparkleState(twinkle = twinkleLeft, rotation = spin),
-        rightSparkle = lotterySparkleState(twinkle = twinkleRight, rotation = -spin),
-    )
-}
-
-@Composable
-private fun GotItButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    WalletDialogAction(
-        text = stringResource(R.string.tasks_check_in_got_it),
-        onClick = onClick,
-        busy = false,
-        modifier = modifier,
-    )
-}
-
-/**
- * Day7 宣传框专属 CTA：在共用的 [GotItButton] 之外，额外加了按压回弹 + 周期性 sheen 扫光，
- * 不影响中奖 / 未中奖框（它们仍用 [GotItButton]）。[shine] 由主动画的 buttonShine 驱动。
- */
 @Composable
 private fun Day7PromoCtaButton(onClick: () -> Unit, shine: Float, modifier: Modifier = Modifier) {
     var pressed by remember { mutableStateOf(false) }
@@ -1614,7 +1302,7 @@ private fun Day7PromoCtaButton(onClick: () -> Unit, shine: Float, modifier: Modi
                 scaleY = pressScale
             }
             .clip(RoundedCornerShape(10.dp))
-            .background(ReelPerksRewardPurple)
+            .background(SunsetAction)
             .pointerInput(Unit) {
                 detectTapGestures(
                     onPress = {
@@ -1675,20 +1363,3 @@ private fun LocalizedDialogContent(content: @Composable () -> Unit) {
         content = content,
     )
 }
-
-/**
- * 抽奖格 / 结果奖品的金额展示：有区域固定价（[prices]）时按当前地区取 br / us 直接展示、不走汇率
- * 换算（与提现页 formatTierAmount 同口径）；为 null 时回退按基准 [base] 紧凑换算。
- */
-private fun CurrencyController.formatLotteryAmount(prices: RegionPrices?, base: Double): String =
-    formatRegionalAmount(prices, base)
-
-/* 宝箱悬浮尺寸：光晕方框 [GlowSize] 内居中宝箱 [ChestSize]；卡片下沉 [CardTopInset]、内容让出
-   [CardContentTopInset] 使标题落在宝箱下沿之下、不被宝箱压住（几何：宝箱下沿 ≈ GlowSize/2 + ChestSize/2）。
-   [DialogTopInset] 控制整张卡在弹框窗口内的上移量（越小越靠上）。 */
-private val ChestSize = 96.dp
-private val GlowSize = 200.dp
-private val LightSize = 230.dp
-private val CardTopInset = 104.dp
-private val CardContentTopInset = 50.dp
-private val DialogTopInset = 72.dp

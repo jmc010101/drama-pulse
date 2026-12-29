@@ -36,8 +36,8 @@ import androidx.compose.ui.unit.sp
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.data.EngagementRepository
 import com.kineticafeel.shortdrama.data.db.PendingFavoriteRemoval
-import com.kineticafeel.shortdrama.ui.theme.ReelPerksTabActive
 import com.kineticafeel.shortdrama.ui.theme.SheetBg
+import com.kineticafeel.shortdrama.ui.theme.SunsetAccent
 import com.kineticafeel.shortdrama.ui.theme.TextPrimary
 import com.kineticafeel.shortdrama.ui.theme.WhiteAlpha10
 import kotlinx.coroutines.delay
@@ -94,7 +94,7 @@ internal fun SavedUndoNotice(
                         // space above the label. Clickable retains the expanded touch target.
                         Text(
                             stringResource(R.string.saved_undo_countdown, stringResource(R.string.saved_undo), seconds),
-                            color = ReelPerksTabActive, fontWeight = FontWeight.SemiBold,
+                            color = SunsetAccent, fontWeight = FontWeight.SemiBold,
                             fontSize = 14.sp, lineHeight = 20.sp,
                             modifier = Modifier
                                 .clickable(enabled = remaining > 0, role = Role.Button) { onUndo(entry.dramaId) }
@@ -104,7 +104,7 @@ internal fun SavedUndoNotice(
                     LinearProgressIndicator(
                         progress = { (remaining.toFloat() / EngagementRepository.FAVORITE_UNDO_MILLIS).coerceIn(0f, 1f) },
                         modifier = Modifier.fillMaxWidth(),
-                        color = ReelPerksTabActive, trackColor = WhiteAlpha10,
+                        color = SunsetAccent, trackColor = WhiteAlpha10,
                         gapSize = 0.dp,
                         drawStopIndicator = {},
                     )

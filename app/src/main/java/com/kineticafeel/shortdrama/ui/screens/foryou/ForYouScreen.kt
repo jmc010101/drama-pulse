@@ -7,10 +7,12 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -56,6 +58,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.withResumed
+import androidx.media3.common.AudioAttributes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.text.CueGroup
@@ -64,35 +68,41 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import com.kineticafeel.shortdrama.R
-import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
-import com.kineticafeel.shortdrama.analytics.TrackReelPerksPage
 import com.kineticafeel.shortdrama.ad.AdPositions
 import com.kineticafeel.shortdrama.ad.showInterstitial
+import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
+import com.kineticafeel.shortdrama.analytics.TrackReelPerksPage
+import com.kineticafeel.shortdrama.config.LocalMoneyEnabled
 import com.kineticafeel.shortdrama.config.PlaybackSpeedDebugSettings
 import com.kineticafeel.shortdrama.data.Drama
 import com.kineticafeel.shortdrama.data.DramaContentChannelController
 import com.kineticafeel.shortdrama.data.DramaRepository
-import com.kineticafeel.shortdrama.data.refreshForYouDramas
 import com.kineticafeel.shortdrama.data.Episode
 import com.kineticafeel.shortdrama.data.EpisodePlaybackProgress
 import com.kineticafeel.shortdrama.data.PlaybackRepository
-import com.kineticafeel.shortdrama.ui.screens.player.rememberDramaEngagement
-import com.kineticafeel.shortdrama.ui.screens.player.EffectivePlayReportEffect
-import com.kineticafeel.shortdrama.ui.screens.player.playbackRewards
-import com.kineticafeel.shortdrama.config.LocalMoneyEnabled
-import com.kineticafeel.shortdrama.ui.screens.player.DraggableRewardBadge
-import com.kineticafeel.shortdrama.i18n.dramaLocale
+import com.kineticafeel.shortdrama.data.refreshForYouDramas
 import com.kineticafeel.shortdrama.i18n.LocalAppLanguage
+import com.kineticafeel.shortdrama.i18n.dramaLocale
+import com.kineticafeel.shortdrama.pushintegration.rememberResidentPlaybackBinding
 import com.kineticafeel.shortdrama.ui.components.DramaCover
 import com.kineticafeel.shortdrama.ui.navigation.LocalAppNavigator
 import com.kineticafeel.shortdrama.ui.navigation.LocalFullscreenAdShowing
 import com.kineticafeel.shortdrama.ui.navigation.LocalOverlayVisible
 import com.kineticafeel.shortdrama.ui.navigation.LocalTabVisible
+import com.kineticafeel.shortdrama.ui.pip.LocalPipEnabledState
+import com.kineticafeel.shortdrama.ui.pip.PipPlaybackLifecycle
+import com.kineticafeel.shortdrama.ui.pip.ensurePipAvailable
+import com.kineticafeel.shortdrama.ui.pip.enterPip
+import com.kineticafeel.shortdrama.ui.pip.findActivity
+import com.kineticafeel.shortdrama.ui.pip.isInPip
+import com.kineticafeel.shortdrama.ui.pip.launchPipFromSwitch
+import com.kineticafeel.shortdrama.ui.pip.rememberIsInPipMode
+import com.kineticafeel.shortdrama.ui.pip.setPipAutoEnterEnabled
 import com.kineticafeel.shortdrama.ui.screens.player.ActionRail
-import com.kineticafeel.shortdrama.ui.screens.player.applyShortDramaSubtitleStyle
+import com.kineticafeel.shortdrama.ui.screens.player.DraggableRewardBadge
+import com.kineticafeel.shortdrama.ui.screens.player.EffectivePlayReportEffect
 import com.kineticafeel.shortdrama.ui.screens.player.LocalQualityState
 import com.kineticafeel.shortdrama.ui.screens.player.LocalSubtitleEnabledState
-import com.kineticafeel.shortdrama.ui.screens.player.openVideoReportEmail
 import com.kineticafeel.shortdrama.ui.screens.player.MoreSheet
 import com.kineticafeel.shortdrama.ui.screens.player.PlayerProgressBar
 import com.kineticafeel.shortdrama.ui.screens.player.PlayerSheet
@@ -103,19 +113,14 @@ import com.kineticafeel.shortdrama.ui.screens.player.SpeedSheet
 import com.kineticafeel.shortdrama.ui.screens.player.VideoPreloadCache
 import com.kineticafeel.shortdrama.ui.screens.player.VideoPreloadEffect
 import com.kineticafeel.shortdrama.ui.screens.player.VideoPreloadOwner
+import com.kineticafeel.shortdrama.ui.screens.player.applyShortDramaSubtitleStyle
 import com.kineticafeel.shortdrama.ui.screens.player.noRippleClickable
-import com.kineticafeel.shortdrama.ui.screens.player.toSubtitleText
+import com.kineticafeel.shortdrama.ui.screens.player.playbackRewards
+import com.kineticafeel.shortdrama.ui.screens.player.rememberDramaEngagement
 import com.kineticafeel.shortdrama.ui.screens.player.toMediaItem
-import com.kineticafeel.shortdrama.ui.pip.LocalPipEnabledState
-import com.kineticafeel.shortdrama.ui.pip.PipPlaybackLifecycle
-import com.kineticafeel.shortdrama.ui.pip.ensurePipAvailable
-import com.kineticafeel.shortdrama.ui.pip.enterPip
-import com.kineticafeel.shortdrama.ui.pip.findActivity
-import com.kineticafeel.shortdrama.ui.pip.isInPip
-import com.kineticafeel.shortdrama.ui.pip.launchPipFromSwitch
-import com.kineticafeel.shortdrama.ui.pip.rememberIsInPipMode
-import com.kineticafeel.shortdrama.ui.pip.setPipAutoEnterEnabled
+import com.kineticafeel.shortdrama.ui.screens.player.toSubtitleText
 import com.kineticafeel.shortdrama.ui.theme.PlayerScrimBottom
+import com.kineticafeel.shortdrama.ui.theme.SunsetAction
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -123,9 +128,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.lifecycle.withResumed
-import androidx.media3.common.AudioAttributes
-import com.kineticafeel.shortdrama.pushintegration.rememberResidentPlaybackBinding
 
 private const val FOR_YOU_FEED_PAGE_SIZE = 20
 private const val FOR_YOU_FEED_PREFETCH_DISTANCE = 5
@@ -998,7 +1000,7 @@ private fun ForYouPager(
                         }
                         .padding(start = 16.dp, end = 93.dp),
                 )
-                // Figma 7067:1538: 14dp from the button edge to the progress track center.
+                // 14dp from the button edge to the progress track center.
                 Spacer(Modifier.height(2.dp))
                 PlayerProgressBar(
                     positionMs = positionMs,
@@ -1047,7 +1049,7 @@ private fun ForYouPager(
                 if (speedOverride != null) speedDebugSettings.setOverride(it)
                 sheet = PlayerSheet.None
             },
-            onDismiss = { sheet = PlayerSheet.None },
+            onDismiss = { sheet = PlayerSheet.More },
         )
 
         PlayerSheet.Episodes, PlayerSheet.None -> Unit
@@ -1064,16 +1066,17 @@ private fun WatchFullButton(
         modifier = modifier
             .fillMaxWidth()
             .height(42.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color(0x66000000))
+            .clip(RoundedCornerShape(22.dp))
+            .background(SunsetAction)
             .noRippleClickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = stringResource(R.string.watch_full),
-            color = Color.White,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            Image(painterResource(R.drawable.sunset_play), null, Modifier.size(11.dp, 14.dp))
+            Text(
+                text = stringResource(R.string.watch_full),
+                color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+            )
+        }
     }
 }
