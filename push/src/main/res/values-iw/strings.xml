@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"תזכורות לתגמול"</string>
-  <string name="push_channel_default_description">"DramaPluse תגמול ותזכורות פעילות"</string>
+  <string name="push_channel_default_description">"DramaPulse תגמול ותזכורות פעילות"</string>
   <string name="push_channel_heads_up_name">"התראות תגמול"</string>
-  <string name="push_channel_heads_up_description">"התראות תגמול DramaPluse שיכולות לצוץ על המסך"</string>
+  <string name="push_channel_heads_up_description">"התראות תגמול DramaPulse שיכולות לצוץ על המסך"</string>
 </resources>

@@ -71,7 +71,7 @@
   <string name="uninstall_withdraw_now">"දැන් මුදල් ලබා ගන්න"</string>
   <string name="uninstall_anyway">"කෙසේ හෝ අස්ථාපනය කරන්න"</string>
   <string name="uninstall_help_title">"අපට දියුණු වීමට උදවු කරන්න"</string>
-  <string name="uninstall_reason_question">"ඔබ DramaPluse අස්ථාපනය කරන්නේ ඇයි?"</string>
+  <string name="uninstall_reason_question">"ඔබ DramaPulse අස්ථාපනය කරන්නේ ඇයි?"</string>
   <string name="uninstall_reason_subtitle">"ප්රධාන හේතුව තෝරන්න."</string>
   <string name="uninstall_reason_withdrawal">"ආපසු ගැනීමේ ක්‍රියාවලිය ඉතා සංකීර්ණයි"</string>
   <string name="uninstall_reason_ads">"දැන්වීම් වැඩියි"</string>

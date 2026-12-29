@@ -71,7 +71,7 @@
   <string name="uninstall_withdraw_now">"Şimdi para çek"</string>
   <string name="uninstall_anyway">"Yine de kaldır"</string>
   <string name="uninstall_help_title">"Gelişmemize yardımcı olun"</string>
-  <string name="uninstall_reason_question">"DramaPluse uygulamasını neden kaldırıyorsunuz?"</string>
+  <string name="uninstall_reason_question">"DramaPulse uygulamasını neden kaldırıyorsunuz?"</string>
   <string name="uninstall_reason_subtitle">"Ana nedeni seçin."</string>
   <string name="uninstall_reason_withdrawal">"Para çekme süreci çok karmaşık"</string>
   <string name="uninstall_reason_ads">"Çok fazla reklam"</string>

@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Peringatan ganjaran"</string>
-  <string name="push_channel_default_description">"Ganjaran dan peringatan aktiviti DramaPluse"</string>
+  <string name="push_channel_default_description">"Ganjaran dan peringatan aktiviti DramaPulse"</string>
   <string name="push_channel_heads_up_name">"Makluman ganjaran"</string>
-  <string name="push_channel_heads_up_description">"Makluman ganjaran DramaPluse yang boleh muncul pada skrin"</string>
+  <string name="push_channel_heads_up_description">"Makluman ganjaran DramaPulse yang boleh muncul pada skrin"</string>
 </resources>

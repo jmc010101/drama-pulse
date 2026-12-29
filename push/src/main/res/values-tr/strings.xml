@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Ödül hatırlatıcıları"</string>
-  <string name="push_channel_default_description">"DramaPluse ödülü ve aktivite hatırlatıcıları"</string>
+  <string name="push_channel_default_description">"DramaPulse ödülü ve aktivite hatırlatıcıları"</string>
   <string name="push_channel_heads_up_name">"Ödül uyarıları"</string>
-  <string name="push_channel_heads_up_description">"Ekranda belirebilen DramaPluse ödül uyarıları"</string>
+  <string name="push_channel_heads_up_description">"Ekranda belirebilen DramaPulse ödül uyarıları"</string>
 </resources>

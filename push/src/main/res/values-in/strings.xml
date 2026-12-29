@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Pengingat hadiah"</string>
-  <string name="push_channel_default_description">"Hadiah DramaPluse dan pengingat aktivitas"</string>
+  <string name="push_channel_default_description">"Hadiah DramaPulse dan pengingat aktivitas"</string>
   <string name="push_channel_heads_up_name">"Peringatan hadiah"</string>
-  <string name="push_channel_heads_up_description">"Peringatan hadiah DramaPluse yang dapat muncul di layar"</string>
+  <string name="push_channel_heads_up_description">"Peringatan hadiah DramaPulse yang dapat muncul di layar"</string>
 </resources>

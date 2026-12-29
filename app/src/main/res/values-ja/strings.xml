@@ -246,7 +246,7 @@
     <string name="uninstall_withdraw_now">今すぐ出金</string>
     <string name="uninstall_anyway">それでもアンインストール</string>
     <string name="uninstall_help_title">改善にご協力ください</string>
-    <string name="uninstall_reason_question">DramaPluse をアンインストールする理由は？</string>
+    <string name="uninstall_reason_question">DramaPulse をアンインストールする理由は？</string>
     <string name="uninstall_reason_subtitle">主な理由を選択してください。</string>
     <string name="uninstall_reason_withdrawal">出金手続きが複雑すぎる</string>
     <string name="uninstall_reason_ads">広告が多すぎる</string>

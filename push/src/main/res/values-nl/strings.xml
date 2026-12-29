@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Beloningsherinneringen"</string>
-  <string name="push_channel_default_description">"DramaPluse-beloning en activiteitsherinneringen"</string>
+  <string name="push_channel_default_description">"DramaPulse-beloning en activiteitsherinneringen"</string>
   <string name="push_channel_heads_up_name">"Beloningswaarschuwingen"</string>
-  <string name="push_channel_heads_up_description">"DramaPluse-beloningswaarschuwingen die op het scherm kunnen verschijnen"</string>
+  <string name="push_channel_heads_up_description">"DramaPulse-beloningswaarschuwingen die op het scherm kunnen verschijnen"</string>
 </resources>

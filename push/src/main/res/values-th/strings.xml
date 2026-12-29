@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"การแจ้งเตือนรางวัล"</string>
-  <string name="push_channel_default_description">"รางวัล DramaPluse และการแจ้งเตือนกิจกรรม"</string>
+  <string name="push_channel_default_description">"รางวัล DramaPulse และการแจ้งเตือนกิจกรรม"</string>
   <string name="push_channel_heads_up_name">"การแจ้งเตือนรางวัล"</string>
-  <string name="push_channel_heads_up_description">"การแจ้งเตือนรางวัล DramaPluse ที่สามารถปรากฏขึ้นบนหน้าจอ"</string>
+  <string name="push_channel_heads_up_description">"การแจ้งเตือนรางวัล DramaPulse ที่สามารถปรากฏขึ้นบนหน้าจอ"</string>
 </resources>

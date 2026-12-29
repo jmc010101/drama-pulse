@@ -143,7 +143,7 @@ jobs:
             -keyalg RSA \
             -keysize 2048 \
             -validity 10000 \
-            -dname "CN=DramaPluse, OU=Release, O=Kineticafeel, L=Unknown, ST=Unknown, C=US"
+            -dname "CN=DramaPulse, OU=Release, O=Kineticafeel, L=Unknown, ST=Unknown, C=US"
 
           {
             echo "keystorePath=prod-release.jks"
@@ -225,7 +225,7 @@ jobs:
           apk_file="$(jq -er '.elements[0].outputFile | strings | select(length > 0)' "$metadata")"
 
           suffix="$(openssl rand -hex 3)"
-          base_path="$RUNNER_TEMP/DramaPluse-${version_name}-build${version_code}-${suffix}-ProdRelease"
+          base_path="$RUNNER_TEMP/DramaPulse-${version_name}-build${version_code}-${suffix}-ProdRelease"
           cp "$apk_dir/$apk_file" "$base_path.apk"
           cp app/build/outputs/bundle/prodRelease/*.aab "$base_path.aab"
           echo "base_path=$base_path" >> "$GITHUB_OUTPUT"

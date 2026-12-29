@@ -1,5 +1,5 @@
 {
-  "_comment": "DramaPluse 1.0.3 · Firebase Remote Config 模拟配置。每个顶层业务键独立配置，_comment 和 _field_comments 只作说明。JSON 对象或数组请按完整 JSON 字符串填写。广告 ID、地址和金额均为模拟值，请勿整份上线。",
+  "_comment": "DramaPulse 1.0.3 · Firebase Remote Config 模拟配置。每个顶层业务键独立配置，_comment 和 _field_comments 只作说明。JSON 对象或数组请按完整 JSON 字符串填写。广告 ID、地址和金额均为模拟值，请勿整份上线。",
 
   "ad_slot_switch": {
     "paid": {

@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Nhắc nhở về phần thưởng"</string>
-  <string name="push_channel_default_description">"Nhắc nhở hoạt động và phần thưởng DramaPluse"</string>
+  <string name="push_channel_default_description">"Nhắc nhở hoạt động và phần thưởng DramaPulse"</string>
   <string name="push_channel_heads_up_name">"Thông báo về phần thưởng"</string>
-  <string name="push_channel_heads_up_description">"Cảnh báo phần thưởng DramaPluse có thể xuất hiện trên màn hình"</string>
+  <string name="push_channel_heads_up_description">"Cảnh báo phần thưởng DramaPulse có thể xuất hiện trên màn hình"</string>
 </resources>

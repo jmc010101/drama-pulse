@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"इनाम अनुस्मारक"</string>
-  <string name="push_channel_default_description">"DramaPluse इनाम और गतिविधि अनुस्मारक"</string>
+  <string name="push_channel_default_description">"DramaPulse इनाम और गतिविधि अनुस्मारक"</string>
   <string name="push_channel_heads_up_name">"इनाम अलर्ट"</string>
-  <string name="push_channel_heads_up_description">"DramaPluse इनाम अलर्ट जो स्क्रीन पर पॉप हो सकते हैं"</string>
+  <string name="push_channel_heads_up_description">"DramaPulse इनाम अलर्ट जो स्क्रीन पर पॉप हो सकते हैं"</string>
 </resources>

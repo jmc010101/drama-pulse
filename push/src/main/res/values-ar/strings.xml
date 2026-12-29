@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"تذكيرات المكافأة"</string>
-  <string name="push_channel_default_description">"مكافأة DramaPluse وتذكيرات النشاط"</string>
+  <string name="push_channel_default_description">"مكافأة DramaPulse وتذكيرات النشاط"</string>
   <string name="push_channel_heads_up_name">"تنبيهات المكافأة"</string>
-  <string name="push_channel_heads_up_description">"تنبيهات مكافأة DramaPluse التي يمكن أن تظهر على الشاشة"</string>
+  <string name="push_channel_heads_up_description">"تنبيهات مكافأة DramaPulse التي يمكن أن تظهر على الشاشة"</string>
 </resources>

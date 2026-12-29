@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Belöningspåminnelser"</string>
-  <string name="push_channel_default_description">"DramaPluse belöning och aktivitetspåminnelser"</string>
+  <string name="push_channel_default_description">"DramaPulse belöning och aktivitetspåminnelser"</string>
   <string name="push_channel_heads_up_name">"Belöningsvarningar"</string>
-  <string name="push_channel_heads_up_description">"DramaPluse belöningsvarningar som kan dyka upp på skärmen"</string>
+  <string name="push_channel_heads_up_description">"DramaPulse belöningsvarningar som kan dyka upp på skärmen"</string>
 </resources>

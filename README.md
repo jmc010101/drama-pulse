@@ -1,6 +1,6 @@
-# DramaPluse
+# DramaPulse
 
-DramaPluse 是一个 Android 原生多模块项目，使用 Kotlin、Jetpack Compose 和 Gradle。
+DramaPulse 是一个 Android 原生多模块项目，使用 Kotlin、Jetpack Compose 和 Gradle。
 
 - `app`：Android 应用，包含 `dev` 和 `prod` 两个渠道。
 - `push`：通知、常驻播放和推送相关能力。
@@ -95,7 +95,7 @@ APK 位于 `app/build/outputs/apk/prod/release/`。
 
 ### 构建产物
 
-CI 上传的 APK 和 AAB 使用相同的文件名主体，例如 `DramaPluse-1.0.3-build4-a3f9c2-ProdRelease.apk` 和 `DramaPluse-1.0.3-build4-a3f9c2-ProdRelease.aab`。其中 `1.0.3` 和 `4` 分别来自 Gradle 的 `versionName` 和 `versionCode`，每次构建生成一个新的 6 位十六进制随机串，两个文件共用。本地构建的文件名不变。
+CI 上传的 APK 和 AAB 使用相同的文件名主体，例如 `DramaPulse-1.0.3-build4-a3f9c2-ProdRelease.apk` 和 `DramaPulse-1.0.3-build4-a3f9c2-ProdRelease.aab`。其中 `1.0.3` 和 `4` 分别来自 Gradle 的 `versionName` 和 `versionCode`，每次构建生成一个新的 6 位十六进制随机串，两个文件共用。本地构建的文件名不变。
 
 | Artifact | 内容 |
 | --- | --- |

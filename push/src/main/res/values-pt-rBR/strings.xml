@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Reward reminders"</string>
-  <string name="push_channel_default_description">"DramaPluse reward and activity reminders"</string>
+  <string name="push_channel_default_description">"DramaPulse reward and activity reminders"</string>
   <string name="push_channel_heads_up_name">"Reward alerts"</string>
-  <string name="push_channel_heads_up_description">"DramaPluse reward alerts that can pop on screen"</string>
+  <string name="push_channel_heads_up_description">"DramaPulse reward alerts that can pop on screen"</string>
 </resources>

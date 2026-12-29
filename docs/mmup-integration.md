@@ -3,7 +3,7 @@
 依赖：`com.ads.mmup:com.earn.reelperks.drama.credit.dailyrewards_1.1.0:1.0.0`。
 Maven 仓库使用 `https://maven.app-plat.com/repository/maven-public`，需要用户名和密码认证。Kotlin DSL 配置见根目录的 [settings.gradle.kts](../settings.gradle.kts)，位于 `dependencyResolutionManagement.repositories` 的 `maven { ... }` 块中，通过 `credentials { ... }` 配置认证。
 Maven AAR 与提供的本地文件 SHA-256 一致：`d8229de1b8659849fe78ef0d9454f2231f3ab94efd86783d311a1426f795b941`。
-接口映射保存在 [mapping](mmup/mapping-1.1.0-1.0.0.json)。当前 SDK 绑定原应用的包名，DramaPluse 的 dev/prod 均不会通过 SDK 包名校验。启用前需更换为目标包对应的依赖和接口映射。
+接口映射保存在 [mapping](mmup/mapping-1.1.0-1.0.0.json)。当前 SDK 绑定原应用的包名，DramaPulse 的 dev/prod 均不会通过 SDK 包名校验。启用前需更换为目标包对应的依赖和接口映射。
 
 ## 已接入
 

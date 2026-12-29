@@ -71,7 +71,7 @@
   <string name="uninstall_withdraw_now">"Mag-withdraw ngayon"</string>
   <string name="uninstall_anyway">"I-uninstall pa rin"</string>
   <string name="uninstall_help_title">"Tulungan kaming mapabuti"</string>
-  <string name="uninstall_reason_question">"Bakit mo ina-uninstall ang DramaPluse?"</string>
+  <string name="uninstall_reason_question">"Bakit mo ina-uninstall ang DramaPulse?"</string>
   <string name="uninstall_reason_subtitle">"Piliin ang pangunahing dahilan."</string>
   <string name="uninstall_reason_withdrawal">"Masyadong kumplikado ang proseso ng withdrawal"</string>
   <string name="uninstall_reason_ads">"Masyadong maraming ad"</string>

@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"보상 알림"</string>
-  <string name="push_channel_default_description">"DramaPluse 보상 및 활동 알림"</string>
+  <string name="push_channel_default_description">"DramaPulse 보상 및 활동 알림"</string>
   <string name="push_channel_heads_up_name">"보상 알림"</string>
-  <string name="push_channel_heads_up_description">"화면에 팝업으로 표시되는 DramaPluse 보상 알림"</string>
+  <string name="push_channel_heads_up_description">"화면에 팝업으로 표시되는 DramaPulse 보상 알림"</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"انعام کی یاد دہانیاں"</string>
-  <string name="push_channel_default_description">"DramaPluse انعام اور سرگرمی کی یاددہانی"</string>
+  <string name="push_channel_default_description">"DramaPulse انعام اور سرگرمی کی یاددہانی"</string>
   <string name="push_channel_heads_up_name">"انعام کے انتباہات"</string>
-  <string name="push_channel_heads_up_description">"DramaPluse انعام کے انتباہات جو اسکرین پر پاپ کر سکتے ہیں۔"</string>
+  <string name="push_channel_heads_up_description">"DramaPulse انعام کے انتباہات جو اسکرین پر پاپ کر سکتے ہیں۔"</string>
 </resources>

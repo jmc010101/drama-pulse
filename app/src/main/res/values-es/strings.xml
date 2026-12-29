@@ -72,7 +72,7 @@
   <string name="uninstall_withdraw_now">"Retirar ahora"</string>
   <string name="uninstall_anyway">"Desinstalar de todos modos"</string>
   <string name="uninstall_help_title">"Ayúdanos a mejorar"</string>
-  <string name="uninstall_reason_question">"¿Por qué estás desinstalando DramaPluse?"</string>
+  <string name="uninstall_reason_question">"¿Por qué estás desinstalando DramaPulse?"</string>
   <string name="uninstall_reason_subtitle">"Elige el motivo principal."</string>
   <string name="uninstall_reason_withdrawal">"El proceso de retiro es demasiado complicado."</string>
   <string name="uninstall_reason_ads">"Demasiados anuncios"</string>

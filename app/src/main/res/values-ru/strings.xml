@@ -74,7 +74,7 @@
   <string name="uninstall_withdraw_now">"Вывести сейчас"</string>
   <string name="uninstall_anyway">"Удалить в любом случае"</string>
   <string name="uninstall_help_title">"Помогите нам улучшить"</string>
-  <string name="uninstall_reason_question">"Почему вы удаляете DramaPluse?"</string>
+  <string name="uninstall_reason_question">"Почему вы удаляете DramaPulse?"</string>
   <string name="uninstall_reason_subtitle">"Выберите основную причину."</string>
   <string name="uninstall_reason_withdrawal">"Процесс вывода слишком сложен"</string>
   <string name="uninstall_reason_ads">"Слишком много рекламы"</string>

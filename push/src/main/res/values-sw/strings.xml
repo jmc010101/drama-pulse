@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Vikumbusho vya malipo"</string>
-  <string name="push_channel_default_description">"Vikumbusho vya zawadi na shughuli za DramaPluse"</string>
+  <string name="push_channel_default_description">"Vikumbusho vya zawadi na shughuli za DramaPulse"</string>
   <string name="push_channel_heads_up_name">"Arifa za zawadi"</string>
-  <string name="push_channel_heads_up_description">"Arifa za zawadi za DramaPluse ambazo zinaweza kuonekana kwenye skrini"</string>
+  <string name="push_channel_heads_up_description">"Arifa za zawadi za DramaPulse ambazo zinaweza kuonekana kwenye skrini"</string>
 </resources>

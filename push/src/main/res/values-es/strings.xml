@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Recordatorios de recompensas"</string>
-  <string name="push_channel_default_description">"Recompensas de DramaPluse y recordatorios de actividades."</string>
+  <string name="push_channel_default_description">"Recompensas de DramaPulse y recordatorios de actividades."</string>
   <string name="push_channel_heads_up_name">"Alertas de recompensa"</string>
-  <string name="push_channel_heads_up_description">"Alertas de recompensa de DramaPluse que pueden aparecer en la pantalla"</string>
+  <string name="push_channel_heads_up_description">"Alertas de recompensa de DramaPulse que pueden aparecer en la pantalla"</string>
 </resources>

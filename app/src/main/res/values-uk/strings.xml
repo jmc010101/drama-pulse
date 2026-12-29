@@ -74,7 +74,7 @@
   <string name="uninstall_withdraw_now">"Вивести зараз"</string>
   <string name="uninstall_anyway">"Все одно видаліть"</string>
   <string name="uninstall_help_title">"Допоможіть нам покращитися"</string>
-  <string name="uninstall_reason_question">"Чому ви видаляєте DramaPluse?"</string>
+  <string name="uninstall_reason_question">"Чому ви видаляєте DramaPulse?"</string>
   <string name="uninstall_reason_subtitle">"Виберіть головну причину."</string>
   <string name="uninstall_reason_withdrawal">"Процес вилучення надто складний"</string>
   <string name="uninstall_reason_ads">"Забагато реклами"</string>

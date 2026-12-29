@@ -82,7 +82,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "drama-pluse"
+rootProject.name = "drama-pulse"
 include(":app")
 include(":metrics")
 include(":push")

@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"獎勵提醒"</string>
-  <string name="push_channel_default_description">"DramaPluse 獎勵及活動提醒"</string>
+  <string name="push_channel_default_description">"DramaPulse 獎勵及活動提醒"</string>
   <string name="push_channel_heads_up_name">"獎勵提醒"</string>
-  <string name="push_channel_heads_up_description">"可在螢幕上彈出的 DramaPluse 獎勵提醒"</string>
+  <string name="push_channel_heads_up_description">"可在螢幕上彈出的 DramaPulse 獎勵提醒"</string>
 </resources>

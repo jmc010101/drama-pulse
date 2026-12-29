@@ -71,7 +71,7 @@
   <string name="uninstall_withdraw_now">"ถอนเงินตอนนี้"</string>
   <string name="uninstall_anyway">"ถอนการติดตั้งต่อไป"</string>
   <string name="uninstall_help_title">"ช่วยเราปรับปรุง"</string>
-  <string name="uninstall_reason_question">"เหตุใดคุณจึงถอนการติดตั้ง DramaPluse"</string>
+  <string name="uninstall_reason_question">"เหตุใดคุณจึงถอนการติดตั้ง DramaPulse"</string>
   <string name="uninstall_reason_subtitle">"เลือกเหตุผลหลัก"</string>
   <string name="uninstall_reason_withdrawal">"ขั้นตอนการถอนเงินซับซ้อนเกินไป"</string>
   <string name="uninstall_reason_ads">"โฆษณามากเกินไป"</string>

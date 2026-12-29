@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Připomenutí odměn"</string>
-  <string name="push_channel_default_description">"Připomenutí odměn a aktivit DramaPluse"</string>
+  <string name="push_channel_default_description">"Připomenutí odměn a aktivit DramaPulse"</string>
   <string name="push_channel_heads_up_name">"Upozornění na odměny"</string>
-  <string name="push_channel_heads_up_description">"Upozornění na odměnu DramaPluse, která se mohou objevit na obrazovce"</string>
+  <string name="push_channel_heads_up_description">"Upozornění na odměnu DramaPulse, která se mohou objevit na obrazovce"</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"Mga paalala ng gantimpala"</string>
-  <string name="push_channel_default_description">"DramaPluse reward at mga paalala sa aktibidad"</string>
+  <string name="push_channel_default_description">"DramaPulse reward at mga paalala sa aktibidad"</string>
   <string name="push_channel_heads_up_name">"Mga alerto ng reward"</string>
-  <string name="push_channel_heads_up_description">"DramaPluse reward alerts na maaaring mag-pop sa screen"</string>
+  <string name="push_channel_heads_up_description">"DramaPulse reward alerts na maaaring mag-pop sa screen"</string>
 </resources>

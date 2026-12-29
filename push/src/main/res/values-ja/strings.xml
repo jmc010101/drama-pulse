@@ -2,7 +2,7 @@
 <resources>
 
 <string name="push_channel_default_name">"報酬リマインダー"</string>
-  <string name="push_channel_default_description">"DramaPluse の報酬とアクティビティのリマインダー"</string>
+  <string name="push_channel_default_description">"DramaPulse の報酬とアクティビティのリマインダー"</string>
   <string name="push_channel_heads_up_name">"報酬アラート"</string>
-  <string name="push_channel_heads_up_description">"画面上にポップアップ表示される DramaPluse 報酬アラート"</string>
+  <string name="push_channel_heads_up_description">"画面上にポップアップ表示される DramaPulse 報酬アラート"</string>
 </resources>
