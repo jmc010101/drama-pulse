@@ -6,8 +6,8 @@ import java.security.MessageDigest
 object ApiConfig {
 
     const val BASE_URL = "https://reel-dev.skylink-gateway.com/api"
-    const val APP_ID = "drama-chest"
-    private const val SECRET = "reelmate1024"
+    const val APP_ID = "drama-pulse"
+    private const val SECRET = "qwejiowqedmgmiohj9tyh8ubxn"
 
     /** 签名：md5("{appId}--{secret}-{timestamp}")，秒级时间戳（双横线，secret 在前）。 */
     fun sign(timestamp: String): String = md5("$APP_ID--$SECRET-$timestamp")
