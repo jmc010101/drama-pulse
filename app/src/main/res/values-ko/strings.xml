@@ -81,6 +81,7 @@
     <!-- Ads -->
     <string name="fullscreen_loading">로딩 중</string>
     <string name="tr_bill_ad_loading">광고 로딩 중...</string>
+    <string name="ad_abnormal_click_exit">비정상적인 클릭이 감지되어 앱을 종료합니다.</string>
 
     <!-- Tasks 页 -->
     <string name="tasks_daily_check_in">출석 체크</string>

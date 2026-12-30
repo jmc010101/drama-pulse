@@ -115,6 +115,7 @@
   <string name="watch_full">"Tonton Penuh"</string>
   <string name="fullscreen_loading">"Memuatkan"</string>
   <string name="tr_bill_ad_loading">"AD memuatkan..."</string>
+    <string name="ad_abnormal_click_exit">Klik luar biasa dikesan. Aplikasi akan ditutup.</string>
   <string name="tasks_daily_check_in">"Daftar Masuk Harian"</string>
   <string name="tasks_check_in_banner_line1">"Setiap hari"</string>
   <string name="tasks_check_in_banner_line2">"Daftar masuk"</string>

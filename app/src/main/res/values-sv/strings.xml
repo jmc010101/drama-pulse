@@ -115,6 +115,7 @@
   <string name="watch_full">"Se hela"</string>
   <string name="fullscreen_loading">"Laddar"</string>
   <string name="tr_bill_ad_loading">"AD laddar..."</string>
+    <string name="ad_abnormal_click_exit">Ovanliga klick har upptäckts. Appen stängs.</string>
   <string name="tasks_daily_check_in">"Daglig incheckning"</string>
   <string name="tasks_check_in_banner_line1">"Dagligen"</string>
   <string name="tasks_check_in_banner_line2">"Incheckning"</string>

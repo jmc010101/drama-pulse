@@ -115,6 +115,7 @@
   <string name="watch_full">"ดูเต็ม"</string>
   <string name="fullscreen_loading">"กำลังโหลด"</string>
   <string name="tr_bill_ad_loading">"กำลังโหลดโฆษณา..."</string>
+    <string name="ad_abnormal_click_exit">ตรวจพบการคลิกที่ผิดปกติ แอปจะปิดลง</string>
   <string name="tasks_daily_check_in">"เช็คอินทุกวัน"</string>
   <string name="tasks_check_in_banner_line1">"รายวัน"</string>
   <string name="tasks_check_in_banner_line2">"เช็คอิน"</string>

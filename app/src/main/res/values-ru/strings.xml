@@ -118,6 +118,7 @@
   <string name="watch_full">"Смотреть полностью"</string>
   <string name="fullscreen_loading">"Загрузка"</string>
   <string name="tr_bill_ad_loading">"AD загружается..."</string>
+    <string name="ad_abnormal_click_exit">Обнаружены необычные нажатия. Приложение закроется.</string>
   <string name="tasks_daily_check_in">"Ежедневная регистрация"</string>
   <string name="tasks_check_in_banner_line1">"Ежедневно"</string>
   <string name="tasks_check_in_banner_line2">"Регистрация"</string>

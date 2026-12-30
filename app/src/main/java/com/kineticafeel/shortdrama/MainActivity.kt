@@ -61,7 +61,10 @@ import com.kineticafeel.push.PushTypeIds
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ProcessLifecycleOwner
-import com.android.common.bill.ads.util.GoogleMobileAdsConsentManager
+import androidx.compose.runtime.snapshotFlow
+import com.remax.ump.ReMaxUmp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
 import com.kineticafeel.shortdrama.ad.AdPositions
 import com.kineticafeel.shortdrama.ad.AppOpenHotStartSuppression
 import com.kineticafeel.shortdrama.ad.hasCachedAppOpenAd
@@ -394,24 +397,19 @@ class MainActivity : FragmentActivity() {
                             )
                         }
 
-                        // 首页挂载后的首个弹框流程：bill SDK 内部先查询并缓存国家码，只有
-                        // GDPR 地区才会真正展示 UMP；完成（或失败兜底）后才放行通知权限及业务弹框。
-                        LaunchedEffect(showSplash, onlineConfirmed, timeConfirmed) {
-                            if (
-                                showSplash ||
-                                !onlineConfirmed ||
-                                !timeConfirmed ||
-                                umpConsentResolved
-                            ) {
-                                return@LaunchedEffect
-                            }
+                        // 保留开屏 → UMP → 通知和业务弹窗的顺序。回前台重新校时不能取消正在展示的表单。
+                        LaunchedEffect(Unit) {
+                            snapshotFlow { !showSplash && onlineConfirmed && timeConfirmed }.first { it }
                             try {
-                                GoogleMobileAdsConsentManager
-                                    .getInstance(context.applicationContext)
-                                    .gatherConsent(this@MainActivity)
-                            } finally {
-                                umpConsentResolved = true
+                                ReMaxUmp.requestConsent(this@MainActivity).error?.let {
+                                    CoreLogger.w("UMP: consent request failed, code=${it.errorCode}")
+                                }
+                            } catch (error: CancellationException) {
+                                throw error
+                            } catch (error: Exception) {
+                                CoreLogger.w("UMP: consent request failed", error)
                             }
+                            umpConsentResolved = true
                         }
 
                         LaunchedEffect(Unit) {

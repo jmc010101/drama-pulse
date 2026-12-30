@@ -116,6 +116,7 @@
   <string name="watch_full">"Bekijk Volledig"</string>
   <string name="fullscreen_loading">"Laden"</string>
   <string name="tr_bill_ad_loading">"AD wordt geladen..."</string>
+    <string name="ad_abnormal_click_exit">Ongebruikelijke klikken gedetecteerd. De app wordt gesloten.</string>
   <string name="tasks_daily_check_in">"Dagelijks inchecken"</string>
   <string name="tasks_check_in_banner_line1">"Dagelijks"</string>
   <string name="tasks_check_in_banner_line2">"Inchecken"</string>

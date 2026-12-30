@@ -115,6 +115,7 @@
   <string name="watch_full">"មើលពេញ"</string>
   <string name="fullscreen_loading">"កំពុងផ្ទុក"</string>
   <string name="tr_bill_ad_loading">"កំពុងផ្ទុក AD..."</string>
+    <string name="ad_abnormal_click_exit">បានរកឃើញការចុចខុសប្រក្រតី។ កម្មវិធីនឹងបិទ។</string>
   <string name="tasks_daily_check_in">"ការចុះឈ្មោះប្រចាំថ្ងៃ"</string>
   <string name="tasks_check_in_banner_line1">"ប្រចាំថ្ងៃ"</string>
   <string name="tasks_check_in_banner_line2">"ពិនិត្យចូល"</string>

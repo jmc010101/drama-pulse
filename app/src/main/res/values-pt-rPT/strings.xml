@@ -116,6 +116,7 @@
   <string name="watch_full">"Assistir completo"</string>
   <string name="fullscreen_loading">"Carregando"</string>
   <string name="tr_bill_ad_loading">"Carregando anúncio..."</string>
+    <string name="ad_abnormal_click_exit">Foram detetados cliques invulgares. A aplicação vai fechar.</string>
   <string name="tasks_daily_check_in">"Check-in diário"</string>
   <string name="tasks_check_in_banner_line1">"Diariamente"</string>
   <string name="tasks_check_in_banner_line2">"Check-in"</string>

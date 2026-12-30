@@ -81,6 +81,7 @@
     <!-- Ads -->
     <string name="fullscreen_loading">読み込み中</string>
     <string name="tr_bill_ad_loading">広告を読み込み中...</string>
+    <string name="ad_abnormal_click_exit">通常と異なるクリックを検出しました。アプリを終了します。</string>
 
     <!-- Tasks 页 -->
     <string name="tasks_daily_check_in">デイリーチェックイン</string>

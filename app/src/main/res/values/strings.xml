@@ -128,6 +128,8 @@
     <string name="ad_label" translatable="false">Ad</string>
     <string name="fullscreen_loading">Loading</string>
     <string name="tr_bill_ad_loading">AD loading...</string>
+    <string name="ad_abnormal_click_exit">Abnormal click detected. App will exit.</string>
+    <string name="dev_ad_format_cycle" translatable="false">↻</string>
 
     <!-- Tasks 页 -->
     <string name="tasks_daily_check_in">Daily Check-in</string>

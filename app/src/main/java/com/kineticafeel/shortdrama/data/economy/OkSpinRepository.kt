@@ -2,7 +2,7 @@ package com.kineticafeel.shortdrama.data.economy
 
 import android.content.Context
 import android.os.SystemClock
-import com.android.common.bill.ads.util.GoogleMobileAdsConsentManager
+import com.remax.ump.ReMaxUmp
 import com.kineticafeel.shortdrama.analytics.ReelPerksAnalytics
 import com.kineticafeel.shortdrama.analytics.reportOkSpinRevenue
 import com.kineticafeel.shortdrama.config.AppMarket
@@ -143,7 +143,7 @@ internal class OkSpinRepository private constructor(
         val withAdjustId = queryValues.any { (_, value) ->
             value?.let { "{custom_iser_id}" in it || "{custom_user_id}" in it } == true
         }
-        val canRequestAds = GoogleMobileAdsConsentManager.getInstance(context).canRequestAds
+        val canRequestAds = ReMaxUmp.canRequestAds(context)
         val gaid = async { if (canRequestAds && withGaId) AdjustTracker.retrieveGoogleAdvertisingId(context).orEmpty() else "" }
         val adjustId = async { if (canRequestAds && withAdjustId) AdjustTracker.retrieveAdidOrNull().orEmpty() else "" }
         val configured = url.newBuilder().query(null)

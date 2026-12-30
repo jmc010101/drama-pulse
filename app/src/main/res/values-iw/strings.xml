@@ -117,6 +117,7 @@
   <string name="watch_full">"צפה במלואו"</string>
   <string name="fullscreen_loading">"טוען"</string>
   <string name="tr_bill_ad_loading">"טוען AD..."</string>
+    <string name="ad_abnormal_click_exit">זוהו לחיצות חריגות. האפליקציה תיסגר.</string>
   <string name="tasks_daily_check_in">"צ\'ק-אין יומי"</string>
   <string name="tasks_check_in_banner_line1">"יומי"</string>
   <string name="tasks_check_in_banner_line2">"צ\'ק אין"</string>

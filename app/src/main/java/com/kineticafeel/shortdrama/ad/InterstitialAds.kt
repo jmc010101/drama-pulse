@@ -6,15 +6,11 @@ import android.os.SystemClock
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.FragmentActivity
-import com.android.common.bill.ads.AdResult
-import com.android.common.bill.ads.bidding.AdCacheStatusController
-import com.android.common.bill.ads.config.AdType
-import com.android.common.bill.ads.ext.AdShowExt
 import com.kineticafeel.shortdrama.config.EpisodeAdConfig
 import com.kineticafeel.shortdrama.config.EpisodeAdDebugSettings
 import com.kineticafeel.shortdrama.config.EpisodeAdType
 import java.util.concurrent.atomic.AtomicBoolean
-import net.corekit.core.controller.AdSlotSwitchController
+import com.remax.ads.AdFormat
 import net.corekit.core.log.CoreLogger
 
 /**
@@ -78,12 +74,13 @@ object InterstitialAdDebugSwitches {
     private const val KEY_PLAYBACK_BACK_HOME_ENABLED = "playback_back_home_enabled"
     private const val KEY_UNINSTALL_ENABLED = "uninstall_enabled"
 
-    /** 是否执行 Core 下发的广告位开关；默认执行，关闭仅用于开发环境绕过在线广告位限制。 */
+    /** 是否执行线上广告位开关；默认执行，关闭仅用于开发环境绕过在线广告位限制。 */
     fun isAdSlotSwitchEffective(context: Context): Boolean =
         prefs(context).getBoolean(KEY_AD_SLOT_SWITCH_EFFECTIVE, true)
 
     fun setAdSlotSwitchEffective(context: Context, effective: Boolean) {
         prefs(context).edit().putBoolean(KEY_AD_SLOT_SWITCH_EFFECTIVE, effective).apply()
+        RemaxAds.setSlotSwitchEffective(effective)
     }
 
     fun isAppOpenEnabled(context: Context): Boolean =
@@ -158,15 +155,14 @@ internal fun resolveAdSlotAllowed(
 /**
  * 全 App 广告位在线开关的统一判断入口。
  *
- * 开发工具关闭「在线广告位开关生效」后，只绕过 [AdSlotSwitchController]；本地场景开关、
+ * 开发工具关闭「在线广告位开关生效」后，只绕过当前渠道的广告位开关；本地场景开关、
  * SDK 频控及业务侧 enabled 仍由各展示入口继续判断。
  */
 fun isAdSlotAllowed(context: Context, position: String): Boolean {
-    val adSlotSwitchEffective = InterstitialAdDebugSwitches.isAdSlotSwitchEffective(context)
-    if (!adSlotSwitchEffective) return true
+    if (RemaxAds.isBlocked) return false
     return resolveAdSlotAllowed(
-        adSlotSwitchEffective = true,
-        remoteSlotEnabled = AdSlotSwitchController.isEnabled(position),
+        adSlotSwitchEffective = InterstitialAdDebugSwitches.isAdSlotSwitchEffective(context),
+        remoteSlotEnabled = RemaxAds.isPositionEnabled(position),
     )
 }
 
@@ -235,18 +231,24 @@ object AppOpenHotStartSuppression {
 /**
  * 全 App 统一的插页展示入口：挂起到广告关闭后返回（无填充 / 无 Activity / 加载失败则立即返回）。
  *
- * 展示失败不阻断导航 / 切集；调用方已取消时继续传递取消。
- * 新增插页场景一律走这里并复用 [AdPositions] 常量，避免散落的 [AdShowExt] 直调与硬编码 position。
+ * 未填充或展示错误时继续业务流程。离开页面时向上传递协程取消，避免触发已失效的导航或切集。
  */
-suspend fun showInterstitial(activity: FragmentActivity?, position: String): AdResult<Unit>? {
+suspend fun showInterstitial(
+    activity: FragmentActivity?,
+    position: String,
+    ignoreFullNative: Boolean = false,
+    allowAppOpenFollowUp: Boolean = true,
+): AdResult<Unit>? {
     activity ?: return null
     if (!isAdSlotAllowed(activity, position)) return null
     if (!InterstitialAdDebugSwitches.isPositionEnabled(activity, position)) return null
     AppOpenHotStartSuppression.beginOtherFullscreenAd()
     return try {
-        fullscreenAdLoading.show(activity, "InterstitialAd: position=$position") {
-            AdShowExt.showInterstitialAd(activity, position = position)
-        }
+        showRemaxFullscreen(
+            activity, position, AdFormat.INTERSTITIAL,
+            ignoreFullNative = ignoreFullNative,
+            allowAppOpenFollowUp = allowAppOpenFollowUp,
+        )
     } finally {
         AppOpenHotStartSuppression.endOtherFullscreenAd()
     }
@@ -288,7 +290,7 @@ internal suspend fun showEpisodeAdReportingInterstitial(
     }
 }
 
-/** 进入 SDK 激励广告流程；是否同时与插页竞价由 SDK 内部配置决定。 */
+/** 进入 SDK 激励广告流程；是否同时与插页竞价由当前渠道配置决定。 */
 suspend fun showRewarded(
     activity: FragmentActivity?,
     position: String,
@@ -298,14 +300,7 @@ suspend fun showRewarded(
     if (!InterstitialAdDebugSwitches.isPositionEnabled(activity, position)) return null
     AppOpenHotStartSuppression.beginOtherFullscreenAd()
     return try {
-        fullscreenAdLoading.show(activity, "RewardedAd: position=$position") {
-            AdShowExt.showRewardedAd(
-                activity = activity,
-                onRewardEarned = null,
-                countdown = null,
-                position = position,
-            )
-        }
+        showRemaxFullscreen(activity, position, AdFormat.REWARDED)
     } finally {
         AppOpenHotStartSuppression.endOtherFullscreenAd()
     }
@@ -318,7 +313,7 @@ internal suspend fun requestWalletInterstitial(
     id: String,
     requireInterstitial: Boolean,
 ): AdResult<Unit>? = showWalletAd(activity, position, id) {
-    AdShowExt.showInterstitialAd(it, ignoreFullNative = requireInterstitial, position = position,
+    showRemaxFullscreen(it, position, AdFormat.INTERSTITIAL, ignoreFullNative = requireInterstitial,
         allowAppOpenFollowUp = position != AdPositions.WATCH_ADS_EARN)
 }
 
@@ -327,13 +322,10 @@ internal suspend fun showWalletRewarded(
     activity: FragmentActivity?,
     id: String,
     position: String,
-    request: suspend (FragmentActivity, String, () -> Unit) -> AdResult<Unit> = { host, slot, onRewardEarned ->
-        AdShowExt.showRewardedAd(
-            activity = host,
-            onRewardEarned = onRewardEarned,
-            countdown = null,
-            competeWithInterstitial = false,
-            position = slot,
+    request: suspend (FragmentActivity, String, () -> Unit) -> AdResult<Unit>? = { host, slot, onRewardEarned ->
+        showRemaxFullscreen(
+            host, slot, AdFormat.REWARDED,
+            onRewardEarned = onRewardEarned, allowAppOpenFollowUp = false,
         )
     },
 ): Boolean {
@@ -357,7 +349,7 @@ private suspend fun showWalletAd(
     activity: FragmentActivity?,
     position: String,
     id: String,
-    request: suspend (FragmentActivity) -> AdResult<Unit>,
+    request: suspend (FragmentActivity) -> AdResult<Unit>?,
 ): AdResult<Unit>? {
     val log = "WalletAds: id=$id position=$position"
     val blocked = adSlotBlockReason(activity, position)
@@ -368,10 +360,10 @@ private suspend fun showWalletAd(
     CoreLogger.d("$log result=requested")
     AppOpenHotStartSuppression.beginOtherFullscreenAd()
     return try {
-        fullscreenAdLoading.show(activity, log) { request(activity) }?.also { result ->
+        request(activity)?.also { result ->
             when (result) {
                 is AdResult.Success -> CoreLogger.d("$log result=shown")
-                is AdResult.Failure -> CoreLogger.d("$log result=sdk_failure code=${result.error.code}")
+                is AdResult.Failure -> CoreLogger.d("$log result=sdk_failure reason=${result.error.reason}")
             }
         }
     } finally {
@@ -389,12 +381,19 @@ suspend fun showAppOpenAd(
     competeWithInterstitial: Boolean = true,
     onLoaded: ((Boolean) -> Unit)? = null,
 ): AdResult<Unit>? {
-    activity ?: return null
-    if (!isAdSlotAllowed(activity, position)) return null
-    if (!InterstitialAdDebugSwitches.isPositionEnabled(activity, position)) return null
+    if (activity == null ||
+        (competeWithInterstitial && !RemaxAds.awaitColdStartAppOpenEnabled(activity)) ||
+        !isAdSlotAllowed(activity, position) ||
+        !InterstitialAdDebugSwitches.isPositionEnabled(activity, position)
+    ) {
+        onLoaded?.invoke(false)
+        return null
+    }
+    var loadResolved = false
     var statusBarHiddenForAd = false
     val hideStatusBarOnLoaded: (Boolean) -> Unit = { isLoaded ->
-        if (isLoaded && !statusBarHiddenForAd) {
+        loadResolved = true
+        if (isLoaded) {
             statusBarHiddenForAd = true
             activity.setAppOpenAdStatusBarHidden(hidden = true)
         }
@@ -402,23 +401,18 @@ suspend fun showAppOpenAd(
     }
 
     return try {
-        fullscreenAdLoading.show(activity, "AppOpenAd: position=$position") {
-            AdShowExt.showAppOpenAd(
-                activity = activity,
-                onLoaded = hideStatusBarOnLoaded,
-                countdown = null,
-                showLoading = false,
-                competeWithInterstitial = competeWithInterstitial,
-                position = position,
-            )
-        }
+        showRemaxFullscreen(
+            activity, position, AdFormat.OPEN,
+            competeOnOpen = competeWithInterstitial,
+            cacheOnly = !competeWithInterstitial,
+            onLoaded = hideStatusBarOnLoaded,
+        )
     } finally {
-        if (statusBarHiddenForAd) {
-            activity.setAppOpenAdStatusBarHidden(hidden = false)
-        }
+        if (!loadResolved) onLoaded?.invoke(false)
+        if (statusBarHiddenForAd) activity.setAppOpenAdStatusBarHidden(hidden = false)
     }
 }
 
 /** 当前是否存在可直接展示的开屏广告缓存。 */
 fun hasCachedAppOpenAd(): Boolean =
-    runCatching { AdCacheStatusController.hasAvailableCache(AdType.APP_OPEN) }.getOrDefault(false)
+    runCatching { RemaxAds.instance?.appOpen(AdPositions.APP_OPEN)?.isReady() == true }.getOrDefault(false)

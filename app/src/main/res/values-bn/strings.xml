@@ -115,6 +115,7 @@
   <string name="watch_full">"সম্পূর্ণ দেখুন"</string>
   <string name="fullscreen_loading">"লোড হচ্ছে"</string>
   <string name="tr_bill_ad_loading">"AD লোড হচ্ছে..."</string>
+    <string name="ad_abnormal_click_exit">অস্বাভাবিক ক্লিক শনাক্ত হয়েছে। অ্যাপটি বন্ধ হয়ে যাবে।</string>
   <string name="tasks_daily_check_in">"দৈনিক চেক ইন"</string>
   <string name="tasks_check_in_banner_line1">"দৈনিক"</string>
   <string name="tasks_check_in_banner_line2">"চেক-ইন"</string>

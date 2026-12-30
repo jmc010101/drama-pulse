@@ -13,7 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.fragment.app.FragmentActivity
-import com.android.common.bill.ads.AdResult
+import com.kineticafeel.shortdrama.ad.AdResult
 import com.kineticafeel.shortdrama.R
 import com.kineticafeel.shortdrama.ad.AdPositions
 import com.kineticafeel.shortdrama.ad.requestWalletInterstitial

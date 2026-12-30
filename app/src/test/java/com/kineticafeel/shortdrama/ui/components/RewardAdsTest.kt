@@ -1,7 +1,7 @@
 package com.kineticafeel.shortdrama.ui.components
 
-import com.android.common.bill.ads.AdException
-import com.android.common.bill.ads.AdResult
+import com.remax.ads.AdFailure
+import com.kineticafeel.shortdrama.ad.AdResult
 import com.kineticafeel.shortdrama.ad.AdPositions
 import kotlinx.coroutines.test.runTest
 import net.corekit.metrics.data.AdDisplayAttempt
@@ -24,7 +24,7 @@ class RewardAdsTest {
             val position = attempt?.position ?: AdPositions.REWARD
             assertFalse(RewardAds.showInterstitial("skipped", position, attempt) { null })
             assertFalse(RewardAds.showInterstitial("no-fill", position, attempt) {
-                AdResult.Failure(AdException(1002, "No fill"))
+                AdResult.Failure(AdFailure.NoInventory())
             })
             assertTrue(RewardAds.showInterstitial("retry", position, attempt) { AdResult.Success(Unit) })
         }

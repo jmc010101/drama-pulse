@@ -115,6 +115,7 @@
   <string name="watch_full">"Xem đầy đủ"</string>
   <string name="fullscreen_loading">"Đang tải"</string>
   <string name="tr_bill_ad_loading">"Đang tải quảng cáo..."</string>
+    <string name="ad_abnormal_click_exit">Đã phát hiện lượt nhấp bất thường. Ứng dụng sẽ đóng.</string>
   <string name="tasks_daily_check_in">"Nhận phòng hàng ngày"</string>
   <string name="tasks_check_in_banner_line1">"hàng ngày"</string>
   <string name="tasks_check_in_banner_line2">"Nhận phòng"</string>

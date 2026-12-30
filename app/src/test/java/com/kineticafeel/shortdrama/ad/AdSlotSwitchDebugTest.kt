@@ -3,8 +3,8 @@ package com.kineticafeel.shortdrama.ad
 import androidx.arch.core.executor.ArchTaskExecutor
 import androidx.arch.core.executor.TaskExecutor
 import androidx.fragment.app.FragmentActivity
-import com.android.common.bill.ads.AdException
-import com.android.common.bill.ads.AdResult
+import com.remax.ads.AdFailure
+import com.kineticafeel.shortdrama.ad.AdResult
 import com.kineticafeel.shortdrama.ui.components.RewardAds
 import com.kineticafeel.shortdrama.ui.screens.withdraw.FakeSharedPreferences
 import kotlinx.coroutines.test.runTest
@@ -83,7 +83,7 @@ class AdSlotSwitchDebugTest {
         withWalletAdActivity { activity ->
             val earned = showWalletRewarded(activity, "reward:double", AdPositions.COIN_DOUBLE) { _, _, onRewardEarned ->
                 onRewardEarned()
-                AdResult.Failure(AdException(1002, "No fill"))
+                AdResult.Failure(AdFailure.NoInventory())
             }
             assertFalse(earned)
         }

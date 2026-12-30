@@ -4,7 +4,7 @@ import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
 import android.os.Build
-import com.android.common.bill.ads.log.AdLogger
+import com.remax.ads.ReMax
 import com.kineticafeel.push.PushDebugSettings
 import com.kineticafeel.push.PushLogger
 import com.kineticafeel.shortdrama.analytics.RemoteGroupingReporter
@@ -93,7 +93,7 @@ class ShortDramaApp : Application() {
 
     private fun initializeCoreConfig() {
         CoreLogger.setLogEnabled(BuildConfig.SHOW_LOG)
-        AdLogger.setLogEnabled(BuildConfig.SHOW_LOG)
+        ReMax.logEnabled = BuildConfig.SHOW_LOG
         MetricsLogger.enableLog(BuildConfig.SHOW_LOG)
         PushLogger.setLogEnabled(BuildConfig.SHOW_LOG)
         PushDebugSettings.setEnabled(BuildConfig.SHOW_LOG)

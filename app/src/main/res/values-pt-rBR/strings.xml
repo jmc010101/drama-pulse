@@ -82,6 +82,7 @@
     <!-- Ads -->
     <string name="fullscreen_loading">Carregando</string>
     <string name="tr_bill_ad_loading">Carregando anúncio...</string>
+    <string name="ad_abnormal_click_exit">Detectamos cliques incomuns. O aplicativo será fechado.</string>
 
     <!-- Tasks 页 -->
     <string name="tasks_daily_check_in">Check-in Diário</string>

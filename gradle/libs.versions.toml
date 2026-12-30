@@ -1,4 +1,5 @@
 [versions]
+remax = "1.0.1-rc01"
 agp = "8.13.2"
 kotlin = "2.3.0"
 coreKtx = "1.13.1"
@@ -53,7 +54,13 @@ firebase-config = { group = "com.google.firebase", name = "firebase-config" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics" }
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging" }
 remax-core = { group = "com.github.toukaremax", name = "core", version = "1.0.15" }
-remax-bill = { group = "com.github.toukaremax", name = "bill", version = "1.0.64_preloading.20" }
+remax-ads-core = { module = "com.remax:ads-core", version.ref = "remax" }
+remax-config-remote = { module = "com.remax:config-remote", version.ref = "remax" }
+remax-ump = { module = "com.remax:remax-ump", version.ref = "remax" }
+remax-adapter-admob = { module = "com.remax:adapter-admob", version.ref = "remax" }
+remax-adapter-gam = { module = "com.remax:adapter-gam", version.ref = "remax" }
+remax-adapter-pangle = { module = "com.remax:adapter-pangle", version.ref = "remax" }
+remax-adapter-topon = { module = "com.remax:adapter-topon", version.ref = "remax" }
 admob-applovin-adapter = { group = "com.google.ads.mediation", name = "applovin", version.ref = "admobApplovinAdapter" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }

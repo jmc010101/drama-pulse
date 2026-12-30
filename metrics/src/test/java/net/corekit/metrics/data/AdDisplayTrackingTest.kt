@@ -66,4 +66,27 @@ class AdDisplayTrackingTest {
         }
         assertNull(attempt.impressionSessionId)
     }
+
+    @Test fun detachedSinkBindsEachActionToItsOwnSessionAndRestoresRevenueFields() = runBlocking {
+        val position = "RV_WATCH_ADS_EARN_DOUBLE"
+        val first = AdDisplayAttempt(position, "task-1")
+        val second = AdDisplayAttempt(position, "task-2")
+        val captured = AdDisplayTracking.track(first) { AdDisplayTracking.capture(position) }
+        assertNull(AdDisplayTracking.capture(position))
+        val fields = mapOf("position" to position, "session_id" to "detached-one")
+        val other = fields + ("session_id" to "detached-two")
+        withContext(Dispatchers.IO) {
+            assertEquals("task-1", AdDisplayTracking.bindPosition(captured, fields)["action_id"])
+            AdDisplayTracking.bindPosition(second, other)
+            AdDisplayTracking.confirmPlatformImpression("detached-one", "wrong-position")
+            assertNull(first.impressionSessionId)
+            AdDisplayTracking.confirmPlatformImpression("detached-one", position)
+            assertEquals("detached-one", first.impressionSessionId)
+            assertNull(second.impressionSessionId)
+            val payload = fields + ("value" to 0.007)
+            assertEquals(payload + ("action_id" to "task-1"),
+                AdDisplayTracking.prepareThinkingEvent("ad_impression", payload))
+            assertEquals("task-2", AdDisplayTracking.prepareThinkingEvent("ad_impression", other)["action_id"])
+        }
+    }
 }

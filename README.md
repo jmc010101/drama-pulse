@@ -14,7 +14,7 @@ DramaPulse 是一个 Android 原生多模块项目，使用 Kotlin、Jetpack Com
 - 本地开发脚本使用 JDK 17 或更高版本，可以使用 Android Studio 自带的 JBR。项目的 Gradle 构建进程使用 JDK 25，缺少时 Gradle 会尝试下载。
 - Android SDK Platform 36、Build Tools 36.0.0 和 Platform Tools。
 - 可访问 Google Maven、Maven Central、JitPack 和项目声明的广告 SDK 仓库。
-- 使用发布版 ReMax SDK 需要 GitHub Packages 只读令牌。已有 SDK 源码时，可以直接用 Gradle 构建。
+- [ReMax Next-Gen 1.0.1-rc01](doc/remax-1.0.1-rc01.md) 通过 GitLab Maven 免令牌拉取。渠道、埋点和收益分发仍依赖 GitHub Packages 的 Core 1.0.15，使用其发布包需要只读令牌。
 - 安装和运行需要 Android 8.0（API 26）或更高版本。可使用模拟器或已开启 USB 调试的真机。
 
 ## 首次配置
@@ -24,7 +24,7 @@ DramaPulse 是一个 Android 原生多模块项目，使用 Kotlin、Jetpack Com
 - `config/app.properties` 保存 `dev` 和 `prod` 渠道的应用配置。
 - `app/src/dev/google-services.json` 和 `app/src/prod/google-services.json` 分别提供两个渠道的 Firebase 配置。正式渠道文件需要为新包名单独提供。
 
-在项目根目录的 `local.properties` 中配置 Android SDK 路径。使用发布版 ReMax SDK 时，在同一文件填入只读令牌。
+在项目根目录的 `local.properties` 中配置 Android SDK 路径。使用 Core 发布包时，在同一文件填入只读令牌。
 
 ```properties
 sdk.dir=/path/to/Android/sdk
@@ -33,10 +33,11 @@ REMAX_SDK_TOKEN=你的_GitHub_Packages_只读令牌
 
 `REMAX_SDK_TOKEN` 也可以通过同名环境变量提供，环境变量优先级更高。只授予读取私有包所需的最小权限，不要把它写进源码或提交记录。
 
-如果已有 ReMax SDK 源码，可以直接用下面的 Gradle 命令构建 APK。`check-env.sh`、`run-dev.sh` 和 `启动开发版.command` 仍会检查 `REMAX_SDK_TOKEN`。
+如果已有源码，可以用 Gradle 分别替换 Core 或 Next-Gen，也可同时指定两个路径。`check-env.sh`、`run-dev.sh` 和 `启动开发版.command` 仍会检查 `REMAX_SDK_TOKEN`。
 
 ```bash
 ./gradlew :app:assembleDevDebug -PremaxSdkLocalPath=/path/to/remax_sdk
+./gradlew :app:assembleDevDebug -PremaxNextGenLocalPath=/path/to/remax-next-gen-sdk
 ```
 
 ## 本地运行

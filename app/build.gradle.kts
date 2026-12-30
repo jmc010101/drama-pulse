@@ -112,6 +112,7 @@ android {
 
     defaultConfig {
         minSdk = androidMinSdk
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = androidCompileSdk
         versionCode = appVersionCode
         versionName = appVersionName
@@ -142,6 +143,8 @@ android {
             dimension = "channel"
             signingConfig = signingConfigs.getByName("debug")
             configureChannel("dev")
+            // 多个项目共用 dev 包名，单独标识本项目的设备测试包。
+            testApplicationId = "${appConfig.requiredValue("dev", "packageName")}.dramapulse.test"
         }
 
         create("prod") {
@@ -207,7 +210,13 @@ dependencies {
     implementation(libs.firebase.config)
     implementation(libs.firebase.crashlytics)
     implementation(libs.remax.core)
-    implementation(libs.remax.bill)
+    implementation(libs.remax.ads.core)
+    implementation(libs.remax.config.remote)
+    implementation(libs.remax.ump)
+    implementation(libs.remax.adapter.admob)
+    implementation(libs.remax.adapter.gam)
+    implementation(libs.remax.adapter.pangle)
+    implementation(libs.remax.adapter.topon)
     implementation("com.ads.mmup:com.earn.reelperks.drama.credit.dailyrewards_1.1.0:1.0.0")
     implementation(libs.admob.applovin.adapter) {
         // The adapter supports GMA Next-Gen but still declares the legacy SDK transitively.
@@ -242,6 +251,9 @@ dependencies {
     implementation(libs.glide)
 
     debugImplementation(libs.androidx.ui.tooling)
+
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

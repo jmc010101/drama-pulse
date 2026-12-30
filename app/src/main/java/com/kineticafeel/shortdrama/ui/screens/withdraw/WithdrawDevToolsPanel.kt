@@ -53,7 +53,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.android.common.bill.ads.bidding.AdSourceController
+import com.kineticafeel.shortdrama.ad.AdSourceController
+import com.kineticafeel.shortdrama.ui.components.MainAdBarDebug
 import com.kineticafeel.push.PushDebugSettings
 import com.kineticafeel.shortdrama.BuildConfig
 import com.kineticafeel.shortdrama.R
@@ -483,10 +484,18 @@ internal fun WithdrawDevToolsPanel(
                 )
                 DevActionRow(
                     label = "广告固定源",
-                    description = "当前：" + AdSourceController.getSourceDisplayName(currentAdSource),
+                    description = "当前：" + currentAdSource.name,
                     actionLabel = "选择",
                     onClick = { showAdSourceDialog = true },
                 )
+                if (BuildConfig.FLAVOR == "dev") {
+                    DevActionRow(
+                        label = AdPositions.MAIN_NATIVE,
+                        description = MainAdBarDebug.format.name,
+                        actionLabel = stringResource(R.string.dev_ad_format_cycle),
+                        onClick = MainAdBarDebug::next,
+                    )
+                }
                 DevActionRow(
                     label = stringResource(R.string.dev_ads_episode_type),
                     description = "当前：" + episodeAdTypeOverride.displayName(),
@@ -888,7 +897,7 @@ private fun DevAdSourceDialog(
                             ),
                         )
                         Text(
-                            text = AdSourceController.getSourceDisplayName(source),
+                            text = source.name,
                             color = if (selected) Color.White else DevLabelGray,
                             fontSize = 15.sp,
                             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,

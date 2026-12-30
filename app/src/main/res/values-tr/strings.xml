@@ -115,6 +115,7 @@
   <string name="watch_full">"Tamamını İzle"</string>
   <string name="fullscreen_loading">"Yükleniyor"</string>
   <string name="tr_bill_ad_loading">"reklam yükleniyor..."</string>
+    <string name="ad_abnormal_click_exit">Olağan dışı tıklamalar algılandı. Uygulama kapanacak.</string>
   <string name="tasks_daily_check_in">"Günlük Giriş"</string>
   <string name="tasks_check_in_banner_line1">"Günlük"</string>
   <string name="tasks_check_in_banner_line2">"Giriş"</string>

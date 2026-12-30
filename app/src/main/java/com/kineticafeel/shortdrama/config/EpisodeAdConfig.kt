@@ -1,6 +1,9 @@
 package com.kineticafeel.shortdrama.config
 
 import android.content.Context
+import com.kineticafeel.shortdrama.ad.RemaxAds
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** 剧集入场和切集使用的全屏广告类型。 */
 enum class EpisodeAdType {
@@ -20,7 +23,9 @@ object EpisodeAdConfig {
 
     suspend fun resolve(): EpisodeAdType {
         RemoteConfigCenter.awaitReady()
-        return parse(RemoteConfigCenter.getString(REMOTE_KEY))
+        return withContext(Dispatchers.IO) {
+            parse(RemaxAds.readValue(REMOTE_KEY) ?: RemoteConfigCenter.getString(REMOTE_KEY))
+        }
     }
 
     internal fun parse(rawValue: String): EpisodeAdType = when (rawValue.trim().lowercase()) {

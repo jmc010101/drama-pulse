@@ -1,5 +1,15 @@
 # Release 混淆核查
 
+## ReMax Next-Gen 1.0.1-rc01
+
+2026-12-30，使用 Maven 发布包执行 `./gradlew :app:assembleDevRelease` 并在 SM-A566B 验证。下方旧版 Bill 的核查记录仅供历史对照。接入和对账方法见 [ReMax 接入说明](remax-1.0.1-rc01.md)。
+
+- SDK 通过 Manifest 类名和无参构造发现适配器。`ads-core` 及各适配器的 consumer rules 已保留实现类和构造函数。APK Manifest 与 `app/build/outputs/mapping/devRelease/mapping.txt` 中的 `AdMobAdapter`、`GamAdapter`、`PangleAdapter` 和 `TopOnAdapter` 均一致。没有新增全局 keep 或忽略警告的规则。
+- 真机冷启动时 `config_init_end` 返回 `ready`，四个顶层适配器均发出 `adapter_init_ready`。本次无缓存，在线配置在约 30 秒内未就绪，`config_background_end` 返回 `ready_with_fallback`，跳过开屏并进入首页。此项验证覆盖反射发现与初始化，未验证真实广告填充或服务端收款。
+- R8 仍提示 TikTok 引用 BillingClient、Pangle 引用部分内部类型与 Five、快手引用数据采集控制器、gRPC 引用旧 OkHttp 和 JNDI 时缺类。MMUP 还有 stack map 警告。涉及这些下游路径时需另做实测。
+
+## 历史核查
+
 2026-09-11：App release 开启 `isMinifyEnabled = true`，devRelease / prodRelease 共用配置。资源压缩仍为 false，R8 full mode 仍为 false。构建命令：`./gradlew :app:assembleDevRelease`。
 
 ## 已核查的入口

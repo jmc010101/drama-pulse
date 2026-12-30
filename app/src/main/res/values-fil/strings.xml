@@ -115,6 +115,7 @@
   <string name="watch_full">"Panoorin ng Buo"</string>
   <string name="fullscreen_loading">"Naglo-load"</string>
   <string name="tr_bill_ad_loading">"Naglo-load ang AD..."</string>
+    <string name="ad_abnormal_click_exit">May natukoy na mga hindi karaniwang pag-click. Magsasara ang app.</string>
   <string name="tasks_daily_check_in">"Araw-araw na Check-in"</string>
   <string name="tasks_check_in_banner_line1">"Araw-araw"</string>
   <string name="tasks_check_in_banner_line2">"Check-in"</string>

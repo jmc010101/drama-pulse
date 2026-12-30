@@ -117,6 +117,7 @@
   <string name="watch_full">"Sledujte Full"</string>
   <string name="fullscreen_loading">"Načítání"</string>
   <string name="tr_bill_ad_loading">"AD načítání..."</string>
+    <string name="ad_abnormal_click_exit">Zaznamenali jsme neobvyklé klikání. Aplikace se zavře.</string>
   <string name="tasks_daily_check_in">"Denní přihlášení"</string>
   <string name="tasks_check_in_banner_line1">"Denně"</string>
   <string name="tasks_check_in_banner_line2">"Odbavení"</string>

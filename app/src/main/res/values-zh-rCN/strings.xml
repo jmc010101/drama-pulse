@@ -82,6 +82,7 @@
     <!-- Ads -->
     <string name="fullscreen_loading">加载中</string>
     <string name="tr_bill_ad_loading">广告加载中...</string>
+    <string name="ad_abnormal_click_exit">检测到异常点击，应用即将退出。</string>
 
     <!-- Tasks 页 -->
     <string name="tasks_daily_check_in">每日签到</string>

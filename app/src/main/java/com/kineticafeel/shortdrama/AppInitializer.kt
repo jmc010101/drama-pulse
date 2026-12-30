@@ -1,30 +1,12 @@
 package com.kineticafeel.shortdrama
 
 import android.app.Application
-import com.android.common.bill.BillConfig
-import com.android.common.bill.BillConfig.adLoadingDialogRenderer
-import com.android.common.bill.BillConfig.admobFullScreenNativeRenderer
-import com.android.common.bill.BillConfig.admobNativeRenderer
-import com.android.common.bill.BillConfig.gamFullScreenNativeRenderer
-import com.android.common.bill.BillConfig.gamNativeRenderer
-import com.android.common.bill.BillConfig.pangleFullScreenNativeRenderer
-import com.android.common.bill.BillConfig.pangleNativeRenderer
-import com.android.common.bill.BillConfig.toponFullScreenNativeRenderer
-import com.android.common.bill.BillConfig.toponNativeRenderer
-import com.android.common.bill.ads.PreloadController
-import com.android.common.bill.ads.bidding.AppOpenBiddingInitializer
-import com.android.common.bill.ui.NativeAdStyle
-import com.android.common.bill.ui.pangle.PangleNativeAdStyle
-import com.android.common.bill.ui.topon.ToponNativeAdStyle
-import com.kineticafeel.shortdrama.ad.renderer.DefaultAdLoadingDialogRenderer
-import com.kineticafeel.shortdrama.ad.renderer.DefaultAdmobFullScreenNativeAdRenderer
-import com.kineticafeel.shortdrama.ad.renderer.DefaultAdmobNativeAdRenderer
-import com.kineticafeel.shortdrama.ad.renderer.DefaultGamFullScreenNativeAdRenderer
-import com.kineticafeel.shortdrama.ad.renderer.DefaultGamNativeAdRenderer
-import com.kineticafeel.shortdrama.ad.renderer.DefaultPangleFullScreenNativeAdRenderer
-import com.kineticafeel.shortdrama.ad.renderer.DefaultPangleNativeAdRenderer
-import com.kineticafeel.shortdrama.ad.renderer.DefaultToponFullScreenNativeAdRenderer
-import com.kineticafeel.shortdrama.ad.renderer.DefaultToponNativeAdRenderer
+import com.kineticafeel.shortdrama.ad.AdPositions
+import com.kineticafeel.shortdrama.ad.InterstitialAdDebugSwitches
+import com.kineticafeel.shortdrama.ad.RemaxAdEvents
+import com.kineticafeel.shortdrama.ad.RemaxAds
+import kotlinx.coroutines.CancellationException
+import net.corekit.core.ads.RevenueAdData
 import com.kineticafeel.shortdrama.config.CoinEconomyConfigManager
 import com.kineticafeel.shortdrama.config.EpisodeAdConfig
 import com.kineticafeel.shortdrama.config.EpisodeAdDebugSettings
@@ -56,7 +38,6 @@ class AppInitializer(
     private val application: Application,
 ) {
     private val adsInitMutex = Mutex()
-    private var adsInitialized = false
     private var adsPreloaded = false
     private val configScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -185,124 +166,64 @@ class AppInitializer(
             }
         }
         if (shouldPreload) {
-            // 插页作为全局基础缓存始终预加载。
-            // - 开屏：冷启动展示走 showAppOpenAd，其内部无缓存会当场现拉（7s 超时兜底），
-            //   且预加载在开屏 await 之后才执行、赶不上当次展示，故不再单独预加载开屏。
-            // - 原生：底部广告条按需现拉（首次现拉 + 曝光后 SDK 自动补下一条缓存），不启动预拉。
-            // 用各平台的插页专用入口，绕开 preloadAll（其每平台 Internal 会同时拉原生+插页）。
-            PreloadController.preloadAdmobInterstitial(application)
-            PreloadController.preloadGamInterstitial(application)
-            PreloadController.preloadPangleInterstitial(application)
-            PreloadController.preloadTopOnInterstitial(application)
-
-            // 剧集及播放器环形领取配置为激励时，同时预加载各已启用平台的激励广告。
-            // Dev Tools 本地覆盖与实际展示逻辑保持一致：本地覆盖优先，否则读在线参数。
+            // 同平台、形态和单元的库存跨位置复用。开屏已在启动流程处理，原生和横幅按需拉取。
+            RemaxAds.preloadInterstitial(application)
             val episodeAdType =
                 EpisodeAdDebugSettings.getTypeOverride(application) ?: EpisodeAdConfig.resolve()
             if (episodeAdType == EpisodeAdType.REWARDED) {
-                PreloadController.preloadAllRewarded(application)
+                RemaxAds.preloadRewarded(listOf(AdPositions.EPISODE, AdPositions.REWARD).filter {
+                    InterstitialAdDebugSwitches.isPositionEnabled(application, it)
+                })
             }
         }
     }
 
+    /** 启动任务与开屏等待共用一把锁；只有成功创建 SDK 才对外提供实例，失败允许下次重试。 */
     private suspend fun ensureRemaxAdsInitialized(): Boolean = adsInitMutex.withLock {
-        if (adsInitialized) {
-            return@withLock true
+        if (RemaxAds.instance != null) return@withLock true
+        try {
+            RemaxAds.initialize(application, configScope, RemaxAdEvents(application, ::onAdRevenue, MmupAdReporter::onAdClick))
+            true
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            CoreLogger.w("ReMax 初始化失败，跳过本次广告", error)
+            false
         }
+    }
 
-        AppOpenBiddingInitializer.initialize(application, R.mipmap.ic_launcher) {
-            externallyInitialized = false
-            enableAdTargetEvents = true
-            googleMobileAds = BillConfig.GoogleMobileAdsConfig(BuildConfig.ADMOB_APPLICATION_ID)
-            admob = BillConfig.AdmobConfig(
-                splashId = BuildConfig.ADMOB_SPLASH_ID,
-                bannerId = BuildConfig.ADMOB_BANNER_ID,
-                interstitialId = BuildConfig.ADMOB_INTERSTITIAL_ID,
-                nativeId = BuildConfig.ADMOB_NATIVE_ID,
-                fullNativeId = BuildConfig.ADMOB_FULL_NATIVE_ID,
-                rewardedId = BuildConfig.ADMOB_REWARDED_ID,
-                nativeStyleStandard = NativeAdStyle(R.layout.layout_native_ads, "normal"),
-                nativeStyleLarge = NativeAdStyle(R.layout.layout_native_ad_card, "card"),
-            )
-            gam = BillConfig.GamConfig(
-                splashId = BuildConfig.GAM_SPLASH_ID,
-                bannerId = BuildConfig.GAM_BANNER_ID,
-                interstitialId = BuildConfig.GAM_INTERSTITIAL_ID,
-                nativeId = BuildConfig.GAM_NATIVE_ID,
-                fullNativeId = BuildConfig.GAM_FULL_NATIVE_ID,
-                rewardedId = BuildConfig.GAM_REWARDED_ID,
-                nativeStyleStandard = NativeAdStyle(R.layout.layout_native_ads, "normal"),
-                nativeStyleLarge = NativeAdStyle(R.layout.layout_native_ad_card, "card"),
-            )
-            pangle = BillConfig.PangleConfig(
-                applicationId = BuildConfig.PANGLE_APPLICATION_ID,
-                splashId = BuildConfig.PANGLE_SPLASH_ID,
-                bannerId = BuildConfig.PANGLE_BANNER_ID,
-                interstitialId = BuildConfig.PANGLE_INTERSTITIAL_ID,
-                nativeId = BuildConfig.PANGLE_NATIVE_ID,
-                fullNativeId = BuildConfig.PANGLE_FULL_NATIVE_ID,
-                rewardedId = BuildConfig.PANGLE_REWARDED_ID,
-                nativeStyleStandard = PangleNativeAdStyle(R.layout.layout_pangle_native_ads),
-                nativeStyleLarge = PangleNativeAdStyle(R.layout.layout_pangle_native_ads_large),
-            )
-            topon = BillConfig.ToponConfig(
-                applicationId = BuildConfig.TOPON_APPLICATION_ID,
-                appKey = BuildConfig.TOPON_APP_KEY,
-                interstitialId = BuildConfig.TOPON_INTERSTITIAL_ID,
-                rewardedId = BuildConfig.TOPON_REWARDED_ID,
-                nativeId = BuildConfig.TOPON_NATIVE_ID,
-                splashId = BuildConfig.TOPON_SPLASH_ID,
-                fullNativeId = BuildConfig.TOPON_FULL_NATIVE_ID,
-                bannerId = BuildConfig.TOPON_BANNER_ID,
-                nativeStyleStandard = ToponNativeAdStyle(R.layout.layout_topon_native_ads, "normal", 72),
-                nativeStyleLarge = ToponNativeAdStyle(R.layout.layout_topon_native_ads_large, "large", 146),
-            )
-            admobNativeRenderer = DefaultAdmobNativeAdRenderer()
-            admobFullScreenNativeRenderer = DefaultAdmobFullScreenNativeAdRenderer()
-            gamNativeRenderer = DefaultGamNativeAdRenderer()
-            gamFullScreenNativeRenderer = DefaultGamFullScreenNativeAdRenderer()
-            pangleNativeRenderer = DefaultPangleNativeAdRenderer()
-            pangleFullScreenNativeRenderer = DefaultPangleFullScreenNativeAdRenderer()
-            toponNativeRenderer = DefaultToponNativeAdRenderer()
-            toponFullScreenNativeRenderer = DefaultToponFullScreenNativeAdRenderer()
-            adLoadingDialogRenderer = DefaultAdLoadingDialogRenderer()
-
-            // 真实用户广告收益逐曝光回调：value 为 USD（主单位），累加进广告收益账本
-            // [AdRevenueStore]（micros 精度无损），供提现页特殊档位判定「收益是否覆盖该档金额」。
-            onAdRevenue = { revenueAdData ->
-                MmupAdReporter.onAdRevenue(revenueAdData)
-                val usd = revenueAdData.revenue.value
-                val currency = revenueAdData.revenue.currencyCode
-                if (usd.isFinite() && usd >= 0.0 && currency.equals("USD", ignoreCase = true)) {
-                    // SDK 回调已经是单次展示收益（即 eCPM / 1000），这里不能再次除以 1000。
-                    payoutEventReporter.reportAdComplete(
-                        value = usd,
-                        adType = revenueAdData.adFormat,
+    private fun onAdRevenue(data: RevenueAdData) {
+        MmupAdReporter.onAdRevenue(data)
+        settleAdRevenue(data, payoutEventReporter::reportAdComplete) { amount ->
+            revenueScope.launch {
+                val total = AdRevenueStore.get(application).add(amount)
+                CoreLogger.d(
+                    "AdRevenue +%.6f %s (%s/%s) -> total=%.6f".format(
+                        amount, data.revenue.currencyCode, data.adRevenueNetwork, data.adFormat, total,
                     )
-                } else if (usd.isFinite() && usd >= 0.0) {
-                    CoreLogger.w("PayoutEventReporter: skip non-USD ad revenue currency=$currency")
-                }
-                if (usd > 0) {
-                    revenueScope.launch {
-                        val total = AdRevenueStore.get(application).add(usd)
-                        CoreLogger.d(
-                            "AdRevenue +%.6f %s (%s/%s) -> total=%.6f".format(
-                                usd,
-                                revenueAdData.revenue.currencyCode,
-                                revenueAdData.adRevenueNetwork,
-                                revenueAdData.adFormat,
-                                total,
-                            )
-                        )
-                    }
-                }
-            }
-            onAdClick = { data ->
-                MmupAdReporter.onAdClick(data)
+                )
             }
         }
+    }
+}
 
-        adsInitialized = true
-        true
+/** EventSink 已按会话去重。金额是单次曝光的主币种值，只有账本内部才转换为 micros。 */
+internal fun settleAdRevenue(
+    data: RevenueAdData,
+    reportAdComplete: (Double, String) -> Unit,
+    addToLedger: (Double) -> Unit,
+) {
+    val amount = data.revenue.value
+    val currency = data.revenue.currencyCode
+    if (!amount.isFinite() || amount < 0.0) return
+    try {
+        if (currency.equals("USD", ignoreCase = true)) {
+            reportAdComplete(amount, data.adFormat)
+        } else {
+            CoreLogger.w("PayoutEventReporter: skip non-USD ad revenue currency=$currency")
+        }
+    } finally {
+        // 沿用旧版正值入账规则。出款队列异常不能导致已经结算的曝光丢账。
+        if (amount > 0) addToLedger(amount)
     }
 }

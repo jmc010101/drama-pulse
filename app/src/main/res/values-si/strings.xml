@@ -115,6 +115,7 @@
   <string name="watch_full">"සම්පූර්ණ නරඹන්න"</string>
   <string name="fullscreen_loading">"පැටවීම"</string>
   <string name="tr_bill_ad_loading">"AD පූරණය වෙමින්..."</string>
+    <string name="ad_abnormal_click_exit">අසාමාන්‍ය ක්ලික් කිරීම් හඳුනාගෙන ඇත. යෙදුම වැසෙනු ඇත.</string>
   <string name="tasks_daily_check_in">"දිනපතා ඇතුල් වීම"</string>
   <string name="tasks_check_in_banner_line1">"දිනපතා"</string>
   <string name="tasks_check_in_banner_line2">"ඇතුල් වීම"</string>

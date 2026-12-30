@@ -118,6 +118,7 @@
   <string name="watch_full">"Obejrzyj Pełny"</string>
   <string name="fullscreen_loading">"Ładowanie"</string>
   <string name="tr_bill_ad_loading">"Ładowanie reklamy..."</string>
+    <string name="ad_abnormal_click_exit">Wykryto nietypowe kliknięcia. Aplikacja zostanie zamknięta.</string>
   <string name="tasks_daily_check_in">"Codzienne zameldowanie"</string>
   <string name="tasks_check_in_banner_line1">"Codziennie"</string>
   <string name="tasks_check_in_banner_line2">"Zameldowanie"</string>

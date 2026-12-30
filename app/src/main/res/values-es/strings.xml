@@ -116,6 +116,7 @@
   <string name="watch_full">"Ver completo"</string>
   <string name="fullscreen_loading">"Cargando"</string>
   <string name="tr_bill_ad_loading">"Cargando anuncio..."</string>
+    <string name="ad_abnormal_click_exit">Se detectaron clics inusuales. La aplicación se cerrará.</string>
   <string name="tasks_daily_check_in">"Registro diario"</string>
   <string name="tasks_check_in_banner_line1">"Diariamente"</string>
   <string name="tasks_check_in_banner_line2">"Registro"</string>

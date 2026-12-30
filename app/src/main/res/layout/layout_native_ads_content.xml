@@ -81,8 +81,14 @@
         </LinearLayout>
     </LinearLayout>
 
-    <androidx.appcompat.widget.AppCompatTextView
+    <!-- NativeLayout.action 要求 Button，保留原有按钮尺寸、背景和大小写。 -->
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn_ad_cta"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:textAllCaps="false"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
         android:layout_width="wrap_content"
         android:layout_height="32dp"
         android:background="@drawable/bg_native_bar_cta"

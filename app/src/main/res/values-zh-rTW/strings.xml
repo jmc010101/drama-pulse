@@ -82,6 +82,7 @@
     <!-- Ads -->
     <string name="fullscreen_loading">載入中</string>
     <string name="tr_bill_ad_loading">廣告載入中...</string>
+    <string name="ad_abnormal_click_exit">偵測到異常點擊，應用程式即將關閉。</string>
 
     <!-- Tasks 页 -->
     <string name="tasks_daily_check_in">每日簽到</string>

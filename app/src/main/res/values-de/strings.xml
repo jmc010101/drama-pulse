@@ -116,6 +116,7 @@
   <string name="watch_full">"Komplett ansehen"</string>
   <string name="fullscreen_loading">"Laden"</string>
   <string name="tr_bill_ad_loading">"Anzeige wird geladen..."</string>
+    <string name="ad_abnormal_click_exit">Ungewöhnliche Klicks erkannt. Die App wird geschlossen.</string>
   <string name="tasks_daily_check_in">"Täglicher Check-in"</string>
   <string name="tasks_check_in_banner_line1">"Täglich"</string>
   <string name="tasks_check_in_banner_line2">"Einchecken"</string>

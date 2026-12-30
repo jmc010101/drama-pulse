@@ -119,6 +119,7 @@
   <string name="watch_full">"مشاهدة كاملة"</string>
   <string name="fullscreen_loading">"جاري التحميل"</string>
   <string name="tr_bill_ad_loading">"جارٍ تحميل الإعلان..."</string>
+    <string name="ad_abnormal_click_exit">تم رصد نقرات غير عادية. سيُغلق التطبيق.</string>
   <string name="tasks_daily_check_in">"تسجيل الوصول اليومي"</string>
   <string name="tasks_check_in_banner_line1">"يوميا"</string>
   <string name="tasks_check_in_banner_line2">"تسجيل الوصول"</string>

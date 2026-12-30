@@ -37,6 +37,11 @@ object RemoteConfigCenter {
 
     private val _ready = MutableStateFlow(false)
 
+    /** 让广告模块共享启动拉取，区分失败与激活后配置未变化。 */
+    @Volatile
+    internal var fetchSucceeded = false
+        private set
+
     /** 首次 fetchAndActivate 是否已完成（无论成功 / 失败）。功能侧据此等待最新值就绪。 */
     val ready: StateFlow<Boolean> = _ready.asStateFlow()
 
@@ -62,6 +67,7 @@ object RemoteConfigCenter {
         runCatching {
             remoteConfig.fetchAndActivate()
                 .addOnCompleteListener { task ->
+                    fetchSucceeded = task.isSuccessful
                     if (task.isSuccessful) {
                         // result=true 表示拉到并激活了新配置；false 表示沿用上次激活值（命中缓存 / 无更新）。
                         CoreLogger.d("$LOG: fetch success, activatedNew=${task.result}")

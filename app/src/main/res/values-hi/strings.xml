@@ -116,6 +116,7 @@
   <string name="watch_full">"पूरा देखें"</string>
   <string name="fullscreen_loading">"लोड हो रहा है"</string>
   <string name="tr_bill_ad_loading">"विज्ञापन लोड हो रहा है..."</string>
+    <string name="ad_abnormal_click_exit">असामान्य क्लिक का पता चला है। ऐप बंद हो जाएगा।</string>
   <string name="tasks_daily_check_in">"दैनिक चेक-इन"</string>
   <string name="tasks_check_in_banner_line1">"दैनिक"</string>
   <string name="tasks_check_in_banner_line2">"चेक-इन करें"</string>

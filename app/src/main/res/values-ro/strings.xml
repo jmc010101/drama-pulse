@@ -117,6 +117,7 @@
   <string name="watch_full">"Vizionați integral"</string>
   <string name="fullscreen_loading">"Încărcare"</string>
   <string name="tr_bill_ad_loading">"Se încarcă AD..."</string>
+    <string name="ad_abnormal_click_exit">Au fost detectate clicuri neobișnuite. Aplicația se va închide.</string>
   <string name="tasks_daily_check_in">"Check-in zilnic"</string>
   <string name="tasks_check_in_banner_line1">"Zilnic"</string>
   <string name="tasks_check_in_banner_line2">"Înregistrare"</string>

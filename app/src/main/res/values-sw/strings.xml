@@ -116,6 +116,7 @@
   <string name="watch_full">"Tazama Kamili"</string>
   <string name="fullscreen_loading">"Inapakia"</string>
   <string name="tr_bill_ad_loading">"AD inapakia..."</string>
+    <string name="ad_abnormal_click_exit">Mibofyo isiyo ya kawaida imegunduliwa. Programu itafungwa.</string>
   <string name="tasks_daily_check_in">"Kuingia Kila Siku"</string>
   <string name="tasks_check_in_banner_line1">"Kila siku"</string>
   <string name="tasks_check_in_banner_line2">"Ingia"</string>

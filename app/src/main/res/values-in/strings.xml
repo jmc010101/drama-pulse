@@ -96,6 +96,7 @@
     <string name="watch_full">Tonton lengkap</string>
     <string name="fullscreen_loading">Memuat</string>
     <string name="tr_bill_ad_loading">Memuat iklan...</string>
+    <string name="ad_abnormal_click_exit">Klik tidak wajar terdeteksi. Aplikasi akan ditutup.</string>
     <string name="tasks_daily_check_in">Check-in harian</string>
     <string name="tasks_check_in_banner_line1">Check-in</string>
     <string name="tasks_check_in_banner_line2">Harian</string>
