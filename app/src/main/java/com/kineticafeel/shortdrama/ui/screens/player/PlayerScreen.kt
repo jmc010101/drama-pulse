@@ -320,6 +320,7 @@ private fun PlayerContent(
     DisposableEffect(Unit) {
         playerReleased.set(false)
         onDispose {
+            if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: release drama=$dramaId") }
             playerReleased.set(true)
             exo.release()
             cacheSession.release()
@@ -484,6 +485,7 @@ private fun PlayerContent(
         val request = residentRequest ?: return@LaunchedEffect
         if (request.dramaId != dramaId || !hasLoadedMedia) return@LaunchedEffect
         residentLifecycle.withResumed { }
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: notification action=${request.action} cancelAuto=${autoAdvanceJob?.isActive}") }
         autoAdvanceJob?.cancel()
         val offset = when (request.action) {
             ResidentAction.PREVIOUS -> -1
@@ -502,6 +504,7 @@ private fun PlayerContent(
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(playing: Boolean) {
                 isPlaying = playing
+                if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: playing episode=$loadedIndex value=$playing") }
                 if (playing) {
                     val watchedAt = System.currentTimeMillis()
                     persistScope.launch { repo.recordWatchedAt(dramaId, watchedAt) }
@@ -509,6 +512,16 @@ private fun PlayerContent(
             }
             override fun onPlaybackStateChanged(state: Int) {
                 isBuffering = state == Player.STATE_BUFFERING
+                if (BuildConfig.SHOW_LOG) {
+                    val name = when (state) {
+                        Player.STATE_IDLE -> "IDLE"
+                        Player.STATE_BUFFERING -> "BUFFERING"
+                        Player.STATE_READY -> "READY"
+                        Player.STATE_ENDED -> "ENDED"
+                        else -> state.toString()
+                    }
+                    CoreLogger.d("EpisodeSwitch: player_state episode=$loadedIndex state=$name media=${exo.currentMediaItem?.mediaId} playWhenReady=${exo.playWhenReady}")
+                }
                 when (state) {
                     Player.STATE_READY -> {
                         playbackRetryAttempt = 0
@@ -522,15 +535,20 @@ private fun PlayerContent(
                             localMaxUnlocked = maxOf(localMaxUnlocked, finishedIndex + 1)
                         }
                         val nextPage = finishedIndex
+                        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: auto_check episode=$finishedIndex pages=$pageCount total=$episodeCount active=${autoAdvanceJob?.isActive == true}") }
                         if (finishedIndex < episodeCount && nextPage < pageCount && autoAdvanceJob?.isActive != true) {
                             autoAdvanceJob = uiScope.launch {
                                 val dur = exo.duration.coerceAtLeast(0L)
+                                if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: save_end episode=$finishedIndex durationMs=$dur") }
                                 repo.savePosition(dramaId, finishedIndex, dur, dur)
+                                if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: end_saved episode=$finishedIndex background=${residentPlayback.background}") }
                                 // Completing a background episode must not display a cut-episode ad in background.
                                 if (residentPlayback.background) residentLifecycle.withResumed { }
                                 if (ResidentNotificationRouting.request.value?.dramaId == dramaId) return@launch
                                 pendingSwitchMethod = ReelPerksAnalytics.SwitchMethod.AUTO_NEXT
+                                if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: auto_scroll from=$finishedIndex to=${nextPage + 1}") }
                                 pagerState.animateScrollToPage(nextPage)
+                                if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: scroll_done target=${nextPage + 1} settled=${pagerState.settledPage + 1}") }
                             }
                         }
                     }
@@ -539,6 +557,7 @@ private fun PlayerContent(
             }
             override fun onRenderedFirstFrame() {
                 firstFrameRendered = true
+                if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: first_frame episode=$loadedIndex") }
                 val startKey = "$dramaId:$loadedIndex"
                 if (reportedPlayStarts.add(startKey)) {
                     ReelPerksAnalytics.videoPlayStart(
@@ -554,6 +573,7 @@ private fun PlayerContent(
             }
             override fun onPlayerError(error: PlaybackException) {
                 val retryAttempt = playbackRetryAttempt + 1
+                if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: player_error episode=$loadedIndex code=${error.errorCodeName}") }
                 ReelPerksAnalytics.videoPlayError(
                     dramaId = dramaId,
                     episodeIndex = loadedIndex,
@@ -561,6 +581,7 @@ private fun PlayerContent(
                     retryCount = retryAttempt,
                 )
                 if (!error.isRecoverableNetworkSourceError()) return
+                if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: retry_check episode=$loadedIndex attempt=$retryAttempt max=$MaxPlaybackNetworkRetries active=${playbackRetryJob?.isActive == true}") }
                 if (playbackRetryJob?.isActive == true) return
                 if (retryAttempt > MaxPlaybackNetworkRetries) return
                 val retryIndex = loadedIndex
@@ -570,12 +591,15 @@ private fun PlayerContent(
                 val retryPosition = exo.currentPosition.coerceAtLeast(positionMs).coerceAtLeast(0L)
                 playbackRetryAttempt = retryAttempt
                 playbackRetryJob = uiScope.launch {
+                    if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: retry_scheduled episode=$retryIndex attempt=$retryAttempt") }
                     delay(PlaybackRetryBaseDelayMillis * retryAttempt)
                     if (loadedIndex != retryIndex) return@launch
+                    if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: retry_start episode=$retryIndex attempt=$retryAttempt startMs=$retryPosition") }
                     cacheSession.preparePlayback(retryEpisode.videoUrl)
                     exo.setMediaItem(retryEpisode.toMediaItem(dramaId, appLanguageTag, subtitleEnabled), retryPosition)
                     exo.prepare()
                     exo.play()
+                    if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: retry_play_called episode=$retryIndex attempt=$retryAttempt") }
                     playbackRetryJob = null
                 }
             }
@@ -587,18 +611,32 @@ private fun PlayerContent(
     // 同一次切集只请求一次广告。字幕、语言和片源更新只重启下面的媒体加载。
     val waitingForEpisodeAd = hasLoadedMedia && currentIndex != loadedIndex && preparedSwitchMethod == null
     LaunchedEffect(dramaId, currentIndex) {
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: page drama=$dramaId page=$currentIndex loaded=$loadedIndex waitAd=$waitingForEpisodeAd method=$pendingSwitchMethod") }
         if (!waitingForEpisodeAd) return@LaunchedEffect
         val previousIndex = loadedIndex
         val switchMethod = pendingSwitchMethod ?: ReelPerksAnalytics.SwitchMethod.SWIPE
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: page_settled from=$previousIndex to=$currentIndex") }
         repo.savePosition(dramaId, previousIndex, exo.currentPosition, exo.duration.coerceAtLeast(0L))
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: previous_saved episode=$previousIndex background=${residentPlayback.background}") }
         exo.pause()
         if (residentPlayback.background) residentLifecycle.withResumed { }
         val readyRound = latestWatchReward.takeIf { it.ready }?.round
         episodeTransitionAd = true
         val display = try {
+            if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: ad_begin episode=$currentIndex") }
             showEpisodeAdReportingInterstitial(episodeAdActivity, readyRound?.let { "ring:$it" })
         } finally {
             episodeTransitionAd = false
+            if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: ad_exit episode=$currentIndex cancelled=${coroutineContext[Job]?.isCancelled}") }
+        }
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: ad_return episode=$currentIndex") }
+        if (BuildConfig.SHOW_LOG) {
+            val outcome = when (val result = display.result) {
+                null -> "no_result"
+                is com.kineticafeel.shortdrama.ad.AdResult.Failure -> "failed reason=${result.error.reason}"
+                else -> "closed"
+            }
+            CoreLogger.d("EpisodeSwitch: ad_result episode=$currentIndex result=$outcome")
         }
         if (readyRound != null && display.interstitialShown) {
             // 已满圆环可以归属本次集间插屏，消费后不能再用于其它奖励。
@@ -610,6 +648,7 @@ private fun PlayerContent(
 
     LaunchedEffect(dramaId, currentIndex, waitingForEpisodeAd, appLanguageTag, subtitleEnabled,
         currentEpisode.videoUrl, currentEpisode.captions) {
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: media_effect episode=$currentIndex loaded=$loadedIndex waitAd=$waitingForEpisodeAd") }
         if (waitingForEpisodeAd) return@LaunchedEffect
         val previousIndex = loadedIndex
         val sameLoadedEpisode = hasLoadedMedia && currentIndex == previousIndex
@@ -621,10 +660,14 @@ private fun PlayerContent(
         positionMs = 0L
         bufferedPositionMs = 0L
         durationMs = 0L
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: progress_begin episode=$currentIndex sameEpisode=$sameLoadedEpisode") }
         val cachedProgress = if (sameLoadedEpisode) null else repo.loadProgress(dramaId, currentIndex)
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: progress_done episode=$currentIndex cachedMs=${cachedProgress?.positionMs}") }
         val startPos = cachedProgress?.positionMs
             ?: exo.currentPosition.coerceAtLeast(0L)
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: preload_handoff episode=$currentIndex") }
         cacheSession.preparePlayback(currentEpisode.videoUrl)
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: preload_done episode=$currentIndex") }
         val mediaItem = currentEpisode.toMediaItem(dramaId, appLanguageTag, subtitleEnabled)
         // 查进度或等待预加载时 ExoPlayer 仍持有旧片源。换源前才更新已加载集号，防止下一集复用旧集片尾。
         loadedIndex = currentIndex
@@ -653,11 +696,16 @@ private fun PlayerContent(
                 }
             preparedSwitchMethod = null
         }
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: set_media episode=$currentIndex startMs=$startPos") }
         exo.setMediaItem(mediaItem, startPos)
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: prepare media=${mediaItem.mediaId}") }
         exo.prepare()
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: play_request episode=$currentIndex") }
         exo.play()
         hasLoadedMedia = true
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: history_save drama=$dramaId episode=$currentIndex") }
         repo.saveLastEpisode(drama, currentIndex)
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: history_saved drama=$dramaId episode=$currentIndex") }
     }
 
     VideoPreloadEffect(
@@ -702,6 +750,7 @@ private fun PlayerContent(
     var resumeAfterFullscreenAd by remember { mutableStateOf(false) }
 
     LaunchedEffect(fullscreenAdShowing) {
+        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: fullscreen showing=$fullscreenAdShowing loaded=$loadedIndex switchingAd=$episodeTransitionAd") }
         if (fullscreenAdShowing) {
             resumeAfterFullscreenAd = exo.isPlaying
             exo.pause()
@@ -732,11 +781,13 @@ private fun PlayerContent(
                     val pos = exo.currentPosition
                     val dur = exo.duration.coerceAtLeast(0L)
                     val playingIndex = loadedIndex
+                    if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: stop page=${pagerState.settledPage + 1} loaded=$playingIndex posMs=$pos durationMs=$dur switchingAd=$episodeTransitionAd") }
                     persistScope.launch { repo.savePosition(dramaId, playingIndex, pos, dur) }
                     if (pipLifecycle.shouldPauseOnStop(activityContext.isInPip())) {
                         // Closing PiP can deliver ON_STOP before mode=false. It is no longer visible;
                         // do not treat enterPip()'s already-in-PiP result as permission to keep playing.
                         resumeOnForeground = exo.playWhenReady
+                        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: pip_stop cancelAuto=${autoAdvanceJob?.isActive} cancelRetry=${playbackRetryJob?.isActive}") }
                         autoAdvanceJob?.cancel()
                         playbackRetryJob?.cancel()
                         playbackRetryJob = null
@@ -757,6 +808,7 @@ private fun PlayerContent(
                     }
                 }
                 Lifecycle.Event.ON_START -> {
+                    if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: start page=${pagerState.settledPage + 1} loaded=$loadedIndex resume=$resumeOnForeground ad=$fullscreenAdShowingForLifecycle firstFrame=$firstFrameRendered") }
                     residentPlayback.foreground()
                     // Activity 再次可见（包括锁屏后恢复小窗）时，仅恢复此前被自动暂停的播放。
                     if (resumeOnForeground && !fullscreenAdShowingForLifecycle) {
@@ -886,6 +938,7 @@ private fun PlayerContent(
                                         setBackgroundColor(android.graphics.Color.BLACK)
                                         applyShortDramaSubtitleStyle()
                                         player = exo
+                                        if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: view_bound page=${page + 1} loaded=$loadedIndex") }
                                     }
                                 },
                                 modifier = Modifier.fillMaxSize(),
@@ -906,6 +959,7 @@ private fun PlayerContent(
                                         } else if (isPlaying) {
                                             exo.pause()
                                         } else {
+                                            if (BuildConfig.SHOW_LOG) { CoreLogger.d("EpisodeSwitch: play_tap page=$currentIndex loaded=$loadedIndex buffering=$isBuffering firstFrame=$firstFrameRendered") }
                                             exo.play()
                                         }
                                     },
