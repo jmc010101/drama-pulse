@@ -997,7 +997,7 @@ class MultiCountryPayoutController internal constructor(
 
     private fun PayoutServiceException.isExpiredSession(): Boolean =
         result == RESULT_TOKEN_EXPIRED || result == RESULT_TOKEN_EXPIRED_ALTERNATE ||
-            httpCode == HTTP_UNAUTHORIZED
+            httpCode == HTTP_UNAUTHORIZED || httpCode == HTTP_SIGNATURE_FAILED
 
     companion object {
         private const val LOG = "MultiCountryPayout"
@@ -1015,6 +1015,7 @@ class MultiCountryPayoutController internal constructor(
         private const val RESULT_TOKEN_EXPIRED = 201
         private const val RESULT_TOKEN_EXPIRED_ALTERNATE = 406
         private const val HTTP_UNAUTHORIZED = 401
+        private const val HTTP_SIGNATURE_FAILED = 406
         private const val HTTP_TOO_MANY_REQUESTS = 429
         private const val PAYOUT_STATUS_REVIEW = 10
 

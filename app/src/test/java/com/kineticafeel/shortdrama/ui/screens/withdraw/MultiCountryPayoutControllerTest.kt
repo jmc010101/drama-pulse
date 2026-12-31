@@ -961,6 +961,128 @@ class MultiCountryPayoutControllerTest {
     }
 
     @Test
+    fun loginHttp406_isNotRetried() = runTest {
+        server.enqueue(MockResponse().setResponseCode(406))
+        val error = expectPayoutServiceException {
+            controller(PayoutEnvironment.DEV).ensureLoggedIn(AppMarket.BRAZIL)
+        }
+        assertEquals(406, error.httpCode)
+        assertEquals(1, server.requestCount)
+        assertEquals("/user/login", server.takeRequest().path)
+    }
+
+    @Test
+    fun sessionHttp406_relogsInAndResendsSameBodyWithNewSignature() = runTest {
+        suspend fun verify(path: String, call: suspend MultiCountryPayoutController.() -> Unit) {
+            val before = server.requestCount
+            enqueueLogin()
+            server.enqueue(MockResponse().setResponseCode(406).setBody("Signature verification failed"))
+            enqueueLogin(token = SECOND_SESSION_TOKEN)
+            server.enqueue(
+                if (path == "/emailv2/verify") MockResponse().setBody("""{"Email":"user@example.com"}""")
+                else successMessageResponse()
+            )
+            var nonce = 0
+            controller(PayoutEnvironment.DEV, nonceSource = { "nonce-${++nonce}" }).call()
+
+            assertEquals(before + 4, server.requestCount)
+            assertEquals("/user/login", server.takeRequest().path)
+            val first = server.takeRequest()
+            assertEquals(path, first.path)
+            val body = first.body.readUtf8()
+            assertSessionSignature(first, body, SESSION_TOKEN, nonce = "nonce-1")
+            assertEquals("/user/login", server.takeRequest().path)
+            val retry = server.takeRequest()
+            assertEquals(path, retry.path)
+            assertEquals(body, retry.body.readUtf8())
+            assertSessionSignature(retry, body, SECOND_SESSION_TOKEN, nonce = "nonce-2")
+        }
+
+        verify("/user/report") { reportEvent(PayoutEventType.AD_COMPLETE, 0.012, "Splash") }
+        verify("/emailv2/send") { sendUnitedStatesEmailCode("user@example.com") }
+        verify("/emailv2/verify") { verifyUnitedStatesEmailCode("user@example.com", "123456") }
+        verify("/payoutv2/check") { checkPayout(123L, RealPayoutRoute.BRAZIL) }
+        verify("/payoutv2/records") { fetchBrazilPayoutRecords() }
+    }
+
+    @Test
+    fun reportHttp406Twice_stopsAfterOneRetry() = runTest {
+        enqueueLogin()
+        server.enqueue(MockResponse().setResponseCode(406))
+        enqueueLogin(token = SECOND_SESSION_TOKEN)
+        server.enqueue(MockResponse().setResponseCode(406).setBody("retry rejected"))
+        val controller = controller(PayoutEnvironment.DEV)
+
+        val error = expectPayoutServiceException { controller.reportEvent(PayoutEventType.AD_COMPLETE) }
+        assertEquals(406, error.httpCode)
+        assertEquals("retry rejected", error.serverMessage)
+        assertEquals(4, server.requestCount)
+        assertEquals(
+            listOf("/user/login", "/user/report", "/user/login", "/user/report"),
+            List(4) { server.takeRequest().path },
+        )
+    }
+
+    @Test
+    fun prepayoutHttp406_relogsInBeforeSubmittingPayoutOnce() = runTest {
+        enqueueLogin()
+        server.enqueue(MockResponse().setResponseCode(406).setBody("""{"Message":"invalid signature"}"""))
+        enqueueLogin(userId = 43L, token = SECOND_SESSION_TOKEN)
+        enqueuePrepayout()
+        server.enqueue(successPayoutResponse(id = 101L, status = 1))
+
+        controller(PayoutEnvironment.DEV).createBrazilPayout(brazilAccount(), BrazilPayoutTierIndex.BRL_0_50)
+
+        assertEquals(5, server.requestCount)
+        assertEquals("/user/login", server.takeRequest().path)
+        val first = server.takeRequest()
+        assertEquals("/payoutv2/prepayout", first.path)
+        assertEquals("/user/login", server.takeRequest().path)
+        val retry = server.takeRequest()
+        assertEquals(first.path, retry.path)
+        val tier = retry.body.readUtf8()
+        assertEquals(first.body.readUtf8(), tier)
+        assertSessionSignature(retry, tier, SECOND_SESSION_TOKEN, userId = 43L)
+        val payout = server.takeRequest()
+        assertEquals("/payoutv2/payout", payout.path)
+        assertSessionSignature(payout, payout.body.readUtf8(), PAYOUT_TOKEN, userId = 43L)
+    }
+
+    @Test
+    fun payoutHttp406_doesNotRepeatPrepayoutOrPayout() = runTest {
+        enqueueLogin()
+        enqueuePrepayout()
+        server.enqueue(MockResponse().setResponseCode(406).setBody("invalid signature"))
+        server.enqueue(MockResponse().setResponseCode(500)) // 意外重试时立即失败，避免等待超时。
+
+        val error = expectPayoutServiceException {
+            controller(PayoutEnvironment.DEV).createBrazilPayout(brazilAccount(), BrazilPayoutTierIndex.BRL_0_50)
+        }
+
+        assertEquals(406, error.httpCode)
+        assertEquals("invalid signature", error.serverMessage)
+        assertEquals(3, server.requestCount)
+        assertEquals("/user/login", server.takeRequest().path)
+        assertEquals("/payoutv2/prepayout", server.takeRequest().path)
+        assertEquals("/payoutv2/payout", server.takeRequest().path)
+    }
+
+    @Test
+    fun payoutBusiness406AndHttp500_doNotResubmitPayment() = runTest {
+        for (code in listOf(200, 500)) {
+            val before = server.requestCount
+            enqueueLogin()
+            enqueuePrepayout()
+            server.enqueue(MockResponse().setResponseCode(code).setBody("""{"Result":406}"""))
+            val error = expectPayoutServiceException {
+                controller(PayoutEnvironment.DEV).createBrazilPayout(brazilAccount(), BrazilPayoutTierIndex.BRL_0_50)
+            }
+            assertEquals(code, error.httpCode)
+            assertEquals(before + 3, server.requestCount)
+        }
+    }
+
+    @Test
     fun payoutHttp429_isNotRetriedAndKeepsPlainTextMessage() = runTest {
         enqueueLogin()
         enqueuePrepayout()
@@ -1003,6 +1125,7 @@ class MultiCountryPayoutControllerTest {
 
     private fun controller(
         environment: PayoutEnvironment,
+        nonceSource: () -> String = { NONCE },
         publicIpResolver: suspend () -> String? = { null },
         deviceContextProvider: (suspend () -> PayoutDeviceContext)? = null,
         languageProvider: () -> AppLanguage = { AppLanguage.ENGLISH },
@@ -1014,7 +1137,7 @@ class MultiCountryPayoutControllerTest {
             serviceConfigOverride = serviceConfig(),
             client = OkHttpClient(),
             nowEpochSeconds = { TIMESTAMP },
-            nonceSource = { NONCE },
+            nonceSource = nonceSource,
             publicIpResolver = publicIpResolver,
             deviceContextProvider = deviceContextProvider,
             languageProvider = languageProvider,
@@ -1145,14 +1268,15 @@ class MultiCountryPayoutControllerTest {
         body: String,
         key: String,
         userId: Long = USER_ID,
+        nonce: String = NONCE,
     ) {
         assertEquals(BUNDLE_ID, request.headers["BundleId"])
         assertEquals(TIMESTAMP.toString(), request.headers["Timestamp"])
         assertEquals(userId.toString(), request.headers["UserId"])
-        assertEquals(NONCE, request.headers["Nonce"])
+        assertEquals(nonce, request.headers["Nonce"])
         val sign = request.headers["Sign"]
         assertNotNull(sign)
-        assertEquals(hmac("$BUNDLE_ID-$TIMESTAMP-$NONCE-$body", key), sign)
+        assertEquals(hmac("$BUNDLE_ID-$TIMESTAMP-$nonce-$body", key), sign)
         assertTrue(sign.orEmpty().matches(Regex("[0-9a-f]{64}")))
     }
 
